@@ -77,8 +77,8 @@ h6{
   position: relative;
 }
 
-.cardPrimary::before {
-  width: 240px;
+.overlay::before {
+  width: 280px;
   height: 140px;
   background: rgb(230,62,62);
   background: linear-gradient(300deg, rgba(230,62,62,1) 10%, rgba(243,248,12,1) 100%);
@@ -104,9 +104,68 @@ h6{
 .stackPrimary{
   flex-direction: row;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: space-around;
   height: 100vh;
   width: 100%;
+}
+
+
+.bg-carousel .swiper {
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+}
+
+.bg-carousel .swiper-slide {
+  background-color: #000000;
+  position: relative;
+}
+
+.bg-carousel .swiper-slide::after{
+  content: "";
+  width: 50vw;
+  height: 100vh;
+  background: rgb(0,0,0);
+  background: linear-gradient(270deg, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+
+.bg-carousel .swiper-pagination.swiper-pagination-bullets.swiper-pagination-horizontal {
+  width: 50%;
+  margin-bottom: 25px;
+}
+
+
+.bg-carousel 
+.swiper-pagination.swiper-pagination-bullets.swiper-pagination-horizontal 
+.swiper-pagination-bullet{
+  background-color: #FFFFFF;
+  border-radius: 0;
+  width: 24px;
+  height: 2px;
+}
+
+.bg-carousel 
+.swiper-pagination.swiper-pagination-bullets.swiper-pagination-horizontal 
+.swiper-pagination-bullet.swiper-pagination-bullet-active{
+  background-color: #FFC90D;
+}
+
+
+
+.bg-carousel .swiper-slide img {
+  display: block;
+  width: 100%;
+}
+
+.bg-carousel .content-wrapper{
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
 }
 
 
