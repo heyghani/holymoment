@@ -1,0 +1,53 @@
+/* Mobile */
+@media (max-width: 700px) {
+  .containerPrimary{
+    padding: 0 30px;
+  }
+  .bg-carousel .stackPrimary{
+    flex-direction: column;
+  }
+
+  .bg-carousel .logoContainer{
+    display: flex;
+    align-self: flex-start;
+  }
+
+  .bg-carousel .logoContainer img{
+    height: 25px;
+    width: auto;
+  }
+
+  .bg-carousel .stackPrimary{
+    justify-content: space-between;
+    padding: 30px 0;
+  }
+
+  .bg-carousel .cardPrimary{
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .bg-carousel .cardPrimary.overlay::before {
+    opacity: .5;
+    right: auto;
+    left: -200px;
+    bottom: auto;
+    top: -50px;
+    z-index: -1;
+  }
+
+  .bg-carousel 
+  .swiper-pagination.swiper-pagination-bullets.swiper-pagination-horizontal{
+    width: 100%;
+    bottom: 115px;
+  }
+
+
+}
+
+/* Tablet and Smaller Desktop */
+@media (min-width: 701px) and (max-width: 1120px) {
+
+}
+

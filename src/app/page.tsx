@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Box, Button, Container, Link, Stack } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import styles from './page.module.css';
 
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -57,9 +58,9 @@ export default function Home() {
         </SwiperSlide>
       </Swiper>
       <Box className="content-wrapper">
-        <Container maxWidth="xl">
+        <Container className="containerPrimary" maxWidth="xl">
           <Stack spacing={2} className="stackPrimary">
-            <Box>
+            <Box className="logoContainer">
               <Image src={'/assets/logo.png'} width={393.03} height={62} alt="logo" />
             </Box>
             <Box className="cardPrimary overlay">
@@ -69,6 +70,7 @@ export default function Home() {
                 Group.
               </p>
               <Button
+                color="primary"
                 sx={{ mt: 5, mb: 0.5 }}
                 endIcon={<ArrowForwardIcon />}
                 variant="contained"
