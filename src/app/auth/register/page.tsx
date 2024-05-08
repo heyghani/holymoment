@@ -57,7 +57,13 @@ const RegisterPage: React.FC<RegisterPageProps> = () => {
             <p className="label">
               By registering, I agree to HW Group <Link color="primary">Terms & Conditions</Link>
             </p>
-            <Button color="primary" sx={{ mt: 1.5, mb: 0.5 }} variant="contained" className="btn btnPrimary">
+            <Button
+              href="/auth/otp"
+              color="primary"
+              sx={{ mt: 1.5, mb: 0.5 }}
+              variant="contained"
+              className="btn btnPrimary"
+            >
               Continue
             </Button>
           </Box>

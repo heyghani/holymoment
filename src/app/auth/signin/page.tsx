@@ -11,7 +11,7 @@ const SignInPage: React.FC<SignInPageProps> = () => {
       <Container maxWidth="xl">
         <Stack spacing={2} className="stack">
           <Box className="content">{/* <Image src={'/assets/logo2.png'} width={88} height={88} alt="logo" /> */}</Box>
-          <Box className="card overlay" minHeight={500}>
+          <Box className="card overlay" minHeight={500} justifyContent="space-between">
             <Stack flexDirection="column" spacing={1}>
               <Link mb={0.5} href="/" className="linkBack">
                 <ArrowBackIosNewOutlinedIcon sx={{ fontSize: '12px' }} />
@@ -34,7 +34,13 @@ const SignInPage: React.FC<SignInPageProps> = () => {
               color="primary"
               className="textfield"
             />
-            <Button color="primary" sx={{ mt: 1.5, mb: 0.5 }} variant="contained" className="btn btnPrimary">
+            <Button
+              href="/auth/otp"
+              color="primary"
+              sx={{ mt: 1.5, mb: 0.5 }}
+              variant="contained"
+              className="btn btnPrimary"
+            >
               Continue
             </Button>
           </Box>

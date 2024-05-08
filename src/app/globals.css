@@ -269,3 +269,26 @@ h2{
   width: fit-content;
 }
 
+
+
+.otpWrapper > div{
+  gap: 20px;
+
+}
+
+.otpWrapper > div input{
+  height: 100px;
+  width: 100% !important;
+  font-size: 60px;
+  font-weight: 600;
+  color: white;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid #ffffff40;
+}
+
+
+  .otpWrapper > div input:focus-visible{
+  outline: none;
+  border-bottom-color: #ffffff80;
+}
