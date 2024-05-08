@@ -3,32 +3,32 @@
   .containerPrimary{
     padding: 0 30px;
   }
-  .bg-carousel .stackPrimary{
+  .bgCarousel .stackPrimary{
     flex-direction: column;
   }
 
-  .bg-carousel .logoContainer{
+  .bgCarousel .logoContainer{
     display: flex;
     align-self: flex-start;
   }
 
-  .bg-carousel .logoContainer img{
+  .bgCarousel .logoContainer img{
     height: 25px;
     width: auto;
   }
 
-  .bg-carousel .stackPrimary{
+  .bgCarousel .stackPrimary{
     justify-content: space-between;
     padding: 30px 0;
   }
 
-  .bg-carousel .cardPrimary{
+  .bgCarousel .card{
     background: none;
     border: none;
     padding: 0;
   }
 
-  .bg-carousel .cardPrimary.overlay::before {
+  .bgCarousel .card.overlay::before {
     opacity: .5;
     right: auto;
     left: -200px;
@@ -37,12 +37,24 @@
     z-index: -1;
   }
 
-  .bg-carousel 
+  .bgCarousel 
   .swiper-pagination.swiper-pagination-bullets.swiper-pagination-horizontal{
     width: 100%;
     bottom: 115px;
   }
 
+  .bgCarousel .swiper-slide img{
+    object-position: center center !important;
+  }
+
+  .bgCarousel .swiper-slide::after{
+    background: linear-gradient(0deg, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: 100vw;
+    height: 50vh;
+  }
 
 }
 

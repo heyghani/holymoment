@@ -17,7 +17,7 @@ import 'swiper/css/pagination';
 
 export default function Home() {
   return (
-    <Box className="bg-carousel" position="relative">
+    <main className="bgCarousel">
       <Swiper
         spaceBetween={30}
         effect={'fade'}
@@ -57,13 +57,13 @@ export default function Home() {
           />
         </SwiperSlide>
       </Swiper>
-      <Box className="content-wrapper">
-        <Container className="containerPrimary" maxWidth="xl">
-          <Stack spacing={2} className="stackPrimary">
+      <Box className="contentWrapper">
+        <Container maxWidth="xl">
+          <Stack spacing={2} className="stack">
             <Box className="logoContainer">
               <Image src={'/assets/logo.png'} width={393.03} height={62} alt="logo" />
             </Box>
-            <Box className="cardPrimary overlay">
+            <Box className="card overlay">
               <h2>Perfect moment at HWG, Captured.</h2>
               <p>
                 Scan, smile, and find! Your photos are just a face recognition away to find your best moment at HW
@@ -75,16 +75,17 @@ export default function Home() {
                 endIcon={<ArrowForwardIcon />}
                 variant="contained"
                 className="btn btnPrimary btnIcon"
+                href="/register"
               >
                 Get Started
               </Button>
-              <p style={{ fontSize: 12, textAlign: 'center' }}>
-                Already have FlyHWG account? <Link className="link-color">Sign In</Link>
+              <p className="label">
+                Already have FlyHWG account? <Link color="primary">Sign In</Link>
               </p>
             </Box>
           </Stack>
         </Container>
       </Box>
-    </Box>
+    </main>
   );
 }

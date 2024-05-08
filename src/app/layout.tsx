@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { ThemeProvider } from '@mui/material/styles';
+
 import { Inter } from 'next/font/google';
 import './globals.css';
-import './responsive.css';
+import theme from '@/_style/theme';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -16,8 +18,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
-    </html>
+    <ThemeProvider theme={theme}>
+      <html lang="en">
+        <body className={inter.className}>{children}</body>
+      </html>
+    </ThemeProvider>
   );
 }
