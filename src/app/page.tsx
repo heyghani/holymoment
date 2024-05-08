@@ -79,7 +79,10 @@ export default function Home() {
                 Get Started
               </Button>
               <p className="label">
-                Already have FlyHWG account? <Link color="primary">Sign In</Link>
+                Already have FlyHWG account?{' '}
+                <Link href="/auth/signin" color="primary">
+                  Sign In
+                </Link>
               </p>
             </Box>
           </Stack>
