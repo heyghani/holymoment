@@ -31,13 +31,12 @@ export default function Home() {
               </p>
             </Box>
             <Box className="card overlay">
-              <Link href="/">
-                {' '}
-                <ArrowBackIosNewOutlinedIcon />
+              <Link mb={0.5} href="/" className="linkBack">
+                <ArrowBackIosNewOutlinedIcon sx={{ fontSize: '12px' }} />
                 Back
               </Link>
               <h2>Register</h2>
-              <Stack mt={5} mb={4} flexDirection="column" spacing={2}>
+              <Stack mt={4} mb={4} flexDirection="column" spacing={2}>
                 <TextField
                   InputProps={{
                     startAdornment: (
@@ -68,11 +67,10 @@ export default function Home() {
                 />
               </Stack>
               <p className="label">
-                {' '}
                 By registering, I agree to HW Group <Link color="primary">Terms & Conditions</Link>
               </p>
-              <Button color="primary" sx={{ mt: 1, mb: 0.5 }} variant="contained" className="btn btnPrimary btnIcon">
-                Get Started
+              <Button color="primary" sx={{ mt: 1.5, mb: 0.5 }} variant="contained" className="btn btnPrimary">
+                Continue
               </Button>
             </Box>
           </Stack>

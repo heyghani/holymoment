@@ -258,3 +258,14 @@ h2{
   padding-top: 10px;
   padding-bottom: 10px;
 }
+
+.linkBack{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8D8D8D;
+  text-decoration: none;
+  align-self: auto;
+  width: fit-content;
+}
+
