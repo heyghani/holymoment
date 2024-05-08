@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { Box, Button, Container, Link, Stack } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import styles from './page.module.css';
 
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -75,7 +74,7 @@ export default function Home() {
                 endIcon={<ArrowForwardIcon />}
                 variant="contained"
                 className="btn btnPrimary btnIcon"
-                href="/register"
+                href="/auth/register"
               >
                 Get Started
               </Button>
