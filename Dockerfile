@@ -8,6 +8,7 @@ WORKDIR /app
 
 # Install dependencies based on the preferred package manager
 COPY package.json ./
+RUN npm install -g husky
 RUN npm install --package-lock-only
 RUN \
   if [ -f yarn.lock ]; then yarn --frozen-lockfile; \
