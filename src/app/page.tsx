@@ -1,61 +1,12 @@
-'use client';
-
 import Image from 'next/image';
 import { Box, Button, Container, Link, Stack } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import Swiper from '@/_pageComponent/landingPage/Swiper';
 
-// Import Swiper React components
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, EffectFade, Navigation, Pagination } from 'swiper/modules';
-
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/effect-fade';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-
-export default function Home() {
+const LandingPageUser = () => {
   return (
     <main className="bgCarousel">
-      <Swiper
-        spaceBetween={30}
-        effect={'fade'}
-        autoplay={{ delay: 5000 }}
-        loop={true}
-        pagination={true}
-        modules={[EffectFade, Autoplay, Pagination]}
-      >
-        <SwiperSlide>
-          <Image
-            src={'/assets/background/landing1.jpeg'}
-            alt=""
-            fill
-            style={{ opacity: 0.6 }}
-            objectPosition="-20vw center"
-            objectFit="cover"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            src={'/assets/background/landing2.jpeg'}
-            alt=""
-            fill
-            style={{ opacity: 0.6 }}
-            objectPosition="-20vw center"
-            objectFit="cover"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            src={'/assets/background/landing3.jpeg'}
-            alt=""
-            fill
-            style={{ opacity: 0.6 }}
-            objectFit="cover"
-            objectPosition="-20vw center"
-          />
-        </SwiperSlide>
-      </Swiper>
+      <Swiper />
       <Box className="contentWrapper">
         <Container maxWidth="xl">
           <Stack spacing={2} className="stack">
@@ -90,4 +41,6 @@ export default function Home() {
       </Box>
     </main>
   );
-}
+};
+
+export default LandingPageUser;
