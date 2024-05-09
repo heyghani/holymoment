@@ -29,7 +29,7 @@ COPY --from=builder /app/public ./public
 CMD npm start
 
 FROM base as dev
-ENV NODE_ENV=production
+ENV NODE_ENV=dev
 RUN npm install
 COPY . .
 CMD npm run dev
