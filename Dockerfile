@@ -16,6 +16,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 RUN npm install --package-lock-only
+RUN npm install
 RUN npm ci
 
 RUN addgroup -g 1001 -S nodejs
