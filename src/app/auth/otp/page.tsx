@@ -1,4 +1,5 @@
-('use client');
+'use client';
+
 import Image from 'next/image';
 import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
 
@@ -35,7 +36,13 @@ const OtpPage: React.FC<OtpPageProps> = () => {
               />
             </Box>
             <Box>
-              <Button color="primary" sx={{ mt: 1.5, mb: 3 }} variant="contained" className="btn btnPrimary">
+              <Button
+                href="/facescan"
+                color="primary"
+                sx={{ mt: 1.5, mb: 3 }}
+                variant="contained"
+                className="btn btnPrimary"
+              >
                 Continue
               </Button>
               <p className="label">

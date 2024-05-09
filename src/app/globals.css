@@ -46,7 +46,7 @@ h6{
   height: 48px;
   border-radius: 35px;
   padding: 6px 24px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   text-transform: initial;
 }
@@ -288,7 +288,90 @@ h2{
 }
 
 
-  .otpWrapper > div input:focus-visible{
+.otpWrapper > div input:focus-visible{
   outline: none;
   border-bottom-color: #ffffff80;
 }
+
+.bgFace{
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.bgFace .webcam{
+  position: absolute;
+  transform: none;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.bgFace .stack{
+  height: 100vh;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bgFace:before{
+  content: "";
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgb(0,0,0);
+  background: radial-gradient(circle, rgba(0,0,0,0) 50%, rgba(0,0,0,1) 100%);
+}
+
+
+.statusOverlay{
+  width: 800px;
+  height: 400px;
+  border-radius: 100%;
+  left: -400px;
+  top: -200px;
+  position: absolute;
+  filter: blur(80px);
+  transform: rotate(210deg);
+  opacity: .25;
+}
+
+.bgFace .top{
+  position: relative;
+  width: 100%;
+  margin-top: 5vh;
+}
+
+.bgFace .bottom{
+  position: relative;
+  max-width: 700px;
+  text-align: center;
+  margin: 0 auto 5vh;
+  gap: 20px;
+  
+}
+
+.bgFace .bottom p{
+  line-height: 24px;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.bgFace .bottom .btnWrapper{
+  align-items: center;
+  flex-direction: row;
+  
+}
+
+.bgFace .bottom .btnWrapper button{
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  max-width: 342px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+
