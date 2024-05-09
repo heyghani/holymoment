@@ -4,7 +4,7 @@ services:
     image: hwmoment-fe-dev-app
     build:
       context: ./
-      target: dev
+      target: production
       dockerfile: Dockerfile
     volumes:
         - .:/app
