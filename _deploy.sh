@@ -18,10 +18,10 @@ git pull origin develop
 
 echo_time "Building docker now"
 
-docker compose stop
+docker stop hw-moment-fe-dev
 
-docker compose build --no-cache
+docker build -t hw-moment-fe-dev .
 
-docker compose up -d
+docker run -p 4000:3000 hw-moment-fe-dev
 
 echo_time "Done"
