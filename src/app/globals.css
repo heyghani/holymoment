@@ -299,7 +299,8 @@ h2{
   position: relative;
 }
 
-.bgFace .webcam{
+.bgFace .photo,
+  .bgFace .webcam{
   position: absolute;
   transform: none;
   object-fit: cover;
@@ -321,7 +322,7 @@ h2{
   top: 0;
   left: 0;
   background: rgb(0,0,0);
-  background: radial-gradient(circle, rgba(0,0,0,0) 50%, rgba(0,0,0,1) 100%);
+  background: radial-gradient(circle, rgba(0,0,0,0) 10%, rgba(0,0,0,1) 100%);
 }
 
 
