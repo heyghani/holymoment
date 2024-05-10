@@ -246,19 +246,6 @@ h2{
   opacity: .5;
 }
 
-.textfield{
-  width: 100%;
-}
-
-.textfield .MuiInput-underline::before{
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.textfield .MuiInput-underline input{
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
-
 .linkBack{
   display: flex;
   align-items: center;
