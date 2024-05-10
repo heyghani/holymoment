@@ -4,9 +4,9 @@ import Image from 'next/image';
 import { useRef, useState, useCallback } from 'react';
 
 import Webcam from 'react-webcam';
-import { CameraOptions, useFaceDetection } from 'react-use-face-detection';
-import FaceDetection from '@mediapipe/face_detection';
-import { Camera } from '@mediapipe/camera_utils';
+// import { CameraOptions, useFaceDetection } from 'react-use-face-detection';
+// import FaceDetection from '@mediapipe/face_detection';
+// import { Camera } from '@mediapipe/camera_utils';
 
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Button, Container, Stack } from '@mui/material';
@@ -26,20 +26,20 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
     }
   }, [webcamRef]);
 
-  const { boundingBox, isLoading, detected, facesDetected } = useFaceDetection({
-    faceDetectionOptions: {
-      model: 'short'
-    },
-    faceDetection: new FaceDetection.FaceDetection({
-      locateFile: file => `https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/${file}`
-    }),
-    camera: ({ mediaSrc, onFrame }: CameraOptions) =>
-      new Camera(mediaSrc, {
-        onFrame,
-        width,
-        height
-      })
-  });
+  // const { boundingBox, isLoading, detected, facesDetected } = useFaceDetection({
+  //   faceDetectionOptions: {
+  //     model: 'short'
+  //   },
+  //   faceDetection: new FaceDetection.FaceDetection({
+  //     locateFile: file => `https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/${file}`
+  //   }),
+  //   camera: ({ mediaSrc, onFrame }: CameraOptions) =>
+  //     new Camera(mediaSrc, {
+  //       onFrame,
+  //       width,
+  //       height
+  //     })
+  // });
 
   return (
     <main className="bgFace">
@@ -47,7 +47,7 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
         <Image src={url || ''} alt="Screenshot" fill objectPosition="center" objectFit="cover" className="photo" />
       ) : (
         <>
-          {boundingBox.map((box, index) => (
+          {/* {boundingBox.map((box, index) => (
             <div
               key={`${index + 1}`}
               style={{
@@ -60,7 +60,7 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
                 zIndex: 1
               }}
             />
-          ))}
+          ))} */}
           <Webcam
             className="webcam"
             audio={false}
