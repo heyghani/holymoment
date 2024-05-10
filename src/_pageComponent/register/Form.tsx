@@ -54,7 +54,7 @@ const FormRegister: React.FC<FormRegisterProps> = () => {
           <Button
             href="/auth/otp"
             color="primary"
-            sx={{ mt: 1.5, mb: 0.5 }}
+            sx={{ mt: 2, mb: 0.5 }}
             variant="contained"
             className="btn btnPrimary"
           >

@@ -1,8 +1,22 @@
 /* Mobile */
 @media (max-width: 700px) {
 
+  h2{
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .btn.MuiButton-contained{
+    height: 40px;
+    font-size: 16px;
+  }
+
   .mobileHidden{
     display: none !important;
+  }
+
+  .desktopHidden{
+    display: block !important;
   }
 
   .container.MuiContainer-root{
@@ -93,6 +107,35 @@
     position: absolute;
     left: 0;
     top: 15px;
+  }
+
+  .bgFull .backdrop{
+    position: absolute;
+    background: rgb(45,45,45);
+    background: linear-gradient(0deg, rgb(29, 29, 29) 0%, rgba(0,0,0,1) 50%);
+    height: 100vh;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .bgFull .backdrop .content{
+    border-radius: 24px;
+    border: 1px solid #FFFFFF1A;
+    padding: 24px;
+    background-color: #101010CC;
+    max-width: 85%;
+    width: 100%;
+    gap: 20px;
+    flex-direction: column;
+    display: flex;
+    position: relative;
+  }
+
+  .bgFull .backdrop .content img{
+    width: 64px;
+    height: 64px;
   }
 
   .bgFull .card svg{

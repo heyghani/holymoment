@@ -41,6 +41,11 @@ h6{
 }
 
 
+.desktopHidden{
+  display: none !important;
+}
+
+
 
 .btn.MuiButton-contained{
   width: 100%;

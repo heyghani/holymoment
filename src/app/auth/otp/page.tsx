@@ -12,6 +12,7 @@ interface OtpPageProps {}
 
 const OtpPage: React.FC<OtpPageProps> = () => {
   const [otp, setOtp] = useState('');
+
   return (
     <Box className="contentWrapper">
       <Container maxWidth="xl" className="container">
