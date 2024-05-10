@@ -8,7 +8,7 @@ const LandingPageUser = () => {
     <main className="bgCarousel">
       <Swiper />
       <Box className="contentWrapper">
-        <Container maxWidth="xl">
+        <Container maxWidth="xl" className="container">
           <Stack spacing={2} className="stack">
             <Box className="logoContainer">
               <Image src={'/assets/logo.png'} width={393.03} height={62} alt="logo" />

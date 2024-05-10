@@ -8,9 +8,9 @@ interface RegisterPageProps {}
 const RegisterPage: React.FC<RegisterPageProps> = () => {
   return (
     <Box className="contentWrapper">
-      <Container maxWidth="xl">
+      <Container maxWidth="xl" className="container">
         <Stack spacing={2} className="stack">
-          <Box className="content">
+          <Box className="content mobileHidden">
             <Image src={'/assets/logo2.png'} width={88} height={88} alt="logo" />
             <h2>Registering an account on Holymoment grants you access to FlyHWG apps.</h2>
             <p>
@@ -19,11 +19,13 @@ const RegisterPage: React.FC<RegisterPageProps> = () => {
             </p>
           </Box>
           <Box className="card overlay">
-            <Link mb={0.5} href="/" className="linkBack">
-              <ArrowBackIosNewOutlinedIcon sx={{ fontSize: '12px' }} />
-              Back
-            </Link>
-            <h2>Register</h2>
+            <Stack flexDirection="column" className="header" spacing={1}>
+              <Link mb={0.5} href="/" className="linkBack">
+                <ArrowBackIosNewOutlinedIcon sx={{ fontSize: '12px' }} />
+                <span className="mobileHidden">Back</span>
+              </Link>
+              <h2>Register</h2>
+            </Stack>
             <Stack mt={4} mb={4} flexDirection="column" spacing={2}>
               <TextField
                 InputProps={{

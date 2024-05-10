@@ -1,11 +1,23 @@
 import type { Metadata } from 'next';
 import { ThemeProvider } from '@mui/material/styles';
 
-import { Inter } from 'next/font/google';
+import { Work_Sans, Hanken_Grotesk } from 'next/font/google';
+
 import './globals.css';
+import './responsive.css';
 import theme from '@/_style/theme';
 
-const inter = Inter({ subsets: ['latin'] });
+const work_sans = Work_Sans({
+  subsets: ['latin'],
+  variable: '--font-work-sans',
+  display: 'swap'
+});
+
+const hanken_grotesk = Hanken_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-hanken-grotesk',
+  display: 'swap'
+});
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -18,8 +30,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" className={`${work_sans.variable} ${hanken_grotesk.variable}`}>
+      <body>
         <ThemeProvider theme={theme}>{children}</ThemeProvider>
       </body>
     </html>

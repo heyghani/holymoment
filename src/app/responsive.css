@@ -1,9 +1,15 @@
 /* Mobile */
 @media (max-width: 700px) {
-  .containerPrimary{
+
+  .mobileHidden{
+    display: none !important;
+  }
+
+  .container.MuiContainer-root{
     padding: 0 30px;
   }
-  .bgCarousel .stackPrimary{
+  .bgCarousel .stack,
+    .bgFull .stack{
     flex-direction: column;
   }
 
@@ -17,10 +23,16 @@
     width: auto;
   }
 
-  .bgCarousel .stackPrimary{
+  .bgCarousel .stack{
     justify-content: space-between;
     padding: 30px 0;
   }
+
+  .bgFull .stack{
+    justify-content: flex-start;
+  }
+
+  
 
   .bgCarousel .card{
     background: none;
@@ -47,13 +59,63 @@
     object-position: center center !important;
   }
 
-  .bgCarousel .swiper-slide::after{
+  .bgCarousel .swiper-wrapper::after{
     background: linear-gradient(0deg, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
     right: 0;
     top: auto;
     bottom: 0;
     width: 100vw;
     height: 50vh;
+  }
+  
+
+  .bgFull .card{
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    min-height: auto;
+    /* gap: 20px; */
+    
+  }
+
+  .bgFull .card .header{
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 7vh;
+  }
+
+  .bgFull .card h2{
+    font-size: 18px;
+  }
+
+  .bgFull .card .linkBack{
+    position: absolute;
+    left: 0;
+    top: 15px;
+  }
+
+  .bgFull .card svg{
+    font-size: 18px;
+    color: white;
+  }
+
+  .bgFull .card.overlay::before {
+    width: 100%;
+    height: 200px;
+    left: auto;
+    right: auto;
+    text-align: center;
+    top: -220px;
+    transform: rotate(270deg);
+    z-index: -1;
+    opacity: .5;
+    filter: blur(100px);
+    /* display: none; */
+  }
+
+  .bgFull .stack::before{
+    display: none;
+
   }
 
 }

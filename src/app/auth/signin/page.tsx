@@ -8,17 +8,19 @@ interface SignInPageProps {}
 const SignInPage: React.FC<SignInPageProps> = () => {
   return (
     <Box className="contentWrapper">
-      <Container maxWidth="xl">
+      <Container maxWidth="xl" className="container">
         <Stack spacing={2} className="stack">
-          <Box className="content">{/* <Image src={'/assets/logo2.png'} width={88} height={88} alt="logo" /> */}</Box>
+          <Box className="content mobileHidden">
+            {/* <Image src={'/assets/logo2.png'} width={88} height={88} alt="logo" /> */}
+          </Box>
           <Box className="card overlay" minHeight={500} justifyContent="space-between">
-            <Stack flexDirection="column" spacing={1}>
+            <Stack flexDirection="column" className="header" spacing={1}>
               <Link mb={0.5} href="/" className="linkBack">
                 <ArrowBackIosNewOutlinedIcon sx={{ fontSize: '12px' }} />
-                Back
+                <span className="mobileHidden">Back</span>
               </Link>
-              <h2>SignIn</h2>
-              <p>Sign in with FlyHWG account</p>
+              <h2>Sign In</h2>
+              <p className="mobileHidden">Sign in with FlyHWG account</p>
             </Stack>
             <TextField
               InputProps={{
