@@ -14,18 +14,22 @@ const OtpPage: React.FC<OtpPageProps> = () => {
   const [otp, setOtp] = useState('');
   return (
     <Box className="contentWrapper">
-      <Container maxWidth="xl">
+      <Container maxWidth="xl" className="container">
         <Stack spacing={2} className="stack">
-          <Box className="content">{/* <Image src={'/assets/logo2.png'} width={88} height={88} alt="logo" /> */}</Box>
+          <Box className="content mobileHidden">
+            {/* <Image src={'/assets/logo2.png'} width={88} height={88} alt="logo" /> */}
+          </Box>
           <Box className="card overlay" minHeight={500} justifyContent="space-between">
-            <Stack flexDirection="column" spacing={1}>
-              <Link mb={0.5} href="/" className="linkBack">
-                <ArrowBackIosNewOutlinedIcon sx={{ fontSize: '12px' }} />
-                Back
-              </Link>
-              <h2>OTP Verification</h2>
+            <Box>
+              <Stack flexDirection="column" className="header" spacing={1}>
+                <Link mb={0.5} href="/" className="linkBack">
+                  <ArrowBackIosNewOutlinedIcon sx={{ fontSize: '12px' }} />
+                  <span className="mobileHidden">Back</span>
+                </Link>
+                <h2>OTP Verification</h2>
+              </Stack>
               <p>Please enter the 4 digit OTP we sent tomyour Whatsapp +6281234567890</p>
-            </Stack>
+            </Box>
             <Box className="otpWrapper">
               <OtpInput
                 value={otp}
