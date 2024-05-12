@@ -1,83 +1,137 @@
 'use client';
 
 import Image from 'next/image';
-import { useRef, useState, useCallback } from 'react';
-
-import Webcam from 'react-webcam';
-// import { CameraOptions, useFaceDetection } from 'react-use-face-detection';
-// import FaceDetection from '@mediapipe/face_detection';
-// import { Camera } from '@mediapipe/camera_utils';
-
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Button, Container, Stack } from '@mui/material';
+import React, { useEffect, useState, useRef } from 'react';
+import * as faceapi from 'face-api.js';
 
 interface FaceScanPageProps {}
 
-const width = 500;
-const height = 500;
-
 const FaceScanPage: React.FC<FaceScanPageProps> = () => {
-  const webcamRef = useRef<Webcam>(null);
-  const [url, setUrl] = useState<string | null>(null);
-  const capture = useCallback(() => {
-    const imageSrc = webcamRef.current?.getScreenshot();
-    if (imageSrc) {
-      setUrl(imageSrc);
-    }
-  }, [webcamRef]);
+  const [faceDetected, setFaceDetected] = React.useState<boolean>(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasContainerRef = useRef<HTMLDivElement>(null);
 
-  // const { boundingBox, isLoading, detected, facesDetected } = useFaceDetection({
-  //   faceDetectionOptions: {
-  //     model: 'short'
-  //   },
-  //   faceDetection: new FaceDetection.FaceDetection({
-  //     locateFile: file => `https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/${file}`
-  //   }),
-  //   camera: ({ mediaSrc, onFrame }: CameraOptions) =>
-  //     new Camera(mediaSrc, {
-  //       onFrame,
-  //       width,
-  //       height
-  //     })
-  // });
+  const [screenshot, setScreenshot] = useState<string | null>(null);
+
+  const streamRef = useRef<MediaStream | null>(null);
+
+  const captureScreenshot = () => {
+    if (videoRef.current) {
+      const canvas = document.createElement('canvas');
+      canvas.width = videoRef.current.videoWidth;
+      canvas.height = videoRef.current.videoHeight;
+      canvas.getContext('2d')?.drawImage(videoRef.current, 0, 0);
+
+      const screenshotUrl = canvas.toDataURL();
+      setScreenshot(screenshotUrl);
+      stopVideo();
+    }
+  };
+
+  const stopVideo = () => {
+    const stream = streamRef.current;
+    if (stream) {
+      const tracks = stream.getTracks();
+      tracks.forEach(track => track.stop());
+    }
+  };
+
+  const startVideo = async () => {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      setScreenshot(null);
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: {} });
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          streamRef.current = stream;
+        }
+      } catch (err) {
+        console.error('Error accessing the camera:', err);
+      }
+    }
+  };
+
+  const loadModels = async () => {
+    await Promise.all([
+      faceapi.nets.tinyFaceDetector.loadFromUri('/models'),
+      faceapi.nets.faceLandmark68Net.loadFromUri('/models')
+    ]);
+  };
+  const detectFace = async () => {
+    if (videoRef.current) {
+      const videoEl = videoRef.current;
+      videoEl.addEventListener('play', async () => {
+        const canvas = faceapi.createCanvasFromMedia(videoEl);
+        const canvasContainer = canvasContainerRef.current;
+        if (canvasContainer) {
+          canvasContainer.appendChild(canvas);
+        }
+        const displaySize = { width: window.innerWidth, height: window.innerHeight };
+        faceapi.matchDimensions(canvas, displaySize);
+
+        const interval = setInterval(async () => {
+          const detections = await faceapi
+            .detectAllFaces(videoEl, new faceapi.TinyFaceDetectorOptions())
+            .withFaceLandmarks();
+          const resizedDetections = faceapi.resizeResults(detections, displaySize);
+          canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
+          faceapi.draw.drawDetections(canvas, resizedDetections);
+          faceapi.draw.drawFaceLandmarks(canvas, resizedDetections);
+          if (resizedDetections.length > 0) {
+            setFaceDetected(true);
+          } else {
+            setFaceDetected(false);
+          }
+        }, 100);
+        return () => clearInterval(interval);
+      });
+    }
+  };
+
+  const retakeVideo = async () => {
+    loadModels().then(() => {
+      startVideo().then(() => {
+        detectFace();
+      });
+    });
+  };
+
+  useEffect(() => {
+    loadModels().then(() => {
+      startVideo().then(() => {
+        detectFace();
+      });
+    });
+  }, []);
 
   return (
     <main className="bgFace">
-      {url ? (
-        <Image src={url || ''} alt="Screenshot" fill objectPosition="center" objectFit="cover" className="photo" />
+      {screenshot ? (
+        <Image
+          src={screenshot || ''}
+          alt="Screenshot"
+          fill
+          objectPosition="center"
+          objectFit="cover"
+          className="photo"
+        />
       ) : (
         <>
-          {/* {boundingBox.map((box, index) => (
-            <div
-              key={`${index + 1}`}
-              style={{
-                border: '4px solid red',
-                position: 'absolute',
-                top: `${box.yCenter * 100}%`,
-                left: `${box.xCenter * 100}%`,
-                width: `${box.width * 100}%`,
-                height: `${box.height * 100}%`,
-                zIndex: 1
-              }}
-            />
-          ))} */}
-          <Webcam
-            className="webcam"
-            audio={false}
-            width={'100%'}
-            height={'100%'}
-            // mirrored={true}
-            ref={webcamRef}
-            screenshotFormat="image/jpeg"
-          />
+          <video className="webcam" ref={videoRef} playsInline width={'100%'} height={'100%'} autoPlay muted></video>
+          <div className="canvas-container" ref={canvasContainerRef}></div>
         </>
       )}
+
       {/* <Box
         className="statusOverlay"
         sx={{
           background: 'linear-gradient(300deg, rgba(230,62,62,1) 20%, rgba(243,248,12,1) 100%)'
         }}
       ></Box> */}
+
       <Container maxWidth="lg">
         <Stack spacing={2} className="stack">
           <Box className="top overlay">
@@ -85,7 +139,7 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
             <h2>Face Scan</h2>
           </Box>
           <Box className="center">
-            <Image src={'/assets/center.png'} width={400} height={400} alt="center" />
+            <Image src={'/assets/center.png'} width={400} height={400} alt="center" priority={true} />
           </Box>
           <Box className="bottom">
             <p>
@@ -93,14 +147,14 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
               appears in the photos, the more accurately we can search for your moments.
             </p>
             <Stack className="btnWrapper" gap={2}>
-              {url && (
+              {screenshot && (
                 <Button
                   color="primary"
-                  variant="contained"
-                  className="btn btnPrimary"
+                  variant="outlined"
+                  className="btn btnOutline"
                   href=""
                   onClick={() => {
-                    setUrl(null);
+                    retakeVideo();
                   }}
                 >
                   Retake
@@ -113,7 +167,7 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
                 variant="contained"
                 className="btn btnPrimary btnIcon"
                 href=""
-                onClick={capture}
+                onClick={captureScreenshot}
               >
                 Continue
               </Button>

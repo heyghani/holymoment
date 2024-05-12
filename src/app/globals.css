@@ -47,7 +47,8 @@ h6{
 
 
 
-.btn.MuiButton-contained{
+.btn.MuiButton-contained,
+.btn.MuiButton-outlined{
   width: 100%;
   height: 48px;
   border-radius: 35px;
@@ -70,6 +71,11 @@ h6{
   background-color: #FFC90D;
   color: #111111;
 } */
+
+.btn.MuiButton-outlined{
+  border-width: 2px;
+  border-color: inherit;
+}
 
 .card{
   border-radius: 24px;
@@ -373,6 +379,18 @@ h2{
   margin-right: auto;
 }
 
+
+.bgFace .canvas-container{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.bgFace .canvas-container canvas{
+  position: absolute;
+}
 
 
 
