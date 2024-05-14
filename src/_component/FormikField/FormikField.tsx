@@ -1,3 +1,5 @@
+'use client';
+
 import { FormikFieldProps, FormikFieldType } from './FormikField.types';
 import { useField } from 'formik';
 import React from 'react';

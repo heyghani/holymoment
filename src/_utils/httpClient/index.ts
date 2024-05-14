@@ -1,5 +1,12 @@
 import axios from 'axios';
 
+interface AxiosError {
+  response: {
+    data: any; // Define the structure of your data property
+  };
+  // other properties of the error object
+}
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 const API_AUTH_BASE64 = process.env.NEXT_PUBLIC_API_AUTH_BASE64;
 

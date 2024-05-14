@@ -1,3 +1,4 @@
+import { numberUtils } from '@/_utils';
 import HttpClient from '@/_utils/httpClient';
 import loggerUtils from '@/_utils/logger';
 
@@ -12,35 +13,34 @@ interface IRegister {
 interface IResponseRegister {
   status: number;
   message: string;
+  isSuccess: boolean;
 }
 
 export const fetchRegister = async (body: IRegister): Promise<IResponseRegister> => {
   try {
-    const response = await axiosClient.post(
-      '/api/auth/register',
-      {
-        headers: {
-          Accept: 'application/json'
-        }
-      },
-      body
-    );
+    body.phone_number = numberUtils.formatMobilePhone(body.phone_number, '08');
+    const response = await axiosClient.post('/api/auth/register', body, {
+      headers: {
+        Accept: 'application/json'
+      }
+    });
 
     if (!response) {
-      return {} as IResponseRegister;
+      return {
+        isSuccess: false
+      } as IResponseRegister;
     }
 
-    return response.data?.data?.map((e: any) => {
-      return {
-        validTo: e.validTo,
-        productId: e.product,
-        discountValue: e.discountValue,
-        frontendCode: e.frontendCode
-      };
-    });
-  } catch (error) {
-    loggerUtils.error(`shared.getPromotionMarketingList, ${error}`);
-    return {} as IResponseRegister;
+    return response.data;
+  } catch (error: any) {
+    loggerUtils.error(`register, ${error}`);
+    if (error.response) {
+      const responseData = error.response.data;
+      return responseData;
+    }
+    return {
+      isSuccess: false
+    } as IResponseRegister;
   }
 };
 

@@ -1,7 +1,6 @@
-import Image from 'next/image';
 import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
-
-import { Box, Button, Container, InputAdornment, Link, Stack, TextField } from '@mui/material';
+import { Box, Container, Link, Stack } from '@mui/material';
+import FormSignIn from '@/_pageComponent/signin/Form';
 
 interface SignInPageProps {}
 
@@ -22,29 +21,7 @@ const SignInPage: React.FC<SignInPageProps> = () => {
               <h2>Sign In</h2>
               <p className="mobileHidden">Sign in with FlyHWG account</p>
             </Stack>
-            <TextField
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Image width={16} height={16} alt="id" src={'/assets/flag.png'} />{' '}
-                  </InputAdornment>
-                )
-              }}
-              placeholder="+62xxx"
-              helperText="Mobile Number"
-              variant="standard"
-              color="primary"
-              className="textfield"
-            />
-            <Button
-              href="/auth/otp"
-              color="primary"
-              sx={{ mt: 1.5, mb: 0.5 }}
-              variant="contained"
-              className="btn btnPrimary"
-            >
-              Continue
-            </Button>
+            <FormSignIn />
           </Box>
         </Stack>
       </Container>
