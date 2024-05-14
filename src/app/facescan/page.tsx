@@ -14,6 +14,7 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
   const canvasContainerRef = useRef<HTMLDivElement>(null);
 
   const [screenshot, setScreenshot] = useState<string | null>(null);
+  const [test, setTest] = useState<string>('kosong');
 
   const streamRef = useRef<MediaStream | null>(null);
 
@@ -59,7 +60,52 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
       faceapi.nets.faceLandmark68Net.loadFromUri('/models')
     ]);
   };
+
   const detectFace = async () => {
+    if (videoRef.current) {
+      const videoEl = videoRef.current;
+
+      // Ensure the event listener is not added multiple times
+      videoEl.removeEventListener('play', detectFaceHandler);
+      videoEl.addEventListener('play', detectFaceHandler);
+    }
+  };
+
+  const detectFaceHandler = async () => {
+    if (!videoRef.current || !canvasContainerRef.current) return;
+
+    const videoEl = videoRef.current;
+    const canvas = faceapi.createCanvasFromMedia(videoEl);
+    const canvasContainer = canvasContainerRef.current;
+    if (canvasContainer) {
+      canvasContainer.appendChild(canvas);
+    }
+    const displaySize = { width: window.innerWidth, height: window.innerHeight };
+    faceapi.matchDimensions(canvas, displaySize);
+
+    const interval = setInterval(async () => {
+      if (!videoRef.current) return;
+      const detections = await faceapi.detectAllFaces(videoRef.current, new faceapi.TinyFaceDetectorOptions());
+      // .withFaceLandmarks();
+      const resizedDetections = faceapi.resizeResults(detections, displaySize);
+      canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
+      faceapi.draw.drawDetections(canvas, resizedDetections);
+      // faceapi.draw.drawFaceLandmarks(canvas, resizedDetections);
+      if (resizedDetections.length > 0) {
+        // console.log(screenshot)
+        setFaceDetected(true);
+        if (screenshot) {
+          return () => clearInterval(interval);
+        }
+      } else {
+        setFaceDetected(false);
+      }
+    }, 100);
+
+    return () => clearInterval(interval);
+  };
+
+  const detectFace11 = async () => {
     if (videoRef.current) {
       const videoEl = videoRef.current;
       videoEl.addEventListener('play', async () => {
@@ -92,6 +138,7 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
 
   const retakeVideo = async () => {
     loadModels().then(() => {
+      setScreenshot(null);
       startVideo().then(() => {
         detectFace();
       });
