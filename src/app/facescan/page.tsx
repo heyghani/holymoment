@@ -35,13 +35,12 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
     if (stream) {
       const tracks = stream.getTracks();
       tracks.forEach(track => track.stop());
+      setFaceDetected(true);
     }
   };
 
   const startVideo = async () => {
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      setScreenshot(null);
-
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: {} });
         if (videoRef.current) {
@@ -125,18 +124,13 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
         </>
       )}
 
-      {/* <Box
-        className="statusOverlay"
-        sx={{
-          background: 'linear-gradient(300deg, rgba(230,62,62,1) 20%, rgba(243,248,12,1) 100%)'
-        }}
-      ></Box> */}
+      <Box className={faceDetected ? 'statusOverlay detected' : 'statusOverlay'}></Box>
 
       <Container maxWidth="lg">
         <Stack spacing={2} className="stack">
           <Box className="top overlay">
             {/* <h2>{`Face Scan ${detected}`}</h2> */}
-            <h2>Face Scan</h2>
+            <h2>{faceDetected ? 'Face Detected' : 'Face Not Detected'}</h2>
           </Box>
           <Box className="center">
             <Image src={'/assets/center.png'} width={400} height={400} alt="center" priority={true} />
@@ -168,6 +162,7 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
                 className="btn btnPrimary btnIcon"
                 href=""
                 onClick={captureScreenshot}
+                disabled={!faceDetected}
               >
                 Continue
               </Button>
