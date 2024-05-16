@@ -1,30 +1,15 @@
+'use client';
+import Image from 'next/image';
+
+import React, { useEffect, useState, useRef } from 'react';
+import { AppBar, Box, Drawer, IconButton, ListItemIcon, Toolbar } from '@mui/material';
+import MenuIcon from '@mui/icons-material/Menu';
+import SidebarMenu from '@/_pageComponent/Layout/Sidebar';
+
 interface DashboardLayoutPageProps {
   children: React.ReactNode;
   window?: () => Window;
 }
-
-('use client');
-import Image from 'next/image';
-
-import React, { useEffect, useState, useRef } from 'react';
-import {
-  AppBar,
-  Box,
-  Divider,
-  Drawer,
-  IconButton,
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
-  Toolbar,
-  Typography
-} from '@mui/material';
-import InboxIcon from '@mui/icons-material/MoveToInbox';
-import MailIcon from '@mui/icons-material/Mail';
-import MenuIcon from '@mui/icons-material/Menu';
-import SidebarMenu from '@/_pageComponent/Layout/Sidebar';
 
 const drawerWidth = 320;
 const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
