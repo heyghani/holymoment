@@ -1,5 +1,3 @@
-
-
 * {
   box-sizing: border-box;
   padding: 0;
@@ -539,4 +537,21 @@ h4{
   position: fixed;
   width: calc(100% - 520px);
   right: 100px;
+}
+
+.btnText{
+  text-transform: none;
+  font-weight: 400;
+  color: #8D8D8D;
+  padding: 0;
+}
+
+.btnProfile{
+  border: 1px solid #ffffff10;
+  background-color: #101010;
+  padding: 15px 15px;
+  width: 85%;
+  margin: 0 auto;
+  align-items: center;
+  border-radius: 15px;
 }

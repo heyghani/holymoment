@@ -51,13 +51,7 @@ const FormSignIn: React.FC<FormSignInProps> = () => {
             inputMode="numeric"
             htmlAttributes={{ min: 0 }}
           />
-          <Button
-            type="submit"
-            color="primary"
-            sx={{ mt: 1.5, mb: 0.5 }}
-            variant="contained"
-            className="btn btnPrimary"
-          >
+          <Button type="submit" color="primary" sx={{ mt: 4, mb: 0.5 }} variant="contained" className="btn btnPrimary">
             Continue
           </Button>
         </Form>
