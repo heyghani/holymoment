@@ -16,6 +16,7 @@
     "@mui/icons-material": "^5.15.16",
     "@mui/material": "^5.15.16",
     "@next/bundle-analyzer": "^14.2.3",
+    "@phosphor-icons/react": "^2.1.5",
     "@tensorflow/tfjs": "^4.19.0",
     "@tensorflow/tfjs-node": "^4.19.0",
     "axios": "^1.6.8",

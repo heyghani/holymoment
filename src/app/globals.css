@@ -15,8 +15,8 @@ body {
 body {
   color: rgb(var(--foreground-rgb));
   background: #000000;
-  font-family: var(--font-hanken-grotesk);
 }
+
 
 a {
   color: inherit;
@@ -43,6 +43,10 @@ h6{
 
 .desktopHidden{
   display: none !important;
+}
+
+.MuiTypography-root, *{
+  font-family: var(--font-hanken-grotesk) !important;
 }
 
 
@@ -105,15 +109,22 @@ h6{
   opacity: .25;
 }
 
+h1, h2, h3, h4, h5, h6{
+  font-family: var(--font-work-sans) !important;
+  color: white;
+  font-weight: 700;
+
+}
 
 
 h2{
   text-transform: uppercase;
-  font-family: var(--font-work-sans);
   font-size: 24px;
   line-height: 32px;
-  font-weight: 700;
-  color: white;
+}
+
+h4{
+  font-size: 18px;
 }
 
 .bgCarousel {
@@ -403,4 +414,129 @@ h2{
 }
 
 
+.bgDashboard .sidebar .MuiDrawer-root .MuiPaper-root{
+  z-index: 0;
+  background-color: #000000;
+}
 
+.bgDashboard header.MuiAppBar-root{
+  background-color: #000000;
+  box-shadow: none;
+  background-image: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12)
+}
+
+.bgDashboard .sidebar .MuiDrawer-root .MuiList-root{
+  /* padding: 10px; */
+  margin-top: 40px;
+}
+
+.bgDashboard .sidebar .MuiList-root .MuiTypography-root{
+  font-size: 18px;
+}
+
+.bgDashboard .sidebar .MuiButtonBase-root.MuiListItemButton-root{
+  opacity: .4;
+  transition: .6s all;
+  border-radius: 2px;
+}
+
+
+.bgDashboard .sidebar .MuiButtonBase-root.MuiListItemButton-root:hover{
+  opacity: .8;
+}
+
+.bgDashboard .sidebar .MuiListItem-root.active .MuiButtonBase-root.MuiListItemButton-root{
+  opacity: 1;
+  border-left: 4px solid #FFC90D;
+  background: rgb(255,201,13);
+  background: linear-gradient(90deg, rgba(255,201,13,0.1) 0%, rgba(153,153,153,0.1) 100%);
+}
+
+
+
+.bgDashboard .sidebar .MuiButtonBase-root.MuiListItemButton-root
+.MuiListItemIcon-root{
+  min-width: 40px
+}
+
+.contentDashboard{
+  padding: 60px 90px;
+}
+
+
+.contentDashboard h2{
+  font-size: 32px;
+}
+
+.contentDashboard p{
+  font-size: 18px;
+}
+
+
+.tabView{
+  margin: 20px 0;
+}
+
+.tabView .MuiTabs-flexContainer{
+  gap: 10px;
+}
+
+.tabView .MuiTabs-indicator{
+  display: none;
+}
+
+.tabView button.MuiTab-root{
+  text-transform: none;
+  font-size: 16px;
+  border: 1.5px solid #ffffff70;
+  padding: 8px 16px;
+  min-height: auto;
+  border-radius: 40px;
+}
+
+
+.tabView button.MuiTab-root.Mui-selected{
+  border-color: #FFC90D;
+}
+
+.imgGrid img{
+  border-radius: 5px;
+}
+
+.btnAddCart{
+  border: 1px solid #ffffff;
+  font-weight: 400;
+  padding: 0 6px;
+  flex-direction: row-reverse;
+  gap: 5px;
+}
+
+.btnAddCart .MuiTouchRipple-root{
+  display: none;
+}
+
+.btnAddCart svg.MuiChip-icon{
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.btnAddCart .MuiChip-label{
+  padding: 0;
+}
+
+.btnAddCart.hide .MuiChip-label{
+  display: none;
+}
+
+
+.btn.MuiButton-contained.btnCart{
+  display: flex;
+  justify-content: space-between;
+  position: fixed;
+  bottom: 20px;
+  z-index: 1;
+  position: fixed;
+  width: calc(100% - 520px);
+  right: 100px;
+}
