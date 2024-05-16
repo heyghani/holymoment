@@ -26,14 +26,22 @@ const FormRegister: React.FC<FormRegisterProps> = () => {
     validationSchema: registerSchema(),
     onSubmit: async payload => {
       const nextRoute = '/auth/otp';
-      const res = await registerService.fetchRegister(payload);
+      const res = await registerService(payload);
       if (res.isSuccess) {
+        actions.LOGIN_OTP({
+          phone_number: payload.phone_number
+        });
         router.push(nextRoute);
       }
 
       actions.UPDATE_NOTIFICATION({
         show: true,
-        message: res.message
+        message: res.message,
+        type: res.isSuccess ? 'success' : 'error',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
       });
     }
   });

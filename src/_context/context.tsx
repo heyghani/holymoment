@@ -1,14 +1,22 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 'use client';
 
-/* eslint-disable react-hooks/rules-of-hooks */
 import React from 'react';
-import { InitialState } from './store.types';
 import { useActions } from './action';
 import { reducer } from './reducer';
+import { InitialState } from './store.types';
 
 export const INITIAL_STATE: InitialState = {
+  loginOTP: {
+    phone_number: ''
+  },
   notification: {
     show: false,
+    type: 'error',
+    position: {
+      horizontal: 'center',
+      vertical: 'top'
+    },
     message: ''
   }
 };
@@ -24,5 +32,4 @@ export const StoreContextProvider = ({ children }: React.PropsWithChildren<unkno
   const actions = useActions(dispatch);
 
   return <StoreContext.Provider value={{ state, actions }}>{children}</StoreContext.Provider>;
-  // react-hooks/rules-of-hooks
 };

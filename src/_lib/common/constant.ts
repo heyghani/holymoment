@@ -1,0 +1,4 @@
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_AUTH_BASE64 = process.env.NEXT_PUBLIC_API_AUTH_BASE64;
+
+export { API_URL, API_AUTH_BASE64 };

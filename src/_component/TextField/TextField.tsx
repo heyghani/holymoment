@@ -3,7 +3,7 @@
 import React from 'react';
 import { TextFieldProps } from './TextField.types';
 import styles from './TextField.module.css';
-import { TextField, InputAdornment, withStyles } from '@mui/material';
+import { TextField, InputAdornment } from '@mui/material';
 
 const TextFieldComponent: React.FC<TextFieldProps> = props => {
   const { errMsg, type, placeholder, disabled, value, size } = props;
@@ -11,23 +11,6 @@ const TextFieldComponent: React.FC<TextFieldProps> = props => {
   let { htmlAttributes } = props;
   let inputType = '';
   let inputArgs = {};
-
-  // set text field height by size
-  // let height;
-  // switch (size) {
-  //   case 'small':
-  //     height = 40;
-  //     break;
-
-  //   case 'medium':
-  //     height = 46;
-  //     break;
-
-  //   case 'large':
-  //   default:
-  //     height = 56;
-  //     break;
-  // }
 
   switch (type) {
     case 'password':

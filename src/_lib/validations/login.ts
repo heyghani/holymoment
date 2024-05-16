@@ -1,4 +1,4 @@
-import { object, string, number } from 'yup';
+import { object, number } from 'yup';
 
 const loginSchema = (): any => {
   return object().shape({

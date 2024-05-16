@@ -27,6 +27,4 @@ const formatMobilePhone = (hp: string, convertTo: '62' | '08'): string => {
   return phone;
 };
 
-export default {
-  formatMobilePhone
-};
+export default formatMobilePhone;

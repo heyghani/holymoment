@@ -6,10 +6,10 @@ import { Form, FormikProvider } from 'formik';
 import FormikField, { FormikFieldType } from '@/_component/FormikField';
 import useCustomFormik from '@/_hooks/useCustomFormik';
 import Image from 'next/image';
-import { loginSchema } from '@/_lib/validations';
-import { signInService } from '@/_lib/services';
 import { StoreContext } from '@/_context/context';
 import { useRouter } from 'next/navigation';
+import { verificationOTPService } from '@/_lib/services';
+import { verificationOTPSchema } from '@/_lib/validations';
 
 interface FormSignInProps {}
 
@@ -19,20 +19,27 @@ const FormSignIn: React.FC<FormSignInProps> = () => {
 
   const formik = useCustomFormik({
     initialValues: {
-      phone_number: '',
-      confirmation_code: '123456'
+      phone_number: ''
     },
-    validationSchema: loginSchema(),
+    validationSchema: verificationOTPSchema,
     onSubmit: async payload => {
       const nextRoute = '/auth/otp';
-      const res = await signInService.fetchSignIn(payload);
+      const res = await verificationOTPService(payload);
       if (res.isSuccess) {
+        actions.LOGIN_OTP({
+          phone_number: payload.phone_number
+        });
         router.push(nextRoute);
       }
 
       actions.UPDATE_NOTIFICATION({
         show: true,
-        message: res.message
+        message: res.message,
+        type: res.isSuccess ? 'success' : 'error',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
       });
     }
   });

@@ -7,11 +7,24 @@ const actionTypes = (state: InitialState, { type, payload }: Action) => {
     case actions.CLEAR_STATE:
       return INITIAL_STATE;
 
+    case actions.LOGIN_OTP:
+      return {
+        ...state,
+        loginOTP: {
+          phone_number: payload.phone_number
+        }
+      };
+
     case actions.UPDATE_NOTIFICATION:
       return {
         ...state,
         notification: {
           show: payload.show,
+          type: payload.type,
+          position: {
+            horizontal: payload.position.horizontal,
+            vertical: payload.position.vertical
+          },
           message: payload.message
         }
       };

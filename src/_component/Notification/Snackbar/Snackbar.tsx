@@ -2,8 +2,7 @@
 
 import React, { useContext } from 'react';
 import { StoreContext } from '@/_context/context';
-import { IconButton, Snackbar } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
+import { Alert, Snackbar } from '@mui/material';
 
 const SnackbarNotification = () => {
   const { state, actions } = useContext(StoreContext);
@@ -17,34 +16,16 @@ const SnackbarNotification = () => {
 
   return (
     <Snackbar
+      anchorOrigin={state.notification.position}
       open={state.notification.show}
+      autoHideDuration={5000}
       onClose={handleClose}
       message={state.notification.message}
-      autoHideDuration={5000}
-      action={
-        <React.Fragment>
-          <IconButton
-            size="small"
-            aria-label="close"
-            color="inherit"
-            onClick={handleClose}
-            sx={{
-              color: '#000',
-              padding: 0
-            }}
-          >
-            <CloseIcon sx={{ width: '1.5rem', height: '1.5rem' }} />
-          </IconButton>
-        </React.Fragment>
-      }
-      anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-      ContentProps={{
-        sx: {
-          background: '#FFF',
-          color: '#000'
-        }
-      }}
-    />
+    >
+      <Alert onClose={handleClose} variant="filled" severity={state.notification.type}>
+        {state.notification.message}
+      </Alert>
+    </Snackbar>
   );
 };
 
