@@ -36,3 +36,5 @@ package-lock.json
 *.tsbuildinfo
 next-env.d.ts
 yarn.lock
+
+.env

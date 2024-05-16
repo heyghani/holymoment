@@ -20,7 +20,7 @@ echo_time "Building docker now"
 
 docker stop $(docker ps -q --filter ancestor=hw-moment-fe-dev )
 
-docker build -t hw-moment-fe-dev .
+docker build --no-cache -t hw-moment-fe-dev .
 
 docker run -d -p 4000:3000 hw-moment-fe-dev
 
