@@ -17,6 +17,7 @@ export interface FormikFieldProps extends Partial<Omit<TextFieldProps, 'onBlur'>
     // | React.ChangeEvent<HTMLButtonElement>
     any // FIXME: fix type here
   ) => void;
+  inputMode?: 'email' | 'search' | 'tel' | 'text' | 'url' | 'none' | 'numeric' | 'decimal' | undefined;
   onChange?: (e: any) => void;
   fieldValidation?: (value: any) => void;
 }

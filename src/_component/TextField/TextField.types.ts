@@ -17,5 +17,6 @@ export interface TextFieldProps {
   type?: React.InputHTMLAttributes<unknown>['type'];
   name?: string;
   id?: string;
+  inputMode?: 'email' | 'search' | 'tel' | 'text' | 'url' | 'none' | 'numeric' | 'decimal' | undefined;
   onBlur?: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
 }

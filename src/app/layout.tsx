@@ -7,7 +7,8 @@ import './globals.css';
 import './responsive.css';
 import theme from '@/_style/theme';
 import { StoreContextProvider } from '@/_context/context';
-import PopUpNotification from '@/_component/Notification/PopUp/PopUp';
+// import PopUpNotification from '@/_component/Notification/PopUp/PopUp';
+import SnackbarNotification from '@/_component/Notification/Snackbar/Snackbar';
 
 const work_sans = Work_Sans({
   subsets: ['latin'],
@@ -39,7 +40,8 @@ export default function RootLayout({
       <body>
         <StoreContextProvider>
           <ThemeProvider theme={theme}>{children}</ThemeProvider>
-          <PopUpNotification />
+          {/* <PopUpNotification /> */}
+          <SnackbarNotification />
         </StoreContextProvider>
       </body>
     </html>

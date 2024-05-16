@@ -46,6 +46,12 @@ const TextFieldComponent: React.FC<TextFieldProps> = props => {
     endAdornment: adornmentEndLabel && <InputAdornment position="end">{adornmentEndLabel}</InputAdornment>
   };
 
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!/[0-9]/.test(e.key) && props.inputMode === 'numeric' && e.key !== 'Enter') {
+      e.preventDefault();
+    }
+  };
+
   const styleTextProps = {
     className: styles.textfield,
     type: inputType, // set html input type
@@ -58,7 +64,7 @@ const TextFieldComponent: React.FC<TextFieldProps> = props => {
     onBlur,
     onChange,
     onClick,
-    inputProps: { ...htmlAttributes }, // set html attributes
+    inputProps: { ...htmlAttributes, inputMode: props.inputMode, onKeyPress: handleKeyPress }, // set html attributes
     InputProps, // set adornment and mask
     name,
     id

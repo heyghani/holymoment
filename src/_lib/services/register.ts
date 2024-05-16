@@ -27,19 +27,32 @@ export const fetchRegister = async (body: IRegister): Promise<IResponseRegister>
 
     if (!response) {
       return {
-        isSuccess: false
+        isSuccess: false,
+        message: 'terjadi kesalahan pada sistem',
+        status: 502
       } as IResponseRegister;
     }
 
-    return response.data;
+    return {
+      isSuccess: true,
+      message: response.data.data.message,
+      status: response.data.data.status
+    } as IResponseRegister;
   } catch (error: any) {
     loggerUtils.error(`register, ${error}`);
+
     if (error.response) {
-      const responseData = error.response.data;
-      return responseData;
+      return {
+        isSuccess: false,
+        message: error.response.data.data.message,
+        status: error.response.data.data.status
+      } as IResponseRegister;
     }
+
     return {
-      isSuccess: false
+      isSuccess: false,
+      message: 'terjadi kesalahan pada sistem',
+      status: 500
     } as IResponseRegister;
   }
 };

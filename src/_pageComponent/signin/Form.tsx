@@ -6,7 +6,7 @@ import { Form, FormikProvider } from 'formik';
 import FormikField, { FormikFieldType } from '@/_component/FormikField';
 import useCustomFormik from '@/_hooks/useCustomFormik';
 import Image from 'next/image';
-import { registerSchema } from '@/_lib/validations';
+import { loginSchema } from '@/_lib/validations';
 import { signInService } from '@/_lib/services';
 import { StoreContext } from '@/_context/context';
 import { useRouter } from 'next/navigation';
@@ -19,9 +19,10 @@ const FormSignIn: React.FC<FormSignInProps> = () => {
 
   const formik = useCustomFormik({
     initialValues: {
-      phone_number: ''
+      phone_number: '',
+      confirmation_code: '123456'
     },
-    validationSchema: registerSchema(),
+    validationSchema: loginSchema(),
     onSubmit: async payload => {
       const nextRoute = '/auth/otp';
       const res = await signInService.fetchSignIn(payload);
@@ -44,9 +45,10 @@ const FormSignIn: React.FC<FormSignInProps> = () => {
             name="phone_number"
             adornmentFrontLabel={<Image width={16} height={16} alt="id" src={'/assets/flag.png'} />}
             fieldType={FormikFieldType.TextField}
-            placeholder="+62xxx"
+            placeholder="62xxx"
             helperText="Mobile Number"
-            type="number"
+            type="text"
+            inputMode="numeric"
             htmlAttributes={{ min: 0 }}
           />
           <Button

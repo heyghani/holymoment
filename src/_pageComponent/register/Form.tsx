@@ -47,9 +47,10 @@ const FormRegister: React.FC<FormRegisterProps> = () => {
               name="phone_number"
               adornmentFrontLabel={<Image width={16} height={16} alt="id" src={'/assets/flag.png'} />}
               fieldType={FormikFieldType.TextField}
-              placeholder="+62xxx"
+              placeholder="628xxx"
               helperText="Mobile Number"
-              type="number"
+              type="text"
+              inputMode="numeric"
               htmlAttributes={{ min: 0 }}
             />
             <FormikField
