@@ -74,25 +74,13 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
   const detectFaceHandler = async () => {
     if (!videoRef.current || !canvasContainerRef.current) return;
 
-    const videoEl = videoRef.current;
-    const canvas = faceapi.createCanvasFromMedia(videoEl);
-    const canvasContainer = canvasContainerRef.current;
-    if (canvasContainer) {
-      canvasContainer.appendChild(canvas);
-    }
     const displaySize = { width: window.innerWidth, height: window.innerHeight };
-    faceapi.matchDimensions(canvas, displaySize);
 
     const interval = setInterval(async () => {
       if (!videoRef.current) return;
       const detections = await faceapi.detectAllFaces(videoRef.current, new faceapi.TinyFaceDetectorOptions());
-      // .withFaceLandmarks();
       const resizedDetections = faceapi.resizeResults(detections, displaySize);
-      canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
-      faceapi.draw.drawDetections(canvas, resizedDetections);
-      // faceapi.draw.drawFaceLandmarks(canvas, resizedDetections);
       if (resizedDetections.length > 0) {
-        // console.log(screenshot)
         setFaceDetected(true);
         if (screenshot) {
           return () => clearInterval(interval);
@@ -100,40 +88,9 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
       } else {
         setFaceDetected(false);
       }
-    }, 100);
+    }, 500);
 
     return () => clearInterval(interval);
-  };
-
-  const detectFace11 = async () => {
-    if (videoRef.current) {
-      const videoEl = videoRef.current;
-      videoEl.addEventListener('play', async () => {
-        const canvas = faceapi.createCanvasFromMedia(videoEl);
-        const canvasContainer = canvasContainerRef.current;
-        if (canvasContainer) {
-          canvasContainer.appendChild(canvas);
-        }
-        const displaySize = { width: window.innerWidth, height: window.innerHeight };
-        faceapi.matchDimensions(canvas, displaySize);
-
-        const interval = setInterval(async () => {
-          const detections = await faceapi
-            .detectAllFaces(videoEl, new faceapi.TinyFaceDetectorOptions())
-            .withFaceLandmarks();
-          const resizedDetections = faceapi.resizeResults(detections, displaySize);
-          canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
-          faceapi.draw.drawDetections(canvas, resizedDetections);
-          faceapi.draw.drawFaceLandmarks(canvas, resizedDetections);
-          if (resizedDetections.length > 0) {
-            setFaceDetected(true);
-          } else {
-            setFaceDetected(false);
-          }
-        }, 100);
-        return () => clearInterval(interval);
-      });
-    }
   };
 
   const retakeVideo = async () => {
