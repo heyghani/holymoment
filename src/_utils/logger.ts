@@ -127,7 +127,7 @@ export const createLogger = (loggerConfig: LoggerConfig): Logger => {
       if (level > loggerConfig.level) {
         return;
       }
-      transport[levelString](msg);
+      transport[levelString](msg!);
     });
   };
 

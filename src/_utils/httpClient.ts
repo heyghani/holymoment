@@ -4,8 +4,6 @@ import { API_AUTH_BASE64, API_URL } from '@/_lib/common/constant';
 
 // define base http headers
 const headers: Readonly<Record<string, string | boolean>> = {
-  Accept: 'application/json',
-  'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Credentials': true,
   'X-Requested-With': 'XMLHttpRequest'
 };

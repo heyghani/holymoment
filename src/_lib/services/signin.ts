@@ -3,8 +3,9 @@ import { phoneUtils, axiosClient, loggerUtils } from '@/_utils';
 import { ISignIn } from '../interfaces/signin';
 import { IResponseHttp } from '../interfaces/common';
 import { isAxiosError } from 'axios';
+import { setLoginSession } from '../auth/session';
 
-export const fetchSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
+const fetchSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
   try {
     body.phone_number = phoneUtils(body.phone_number, '08');
     const response = await axiosClient.post('/api/auth/login', body, {
@@ -19,11 +20,17 @@ export const fetchSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
     if (status >= 400 || !response) {
       throw new Error(data?.data?.message || 'Oops! Something went wrong');
     }
+    if (!data.data.token) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    await setLoginSession({ session: data.data.token, user: data.data.user });
 
     return {
       isSuccess: true,
       status: data.data.status,
-      message: data.data.message
+      message: data.data.message,
+      user: data.data.user
     } as IResponseHttp;
   } catch (error: any) {
     let status = 500;

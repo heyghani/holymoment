@@ -36,7 +36,7 @@ const FormRegister: React.FC<FormRegisterProps> = () => {
 
       actions.UPDATE_NOTIFICATION({
         show: true,
-        message: res.message,
+        message: res.message || '',
         type: res.isSuccess ? 'success' : 'error',
         position: {
           vertical: 'top',

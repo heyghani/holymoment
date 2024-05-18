@@ -24,15 +24,14 @@ const FormOTP: React.FC<FormOTPProps> = () => {
     },
     validationSchema: loginSchema,
     onSubmit: async payload => {
-      const nextRoute = '/facescan';
       const res = await signInService(payload);
       if (res.isSuccess) {
-        router.push(nextRoute);
+        router.push(res.user?.is_selfie_uploaded ? '/dashboard' : '/facescan');
       }
 
       actions.UPDATE_NOTIFICATION({
         show: true,
-        message: res.message,
+        message: res.message || '',
         type: res.isSuccess ? 'success' : 'error',
         position: {
           vertical: 'top',

@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React from 'react';
 import { AppBar, Box, Drawer, IconButton, ListItemIcon, Toolbar } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import SidebarMenu from '@/_pageComponent/Layout/Sidebar';

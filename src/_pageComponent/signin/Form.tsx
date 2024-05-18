@@ -34,7 +34,7 @@ const FormSignIn: React.FC<FormSignInProps> = () => {
 
       actions.UPDATE_NOTIFICATION({
         show: true,
-        message: res.message,
+        message: res.message || '',
         type: res.isSuccess ? 'success' : 'error',
         position: {
           vertical: 'top',

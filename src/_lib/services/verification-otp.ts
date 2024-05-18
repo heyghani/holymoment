@@ -9,6 +9,7 @@ const verificationOTP = async (body: IVerificationOTP): Promise<IResponseHttp> =
     body.phone_number = phoneUtils(body.phone_number, '08');
     const response = await axiosClient.post('/api/auth/verification', body, {
       headers: {
+        'Content-Type': 'application/json',
         Accept: 'application/json'
       }
     });

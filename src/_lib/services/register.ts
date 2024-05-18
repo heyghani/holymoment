@@ -4,7 +4,7 @@ import { isAxiosError } from 'axios';
 import { IRegister } from '../interfaces/register';
 import { IResponseHttp } from '../interfaces/common';
 
-export const fetchRegister = async (body: IRegister): Promise<IResponseHttp> => {
+const fetchRegister = async (body: IRegister): Promise<IResponseHttp> => {
   try {
     body.phone_number = phoneUtils(body.phone_number, '08');
     const response = await axiosClient.post('/api/auth/register', body, {

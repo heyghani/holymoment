@@ -5,29 +5,44 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Button, Container, Stack } from '@mui/material';
 import React, { useEffect, useState, useRef } from 'react';
 import * as faceapi from 'face-api.js';
+import useCustomFormik from '@/_hooks/useCustomFormik';
+import { StoreContext } from '@/_context/context';
+import { useRouter } from 'next/navigation';
+import { faceScanSchema } from '@/_lib/validations';
+import { faceScanService } from '@/_lib/services';
+import { fileNameUtils, fileUtils } from '@/_utils';
 
 interface FaceScanPageProps {}
 
 const FaceScanPage: React.FC<FaceScanPageProps> = () => {
+  const { state, actions } = React.useContext(StoreContext);
+  const router = useRouter();
+
   const [faceDetected, setFaceDetected] = React.useState<boolean>(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
 
   const [screenshot, setScreenshot] = useState<string | null>(null);
-  const [test, setTest] = useState<string>('kosong');
-
   const streamRef = useRef<MediaStream | null>(null);
 
   const captureScreenshot = () => {
+    if (screenshot) {
+      formik.handleSubmit();
+      return;
+    }
+
     if (videoRef.current) {
       const canvas = document.createElement('canvas');
       canvas.width = videoRef.current.videoWidth;
       canvas.height = videoRef.current.videoHeight;
       canvas.getContext('2d')?.drawImage(videoRef.current, 0, 0);
+      const filename = fileNameUtils();
 
       const screenshotUrl = canvas.toDataURL();
       setScreenshot(screenshotUrl);
+      formik.setFieldValue('selfie', fileUtils(screenshotUrl, `${filename}.png`));
       stopVideo();
+      return;
     }
   };
 
@@ -108,7 +123,37 @@ const FaceScanPage: React.FC<FaceScanPageProps> = () => {
         detectFace();
       });
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const formik = useCustomFormik({
+    initialValues: {
+      selfie: null
+    },
+    validationSchema: faceScanSchema,
+    onSubmit: async payload => {
+      const nextRoute = '/dashboard';
+      if (payload.selfie) {
+        const formData = new FormData();
+        formData.append('selfie', payload.selfie);
+
+        const res = await faceScanService(formData);
+        if (res.isSuccess) {
+          router.push(nextRoute);
+        }
+
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: res.message || 'Welcome',
+          type: res.isSuccess ? 'success' : 'error',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
+      }
+    }
+  });
 
   return (
     <main className="bgFace">
