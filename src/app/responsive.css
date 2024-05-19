@@ -171,6 +171,42 @@
     height: 280px;
   }
 
+  .bgDashboard header.MuiAppBar-root .MuiToolbar-root{
+    justify-content: space-between;
+    padding: 5px 25px;
+  }
+
+  .bgDashboard header.MuiAppBar-root .MuiToolbar-root img{
+    height: 20px;
+    width: auto;
+  }
+
+  .bgDashboard header.MuiAppBar-root .MuiIconButton-root{
+    margin-right: 0;
+    padding: 0;
+  }
+
+  .bgDashboard .contentDashboard{
+    padding: 25px;
+  }
+
+  .bgDashboard .contentDashboard p{
+    font-size: 16px;
+  }
+
+  .btn.MuiButton-contained.btnCart{
+    width: 88%;
+    right: auto;
+    left: auto;
+  }
+
+  .mobileDrawer .MuiDrawer-paper{
+    background-color: black;
+    background-image: none;
+    width: 100%;
+    height: calc(100% - 57px);
+  }
+
 }
 
 /* Tablet and Smaller Desktop */

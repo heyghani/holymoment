@@ -2,7 +2,17 @@
 'use client';
 
 import * as React from 'react';
-import { Box, Button, Chip, ImageList, ImageListItem, Stack, Toolbar, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Chip,
+  ImageList,
+  ImageListItem,
+  ImageListItemBar,
+  Stack,
+  Toolbar,
+  Typography
+} from '@mui/material';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/react';
@@ -30,29 +40,35 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         <Tab icon={<GridFour size={24} />} iconPosition="start" label="Grid" />
       </Tabs>
       <Box position={'relative'}>
-        <ImageList variant="masonry" cols={value == 0 ? 1 : 2} gap={20}>
+        <ImageList
+          variant="masonry"
+          className="imgGrid"
+          cols={value == 0 ? 1 : 2}
+          gap={20}
+          sx={{ columnWidth: '100px' }}
+        >
           {itemData.map(item => (
             <ImageListItem key={item.img}>
-              <Stack className="imgGrid" flexDirection="column">
-                <img
-                  srcSet={`${item.img}?w=248&fit=crop&auto=format&dpr=2 2x`}
-                  src={`${item.img}?w=248&fit=crop&auto=format`}
-                  alt={item.title}
-                  loading="lazy"
-                />
-                <Stack flexDirection="row" mt={2} mb={3} justifyContent="space-between" alignItems="center">
-                  <div>
-                    <h4>{item.title}</h4>
-                    <h4 style={{ marginTop: 2, fontWeight: 400 }}>{item.date}</h4>
-                  </div>
+              <img
+                srcSet={`${item.img}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                src={`${item.img}?w=248&fit=crop&auto=format`}
+                alt={item.title}
+                loading="lazy"
+              />
+              <ImageListItemBar
+                title={value == 0 ? item.title : ''}
+                subtitle={value == 0 ? item.date : ''}
+                position={value == 0 ? 'below' : 'bottom'}
+                actionIcon={
                   <Chip
                     className="btnAddCart hide"
+                    sx={{ marginRight: value == 0 ? 0 : 1 }}
                     label="On Cart"
                     icon={<ShoppingCart size={18} />}
                     onClick={() => {}}
                   />
-                </Stack>
-              </Stack>
+                }
+              />
             </ImageListItem>
           ))}
         </ImageList>

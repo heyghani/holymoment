@@ -63,8 +63,10 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
             container={container}
             variant="temporary"
             open={mobileOpen}
+            className="mobileDrawer"
             onTransitionEnd={handleDrawerTransitionEnd}
             onClose={handleDrawerClose}
+            anchor={'bottom'}
             ModalProps={{
               keepMounted: true // Better open performance on mobile.
             }}
