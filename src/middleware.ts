@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { deleteLoginSession, getLoginSession } from './_lib/auth/session';
-import fetchUserData from './_lib/services/user';
+import { getLoginSession } from './_lib/auth/session';
 
 // 1. Specify protected and public routes using regex
 const protectedRoutePatterns = [/^\/dashboard$/, /^\/facescan$/];

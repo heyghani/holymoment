@@ -33,6 +33,7 @@ export const getLoginSession = async (): Promise<ISession | undefined> => {
   if (!session) {
     return;
   }
+
   return { session: session?.token as string, user: session?.user as IResponseUser };
 };
 

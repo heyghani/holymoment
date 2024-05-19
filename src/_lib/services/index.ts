@@ -1,4 +1,7 @@
-export { default as registerService } from './register';
-export { default as signInService } from './signin';
-export { default as verificationOTPService } from './verification-otp';
-export { default as faceScanService } from './face-scan';
+export { fetchSignIn as signInService } from './auth';
+export { fetchRegister as registerService } from './auth';
+export { fetchVerification as verificationOTPService } from './auth';
+
+export { fetchUserData as userDataService } from './user';
+export { fetchFaceScan as faceScanService } from './user';
+export { fetchUserFeed as userPhotoService } from './user';

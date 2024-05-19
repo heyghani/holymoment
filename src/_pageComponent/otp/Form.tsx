@@ -26,7 +26,7 @@ const FormOTP: React.FC<FormOTPProps> = () => {
     onSubmit: async payload => {
       const res = await signInService(payload);
       if (res.isSuccess) {
-        router.push(res.user?.is_selfie_uploaded ? '/dashboard' : '/facescan');
+        router.push(res.data?.user?.is_selfie_uploaded ? '/dashboard' : '/facescan');
       }
 
       actions.UPDATE_NOTIFICATION({

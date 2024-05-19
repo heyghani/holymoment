@@ -2,20 +2,14 @@
 'use client';
 
 import * as React from 'react';
-import {
-  Box,
-  Button,
-  Chip,
-  ImageList,
-  ImageListItem,
-  ImageListItemBar,
-  Stack,
-  Toolbar,
-  Typography
-} from '@mui/material';
+import { Box, Button, Chip, ImageList, ImageListItem, ImageListItemBar, Stack, Toolbar } from '@mui/material';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/react';
+import { userPhotoService } from '@/_lib/services';
+import { IPhoto, IUserPhoto } from '@/_lib/interfaces/user';
+import { dateUtils } from '@/_utils';
+import dayjs from 'dayjs';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -23,55 +17,77 @@ interface DashboardPageProps {
 
 const DashboardPage: React.FC<DashboardPageProps> = () => {
   const [value, setValue] = React.useState(0);
+  const [pageData, setPageData] = React.useState<IUserPhoto | null>(null);
+  const [loading, setLoading] = React.useState(true);
 
-  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
+  React.useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const data = await userPhotoService();
+        if (data.data?.image) {
+          setPageData(data.data?.image);
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <Box>
       <Toolbar />
       <Stack spacing={1}>
         <h2>Result</h2>
-        <p>Found 17 moments that include you</p>
+        <p>Found {pageData?.total} moments that include you</p>
       </Stack>
       <Tabs value={value} onChange={handleChange} className="tabView">
         <Tab icon={<Rectangle size={24} />} iconPosition="start" label="Thumbnail" />
         <Tab icon={<GridFour size={24} />} iconPosition="start" label="Grid" />
       </Tabs>
       <Box position={'relative'}>
-        <ImageList
-          variant="masonry"
-          className="imgGrid"
-          cols={value == 0 ? 1 : 2}
-          gap={20}
-          sx={{ columnWidth: '100px' }}
-        >
-          {itemData.map(item => (
-            <ImageListItem key={item.img}>
-              <img
-                srcSet={`${item.img}?w=248&fit=crop&auto=format&dpr=2 2x`}
-                src={`${item.img}?w=248&fit=crop&auto=format`}
-                alt={item.title}
-                loading="lazy"
-              />
-              <ImageListItemBar
-                title={value == 0 ? item.title : ''}
-                subtitle={value == 0 ? item.date : ''}
-                position={value == 0 ? 'below' : 'bottom'}
-                actionIcon={
-                  <Chip
-                    className="btnAddCart hide"
-                    sx={{ marginRight: value == 0 ? 0 : 1 }}
-                    label="On Cart"
-                    icon={<ShoppingCart size={18} />}
-                    onClick={() => {}}
-                  />
-                }
-              />
-            </ImageListItem>
-          ))}
-        </ImageList>
+        {pageData && pageData.image.length > 0 ? (
+          <ImageList
+            variant="masonry"
+            className="imgGrid"
+            cols={value == 0 ? 1 : 2}
+            gap={20}
+            sx={{ columnWidth: '100px' }}
+          >
+            {pageData?.image.map((item: IPhoto) => (
+              <ImageListItem key={item.id}>
+                <img
+                  srcSet={`${item.photo.url}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                  src={`${item.photo.url}?w=248&fit=crop&auto=format`}
+                  alt={item.photo.uploaded_date}
+                  loading="lazy"
+                />
+                <ImageListItemBar
+                  title={value === 0 ? item.photo.location : ''}
+                  subtitle={value === 0 ? `${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}` : ''}
+                  position={value === 0 ? 'below' : 'bottom'}
+                  actionIcon={
+                    <Chip
+                      className="btnAddCart hide"
+                      sx={{ marginRight: value === 0 ? 0 : 1 }}
+                      label="On Cart"
+                      icon={<ShoppingCart size={18} />}
+                      onClick={() => {}}
+                    />
+                  }
+                />
+              </ImageListItem>
+            ))}
+          </ImageList>
+        ) : null}
       </Box>
       <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
         <span>0 Photos Selected</span>
