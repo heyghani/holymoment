@@ -1,6 +1,5 @@
 import 'server-only';
 
-// import Iron from '@hapi/iron';
 import { cookies } from 'next/headers';
 import { SESSION_AGE, SESSION_NAME } from '../common/constant';
 import { IResponseUser, ISession } from '../interfaces/common';

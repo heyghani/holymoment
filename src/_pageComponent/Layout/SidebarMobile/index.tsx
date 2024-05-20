@@ -31,6 +31,7 @@ import {
   Wallet,
   Question
 } from '@phosphor-icons/react';
+import { userLogoutService } from '@/_lib/services';
 
 interface SidebarMobileComponentProps {}
 
@@ -128,7 +129,9 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = () => {
         variant="outlined"
         className="btn btnOutline"
         href=""
-        onClick={() => {}}
+        onClick={async () => {
+          userLogoutService();
+        }}
         startIcon={<SignOut size={24} />}
       >
         Logout

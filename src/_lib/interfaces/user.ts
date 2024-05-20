@@ -1,10 +1,8 @@
 export interface IUserPhoto {
   image: IPhoto[];
-  currentPage?: number;
-  lastPage?: number;
-  from?: number;
-  limit?: number;
-  total?: number;
+  page: number;
+  lastPage: number;
+  total: number;
 }
 
 export interface IPhoto {

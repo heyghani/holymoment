@@ -3,7 +3,8 @@
 import { axiosClient, loggerUtils } from '@/_utils';
 import { IResponseHttp } from '../interfaces/common';
 import { isAxiosError } from 'axios';
-import { getLoginSession } from '../auth/session';
+import { deleteLoginSession, getLoginSession } from '../auth/session';
+import { redirect } from 'next/navigation';
 
 export const fetchUserData = async (): Promise<IResponseHttp> => {
   try {
@@ -48,10 +49,10 @@ export const fetchUserData = async (): Promise<IResponseHttp> => {
   }
 };
 
-export const fetchUserFeed = async (): Promise<IResponseHttp> => {
+export const fetchUserFeed = async (page: number): Promise<IResponseHttp> => {
   try {
     const session = await getLoginSession();
-    const response = await axiosClient.get('/api/photos', {
+    const response = await axiosClient.get(`/api/photos${page > 1 ? `?page=${page}` : ''}`, {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
@@ -72,10 +73,8 @@ export const fetchUserFeed = async (): Promise<IResponseHttp> => {
       data: {
         image: {
           image: data.data,
-          currentPage: data.meta.current_page,
+          page: data.meta.current_page,
           lastPage: data.meta.last_page,
-          from: data.meta.from,
-          limit: data.meta.per_page,
           total: data.meta.total
         }
       }
@@ -86,14 +85,22 @@ export const fetchUserFeed = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
     }
 
     loggerUtils.error(`user, ${error}`);
     return {
       isSuccess: false,
       status,
-      message
+      message,
+      data: {
+        image: {
+          image: [],
+          page: 0,
+          lastPage: 0,
+          total: 0
+        }
+      }
     } as IResponseHttp;
   }
 };
@@ -136,4 +143,9 @@ export const fetchFaceScan = async (body: FormData): Promise<IResponseHttp> => {
       message
     } as IResponseHttp;
   }
+};
+
+export const fetchLogout = async () => {
+  deleteLoginSession();
+  redirect('/');
 };

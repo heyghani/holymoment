@@ -2,45 +2,124 @@
 'use client';
 
 import * as React from 'react';
-import { Box, Button, Chip, ImageList, ImageListItem, ImageListItemBar, Stack, Toolbar } from '@mui/material';
+import {
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  ImageList,
+  ImageListItem,
+  ImageListItemBar,
+  Stack,
+  Toolbar
+} from '@mui/material';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/react';
 import { userPhotoService } from '@/_lib/services';
 import { IPhoto, IUserPhoto } from '@/_lib/interfaces/user';
 import { dateUtils } from '@/_utils';
-import dayjs from 'dayjs';
+import { StoreContext } from '@/_context/context';
+import { useInView } from 'react-intersection-observer';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
 }
 
 const DashboardPage: React.FC<DashboardPageProps> = () => {
-  const [value, setValue] = React.useState(0);
-  const [pageData, setPageData] = React.useState<IUserPhoto | null>(null);
-  const [loading, setLoading] = React.useState(true);
+  const { state, actions } = React.useContext(StoreContext);
 
+  const [value, setValue] = React.useState(0);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
 
-  React.useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const data = await userPhotoService();
-        if (data.data?.image) {
-          setPageData(data.data?.image);
-        }
-      } catch (error) {
-        console.log(error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const [loading, setLoading] = React.useState(false);
+  const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
+  const [pageData, setPageData] = React.useState<IUserPhoto>({
+    image: [],
+    page: 0,
+    lastPage: 0,
+    total: 0
+  });
 
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const response = await userPhotoService(1);
+
+      const { data, status } = response;
+
+      if (status >= 400) {
+        throw new Error('Oops! Something Went Wrong');
+      }
+
+      setPageData({
+        ...pageData,
+        image: data?.image?.image!,
+        page: 1,
+        lastPage: data?.image?.lastPage!,
+        total: data?.image?.total!
+      });
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'error',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchMoreData = async () => {
+    setLoading(true);
+    try {
+      const response = await userPhotoService(pageData.page + 1);
+
+      const { data, status } = response;
+
+      if (status >= 400) {
+        throw new Error('Oops! Something Went Wrong');
+      }
+
+      setPageData({
+        ...pageData,
+        image: [...pageData.image, ...data?.image?.image!],
+        page: 1,
+        lastPage: data?.image?.lastPage!,
+        total: data?.image?.total!
+      });
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'error',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  React.useEffect(() => {
     fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  React.useEffect(() => {
+    if (inView) {
+      fetchMoreData();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView]);
 
   return (
     <Box>
@@ -65,7 +144,6 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
             {pageData?.image.map((item: IPhoto) => (
               <ImageListItem key={item.id}>
                 <img
-                  srcSet={`${item.photo.url}?w=248&fit=crop&auto=format&dpr=2 2x`}
                   src={`${item.photo.url}?w=248&fit=crop&auto=format`}
                   alt={item.photo.uploaded_date}
                   loading="lazy"
@@ -88,81 +166,34 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
             ))}
           </ImageList>
         ) : null}
+        {loading && (
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: '150px'
+            }}
+          >
+            <CircularProgress />
+          </Box>
+        )}
+        <div ref={ref} style={{ height: '1px' }} />
       </Box>
-      <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
-        <span>0 Photos Selected</span>
-        <Stack flexDirection="row" alignItems="center" gap={'5px'}>
-          <span>
-            <strong>Checkout</strong>
-          </span>
-          <ArrowRight size={20} />
-        </Stack>
-      </Button>
+      {pageData.image ? (
+        <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
+          <span>0 Photos Selected</span>
+          <Stack flexDirection="row" alignItems="center" gap={'5px'}>
+            <span>
+              <strong>Checkout</strong>
+            </span>
+            <ArrowRight size={20} />
+          </Stack>
+        </Button>
+      ) : null}
     </Box>
   );
 };
-
-const itemData = [
-  {
-    img: 'https://images.unsplash.com/photo-1549388604-817d15aa0110',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1525097487452-6278ff080c31',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1523413651479-597eb2da0ad6',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1563298723-dcfebaa392e3',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1588436706487-9d55d73a39e3',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1574180045827-681f8a1a9622',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1530731141654-5993c3016c77',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1481277542470-605612bd2d61',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1516455207990-7a41ce80f7ee',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1597262975002-c5c3b14bbd62',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4',
-    title: 'HW Helen’s Night Mart',
-    date: 'December 12, 2023'
-  }
-];
 
 export default DashboardPage;

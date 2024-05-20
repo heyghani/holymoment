@@ -19,11 +19,14 @@ import {
   Typography
 } from '@mui/material';
 import Image from 'next/image';
-import { House, Bell, PlusCircle, CaretRight, ChartBar, Wallet, Question } from '@phosphor-icons/react';
+import { House, Bell, PlusCircle, CaretRight, ChartBar, Wallet, Question, SignOut } from '@phosphor-icons/react';
+import { userLogoutService } from '@/_lib/services';
 
 interface SidebarComponentProps {}
 
 const SidebarComponent: React.FC<SidebarComponentProps> = () => {
+  const [stateLogin, setStateLogin] = React.useState<boolean>(true);
+
   return (
     <Stack pb={4} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>
       <div>
@@ -80,12 +83,28 @@ const SidebarComponent: React.FC<SidebarComponentProps> = () => {
           </ListItem>
         </List>
       </div>
-      <Stack className="btnProfile" flexDirection={'row'}>
-        <Avatar alt="Jeremy Albertus" src="https://i.pravatar.cc/150?img=12" />
-        <Stack ml={2} flexDirection={'column'}>
-          <h4 style={{ fontSize: 14, fontWeight: 400 }}>Jeremy Albertus</h4>
-          <Button className="btnText" variant="text" endIcon={<CaretRight />}>
-            Account Settings
+      <Stack gap={2}>
+        <Stack className="btnProfile" flexDirection={'row'}>
+          <Avatar alt="Jeremy Albertus" src="https://i.pravatar.cc/150?img=12" />
+          <Stack ml={2} flexDirection={'column'}>
+            <h4 style={{ fontSize: 14, fontWeight: 400 }}>Jeremy Albertus</h4>
+            <Button className="btnText" variant="text" endIcon={<CaretRight />}>
+              Account Settings
+            </Button>
+          </Stack>
+        </Stack>
+        <Stack paddingX={3}>
+          <Button
+            color="secondary"
+            variant="outlined"
+            className="btn btnOutline"
+            href=""
+            onClick={async () => {
+              await userLogoutService();
+            }}
+            startIcon={<SignOut size={24} />}
+          >
+            Logout
           </Button>
         </Stack>
       </Stack>
