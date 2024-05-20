@@ -34,71 +34,38 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     setValue(newValue);
   };
 
-  const [loading, setLoading] = React.useState(false);
+  const [loading, setLoading] = React.useState<boolean>(false);
+  const [bottomList, setBottomList] = React.useState<boolean>(false);
   const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
   const [pageData, setPageData] = React.useState<IUserPhoto>({
     image: [],
     page: 0,
-    lastPage: 0,
+    lastPage: 1,
     total: 0
   });
 
   const fetchData = async () => {
     setLoading(true);
     try {
-      const response = await userPhotoService(1);
+      const { page, lastPage } = pageData;
+      const nextPage = page + 1;
+      const response = await userPhotoService(nextPage);
+      const { data } = response;
 
-      const { data, status } = response;
-
-      if (status >= 400) {
-        throw new Error('Oops! Something Went Wrong');
+      if (nextPage === data?.image?.page!) {
+        setPageData({
+          ...pageData,
+          image: [...pageData.image, ...data?.image?.image!],
+          page: data?.image?.page!,
+          lastPage: data?.image?.lastPage!,
+          total: data?.image?.total!
+        });
       }
-
-      setPageData({
-        ...pageData,
-        image: data?.image?.image!,
-        page: 1,
-        lastPage: data?.image?.lastPage!,
-        total: data?.image?.total!
-      });
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: error.message || '',
-        type: 'error',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchMoreData = async () => {
-    setLoading(true);
-    try {
-      const response = await userPhotoService(pageData.page + 1);
-
-      const { data, status } = response;
-
-      if (status >= 400) {
-        throw new Error('Oops! Something Went Wrong');
-      }
-
-      setPageData({
-        ...pageData,
-        image: [...pageData.image, ...data?.image?.image!],
-        page: 1,
-        lastPage: data?.image?.lastPage!,
-        total: data?.image?.total!
-      });
-    } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: error.message || '',
-        type: 'error',
+        type: 'warning',
         position: {
           vertical: 'top',
           horizontal: 'center'
@@ -110,13 +77,21 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   };
 
   React.useEffect(() => {
-    fetchData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (inView && pageData.page + 1 <= pageData.lastPage) {
+      fetchData();
+    }
 
-  React.useEffect(() => {
-    if (inView) {
-      fetchMoreData();
+    if (inView && pageData.page + 1 > pageData.lastPage) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Oops! That we have for now',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+      setBottomList(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
@@ -179,7 +154,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
             <CircularProgress />
           </Box>
         )}
-        <div ref={ref} style={{ height: '1px' }} />
+        <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
       </Box>
       {pageData.image ? (
         <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
