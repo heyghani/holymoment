@@ -5,6 +5,7 @@ import React from 'react';
 import { AppBar, Box, Drawer, IconButton, ListItemIcon, Toolbar } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import SidebarMenu from '@/_pageComponent/Layout/Sidebar';
+import SidebarMenuMobile from '@/_pageComponent/Layout/SidebarMobile';
 
 interface DashboardLayoutPageProps {
   children: React.ReactNode;
@@ -75,7 +76,7 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
               '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth }
             }}
           >
-            <SidebarMenu />
+            <SidebarMenuMobile />
           </Drawer>
           <Drawer
             variant="permanent"

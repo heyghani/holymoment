@@ -575,7 +575,8 @@ h4{
   background-color: transparent;
 }
 
-.btnProfile{
+.btnProfile,
+  .btnProfileCart{
   border: 1px solid #ffffff10;
   background-color: #101010;
   padding: 15px 15px;
@@ -584,3 +585,4 @@ h4{
   align-items: center;
   border-radius: 15px;
 }
+

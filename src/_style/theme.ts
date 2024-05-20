@@ -9,6 +9,10 @@ const theme = createTheme({
     primary: {
       main: '#FFC90D',
       dark: '#FFC90D'
+    },
+    secondary: {
+      main: '#FFFFFF50',
+      dark: '#FFFFFF50'
     }
   }
 });
