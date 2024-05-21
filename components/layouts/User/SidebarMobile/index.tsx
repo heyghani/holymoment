@@ -1,6 +1,7 @@
 'use client';
-// import modules
+
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import {
   Avatar,
   Box,
@@ -14,8 +15,6 @@ import {
   Stack
 } from '@mui/material';
 import { House, ShoppingCart, SignOut, Bell, CaretRight, Question, Download, Lightbulb } from '@phosphor-icons/react';
-
-// import interfaces
 import { IResponseUser } from '@/libs/interfaces/common';
 
 interface SidebarMobileComponentProps {
@@ -23,91 +22,57 @@ interface SidebarMobileComponentProps {
   signOut: () => Promise<void>;
 }
 
-const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = props => {
-  const { user, signOut } = props;
+const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut }) => {
+  const pathname = usePathname();
+
+  const menuItems = [
+    { text: 'Dashboard', icon: <House size={24} />, path: '/dashboard' },
+    { text: 'Notification', icon: <Bell size={24} />, path: '/dashboard/notification' },
+    { text: 'Download Center', icon: <Download size={24} />, path: '/dashboard/download' },
+    { text: 'How It Works', icon: <Lightbulb size={24} />, path: '/dashboard/information' },
+    { text: 'Help', icon: <Question size={24} />, path: '/dashboard/help' }
+  ];
+
+  const renderMenuItem = (text: string, icon: JSX.Element, path: string) => (
+    <React.Fragment key={path}>
+      <ListItem className={pathname === path ? 'active' : ''}>
+        <ListItemButton onClick={() => (window.location.pathname = path)}>
+          <ListItemIcon>{icon}</ListItemIcon>
+          <ListItemText primary={text} />
+        </ListItemButton>
+      </ListItem>
+      <Divider />
+    </React.Fragment>
+  );
+
   return (
     <Stack pb={4} px={3} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>
-      {/* <div className='overlay'></div> */}
-      <div>
-        <Box sx={{ mb: 1, mt: 4, position: 'relative' }}>
-          <Stack className="btnProfile" flexDirection={'row'}>
-            <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
+      <Box sx={{ mb: 1, mt: 4, position: 'relative' }}>
+        <Stack className="btnProfile" flexDirection={'row'}>
+          <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
+          <Stack ml={2} flexDirection={'column'}>
+            <h4 style={{ fontSize: 14, fontWeight: 400 }}>{user.fullname}</h4>
+            <Button className="btnText" variant="text" endIcon={<CaretRight />}>
+              Account Settings
+            </Button>
+          </Stack>
+        </Stack>
+        <Stack mt={2} className="btnProfileCart" flexDirection={'row'} justifyContent={'space-between'}>
+          <Stack flexDirection={'row'}>
+            <ShoppingCart size={34} weight="fill" />
             <Stack ml={2} flexDirection={'column'}>
-              <h4 style={{ fontSize: 14, fontWeight: 400 }}>{user.fullname}</h4>
-              <Button className="btnText" variant="text" endIcon={<CaretRight />}>
-                Account Settings
-              </Button>
+              <h3 style={{ fontSize: 18 }}>0 PHOTOS ON LIST</h3>
+              <p>Checkout photos to download</p>
             </Stack>
           </Stack>
-          <Stack mt={2} className="btnProfileCart" flexDirection={'row'} justifyContent={'space-between'}>
-            <Stack flexDirection={'row'}>
-              <ShoppingCart size={34} weight="fill" />
-              <Stack ml={2} flexDirection={'column'}>
-                <h3 style={{ fontSize: 18 }}>0 PHOTOS ON LIST</h3>
-                <p>Checkout photos to download</p>
-              </Stack>
-            </Stack>
-            <CaretRight color="#FFC90D" size={24} />
-          </Stack>
-        </Box>
-        <div>
-          <List className="menuList">
-            <ListItem className="active">
-              <ListItemButton>
-                <ListItemIcon>
-                  <House size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Dashboard" />
-              </ListItemButton>
-            </ListItem>
-            <Divider />
-
-            <ListItem>
-              <ListItemButton>
-                <ListItemIcon>
-                  <Bell size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Notification" />
-              </ListItemButton>
-            </ListItem>
-            <Divider />
-
-            <ListItem>
-              <ListItemButton>
-                <ListItemIcon>
-                  <Download size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Download Center" />
-              </ListItemButton>
-            </ListItem>
-            <Divider />
-
-            <ListItem>
-              <ListItemButton>
-                <ListItemIcon>
-                  <Lightbulb size={24} />
-                </ListItemIcon>
-                <ListItemText primary="How It Works" />
-              </ListItemButton>
-            </ListItem>
-            <Divider />
-
-            <ListItem>
-              <ListItemButton>
-                <ListItemIcon>
-                  <Question size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Help" />
-              </ListItemButton>
-            </ListItem>
-          </List>
-        </div>
-      </div>
+          <CaretRight color="#FFC90D" size={24} />
+        </Stack>
+      </Box>
+      <List className="menuList">{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
       <Button
         color="secondary"
         variant="outlined"
         className="btn btnOutline"
-        href=""
         onClick={async () => {
           await signOut();
         }}

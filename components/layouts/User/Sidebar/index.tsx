@@ -1,6 +1,7 @@
 'use client';
-// import modules
+
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import {
   Avatar,
   Button,
@@ -10,12 +11,12 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  MenuItem,
+  Popover,
   Stack,
   Toolbar
 } from '@mui/material';
-import { House, Bell, CaretRight, Question, SignOut, Lightbulb, Download } from '@phosphor-icons/react';
-
-// import interfaces
+import { House, Bell, Question, SignOut, Lightbulb, Download, Control, CaretDown, Gear } from '@phosphor-icons/react';
 import { IResponseUser } from '@/libs/interfaces/common';
 
 interface SidebarComponentProps {
@@ -23,81 +24,122 @@ interface SidebarComponentProps {
   signOut: () => Promise<void>;
 }
 
-const SidebarComponent: React.FC<SidebarComponentProps> = props => {
-  const { user, signOut } = props;
+const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) => {
+  const pathname = usePathname();
+
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const menuItems = [
+    { text: 'Dashboard', icon: <House size={24} />, path: '/dashboard' },
+    { text: 'Notification', icon: <Bell size={24} />, path: '/dashboard/notification' },
+    { text: 'Download Center', icon: <Download size={24} />, path: '/dashboard/download' },
+    { text: 'How It Works', icon: <Lightbulb size={24} />, path: '/dashboard/information' },
+    { text: 'Help', icon: <Question size={24} />, path: '/dashboard/help' }
+  ];
+
+  const renderMenuItem = (text: string, icon: JSX.Element, path: string) => (
+    <ListItem key={path} className={pathname === path ? 'active' : ''}>
+      <ListItemButton onClick={() => (window.location.pathname = path)}>
+        <ListItemIcon>{icon}</ListItemIcon>
+        <ListItemText primary={text} />
+      </ListItemButton>
+    </ListItem>
+  );
 
   return (
     <Stack pb={4} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>
       <div>
         <Toolbar />
         <Divider />
-        <List>
-          <ListItem className="active">
-            <ListItemButton>
-              <ListItemIcon>
-                <House size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Dashboard" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <ListItemIcon>
-                <Bell size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Notification" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <ListItemIcon>
-                <Download size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Download Center" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <ListItemIcon>
-                <Lightbulb size={24} />
-              </ListItemIcon>
-              <ListItemText primary="How It Works" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <ListItemIcon>
-                <Question size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Help" />
-            </ListItemButton>
-          </ListItem>
-        </List>
+        <List>{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
       </div>
-      <Stack gap={2}>
-        <Stack className="btnProfile" flexDirection={'row'}>
-          <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
-          <Stack ml={2} flexDirection={'column'}>
-            <h4 style={{ fontSize: 14, fontWeight: 400 }}>{user.fullname}</h4>
-            <Button className="btnText" variant="text" endIcon={<CaretRight />}>
+      <Stack>
+        <Button
+          className="btnProfile"
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between'
+          }}
+          endIcon={
+            anchorEl ? (
+              <CaretDown
+                style={{
+                  color: '#8d8d8d',
+                  marginRight: '5px'
+                }}
+              />
+            ) : (
+              <Control
+                style={{
+                  color: '#8d8d8d',
+                  marginTop: '5px',
+                  marginRight: '5px'
+                }}
+              />
+            )
+          }
+          onClick={handleClick}
+          disableRipple
+        >
+          <Stack flexDirection={'row'} alignItems={'center'} gap={2}>
+            <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
+            <h4
+              style={{
+                fontSize: 14,
+                fontWeight: 400,
+                maxWidth: '120px',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                textTransform: 'capitalize'
+              }}
+            >
+              {user.fullname}
+            </h4>
+          </Stack>
+        </Button>
+        <Popover
+          anchorEl={anchorEl}
+          open={open}
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: 'top',
+            horizontal: 'left'
+          }}
+          transformOrigin={{
+            vertical: 'bottom',
+            horizontal: 'left'
+          }}
+          slotProps={{
+            paper: {
+              square: false,
+              style: {
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '12px',
+                background: 'rgba(26, 26, 26, 1)',
+                width: '271px'
+              }
+            }
+          }}
+        >
+          <MenuItem onClick={() => signOut()} sx={{ paddingY: '10px' }}>
+            <Button className="btnMenu" startIcon={<SignOut size={24} />}>
+              Logout
+            </Button>
+          </MenuItem>
+          <MenuItem onClick={handleClose} sx={{ paddingY: '10px' }}>
+            <Button className="btnMenu" startIcon={<Gear size={24} />}>
               Account Settings
             </Button>
-          </Stack>
-        </Stack>
-        <Stack paddingX={3}>
-          <Button
-            color="secondary"
-            variant="outlined"
-            className="btn btnOutline"
-            href=""
-            onClick={async () => {
-              await signOut();
-            }}
-            startIcon={<SignOut size={24} />}
-          >
-            Logout
-          </Button>
-        </Stack>
+          </MenuItem>
+        </Popover>
       </Stack>
     </Stack>
   );

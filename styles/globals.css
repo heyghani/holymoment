@@ -601,9 +601,24 @@ h4 {
   font-weight: 400;
   color: #8d8d8d;
   padding: 0;
+  font-size: 22px;
+  min-width: 48px;
 }
 
 .btnText.MuiButtonBase-root.MuiButton-root:hover {
+  background-color: transparent;
+}
+
+.btnMenu.MuiButtonBase-root.MuiButton-root {
+  text-transform: none;
+  font-weight: 400;
+  color: white;
+  padding: 0;
+  font-size: 14px;
+  min-width: 48px;
+}
+
+.btnMenu.MuiButtonBase-root.MuiButton-root:hover {
   background-color: transparent;
 }
 

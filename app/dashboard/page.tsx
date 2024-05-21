@@ -115,7 +115,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
 
   if (loading && !firstLoad) {
     return <FindContentComponent bottomList={bottomList} customRef={ref} />;
-  } else if (loading && pageData.page == 1 && pageData.image.length == 0) {
+  } else if (!loading && pageData.page == 1 && pageData.image.length == 0) {
     return <NoContentComponent bottomList={bottomList} customRef={ref} />;
   } else {
     return (
