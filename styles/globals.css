@@ -563,8 +563,8 @@ h4 {
   background-color: transparent;
 }
 
-.btnProfile,
-.btnProfileCart {
+.btnProfile.MuiButtonBase-root.MuiButton-root,
+.btnProfileCart.MuiButtonBase-root.MuiButton-root {
   border: 1px solid #ffffff10;
   background-color: #101010;
   padding: 15px 15px;
