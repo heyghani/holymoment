@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
+import Image from 'next/image';
+
 import * as React from 'react';
 import {
   Box,
@@ -96,19 +98,19 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
-  return (
-    <Box>
-      <Toolbar />
-      <Stack spacing={1}>
-        <h2>Result</h2>
-        <p>Found {pageData?.total} moments that include you</p>
-      </Stack>
-      <Tabs value={value} onChange={handleChange} className="tabView">
-        <Tab icon={<Rectangle size={24} />} iconPosition="start" label="Thumbnail" />
-        <Tab icon={<GridFour size={24} />} iconPosition="start" label="Grid" />
-      </Tabs>
-      <Box position={'relative'}>
-        {pageData && pageData.image.length > 0 ? (
+  if (!loading && pageData && pageData.image.length > 0) {
+    return (
+      <Box>
+        <Toolbar />
+        <Stack spacing={1}>
+          <h2>Result {loading}</h2>
+          <p>Found {pageData?.total} moments that include you</p>
+        </Stack>
+        <Tabs value={value} onChange={handleChange} className="tabView">
+          <Tab icon={<Rectangle size={24} />} iconPosition="start" label="Thumbnail" />
+          <Tab icon={<GridFour size={24} />} iconPosition="start" label="Grid" />
+        </Tabs>
+        <Box position={'relative'}>
           <ImageList
             variant="masonry"
             className="imgGrid"
@@ -140,35 +142,64 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
               </ImageListItem>
             ))}
           </ImageList>
+          {loading && pageData && pageData.image.length > 0 ? (
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '150px'
+              }}
+            >
+              <CircularProgress />
+            </Box>
+          ) : null}
+          <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
+        </Box>
+
+        {pageData.image ? (
+          <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
+            <span>0 Photos Selected</span>
+            <Stack flexDirection="row" alignItems="center" gap={'5px'}>
+              <span>
+                <strong>Checkout</strong>
+              </span>
+              <ArrowRight size={20} />
+            </Stack>
+          </Button>
         ) : null}
-        {loading && (
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: '150px'
-            }}
-          >
-            <CircularProgress />
-          </Box>
-        )}
-        <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
       </Box>
-      {pageData.image ? (
-        <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
-          <span>0 Photos Selected</span>
-          <Stack flexDirection="row" alignItems="center" gap={'5px'}>
-            <span>
-              <strong>Checkout</strong>
-            </span>
-            <ArrowRight size={20} />
-          </Stack>
-        </Button>
-      ) : null}
-    </Box>
-  );
+    );
+  } else if (!loading && pageData && pageData.page == 1 && pageData.image.length == 0) {
+    return (
+      <Stack className="conditinalContent" justifyContent="center" alignItems="center">
+        <Image src={'/assets/gif/photos-not-found.gif'} alt="searching photos" height={500 / 2} width={500 / 2} />
+        <Box maxWidth={550} mt={2}>
+          <h4>Oops! No moments found yet</h4>
+          <p>
+            It seems we do not have any moments together with you just yet. We will alert you once we found. Why not
+            visit our outlet at the event tonight?
+          </p>
+        </Box>
+        <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
+      </Stack>
+    );
+  } else {
+    return (
+      <Stack className="conditinalContent" justifyContent="center" alignItems="center">
+        <Image src={'/assets/gif/searching-photos.gif'} alt="searching photos" height={500 / 2} width={500 / 2} />
+        <Box maxWidth={550}>
+          <h4>Finding for your best moment at HWG</h4>
+          <p>
+            Sit tight while our system analyzes your photo and learns your unique features. You are free to close this
+            page; we will alert you once we found our moment together
+          </p>
+        </Box>
+        <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
+      </Stack>
+    );
+  }
 };
 
 export default DashboardPage;

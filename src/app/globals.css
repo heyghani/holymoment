@@ -460,6 +460,7 @@ h4{
 
 .contentDashboard{
   padding: 60px 90px;
+  min-height: 100vh;
 }
 
 
@@ -585,4 +586,15 @@ h4{
   align-items: center;
   border-radius: 15px;
 }
+
+.bgDashboard .conditinalContent{
+  height: 100%;
+  text-align: center;
+}
+
+.bgDashboard .conditinalContent h4{
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
 
