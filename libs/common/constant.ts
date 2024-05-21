@@ -1,0 +1,8 @@
+// import from .env
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const SESSION_AGE = process.env.NEXT_PUBLIC_SESSION_AGE;
+const SESSION_KEY = process.env.NEXT_PUBLIC_SESSION_KEY;
+const SESSION_NAME = process.env.NEXT_PUBLIC_SESSION_NAME;
+const API_AUTH_BASE64 = process.env.NEXT_PUBLIC_API_AUTH_BASE64;
+
+export { API_URL, SESSION_AGE, SESSION_KEY, SESSION_NAME, API_AUTH_BASE64 };

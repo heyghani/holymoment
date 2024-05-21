@@ -1,0 +1,155 @@
+'use server';
+// import modules
+import { isAxiosError } from 'axios';
+import { redirect } from 'next/navigation';
+
+// import auth
+import { deleteLoginSession, setLoginSession } from '@/libs/auth/session';
+
+// import interfaces
+import { IResponseHttp, IResponseType } from '@/libs/interfaces/common';
+import { ISignIn, ISignUp, IVerificationOTP } from '@/libs/interfaces/auth';
+
+// import utils
+import { axiosClient, loggerUtils, phoneNumberUtils } from '@/utils';
+
+export const postVerification = async (body: IVerificationOTP): Promise<IResponseHttp> => {
+  try {
+    body.phone_number = phoneNumberUtils(body.phone_number, '08');
+
+    const response = await axiosClient.post('/api/auth/verification', body, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok'
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    loggerUtils.error(`validationOTP, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const postSignUp = async (body: ISignUp): Promise<IResponseHttp> => {
+  try {
+    body.phone_number = phoneNumberUtils(body.phone_number, '08');
+    const response = await axiosClient.post('/api/auth/register', body, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok'
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    loggerUtils.error(`register, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const postSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
+  try {
+    body.phone_number = phoneNumberUtils(body.phone_number, '08');
+
+    const response = await axiosClient.post('/api/auth/login', body, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    if (!data.data.token) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    const type: IResponseType = {
+      type: 'user',
+      isSelfie: data.data.user.is_selfie_uploaded
+    };
+
+    await setLoginSession({
+      session: data.data.token,
+      type: type
+    });
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        type
+      }
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    loggerUtils.error(`signin, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getSignOut = async () => {
+  deleteLoginSession();
+  redirect('/');
+};
