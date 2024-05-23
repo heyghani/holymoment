@@ -30,5 +30,3 @@ export interface IPhotoData {
   url: string;
   uploaded_date: string;
 }
-
-export interface IRequestPhoto {}

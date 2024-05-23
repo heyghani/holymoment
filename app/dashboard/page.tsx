@@ -119,7 +119,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     return <NoContentComponent bottomList={bottomList} customRef={ref} />;
   } else {
     return (
-      <Box>
+      <Box className="withPadding">
         <Toolbar />
         <Stack spacing={1}>
           <h2>Result {loading}</h2>
