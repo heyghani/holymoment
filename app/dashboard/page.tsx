@@ -32,7 +32,7 @@ import { IPhoto, IUserPhoto } from '@/libs/interfaces/user';
 import { resultPhotoService } from '@/libs/services';
 
 // import utils
-import { dateUtils } from '@/utils';
+import { dateUtils, localStorageUtils } from '@/utils';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -112,6 +112,19 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
+
+  // Load selected images from local storage when the component mounts
+  React.useEffect(() => {
+    const storedCartPhotos = localStorageUtils.get('cartPhotos');
+    if (storedCartPhotos) {
+      setCartPhoto(storedCartPhotos);
+    }
+  }, []);
+
+  // Update local storage whenever cartPhotos state changes
+  React.useEffect(() => {
+    if (cartPhoto.length > 0) localStorageUtils.set('cartPhotos', cartPhoto);
+  }, [cartPhoto]);
 
   const addToCart = (photoId: number) => {
     setCartPhoto(prevSelected => {
