@@ -15,6 +15,7 @@ import {
 } from '@mui/material';
 import { House, Bell, PlusCircle, CaretRight, ChartBar, Wallet, Question, SignOut } from '@phosphor-icons/react';
 import { signOutService } from '@/libs/services';
+import { localStorageUtils } from '@/utils';
 
 interface SidebarComponentProps {}
 
@@ -93,6 +94,7 @@ const SidebarComponent: React.FC<SidebarComponentProps> = () => {
             href=""
             onClick={async () => {
               await signOutService();
+              localStorageUtils.remove('cartPhotos');
             }}
             startIcon={<SignOut size={24} />}
           >
