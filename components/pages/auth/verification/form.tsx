@@ -27,6 +27,12 @@ const FormOTP = () => {
   const { state, actions } = React.useContext(StoreContext);
   const router = useRouter();
 
+  const [limit, setLimit] = React.useState<number>(1);
+
+  const addLimit = () => {
+    setLimit(limit + 1);
+  };
+
   const formik = useCustomFormik({
     initialValues: {
       phone_number: state.loginOTP.phone_number || '',
@@ -84,7 +90,12 @@ const FormOTP = () => {
         >
           Continue
         </Button>
-        <ResendCode resendTime={10} phoneNumber={state.loginOTP.phone_number} />
+        <ResendCode
+          resendTime={30 * (limit > 1 ? limit / 2 : limit)}
+          phoneNumber={state.loginOTP.phone_number}
+          limit={limit}
+          setLimit={addLimit}
+        />
       </Form>
     </FormikProvider>
   );
