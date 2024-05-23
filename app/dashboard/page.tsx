@@ -2,7 +2,6 @@
 'use client';
 // import modules
 import * as React from 'react';
-import Image from 'next/image';
 import {
   Box,
   Button,
@@ -47,6 +46,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     setValue(newValue);
   };
 
+  const [cartPhoto, setCartPhoto] = React.useState<number[]>([]);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [firstLoad, setFirstLoad] = React.useState<boolean>(false);
   const [bottomList, setBottomList] = React.useState<boolean>(false);
@@ -113,84 +113,92 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
+  const addToCart = (photoId: number) => {
+    setCartPhoto(prevSelected => {
+      if (prevSelected.includes(photoId)) {
+        return prevSelected.filter(i => i !== photoId);
+      } else {
+        return [...prevSelected, photoId];
+      }
+    });
+  };
+
   if (loading && !firstLoad) {
     return <FindContentComponent bottomList={bottomList} customRef={ref} />;
-  } else if (!loading && pageData.page == 1 && pageData.image.length == 0) {
-    return <NoContentComponent bottomList={bottomList} customRef={ref} />;
-  } else {
-    return (
-      <Box className="withPadding">
-        <Toolbar />
-        <Stack spacing={1}>
-          <h2>Result {loading}</h2>
-          <p>Found {pageData?.total} moments that include you</p>
-        </Stack>
-        <Tabs value={value} onChange={handleChange} className="tabView">
-          <Tab icon={<Rectangle size={24} />} iconPosition="start" label="Thumbnail" />
-          <Tab icon={<GridFour size={24} />} iconPosition="start" label="Grid" />
-        </Tabs>
-        <Box position={'relative'}>
-          <ImageList
-            variant="masonry"
-            className="imgGrid"
-            cols={value == 0 ? 1 : 2}
-            gap={20}
-            sx={{ columnWidth: '100px' }}
-          >
-            {pageData?.image.map((item: IPhoto) => (
-              <ImageListItem key={item.id}>
-                <img
-                  src={`${item.photo.url}?w=248&fit=crop&auto=format`}
-                  alt={item.photo.uploaded_date}
-                  loading="lazy"
-                />
-                <ImageListItemBar
-                  title={value === 0 ? item.photo.location : ''}
-                  subtitle={value === 0 ? `${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}` : ''}
-                  position={value === 0 ? 'below' : 'bottom'}
-                  actionIcon={
-                    <Chip
-                      className="btnAddCart hide"
-                      sx={{ marginRight: value === 0 ? 0 : 1 }}
-                      label="On Cart"
-                      icon={<ShoppingCart size={18} />}
-                      onClick={() => {}}
-                    />
-                  }
-                />
-              </ImageListItem>
-            ))}
-          </ImageList>
-          {loading && pageData && pageData.image.length > 0 ? (
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'center',
-                height: '150px'
-              }}
-            >
-              <CircularProgress />
-            </Box>
-          ) : null}
-          <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
-        </Box>
-
-        {pageData.image ? (
-          <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
-            <span>0 Photos Selected</span>
-            <Stack flexDirection="row" alignItems="center" gap={'5px'}>
-              <span>
-                <strong>Checkout</strong>
-              </span>
-              <ArrowRight size={20} />
-            </Stack>
-          </Button>
-        ) : null}
-      </Box>
-    );
   }
+
+  if (!loading && pageData.page == 1 && pageData.image.length == 0) {
+    return <NoContentComponent bottomList={bottomList} customRef={ref} />;
+  }
+
+  return (
+    <Box className="withPadding">
+      <Toolbar />
+      <Stack spacing={1}>
+        <h2>Result {loading}</h2>
+        <p>Found {pageData?.total} moments that include you</p>
+      </Stack>
+      <Tabs value={value} onChange={handleChange} className="tabView">
+        <Tab icon={<Rectangle size={24} />} iconPosition="start" label="Thumbnail" />
+        <Tab icon={<GridFour size={24} />} iconPosition="start" label="Grid" />
+      </Tabs>
+      <Box position={'relative'}>
+        <ImageList
+          variant="masonry"
+          className="imgGrid"
+          cols={value == 0 ? 1 : 2}
+          gap={20}
+          sx={{ columnWidth: '100px' }}
+        >
+          {pageData?.image.map((item: IPhoto) => (
+            <ImageListItem key={item.id}>
+              <img src={`${item.photo.url}?w=248&fit=crop&auto=format`} alt={item.photo.uploaded_date} loading="lazy" />
+              <ImageListItemBar
+                title={value === 0 ? item.photo.location : ''}
+                subtitle={value === 0 ? `${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}` : ''}
+                position={value === 0 ? 'below' : 'bottom'}
+                actionIcon={
+                  <Chip
+                    className={`btnAddCart ${cartPhoto.includes(item.id) ? '' : 'hide'}`}
+                    sx={{ marginRight: value === 0 ? 0 : 1 }}
+                    label="On Cart"
+                    icon={<ShoppingCart size={18} />}
+                    onClick={() => addToCart(item.id)}
+                  />
+                }
+              />
+            </ImageListItem>
+          ))}
+        </ImageList>
+        {loading && pageData && pageData.image.length > 0 ? (
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: '150px'
+            }}
+          >
+            <CircularProgress />
+          </Box>
+        ) : null}
+        <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
+      </Box>
+
+      {pageData.image && (
+        <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
+          <span>{cartPhoto.length} Photos Selected</span>
+          <Stack flexDirection="row" alignItems="center" gap={'5px'}>
+            <span>
+              <strong>Checkout</strong>
+            </span>
+            <ArrowRight size={20} />
+          </Stack>
+        </Button>
+      )}
+    </Box>
+  );
 };
 
 export default DashboardPage;
