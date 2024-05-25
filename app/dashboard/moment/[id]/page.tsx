@@ -25,10 +25,10 @@ const MomentPage = () => {
             </Stack>
           </Grid>
           <Grid item xs={6}>
-            <Box className="card">
+            <Box className="cardComponent" sx={{ padding: '30px !important' }}>
               <h2>Checkout</h2>
               <Stack
-                className="btnContent"
+                className="btnContent withBg"
                 flexDirection={'row'}
                 justifyContent={'space-between'}
                 alignItems={'center'}

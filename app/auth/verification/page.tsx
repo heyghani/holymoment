@@ -9,7 +9,7 @@ const VerificationPage = () => {
       <Container maxWidth="xl" className="container">
         <Stack spacing={2} className="stack">
           <Box className="content mobileHidden"></Box>
-          <Box className="card overlay" minHeight={500} justifyContent="space-between">
+          <Box className="cardComponent overlay" minHeight={500} justifyContent="space-between">
             <FormOTP />
           </Box>
         </Stack>

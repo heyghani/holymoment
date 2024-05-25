@@ -1,10 +1,13 @@
 'use client';
 // import comoponents
 import Image from 'next/image';
-import { Box, Container, Stack, Button, Link } from '@mui/material';
+import { Box, Container, Stack, Button, Link, ButtonBase } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
+import { useRouter } from 'next/navigation';
 
 const ContentLandingComponent = () => {
+  const router = useRouter();
+
   return (
     <Box className="contentWrapper">
       <Container maxWidth="xl" className="container">
@@ -12,7 +15,7 @@ const ContentLandingComponent = () => {
           <Box className="logoContainer">
             <Image src={'/assets/logo.png'} width={393.03} height={62} alt="logo" />
           </Box>
-          <Box className="card overlay">
+          <Box className="cardComponent overlay">
             <h2>Perfect moment at HWG, Captured.</h2>
             <p>
               Scan, smile, and find! Your photos are just a face recognition away to find your best moment at HW Group.
@@ -23,13 +26,13 @@ const ContentLandingComponent = () => {
               endIcon={<ArrowForward />}
               variant="contained"
               className="btn btnPrimary btnIcon"
-              href="/auth/signup"
+              onClick={() => router.push(`/auth/signup`)}
             >
               Get Started
             </Button>
             <p className="label">
               Already have FlyHWG account?{' '}
-              <Link href="/auth/signin" color="primary">
+              <Link onClick={() => router.push(`/auth/signin`)} color="primary">
                 Sign In
               </Link>
             </p>

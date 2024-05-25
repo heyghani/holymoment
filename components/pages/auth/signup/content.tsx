@@ -2,11 +2,12 @@
 // import modules
 import React from 'react';
 import Image from 'next/image';
-import { Box, Button, Link, Stack } from '@mui/material';
+import { Box, Button, ButtonBase, Link, Stack } from '@mui/material';
 import { ArrowForward, ArrowBackIosNewOutlined } from '@mui/icons-material';
 
 // import component
 import FormSignUp from '@/components/pages/auth/signup/form';
+import { useRouter } from 'next/navigation';
 
 export const ContentSignUpComponent = () => {
   const [checked, setChecked] = React.useState(true);
@@ -14,6 +15,7 @@ export const ContentSignUpComponent = () => {
   const handleChange = () => {
     setChecked(false);
   };
+
   return (
     <Box className={checked ? 'backdrop' : 'mobileHidden'}>
       <Box className="content">
@@ -38,10 +40,12 @@ export const ContentSignUpComponent = () => {
 };
 
 export const WrapperSignUpComponent = () => {
+  const router = useRouter();
+
   return (
-    <Box className="card overlay">
+    <Box className="cardComponent overlay">
       <Stack flexDirection="column" className="header" spacing={1}>
-        <Link mb={0.5} href="/" className="linkBack">
+        <Link className="linkBack" onClick={() => router.back()} mb={0.5}>
           <ArrowBackIosNewOutlined sx={{ fontSize: '12px' }} />
           <span className="mobileHidden">Back</span>
         </Link>
