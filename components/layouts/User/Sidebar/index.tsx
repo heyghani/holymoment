@@ -62,11 +62,8 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) =>
       </div>
       <Stack>
         <Button
-          className="btnProfile"
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between'
-          }}
+          className="btnContent withBg"
+          sx={{ mx: 3 }}
           endIcon={
             anchorEl ? (
               <CaretDown

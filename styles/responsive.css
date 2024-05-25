@@ -198,22 +198,15 @@
     background-color: black;
     background-image: none;
     width: 100%;
-    height: calc(100% - 60px);
+    height: calc(100% - 50px);
   }
 
-  .btnProfile {
-    background: transparent;
-    padding: 15px;
-  }
 
   .btnProfile,
-  .btnProfileCart {
+  .btnContent {
     width: 100%;
   }
 
-  .btnProfileCart {
-    margin-top: 20px;
-  }
 
   .menuList .MuiListItemButton-root {
     padding: 10px 0px;

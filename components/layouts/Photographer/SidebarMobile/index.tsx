@@ -45,7 +45,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = () => {
               </Button>
             </Stack>
           </Stack>
-          <Stack mt={2} className="btnProfileCart" flexDirection={'row'} justifyContent={'space-between'}>
+          <Stack mt={2} flexDirection={'row'} justifyContent={'space-between'}>
             <Stack flexDirection={'row'}>
               <ShoppingCart size={34} weight="fill" />
               <Stack ml={2} flexDirection={'column'}>

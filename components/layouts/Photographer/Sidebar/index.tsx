@@ -77,7 +77,7 @@ const SidebarComponent: React.FC<SidebarComponentProps> = () => {
         </List>
       </div>
       <Stack gap={2}>
-        <Stack className="btnProfile" flexDirection={'row'}>
+        <Stack className="btnContent" flexDirection={'row'}>
           <Avatar alt="Jeremy Albertus" src="https://i.pravatar.cc/150?img=12" />
           <Stack ml={2} flexDirection={'column'}>
             <h4 style={{ fontSize: 14, fontWeight: 400 }}>Jeremy Albertus</h4>

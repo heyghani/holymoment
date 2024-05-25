@@ -13,10 +13,13 @@ import {
   Stack,
   Toolbar,
   Tabs,
-  Tab
+  Tab,
+  ButtonBase
 } from '@mui/material';
 import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
+
+import { useRouter } from 'next/navigation';
 
 // import context
 import { StoreContext } from '@/contexts/context';
@@ -39,6 +42,7 @@ interface DashboardPageProps {
 }
 
 const DashboardPage: React.FC<DashboardPageProps> = () => {
+  const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
 
   const [value, setValue] = React.useState(0);
@@ -144,18 +148,21 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     return <NoContentComponent bottomList={bottomList} customRef={ref} />;
   }
 
+  // console.log(JSON.stringify(pageData, undefined, 2));
+  // console.log(pageData);
+
   return (
     <Box className="withPadding">
       <Toolbar />
       <Stack spacing={1}>
-        <h2>Result {loading}</h2>
+        <h1>Result</h1>
         <p>Found {pageData?.total} moments that include you</p>
       </Stack>
       <Tabs value={value} onChange={handleChange} className="tabView">
         <Tab icon={<Rectangle size={24} />} iconPosition="start" label="Thumbnail" />
         <Tab icon={<GridFour size={24} />} iconPosition="start" label="Grid" />
       </Tabs>
-      <Box position={'relative'}>
+      <Box position={'relative'} mb={4}>
         <ImageList
           variant="masonry"
           className="imgGrid"
@@ -165,7 +172,13 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         >
           {pageData?.image.map((item: IPhoto) => (
             <ImageListItem key={item.id}>
-              <img src={`${item.photo.url}?w=248&fit=crop&auto=format`} alt={item.photo.uploaded_date} loading="lazy" />
+              <ButtonBase focusRipple onClick={() => router.push(`/dashboard/moment/${item.id}`)}>
+                <img
+                  src={`${item.photo.url}?w=248&fit=crop&auto=format`}
+                  alt={item.photo.uploaded_date}
+                  loading="lazy"
+                />
+              </ButtonBase>
               <ImageListItemBar
                 title={value === 0 ? item.photo.location : ''}
                 subtitle={value === 0 ? `${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}` : ''}
