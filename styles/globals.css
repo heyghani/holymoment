@@ -28,8 +28,7 @@ p {
 }
 
 p.label {
-  font-size: 12px;
-  text-align: center;
+  font-size: 14px;
 }
 
 h6 {
@@ -73,7 +72,7 @@ h6 {
   .cardComponent {
   border-radius: 20px;
   border: 1px solid #ffffff1a;
-  padding: 40px;
+  padding: 30px;
   background-color: #101010cc;
   max-width: 100%;
   /* width: 493px; */
@@ -501,6 +500,7 @@ h4 {
   color: white;
 }
 
+h4.photoTitle,
 .imgGrid .MuiImageListItemBar-title,
 .imgGrid .MuiImageListItemBar-subtitle {
   color: white;
@@ -509,6 +509,7 @@ h4 {
   font-weight: 600;
 }
 
+h4.photoSubtitle,
 .imgGrid .MuiImageListItemBar-subtitle {
   font-weight: 400;
   font-size: 16px;
@@ -584,10 +585,19 @@ h4 {
 .btnContent.withBg{
   border: 1px solid #ffffff10;
   background-color: #101010;
-  padding: 15px 15px;
+  padding: 20px;
   border-radius: 12px;
 }
 
+.btnContent h4{
+  font-size: 16px;
+}
+
+
+.btnContent p{
+  font-size: 12px;
+  color: white;
+}
 .bgDashboard .conditinalContent {
   height: 100%;
   text-align: center;

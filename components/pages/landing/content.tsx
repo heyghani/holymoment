@@ -30,7 +30,7 @@ const ContentLandingComponent = () => {
             >
               Get Started
             </Button>
-            <p className="label">
+            <p className="label" style={{ textAlign: 'center' }}>
               Already have FlyHWG account?{' '}
               <Link onClick={() => router.push(`/auth/signin`)} color="primary">
                 Sign In
