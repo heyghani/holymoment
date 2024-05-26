@@ -93,8 +93,8 @@ const SidebarComponent: React.FC<SidebarComponentProps> = () => {
             className="btn btnOutline"
             href=""
             onClick={async () => {
-              await signOutService();
               localStorageUtils.remove('cartPhotos');
+              await signOutService();
             }}
             startIcon={<SignOut size={24} />}
           >

@@ -27,6 +27,7 @@ import {
   Question
 } from '@phosphor-icons/react';
 import { signOutService } from '@/libs/services';
+import { localStorageUtils } from '@/utils';
 
 interface SidebarMobileComponentProps {}
 
@@ -125,6 +126,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = () => {
         className="btn btnOutline"
         href=""
         onClick={async () => {
+          localStorageUtils.remove('cartPhotos');
           signOutService();
         }}
         startIcon={<SignOut size={24} />}

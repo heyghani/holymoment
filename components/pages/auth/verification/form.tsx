@@ -23,6 +23,9 @@ import { signInService } from '@/libs/services';
 // import validations
 import { signInSchema } from '@/libs/validations';
 
+// import utils
+import { localStorageUtils } from '@/utils';
+
 const FormOTP = () => {
   const { state, actions } = React.useContext(StoreContext);
   const router = useRouter();
@@ -42,6 +45,7 @@ const FormOTP = () => {
     onSubmit: async payload => {
       const res = await signInService(payload);
       if (res.isSuccess) {
+        localStorageUtils.remove('cartPhotos');
         router.push(res.data?.type?.isSelfie ? '/dashboard' : '/facescan');
       }
 

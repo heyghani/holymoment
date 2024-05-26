@@ -18,6 +18,7 @@ import {
 } from '@mui/material';
 import { House, Bell, Question, SignOut, Lightbulb, Download, Control, CaretDown, Gear } from '@phosphor-icons/react';
 import { IResponseUser } from '@/libs/interfaces/common';
+import { localStorageUtils } from '@/utils';
 
 interface SidebarComponentProps {
   user: IResponseUser;
@@ -126,7 +127,13 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) =>
             }
           }}
         >
-          <MenuItem onClick={() => signOut()} sx={{ paddingY: '10px' }}>
+          <MenuItem
+            onClick={() => {
+              localStorageUtils.remove('cartPhotos');
+              signOut();
+            }}
+            sx={{ paddingY: '10px' }}
+          >
             <Button className="btnMenu" startIcon={<SignOut size={24} />}>
               Logout
             </Button>

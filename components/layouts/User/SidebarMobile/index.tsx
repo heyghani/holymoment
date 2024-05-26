@@ -16,6 +16,7 @@ import {
 } from '@mui/material';
 import { House, ShoppingCart, SignOut, Bell, CaretRight, Question, Download, Lightbulb } from '@phosphor-icons/react';
 import { IResponseUser } from '@/libs/interfaces/common';
+import { localStorageUtils } from '@/utils';
 
 interface SidebarMobileComponentProps {
   user: IResponseUser;
@@ -84,6 +85,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
         variant="outlined"
         className="btn btnOutline"
         onClick={async () => {
+          localStorageUtils.remove('cartPhotos');
           await signOut();
         }}
         startIcon={<SignOut size={24} />}
