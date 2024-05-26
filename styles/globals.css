@@ -140,6 +140,16 @@ h4 {
   font-size: 18px;
 }
 
+h3.MuiTypography-root{
+  font-size: 20px;
+}
+
+
+hr.MuiDivider-root{
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+
 .bgCarousel {
   position: relative;
 }
@@ -640,3 +650,23 @@ h4.photoSubtitle,
 .imgGrid .MuiButtonBase-root img{
   width: 100%;
 }
+
+.contentNav .MuiBox-root {
+  width: 100%;
+  height: 4px;
+  background-color: #ffffff20;
+  margin: 0;
+}
+
+
+.contentNav .MuiBox-root.active {
+  background-color: #FFC90D;
+}
+
+.cartList img{
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+

@@ -30,7 +30,7 @@ const MomentPage = () => {
         <Box width={32}></Box>
       </Stack>
       <Box className="contentWrapper">
-        <Grid container spacing={3}>
+        <Grid container spacing={5}>
           <Grid item xs={7}>
             <Stack justifyContent={'center'} height={550} alignContent={'center'}>
               <Box position={'relative'} width={'100%'}>

@@ -216,7 +216,12 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       </Box>
 
       {pageData.image && (
-        <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
+        <Button
+          color="primary"
+          variant="contained"
+          className="btn btnPrimary btnCart"
+          onClick={() => router.push(`/dashboard/cart`)}
+        >
           <span>{cartPhoto.length} Photos Selected</span>
           <Stack flexDirection="row" alignItems="center" gap={'5px'}>
             <span>
