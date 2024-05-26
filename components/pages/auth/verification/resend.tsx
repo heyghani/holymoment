@@ -84,7 +84,7 @@ const ResendCode = ({
   };
 
   return (
-    <p className="label">
+    <p className="label" style={{ textAlign: 'center' }}>
       Didn’t get your code?{' '}
       {canResend ? (
         <Link href="#" onClick={handleResend} style={{ color: '#FFC90D' }}>

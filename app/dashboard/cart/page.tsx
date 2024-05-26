@@ -53,12 +53,27 @@ const CartPage = () => {
       <Box mt={8} className="contentWrapper">
         <Grid container spacing={5}>
           <Grid item xs={7}>
+            <Typography ml={1} noWrap component="h3" color={'#8D8D8D'}>
+              Your image will start downloading after payment process done
+            </Typography>
+            <Stack mt={4} mb={2} flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'}>
+              <Stack gap={4} flexDirection={'row'} alignItems={'center'}>
+                <Checkbox
+                  icon={<Circle size={24} color="#ffffff" weight="light" />}
+                  checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                />
+                <Typography noWrap component="p">
+                  Select All
+                </Typography>
+              </Stack>
+              <Link color={'#8D8D8D'}>Edit</Link>
+            </Stack>
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
               {items.map(item => (
                 <Stack key={item} className="cartList" flexDirection={'row'} alignItems={'center'} gap={4}>
                   <Checkbox
-                    icon={<Circle size={32} color="#ffffff" weight="light" />}
-                    checkedIcon={<CheckCircle size={32} color="#FFC90D" weight="light" />}
+                    icon={<Circle size={24} color="#ffffff" weight="light" />}
+                    checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
                   />
                   <img
                     src={
@@ -97,10 +112,10 @@ const CartPage = () => {
               <h2>Checkout</h2>
               <Stack mt={4} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
                 <Box>
-                  <Typography noWrap component="h3" fontWeight={700}>
+                  <Typography noWrap component="h3" fontWeight={700} gutterBottom>
                     Total
                   </Typography>
-                  <Typography noWrap component="p" gutterBottom>
+                  <Typography noWrap component="p">
                     0 Paid Photos
                   </Typography>
                 </Box>
@@ -112,9 +127,9 @@ const CartPage = () => {
               <Button
                 color="primary"
                 sx={{ mt: 5, mb: 0.5 }}
-                endIcon={<ShoppingCart weight="bold" />}
                 variant="contained"
                 className="btn btnPrimary"
+                onClick={() => router.push(`/dashboard/review`)}
               >
                 Checkout
               </Button>
