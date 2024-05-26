@@ -173,11 +173,14 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           {pageData?.image.map((item: IPhoto) => (
             <ImageListItem key={item.id}>
               <ButtonBase focusRipple onClick={() => router.push(`/dashboard/moment/${item.id}`)}>
-                <img
-                  src={`${item.photo.url}?w=248&fit=crop&auto=format`}
-                  alt={item.photo.uploaded_date}
-                  loading="lazy"
-                />
+                <Box position={'relative'} width={'100%'}>
+                  <img
+                    src={`${item.photo.url}?w=248&fit=crop&auto=format`}
+                    alt={item.photo.uploaded_date}
+                    loading="lazy"
+                  />
+                  <div className="imgOverlay" />
+                </Box>
               </ButtonBase>
               <ImageListItemBar
                 title={value === 0 ? item.photo.location : ''}

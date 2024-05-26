@@ -33,10 +33,14 @@ const MomentPage = () => {
         <Grid container spacing={3}>
           <Grid item xs={7}>
             <Stack justifyContent={'center'} height={550} alignContent={'center'}>
-              <img
-                src={`https://customer-api-files.s3.ap-southeast-3.amazonaws.com/hwmomentv2/2024/May/23/sX3NCsV8c4fe637a-0ef7-47cd-8a01-715a7ec356e5.jpg?w=248&fit=crop&auto=format`}
-                loading="lazy"
-              />
+              <Box position={'relative'} width={'100%'}>
+                <img
+                  src={`https://customer-api-files.s3.ap-southeast-3.amazonaws.com/hwmomentv2/2024/May/23/sX3NCsV8c4fe637a-0ef7-47cd-8a01-715a7ec356e5.jpg?w=248&fit=crop&auto=format`}
+                  loading="lazy"
+                  width={'100%'}
+                />
+                <div className="imgOverlay" />
+              </Box>
             </Stack>
           </Grid>
           <Grid item xs={5}>
