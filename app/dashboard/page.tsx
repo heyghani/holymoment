@@ -30,6 +30,7 @@ import NoContentComponent from '@/components/pages/dashboard/main/noContent';
 
 // import interfaces
 import { IPhoto, IUserPhoto } from '@/libs/interfaces/user';
+import { ICartPhotos } from '@/libs/interfaces/cart';
 
 // import services
 import { resultPhotoService } from '@/libs/services';
@@ -50,7 +51,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     setValue(newValue);
   };
 
-  const [cartPhoto, setCartPhoto] = React.useState<number[]>([]);
+  const [cartPhoto, setCartPhoto] = React.useState<ICartPhotos[]>([]);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [firstLoad, setFirstLoad] = React.useState<boolean>(false);
   const [bottomList, setBottomList] = React.useState<boolean>(false);
@@ -132,11 +133,12 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
 
   const addToCart = (photoId: number) => {
     setCartPhoto(prevSelected => {
-      if (prevSelected.includes(photoId)) {
-        return prevSelected.filter(i => i !== photoId);
-      } else {
-        return [...prevSelected, photoId];
+      const isSelected = prevSelected.some(cart => cart.photoId === photoId);
+      if (isSelected) {
+        return prevSelected.filter(cart => cart.photoId !== photoId);
       }
+
+      return [...prevSelected, { plan_type: null, photoId }];
     });
   };
 
@@ -147,9 +149,6 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   if (!loading && pageData.page == 1 && pageData.image.length == 0) {
     return <NoContentComponent bottomList={bottomList} customRef={ref} />;
   }
-
-  // console.log(JSON.stringify(pageData, undefined, 2));
-  // console.log(pageData);
 
   return (
     <Box className="withPadding">
@@ -188,7 +187,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                 position={value === 0 ? 'below' : 'bottom'}
                 actionIcon={
                   <Chip
-                    className={`btnAddCart ${cartPhoto.includes(item.id) ? '' : 'hide'}`}
+                    className={`btnAddCart ${cartPhoto.some(cart => cart.photoId === item.id) ? '' : 'hide'}`}
                     sx={{ marginRight: value === 0 ? 0 : 1 }}
                     label="On Cart"
                     icon={<ShoppingCart size={18} />}

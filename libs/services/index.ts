@@ -6,3 +6,4 @@ export { postSignIn as signInService } from './auth';
 export { postFaceScan as faceScanService } from './user';
 export { getUserMe as userProfileService } from './user';
 export { getResultPhoto as resultPhotoService } from './user';
+export { default as cartService } from './cart';
