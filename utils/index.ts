@@ -5,3 +5,5 @@ export { convertPhoneNumber as phoneNumberUtils } from './convertPhoneNumber';
 export { convertURLtoFile as URLtoFileUtils } from './convertURLtoFile';
 export { generateFileName as fileNameUtils } from './generateFileName';
 export { default as localStorageUtils } from './localStorage';
+export { default as encryptUtils } from './encrypt';
+export { default as numberUtils } from './convertNumber';
