@@ -13,10 +13,13 @@ import {
   Stack,
   Toolbar,
   Tabs,
-  Tab
+  Tab,
+  ButtonBase
 } from '@mui/material';
 import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
+
+import { useRouter } from 'next/navigation';
 
 // import context
 import { StoreContext } from '@/contexts/context';
@@ -27,6 +30,7 @@ import NoContentComponent from '@/components/pages/dashboard/main/noContent';
 
 // import interfaces
 import { IPhoto, IUserPhoto } from '@/libs/interfaces/user';
+import { ICartPhotos } from '@/libs/interfaces/cart';
 
 // import services
 import { resultPhotoService } from '@/libs/services';
@@ -39,6 +43,7 @@ interface DashboardPageProps {
 }
 
 const DashboardPage: React.FC<DashboardPageProps> = () => {
+  const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
 
   const [value, setValue] = React.useState(0);
@@ -46,7 +51,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     setValue(newValue);
   };
 
-  const [cartPhoto, setCartPhoto] = React.useState<number[]>([]);
+  const [cartPhoto, setCartPhoto] = React.useState<ICartPhotos[]>([]);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [firstLoad, setFirstLoad] = React.useState<boolean>(false);
   const [bottomList, setBottomList] = React.useState<boolean>(false);
@@ -128,11 +133,12 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
 
   const addToCart = (photoId: number) => {
     setCartPhoto(prevSelected => {
-      if (prevSelected.includes(photoId)) {
-        return prevSelected.filter(i => i !== photoId);
-      } else {
-        return [...prevSelected, photoId];
+      const isSelected = prevSelected.some(cart => cart.photoId === photoId);
+      if (isSelected) {
+        return prevSelected.filter(cart => cart.photoId !== photoId);
       }
+
+      return [...prevSelected, { plan_type: null, photoId }];
     });
   };
 
@@ -148,14 +154,14 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     <Box className="withPadding">
       <Toolbar />
       <Stack spacing={1}>
-        <h2>Result {loading}</h2>
+        <h1>Result</h1>
         <p>Found {pageData?.total} moments that include you</p>
       </Stack>
       <Tabs value={value} onChange={handleChange} className="tabView">
         <Tab icon={<Rectangle size={24} />} iconPosition="start" label="Thumbnail" />
         <Tab icon={<GridFour size={24} />} iconPosition="start" label="Grid" />
       </Tabs>
-      <Box position={'relative'}>
+      <Box position={'relative'} mb={4}>
         <ImageList
           variant="masonry"
           className="imgGrid"
@@ -165,14 +171,23 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         >
           {pageData?.image.map((item: IPhoto) => (
             <ImageListItem key={item.id}>
-              <img src={`${item.photo.url}?w=248&fit=crop&auto=format`} alt={item.photo.uploaded_date} loading="lazy" />
+              <ButtonBase focusRipple onClick={() => router.push(`/dashboard/moment/${item.id}`)}>
+                <Box position={'relative'} width={'100%'}>
+                  <img
+                    src={`${item.photo.url}?w=248&fit=crop&auto=format`}
+                    alt={item.photo.uploaded_date}
+                    loading="lazy"
+                  />
+                  <div className="imgOverlay" />
+                </Box>
+              </ButtonBase>
               <ImageListItemBar
                 title={value === 0 ? item.photo.location : ''}
                 subtitle={value === 0 ? `${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}` : ''}
                 position={value === 0 ? 'below' : 'bottom'}
                 actionIcon={
                   <Chip
-                    className={`btnAddCart ${cartPhoto.includes(item.id) ? '' : 'hide'}`}
+                    className={`btnAddCart ${cartPhoto.some(cart => cart.photoId === item.id) ? '' : 'hide'}`}
                     sx={{ marginRight: value === 0 ? 0 : 1 }}
                     label="On Cart"
                     icon={<ShoppingCart size={18} />}
@@ -200,7 +215,12 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       </Box>
 
       {pageData.image && (
-        <Button color="primary" variant="contained" className="btn btnPrimary btnCart" href="" onClick={() => {}}>
+        <Button
+          color="primary"
+          variant="contained"
+          className="btn btnPrimary btnCart"
+          onClick={() => router.push(`/dashboard/cart`)}
+        >
           <span>{cartPhoto.length} Photos Selected</span>
           <Stack flexDirection="row" alignItems="center" gap={'5px'}>
             <span>

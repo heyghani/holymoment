@@ -16,6 +16,7 @@ import {
 } from '@mui/material';
 import { House, ShoppingCart, SignOut, Bell, CaretRight, Question, Download, Lightbulb } from '@phosphor-icons/react';
 import { IResponseUser } from '@/libs/interfaces/common';
+import { localStorageUtils } from '@/utils';
 
 interface SidebarMobileComponentProps {
   user: IResponseUser;
@@ -48,32 +49,43 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
   return (
     <Stack pb={4} px={3} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>
       <Box sx={{ mb: 1, mt: 4, position: 'relative' }}>
-        <Stack className="btnProfile" flexDirection={'row'}>
+        <Stack className="btnProfile" flexDirection={'row'} px={2}>
           <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
-          <Stack ml={2} flexDirection={'column'}>
-            <h4 style={{ fontSize: 14, fontWeight: 400 }}>{user.fullname}</h4>
-            <Button className="btnText" variant="text" endIcon={<CaretRight />}>
-              Account Settings
-            </Button>
+          <Stack ml={2} flexDirection={'column'} justifyContent={'center'}>
+            <h4>{user.fullname}</h4>
+            <Stack flexDirection={'row'} alignItems={'center'}>
+              <p> Account Settings </p>
+              <CaretRight />
+            </Stack>
           </Stack>
         </Stack>
-        <Stack mt={2} className="btnProfileCart" flexDirection={'row'} justifyContent={'space-between'}>
-          <Stack flexDirection={'row'}>
+        <Stack
+          mt={5}
+          mb={2}
+          className="btnContent withBg"
+          px={2}
+          flexDirection={'row'}
+          alignItems={'center'}
+          justifyContent={'space-between'}
+        >
+          <Stack flexDirection={'row'} alignItems={'center'}>
             <ShoppingCart size={34} weight="fill" />
             <Stack ml={2} flexDirection={'column'}>
-              <h3 style={{ fontSize: 18 }}>0 PHOTOS ON LIST</h3>
+              <h4>0 PHOTOS ON LIST</h4>
               <p>Checkout photos to download</p>
             </Stack>
           </Stack>
           <CaretRight color="#FFC90D" size={24} />
         </Stack>
+        <List className="menuList">{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
       </Box>
-      <List className="menuList">{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
+
       <Button
         color="secondary"
         variant="outlined"
         className="btn btnOutline"
         onClick={async () => {
+          localStorageUtils.remove('cartPhotos');
           await signOut();
         }}
         startIcon={<SignOut size={24} />}
