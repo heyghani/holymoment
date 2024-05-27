@@ -1,5 +1,4 @@
 'use client';
-
 // import modules
 import React from 'react';
 import OtpInput from 'react-otp-input';
@@ -23,11 +22,12 @@ import { signInService } from '@/libs/services';
 // import validations
 import { signInSchema } from '@/libs/validations';
 
+const maxAttempt = 5;
 const FormOTP = () => {
   const { state, actions } = React.useContext(StoreContext);
   const router = useRouter();
 
-  const [limit, setLimit] = React.useState<number>(1);
+  const [limit, setLimit] = React.useState<number>(0);
 
   const addLimit = () => {
     setLimit(limit + 1);
@@ -41,13 +41,25 @@ const FormOTP = () => {
     validationSchema: signInSchema,
     onSubmit: async payload => {
       const res = await signInService(payload);
+      let message: string = '';
+
+      if (!res.isSuccess) {
+        if (limit < maxAttempt) {
+          message = `OTP is incorrect, you have ${maxAttempt - limit} attempt`;
+        } else {
+          message = `OTP is incorrect, please retry again after 1 hour`;
+        }
+        addLimit();
+      }
+
       if (res.isSuccess) {
+        message = res.message;
         router.push(res.data?.type?.isSelfie ? '/dashboard' : '/facescan');
       }
 
       actions.UPDATE_NOTIFICATION({
         show: true,
-        message: res.message || '',
+        message: message || '',
         type: res.isSuccess ? 'success' : 'error',
         position: {
           vertical: 'top',
@@ -86,16 +98,11 @@ const FormOTP = () => {
           sx={{ mt: 3, mb: 3 }}
           variant="contained"
           className="btn btnPrimary"
-          disabled={formik.isSubmitting || !formik.isValid || !formik.dirty}
+          disabled={formik.isSubmitting || !formik.isValid || !formik.dirty || maxAttempt === limit}
         >
           Continue
         </Button>
-        <ResendCode
-          resendTime={30 * (limit > 1 ? limit / 2 : limit)}
-          phoneNumber={state.loginOTP.phone_number}
-          limit={limit}
-          setLimit={addLimit}
-        />
+        <ResendCode resendTime={30} phoneNumber={state.loginOTP.phone_number} />
       </Form>
     </FormikProvider>
   );

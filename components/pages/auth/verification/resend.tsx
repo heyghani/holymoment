@@ -11,17 +11,7 @@ import { StoreContext } from '@/contexts/context';
 // import services
 import { verificationService } from '@/libs/services';
 
-const ResendCode = ({
-  resendTime,
-  phoneNumber,
-  limit,
-  setLimit
-}: {
-  resendTime: number;
-  phoneNumber: string;
-  limit: number;
-  setLimit: () => void;
-}) => {
+const ResendCode = ({ resendTime, phoneNumber }: { resendTime: number; phoneNumber: string }) => {
   const { state, actions } = React.useContext(StoreContext);
   const router = useRouter();
   const [counter, setCounter] = React.useState(resendTime);
@@ -44,18 +34,6 @@ const ResendCode = ({
       return;
     }
 
-    if (limit >= 5) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: 'Maximum attempt has been reached',
-        type: 'success',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
-    }
-
     const body = {
       phone_number: phoneNumber
     };
@@ -64,14 +42,13 @@ const ResendCode = ({
 
     actions.UPDATE_NOTIFICATION({
       show: true,
-      message: `We have resent you the OTP for verification. limit to maximum attempt : ${5 - limit}`,
+      message: `We have resent you the OTP for verification.`,
       type: 'success',
       position: {
         vertical: 'top',
         horizontal: 'center'
       }
     });
-    setLimit();
     setCounter(resendTime);
     setCanResend(false);
     return;
@@ -97,11 +74,6 @@ const ResendCode = ({
       )}
     </p>
   );
-};
-
-ResendCode.propTypes = {
-  resendTime: PropTypes.number.isRequired,
-  phoneNumber: PropTypes.string.isRequired
 };
 
 export default ResendCode;
