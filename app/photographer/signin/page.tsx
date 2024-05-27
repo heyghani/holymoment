@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 const SignInPhotographerPage = () => {
   return (
-    <Box className="contentWrapper">
+    <Box className="contentWrapper ">
       <Grid container sx={{ width: '100%', height: '100vh' }}>
         <Grid
           item
@@ -30,14 +30,27 @@ const SignInPhotographerPage = () => {
           xs={12}
           sm={12}
           md={5}
-          p={10}
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'center'
+            justifyContent: 'center',
+            padding: {
+              xs: 4,
+              sm: 6,
+              md: 8,
+              lg: 12
+            }
           }}
         >
-          <h2>Login</h2>
+          <Box
+            component={'img'}
+            src={'/assets/logo.png'}
+            alt={''}
+            height={38}
+            width={233}
+            sx={{ display: { xs: 'block', sm: 'block', md: 'none', alignSelf: 'center' } }}
+          />
+
           <FormLoginPhotographer />
         </Grid>
       </Grid>

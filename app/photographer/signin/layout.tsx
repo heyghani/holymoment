@@ -1,5 +1,4 @@
 // import modules
-import Image from 'next/image';
 import { Box, Container } from '@mui/material';
 
 interface AuthLayoutPageProps {

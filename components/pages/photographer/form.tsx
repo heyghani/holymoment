@@ -52,7 +52,8 @@ const FormLoginPhotographer = () => {
   return (
     <FormikProvider value={formik}>
       <Form>
-        <Stack mt={4} mb={4} flexDirection="column" spacing={3}>
+        <Stack mt={4} mb={4} flexDirection="column" spacing={4}>
+          <h2>Login</h2>
           <FormikField
             name="username"
             fieldType={FormikFieldType.TextField}
@@ -67,38 +68,38 @@ const FormLoginPhotographer = () => {
             helperText="Password"
             type="password"
           />
+          <Box>
+            <Grid container>
+              <Grid item xs={6} sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+                <Checkbox
+                  sx={{
+                    '& .MuiSvgIcon-root': {
+                      fontSize: '1.2rem'
+                    },
+                    padding: '0',
+                    mr: '5px'
+                  }}
+                />
+                <p className="label">Remember me</p>
+              </Grid>
+              <Grid item xs={6} sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'end' }}>
+                <p className="label">
+                  <Link color="secondary">Forgot Password ?</Link>
+                </p>
+              </Grid>
+            </Grid>
+          </Box>
+          <Button
+            type="submit"
+            color="primary"
+            sx={{ mt: 2, mb: 0.5 }}
+            variant="contained"
+            className="btn btnPrimary"
+            disabled={formik.isSubmitting || !formik.isValid || !formik.dirty}
+          >
+            Continue
+          </Button>
         </Stack>
-        <Box>
-          <Grid container>
-            <Grid item xs={12} sm={12} md={6} sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-              <Checkbox
-                sx={{
-                  '& .MuiSvgIcon-root': {
-                    fontSize: '1.2rem'
-                  },
-                  padding: '0',
-                  mr: '5px'
-                }}
-              />
-              <p className="label">Remember me</p>
-            </Grid>
-            <Grid item xs={12} sm={12} md={6} sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'end' }}>
-              <p className="label">
-                <Link color="secondary">Forgot Password ?</Link>
-              </p>
-            </Grid>
-          </Grid>
-        </Box>
-        <Button
-          type="submit"
-          color="primary"
-          sx={{ mt: 2, mb: 0.5 }}
-          variant="contained"
-          className="btn btnPrimary"
-          disabled={formik.isSubmitting || !formik.isValid || !formik.dirty}
-        >
-          Continue
-        </Button>
       </Form>
     </FormikProvider>
   );
