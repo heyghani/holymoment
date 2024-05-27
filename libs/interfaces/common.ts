@@ -26,7 +26,7 @@ export interface IResponseUser {
 export interface IResponseType {
   type: 'user' | 'photographer';
   roles?: IUserRole[];
-  isSelfie: boolean;
+  isSelfie?: boolean;
 }
 
 interface IUserRole {

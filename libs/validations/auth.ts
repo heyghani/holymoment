@@ -1,4 +1,4 @@
-import { object, number, string } from 'yup';
+import { object, string } from 'yup';
 
 export const verificationSchema = (): any => {
   return object().shape({

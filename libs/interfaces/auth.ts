@@ -11,3 +11,8 @@ export interface ISignIn {
 export interface IVerificationOTP {
   phone_number: string;
 }
+
+export interface ISignInPhotographer {
+  username: string;
+  password: string;
+}
