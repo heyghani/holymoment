@@ -2,16 +2,39 @@
 
 // import modules
 import React from 'react';
-import { Avatar, Box, Button, Checkbox, Container, Divider, IconButton, Link, Stack, Toolbar } from '@mui/material';
+import { Avatar, Box, Button, Divider, IconButton, Link, Stack, Radio } from '@mui/material';
 import Grid from '@mui/material/Grid';
 
 // import modules
-import { ContentSignUpComponent, WrapperSignUpComponent } from '@/components/pages/auth/signup/content';
 import { Circle, CheckCircle, CaretRight, CaretLeft, ShoppingCart } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
+import { localStorageUtils } from '@/utils';
+import { ICartPhotos } from '@/libs/interfaces/cart';
 
-const MomentPage = () => {
+// import utils
+import { encryptUtils, dateUtils, numberUtils } from '@/utils';
+
+// import interfaces
+import { IPhotoData } from '@/libs/interfaces/user';
+
+interface MomentPageProps {
+  params: {
+    id: number;
+  };
+  searchParams: {
+    detail: string;
+  };
+}
+
+const MomentPage: React.FC<MomentPageProps> = props => {
+  const { params, searchParams } = props;
   const router = useRouter();
+  const [planType, setPlanType] = React.useState<string>('');
+  const photo: IPhotoData = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setPlanType(event.target.value);
+  };
 
   return (
     <Box className="withPadding">
@@ -35,9 +58,10 @@ const MomentPage = () => {
             <Stack justifyContent={'center'} height={550} alignContent={'center'}>
               <Box position={'relative'} width={'100%'}>
                 <img
-                  src={`https://customer-api-files.s3.ap-southeast-3.amazonaws.com/hwmomentv2/2024/May/23/sX3NCsV8c4fe637a-0ef7-47cd-8a01-715a7ec356e5.jpg?w=248&fit=crop&auto=format`}
+                  src={photo.url}
                   loading="lazy"
                   width={'100%'}
+                  onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
                 />
                 <div className="imgOverlay" />
               </Box>
@@ -56,7 +80,7 @@ const MomentPage = () => {
                 <Stack flexDirection={'row'} alignItems={'center'}>
                   <ShoppingCart size={36} color="#ffffff" weight="fill" />
                   <Stack ml={2} flexDirection={'column'}>
-                    <h4>IDR50,000</h4>
+                    <h4>IDR{numberUtils.formatPrice(photo.price, ',')}</h4>
                     <p>Direct checkout this photo</p>
                   </Stack>
                 </Stack>
@@ -71,9 +95,14 @@ const MomentPage = () => {
                 sx={{ borderBottomLeftRadius: '0 !important', borderBottomRightRadius: '0 !important' }}
               >
                 <Stack flexDirection={'row'} alignItems={'center'}>
-                  <Checkbox
+                  <Radio
                     icon={<Circle size={24} color="#ffffff" weight="light" />}
                     checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                    checked={planType === 'free'}
+                    onChange={handleChange}
+                    value="free"
+                    name="radio_plan_type"
+                    inputProps={{ 'aria-label': 'Free' }}
                   />
                   <Stack ml={2} flexDirection={'column'}>
                     <h4>Free Photos</h4>
@@ -89,9 +118,14 @@ const MomentPage = () => {
                 sx={{ borderTopLeftRadius: '0 !important', borderTopRightRadius: '0 !important' }}
               >
                 <Stack flexDirection={'row'} alignItems={'center'}>
-                  <Checkbox
+                  <Radio
                     icon={<Circle size={24} color="#ffffff" weight="light" />}
                     checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                    checked={planType === 'paid'}
+                    onChange={handleChange}
+                    value="paid"
+                    name="radio_plan_type"
+                    inputProps={{ 'aria-label': 'Paid' }}
                   />
                   <Stack ml={2} flexDirection={'column'}>
                     <h4>Premium Photos</h4>
@@ -105,6 +139,25 @@ const MomentPage = () => {
                 endIcon={<ShoppingCart weight="bold" />}
                 variant="contained"
                 className="btn btnPrimary"
+                onClick={() => {
+                  const cartStorage = localStorageUtils.get('cartPhotos') || [];
+                  const isSelected = cartStorage.some((cart: ICartPhotos) => cart.photoId === +params.id);
+                  if (isSelected) {
+                    const result = cartStorage.filter((cart: ICartPhotos) => cart.photoId !== +params.id);
+                    localStorageUtils.set('cartPhotos', [
+                      ...result,
+                      { plan_type: planType || null, photoId: +params.id }
+                    ]);
+                  }
+
+                  if (!isSelected) {
+                    localStorageUtils.set('cartPhotos', [
+                      ...cartStorage,
+                      { plan_type: planType || null, photoId: +params.id }
+                    ]);
+                  }
+                  router.push(`/dashboard`);
+                }}
               >
                 Add to Cart
               </Button>
@@ -113,8 +166,8 @@ const MomentPage = () => {
         </Grid>
         <Grid mt={4} container spacing={3}>
           <Grid item xs={7}>
-            <h4 className="photoTitle">HW Helen’s Night Mart</h4>
-            <h4 className="photoSubtitle">December 12, 2023</h4>
+            <h4 className="photoTitle">{photo.location || ''}</h4>
+            <h4 className="photoSubtitle">{dateUtils(photo.date_taken, 'MMMM DD, YYYY')}</h4>
             <p className="label" style={{ marginTop: 30 }}>
               Something wrong on this photo? <Link color="primary">Report Here</Link>
             </p>
@@ -129,10 +182,14 @@ const MomentPage = () => {
               alignItems={'center'}
             >
               <Stack flexDirection={'row'} alignItems={'center'}>
-                <Avatar sx={{ width: 48, height: 48 }} alt="HolyCam Official" src="https://i.pravatar.cc/150?img=12" />
+                <Avatar
+                  sx={{ width: 48, height: 48 }}
+                  alt="HolyCam Official"
+                  src={photo.photographer.avatar || 'https://i.pravatar.cc/150?img=12'}
+                />
                 <Stack ml={2} flexDirection={'column'}>
-                  <h3 style={{ fontSize: 18, fontWeight: 500 }}>HolyCam Official</h3>
-                  <p style={{ color: '#8D8D8D', fontSize: 16 }}>@holycam_jkt</p>
+                  <h3 style={{ fontSize: 18, fontWeight: 500 }}>{photo.photographer.name}</h3>
+                  <p style={{ color: '#8D8D8D', fontSize: 16 }}>{photo.photographer.username || '@holycam_jkt'}</p>
                 </Stack>
               </Stack>
             </Stack>

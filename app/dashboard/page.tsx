@@ -36,7 +36,7 @@ import { ICartPhotos } from '@/libs/interfaces/cart';
 import { resultPhotoService } from '@/libs/services';
 
 // import utils
-import { dateUtils, localStorageUtils } from '@/utils';
+import { dateUtils, localStorageUtils, encryptUtils } from '@/utils';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -126,19 +126,18 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     }
   }, []);
 
-  // Update local storage whenever cartPhotos state changes
-  React.useEffect(() => {
-    if (cartPhoto.length > 0) localStorageUtils.set('cartPhotos', cartPhoto);
-  }, [cartPhoto]);
-
   const addToCart = (photoId: number) => {
     setCartPhoto(prevSelected => {
       const isSelected = prevSelected.some(cart => cart.photoId === photoId);
       if (isSelected) {
-        return prevSelected.filter(cart => cart.photoId !== photoId);
+        const result = prevSelected.filter(cart => cart.photoId !== photoId);
+        localStorageUtils.set('cartPhotos', result);
+        return result;
       }
 
-      return [...prevSelected, { plan_type: null, photoId }];
+      const result = [...prevSelected, { plan_type: null, photoId }];
+      localStorageUtils.set('cartPhotos', result);
+      return result;
     });
   };
 
@@ -171,12 +170,19 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         >
           {pageData?.image.map((item: IPhoto) => (
             <ImageListItem key={item.id}>
-              <ButtonBase focusRipple onClick={() => router.push(`/dashboard/moment/${item.id}`)}>
+              <ButtonBase
+                focusRipple
+                onClick={() => {
+                  const params = JSON.stringify(encryptUtils.encrypt(JSON.stringify(item.photo)));
+                  router.push(`/dashboard/moment/${item.id}?detail=${params}`);
+                }}
+              >
                 <Box position={'relative'} width={'100%'}>
                   <img
                     src={`${item.photo.url}?w=248&fit=crop&auto=format`}
                     alt={item.photo.uploaded_date}
                     loading="lazy"
+                    onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
                   />
                   <div className="imgOverlay" />
                 </Box>
@@ -219,7 +225,9 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           color="primary"
           variant="contained"
           className="btn btnPrimary btnCart"
-          onClick={() => router.push(`/dashboard/cart`)}
+          onClick={() => {
+            if (cartPhoto.length > 0) router.push(`/dashboard/cart`);
+          }}
         >
           <span>{cartPhoto.length} Photos Selected</span>
           <Stack flexDirection="row" alignItems="center" gap={'5px'}>

@@ -21,6 +21,7 @@ export interface IPhotoSelfie {
 export interface IPhotoData {
   id: number;
   location: string;
+  photographer: IPhotographer;
   uploaded_by: number;
   price: number;
   date_taken: string;
@@ -29,4 +30,12 @@ export interface IPhotoData {
   filename: string;
   url: string;
   uploaded_date: string;
+}
+
+interface IPhotographer {
+  id: number;
+  name: string;
+  user_id: number;
+  avatar?: string;
+  username?: string;
 }
