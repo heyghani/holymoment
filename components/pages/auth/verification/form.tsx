@@ -22,6 +22,9 @@ import { signInService } from '@/libs/services';
 // import validations
 import { signInSchema } from '@/libs/validations';
 
+// import utils
+import { localStorageUtils } from '@/utils';
+
 const maxAttempt = 5;
 const FormOTP = () => {
   const { state, actions } = React.useContext(StoreContext);
@@ -54,6 +57,7 @@ const FormOTP = () => {
 
       if (res.isSuccess) {
         message = res.message;
+        localStorageUtils.remove('cartPhotos');
         router.push(res.data?.type?.isSelfie ? '/dashboard' : '/facescan');
       }
 
