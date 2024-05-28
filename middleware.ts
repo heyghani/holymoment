@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getLoginSession } from '@/libs/auth/session';
 
 // 1. Specify protected and public routes using regex
-const protectedRoutePatterns = [/^\/dashboard$/, /^\/facescan$/];
-const publicRoutePatterns = [/^\/auth(?:\/.*)?$/, /^\/$/];
+const protectedRoutePatterns = [/^\/dashboard$/, /^\/facescan$/, /^\/photographer(?:\/(?!signin).*)$/];
+const publicRoutePatterns = [/^\/auth(?:\/.*)?$/, /^\/$/, /^\/photographer\/signin$/];
 
 export const config = {
   matcher: [
@@ -28,6 +28,9 @@ export default async function middleware(req: NextRequest) {
   const isProtectedRoute = isRouteMatch(protectedRoutePatterns, path);
   const isPublicRoute = isRouteMatch(publicRoutePatterns, path);
 
+  console.log('protected', isProtectedRoute);
+  console.log('public', isPublicRoute);
+
   // 3. Decrypt the session from the cookie
   const cookies = await getLoginSession();
 
@@ -37,35 +40,35 @@ export default async function middleware(req: NextRequest) {
   }
 
   // 5. Handle authenticated users
-  if (cookies?.session) {
-    const { type } = cookies;
+  // if (cookies?.session) {
+  //   const { type } = cookies;
 
-    if (isPublicRoute) {
-      if (type.type === 'user') {
-        if (type.isSelfie) {
-          return NextResponse.redirect(new URL('/dashboard', req.nextUrl));
-        }
-        return NextResponse.redirect(new URL('/facescan', req.nextUrl));
-      }
+  //   if (isPublicRoute) {
+  //     if (type.type === 'user') {
+  //       if (type.isSelfie) {
+  //         return NextResponse.redirect(new URL('/dashboard', req.nextUrl));
+  //       }
+  //       return NextResponse.redirect(new URL('/facescan', req.nextUrl));
+  //     }
 
-      if (type.type === 'photographer') {
-        return NextResponse.redirect(new URL('/photographer', req.nextUrl));
-      }
-    }
+  //     if (type.type === 'photographer') {
+  //       return NextResponse.redirect(new URL('/photographer/dashboard', req.nextUrl));
+  //     }
+  //   }
 
-    if (isProtectedRoute) {
-      if (type.type === 'user') {
-        if (type.isSelfie && path === '/facescan') {
-          return NextResponse.redirect(new URL('/dashboard', req.nextUrl));
-        }
-        return NextResponse.next();
-      }
+  //   if (isProtectedRoute) {
+  //     if (type.type === 'user') {
+  //       if (type.isSelfie && path === '/facescan') {
+  //         return NextResponse.redirect(new URL('/dashboard', req.nextUrl));
+  //       }
+  //       return NextResponse.next();
+  //     }
 
-      if (type.type === 'photographer') {
-        return NextResponse.redirect(new URL('/photographer', req.nextUrl));
-      }
-    }
-  }
+  //     if (type.type === 'photographer') {
+  //       return NextResponse.redirect(new URL('/photographer/dashboard', req.nextUrl));
+  //     }
+  //   }
+  // }
 
   return NextResponse.next();
 }

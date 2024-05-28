@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import {
   Avatar,
   Button,
@@ -10,97 +11,151 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  MenuItem,
+  Popover,
   Stack,
   Toolbar
 } from '@mui/material';
-import { House, Bell, PlusCircle, CaretRight, ChartBar, Wallet, Question, SignOut } from '@phosphor-icons/react';
-import { signOutService } from '@/libs/services';
+import {
+  House,
+  Bell,
+  Question,
+  SignOut,
+  ChartBar,
+  PlusCircle,
+  Control,
+  CaretDown,
+  Gear,
+  Wallet
+} from '@phosphor-icons/react';
+import { IResponseUser } from '@/libs/interfaces/common';
 import { localStorageUtils } from '@/utils';
 
-interface SidebarComponentProps {}
+interface SidebarComponentProps {
+  user: IResponseUser;
+  signOut: () => Promise<void>;
+}
 
-const SidebarComponent: React.FC<SidebarComponentProps> = () => {
+const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) => {
+  const pathname = usePathname();
+
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const menuItems = [
+    { text: 'Dashboard', icon: <House size={24} />, path: '/photographer/dashboard' },
+    { text: 'Notification', icon: <Bell size={24} />, path: '/photographer/dashboard/notification' },
+    { text: 'Upload Content', icon: <PlusCircle size={24} />, path: '/photographer/dashboard/upload' },
+    { text: 'Content Status', icon: <ChartBar size={24} />, path: '/photographer/dashboard/content' },
+    { text: 'Withdraw', icon: <Wallet size={24} />, path: '/photographer/dashboard/withdraw' },
+    { text: 'Help', icon: <Question size={24} />, path: '/photographer/dashboard/help' }
+  ];
+
+  const renderMenuItem = (text: string, icon: JSX.Element, path: string) => (
+    <ListItem key={path} className={pathname === path ? 'active' : ''}>
+      <ListItemButton onClick={() => (window.location.pathname = path)}>
+        <ListItemIcon>{icon}</ListItemIcon>
+        <ListItemText primary={text} />
+      </ListItemButton>
+    </ListItem>
+  );
+
   return (
     <Stack pb={4} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>
       <div>
         <Toolbar />
         <Divider />
-        <List>
-          <ListItem className="active">
-            <ListItemButton>
-              <ListItemIcon>
-                <House size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Dashboard" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <ListItemIcon>
-                <Bell size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Notification" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <ListItemIcon>
-                <PlusCircle size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Upload Content" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <ListItemIcon>
-                <ChartBar size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Content Status" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <ListItemIcon>
-                <Wallet size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Withdraw" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <ListItemIcon>
-                <Question size={24} />
-              </ListItemIcon>
-              <ListItemText primary="Help" />
-            </ListItemButton>
-          </ListItem>
-        </List>
+        <List>{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
       </div>
-      <Stack gap={2}>
-        <Stack className="btnContent" flexDirection={'row'}>
-          <Avatar alt="Jeremy Albertus" src="https://i.pravatar.cc/150?img=12" />
-          <Stack ml={2} flexDirection={'column'}>
-            <h4 style={{ fontSize: 14, fontWeight: 400 }}>Jeremy Albertus</h4>
-            <Button className="btnText" variant="text" endIcon={<CaretRight />}>
+      <Stack>
+        <Button
+          className="btnContent withBg"
+          sx={{ mx: 3 }}
+          endIcon={
+            anchorEl ? (
+              <CaretDown
+                style={{
+                  color: '#8d8d8d',
+                  marginRight: '5px'
+                }}
+              />
+            ) : (
+              <Control
+                style={{
+                  color: '#8d8d8d',
+                  marginTop: '5px',
+                  marginRight: '5px'
+                }}
+              />
+            )
+          }
+          onClick={handleClick}
+          disableRipple
+        >
+          <Stack flexDirection={'row'} alignItems={'center'} gap={2}>
+            <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
+            <h4
+              style={{
+                fontSize: 14,
+                fontWeight: 400,
+                maxWidth: '120px',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                textTransform: 'capitalize'
+              }}
+            >
+              {user.fullname}
+            </h4>
+          </Stack>
+        </Button>
+        <Popover
+          anchorEl={anchorEl}
+          open={open}
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: 'top',
+            horizontal: 'left'
+          }}
+          transformOrigin={{
+            vertical: 'bottom',
+            horizontal: 'left'
+          }}
+          slotProps={{
+            paper: {
+              square: false,
+              style: {
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '12px',
+                background: 'rgba(26, 26, 26, 1)',
+                width: '271px'
+              }
+            }
+          }}
+        >
+          <MenuItem
+            onClick={() => {
+              localStorageUtils.remove('cartPhotos');
+              signOut();
+            }}
+            sx={{ paddingY: '10px' }}
+          >
+            <Button className="btnMenu" startIcon={<SignOut size={24} />}>
+              Logout
+            </Button>
+          </MenuItem>
+          <MenuItem onClick={handleClose} sx={{ paddingY: '10px' }}>
+            <Button className="btnMenu" startIcon={<Gear size={24} />}>
               Account Settings
             </Button>
-          </Stack>
-        </Stack>
-        <Stack paddingX={3}>
-          <Button
-            color="secondary"
-            variant="outlined"
-            className="btn btnOutline"
-            href=""
-            onClick={async () => {
-              localStorageUtils.remove('cartPhotos');
-              await signOutService();
-            }}
-            startIcon={<SignOut size={24} />}
-          >
-            Logout
-          </Button>
-        </Stack>
+          </MenuItem>
+        </Popover>
       </Stack>
     </Stack>
   );

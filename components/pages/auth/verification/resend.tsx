@@ -68,7 +68,7 @@ const ResendCode = ({ resendTime, phoneNumber }: { resendTime: number; phoneNumb
           Resend
         </Link>
       ) : (
-        <Typography component={'span'} style={{ fontSize: '12px' }}>
+        <Typography component={'span'} style={{ fontSize: '14px' }}>
           Resend in {formatTime(counter)}
         </Typography>
       )}

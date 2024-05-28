@@ -1,7 +1,7 @@
 'use client';
 
 import FormLoginPhotographer from '@/components/pages/photographer/form';
-import { Box, Container, Grid } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import Image from 'next/image';
 
 const SignInPhotographerPage = () => {

@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import {
-  AppBar,
   Avatar,
   Box,
   Button,
@@ -14,120 +14,93 @@ import {
   ListItemText,
   Stack
 } from '@mui/material';
-
 import {
   House,
-  ShoppingCart,
-  SignOut,
   Bell,
-  PlusCircle,
-  CaretRight,
+  Question,
+  SignOut,
   ChartBar,
+  PlusCircle,
+  Control,
+  CaretDown,
+  Gear,
   Wallet,
-  Question
+  CaretRight,
+  ShoppingCart
 } from '@phosphor-icons/react';
-import { signOutService } from '@/libs/services';
+import { IResponseUser } from '@/libs/interfaces/common';
 import { localStorageUtils } from '@/utils';
 
-interface SidebarMobileComponentProps {}
+interface SidebarMobileComponentProps {
+  user: IResponseUser;
+  signOut: () => Promise<void>;
+}
 
-const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = () => {
+const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut }) => {
+  const pathname = usePathname();
+
+  const menuItems = [
+    { text: 'Dashboard', icon: <House size={24} />, path: '/photographer/dashboard' },
+    { text: 'Notification', icon: <Bell size={24} />, path: '/photographer/dashboard/notification' },
+    { text: 'Upload Content', icon: <PlusCircle size={24} />, path: '/photographer/dashboard/upload' },
+    { text: 'Content Status', icon: <ChartBar size={24} />, path: '/photographer/dashboard/content' },
+    { text: 'Withdraw', icon: <Wallet size={24} />, path: '/photographer/dashboard/withdraw' },
+    { text: 'Help', icon: <Question size={24} />, path: '/photographer/dashboard/help' }
+  ];
+
+  const renderMenuItem = (text: string, icon: JSX.Element, path: string) => (
+    <React.Fragment key={path}>
+      <ListItem className={pathname === path ? 'active' : ''}>
+        <ListItemButton onClick={() => (window.location.pathname = path)}>
+          <ListItemIcon>{icon}</ListItemIcon>
+          <ListItemText primary={text} />
+        </ListItemButton>
+      </ListItem>
+      <Divider />
+    </React.Fragment>
+  );
+
   return (
     <Stack pb={4} px={3} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>
-      {/* <div className='overlay'></div> */}
-      <div>
-        <Box sx={{ mb: 1, mt: 4, position: 'relative' }}>
-          <Stack className="btnProfile" flexDirection={'row'}>
-            <Avatar alt="Jeremy Albertus" src="https://i.pravatar.cc/150?img=12" />
+      <Box sx={{ mb: 1, mt: 4, position: 'relative' }}>
+        <Stack className="btnProfile" flexDirection={'row'} px={2}>
+          <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
+          <Stack ml={2} flexDirection={'column'} justifyContent={'center'}>
+            <h4>{user.fullname}</h4>
+            <Stack flexDirection={'row'} alignItems={'center'}>
+              <p> Account Settings </p>
+              <CaretRight />
+            </Stack>
+          </Stack>
+        </Stack>
+        <Stack
+          mt={5}
+          mb={2}
+          className="btnContent withBg"
+          px={2}
+          flexDirection={'row'}
+          alignItems={'center'}
+          justifyContent={'space-between'}
+        >
+          <Stack flexDirection={'row'} alignItems={'center'}>
+            <ShoppingCart size={34} weight="fill" />
             <Stack ml={2} flexDirection={'column'}>
-              <h4 style={{ fontSize: 14, fontWeight: 400 }}>Jeremy Albertus</h4>
-              <Button className="btnText" variant="text" endIcon={<CaretRight />}>
-                Account Settings
-              </Button>
+              <h4>0 PHOTOS ON LIST</h4>
+              <p>Checkout photos to download</p>
             </Stack>
           </Stack>
-          <Stack mt={2} flexDirection={'row'} justifyContent={'space-between'}>
-            <Stack flexDirection={'row'}>
-              <ShoppingCart size={34} weight="fill" />
-              <Stack ml={2} flexDirection={'column'}>
-                <h3 style={{ fontSize: 18 }}>0 PHOTOS ON LIST</h3>
-                <p>Checkout photos to download</p>
-              </Stack>
-            </Stack>
-            <CaretRight color="#FFC90D" size={24} />
-          </Stack>
-        </Box>
-        <div>
-          <List className="menuList">
-            <ListItem className="active">
-              <ListItemButton>
-                <ListItemIcon>
-                  <House size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Dashboard" />
-              </ListItemButton>
-            </ListItem>
-            <Divider />
+          <CaretRight color="#FFC90D" size={24} />
+        </Stack>
+        <List className="menuList">{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
+      </Box>
 
-            <ListItem>
-              <ListItemButton>
-                <ListItemIcon>
-                  <Bell size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Notification" />
-              </ListItemButton>
-            </ListItem>
-            <Divider />
-
-            <ListItem>
-              <ListItemButton>
-                <ListItemIcon>
-                  <PlusCircle size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Upload Content" />
-              </ListItemButton>
-            </ListItem>
-            <Divider />
-
-            <ListItem>
-              <ListItemButton>
-                <ListItemIcon>
-                  <ChartBar size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Content Status" />
-              </ListItemButton>
-            </ListItem>
-            <Divider />
-
-            <ListItem>
-              <ListItemButton>
-                <ListItemIcon>
-                  <Wallet size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Withdraw" />
-              </ListItemButton>
-            </ListItem>
-            <Divider />
-
-            <ListItem>
-              <ListItemButton>
-                <ListItemIcon>
-                  <Question size={24} />
-                </ListItemIcon>
-                <ListItemText primary="Help" />
-              </ListItemButton>
-            </ListItem>
-          </List>
-        </div>
-      </div>
       <Button
         color="secondary"
         variant="outlined"
         className="btn btnOutline"
-        href=""
         onClick={async () => {
           localStorageUtils.remove('cartPhotos');
-          signOutService();
+          await signOut();
         }}
         startIcon={<SignOut size={24} />}
       >

@@ -32,7 +32,7 @@ export const postSignInPhotographer = async (body: ISignInPhotographer): Promise
     }
 
     const type: IResponseType = {
-      type: 'user',
+      type: 'photographer',
       roles: data.data.user.roles[0]
     };
 
