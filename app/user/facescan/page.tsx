@@ -5,9 +5,9 @@ import dynamic from 'next/dynamic';
 
 // import components
 // Use dynamic import for your FaceCamera component
-const FaceCameraComponent = dynamic(() => import('@/components/pages/facescan/faceCamera'), { ssr: false });
-import FacePromptComponent from '@/components/pages/facescan/facePrompt';
-import FaceDeniedComponent from '@/components/pages/facescan/faceDenied';
+const FaceCameraComponent = dynamic(() => import('@/components/pages/user/facescan/faceCamera'), { ssr: false });
+import FacePromptComponent from '@/components/pages/user/facescan/facePrompt';
+import FaceDeniedComponent from '@/components/pages/user/facescan/faceDenied';
 
 const FaceScanPage = () => {
   const [accessCamera, setAccessCamera] = React.useState<'granted' | 'prompt' | 'denied'>('prompt');

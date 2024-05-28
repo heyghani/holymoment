@@ -3,12 +3,11 @@
 import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { AppBar, Box, Container, Drawer, IconButton, ListItemIcon, Toolbar } from '@mui/material';
-import { Menu } from '@mui/icons-material';
+import { AppBar, Box, Container, Drawer, ListItemIcon, Toolbar } from '@mui/material';
 
 // import components
 import SidebarComponent from '@/components/layouts/Photographer/Sidebar';
-import SidebarMobileComponent from '@/components/layouts/Photographer/SidebarMobile';
+import NoMobileComponent from '@/components/pages/photographer/main/noMobile';
 
 // import interfaces
 import { IResponseUser } from '@/libs/interfaces/common';
@@ -53,20 +52,11 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
   return (
     <Container className="bgDashboard" maxWidth={false} sx={{ p: '0 !important' }}>
       <Box sx={{ display: 'flex' }}>
-        <AppBar position="fixed">
+        <AppBar position="fixed" sx={{ display: { xs: 'none', sm: 'block' } }}>
           <Toolbar>
             <ListItemIcon>
               <Image width={176.23} height={28} alt="icon" src={'/assets/logo.png'} />
             </ListItemIcon>
-            <IconButton
-              color="inherit"
-              aria-label="open drawer"
-              edge="start"
-              onClick={handleDrawerToggle}
-              sx={{ mr: 2, display: { sm: 'none' } }}
-            >
-              <Menu />
-            </IconButton>
           </Toolbar>
         </AppBar>
         <Box
@@ -76,24 +66,6 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
           aria-label="mailbox folders"
         >
           {/* The implementation can be swapped with js to avoid SEO duplication of links. */}
-          <Drawer
-            container={container}
-            variant="temporary"
-            open={mobileOpen}
-            className="mobileDrawer"
-            onTransitionEnd={handleDrawerTransitionEnd}
-            onClose={handleDrawerClose}
-            anchor={'bottom'}
-            ModalProps={{
-              keepMounted: true // Better open performance on mobile.
-            }}
-            sx={{
-              display: { xs: 'block', sm: 'none' },
-              '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth }
-            }}
-          >
-            <SidebarMobileComponent user={userProfile} signOut={signOutService} />
-          </Drawer>
           <Drawer
             variant="permanent"
             sx={{
@@ -108,9 +80,13 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
         <Box
           component="main"
           className="contentDashboard"
-          sx={{ flexGrow: 1, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
+          sx={{ flexGrow: 1, width: { sm: `calc(100% - ${drawerWidth}px)` }, display: { xs: 'none', sm: 'block' } }}
         >
           {props.children}
+        </Box>
+
+        <Box sx={{ display: { xs: 'block', sm: 'none' } }}>
+          <NoMobileComponent />
         </Box>
       </Box>
     </Container>

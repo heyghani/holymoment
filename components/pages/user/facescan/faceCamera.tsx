@@ -10,7 +10,7 @@ import { Box, Container } from '@mui/material';
 import { StoreContext } from '@/contexts/context';
 
 // import components
-import FaceScanComponent from '@/components/pages/facescan/content';
+import FaceScanComponent from '@/components/pages/user/facescan/content';
 
 // import hooks
 import useCustomFormik from '@/hooks/useCustomFormik';
