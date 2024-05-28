@@ -1,6 +1,9 @@
+'use client';
 //import modules
 import { Box, Button, Container, Stack } from '@mui/material';
 import { CancelOutlined, CheckCircleOutlined } from '@mui/icons-material';
+
+// import components
 import GuideList from '@/components/pages/dashboard/information/guide';
 import ResponsiveCardSwiper from '@/components/pages/dashboard/information/card';
 

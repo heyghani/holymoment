@@ -4,9 +4,8 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 
 // import components
-
 // Use dynamic import for your FaceCamera component
-const FaceCameraComponent = dynamic(() => import('../../components/pages/facescan/faceCamera'), { ssr: false });
+const FaceCameraComponent = dynamic(() => import('@/components/pages/facescan/faceCamera'), { ssr: false });
 import FacePromptComponent from '@/components/pages/facescan/facePrompt';
 import FaceDeniedComponent from '@/components/pages/facescan/faceDenied';
 

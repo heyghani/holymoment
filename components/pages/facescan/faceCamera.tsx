@@ -142,7 +142,7 @@ const FaceCameraComponent = () => {
     },
     validationSchema: faceScanSchema,
     onSubmit: async payload => {
-      const nextRoute = '/dashboard';
+      const nextRoute = '/user';
       if (payload.selfie) {
         const formData = new FormData();
         formData.append('selfie', payload.selfie);

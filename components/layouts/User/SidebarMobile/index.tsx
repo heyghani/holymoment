@@ -27,11 +27,11 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
   const pathname = usePathname();
 
   const menuItems = [
-    { text: 'Dashboard', icon: <House size={24} />, path: '/dashboard' },
-    { text: 'Notification', icon: <Bell size={24} />, path: '/dashboard/notification' },
-    { text: 'Download Center', icon: <Download size={24} />, path: '/dashboard/download' },
-    { text: 'How It Works', icon: <Lightbulb size={24} />, path: '/dashboard/information' },
-    { text: 'Help', icon: <Question size={24} />, path: '/dashboard/help' }
+    { text: 'Dashboard', icon: <House size={24} />, path: '/user' },
+    { text: 'Notification', icon: <Bell size={24} />, path: '/user/notification' },
+    { text: 'Download Center', icon: <Download size={24} />, path: '/user/download' },
+    { text: 'How It Works', icon: <Lightbulb size={24} />, path: '/user/information' },
+    { text: 'Help', icon: <Question size={24} />, path: '/user/help' }
   ];
 
   const renderMenuItem = (text: string, icon: JSX.Element, path: string) => (

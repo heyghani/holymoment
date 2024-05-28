@@ -153,7 +153,7 @@ const CartPage = () => {
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
                 className="btn btnPrimary"
-                onClick={() => router.push(`/dashboard/payment`)}
+                onClick={() => router.push(`/user/payment`)}
               >
                 Place Order
               </Button>

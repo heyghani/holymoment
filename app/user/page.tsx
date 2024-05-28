@@ -174,7 +174,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                 focusRipple
                 onClick={() => {
                   const params = JSON.stringify(encryptUtils.encrypt(JSON.stringify(item.photo)));
-                  router.push(`/dashboard/moment/${item.id}?detail=${params}`);
+                  router.push(`/user/moment/${item.id}?detail=${params}`);
                 }}
               >
                 <Box position={'relative'} width={'100%'}>
@@ -226,7 +226,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           variant="contained"
           className="btn btnPrimary btnCart"
           onClick={() => {
-            if (cartPhoto.length > 0) router.push(`/dashboard/cart`);
+            if (cartPhoto.length > 0) router.push(`/user/cart`);
           }}
         >
           <span>{cartPhoto.length} Photos Selected</span>

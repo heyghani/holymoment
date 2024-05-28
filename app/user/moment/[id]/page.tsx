@@ -156,7 +156,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                       { plan_type: planType || null, photoId: +params.id }
                     ]);
                   }
-                  router.push(`/dashboard`);
+                  router.push(`/user`);
                 }}
               >
                 Add to Cart

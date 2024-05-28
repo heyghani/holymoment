@@ -31,7 +31,7 @@ const FormSignIn = () => {
     },
     validationSchema: verificationSchema,
     onSubmit: async payload => {
-      const nextRoute = '/auth/verification';
+      const nextRoute = '/auth/user/verification';
       const res = await verificationService(payload);
       if (res.isSuccess) {
         actions.LOGIN_OTP({

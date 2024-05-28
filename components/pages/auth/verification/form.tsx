@@ -58,7 +58,7 @@ const FormOTP = () => {
       if (res.isSuccess) {
         message = res.message;
         localStorageUtils.remove('cartPhotos');
-        router.push(res.data?.type?.isSelfie ? '/dashboard' : '/facescan');
+        router.push(res.data?.type?.isSelfie ? '/user' : '/user/facescan');
       }
 
       actions.UPDATE_NOTIFICATION({

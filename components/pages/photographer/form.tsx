@@ -31,7 +31,7 @@ const FormLoginPhotographer = () => {
     },
     validationSchema: signInPhotgrapherSchema(),
     onSubmit: async payload => {
-      const nextRoute = '/dashboard';
+      const nextRoute = '/photographer';
       const res = await signInPhotographerService(payload);
       if (res.isSuccess) {
         router.push(nextRoute);

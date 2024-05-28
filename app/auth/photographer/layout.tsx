@@ -1,5 +1,5 @@
 // import modules
-import { Box, Container } from '@mui/material';
+import { Container } from '@mui/material';
 
 interface AuthLayoutPageProps {
   children: React.ReactNode;

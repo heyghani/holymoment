@@ -2,6 +2,7 @@
 //import modules
 import React from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { AppBar, Box, Container, Drawer, IconButton, ListItemIcon, Toolbar } from '@mui/material';
 import { Menu } from '@mui/icons-material';
 
@@ -22,6 +23,7 @@ interface DashboardLayoutPageProps {
 
 const drawerWidth = 320;
 const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
+  const router = useRouter();
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isClosing, setIsClosing] = React.useState(false);
@@ -47,22 +49,6 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
     fullname: 'User',
     imageUrl: 'https://i.pravatar.cc/150?img=12'
   });
-
-  //   const fetchData = async () => {
-  //     const response = await userProfileService();
-  //     const { data } = response;
-
-  //     if (data?.user) {
-  //       setUserProfile({
-  //         fullname: data?.user?.fullname!,
-  //         imageUrl: data?.user?.imageUrl!
-  //       });
-  //     }
-  //   };
-
-  //   React.useEffect(() => {
-  //     fetchData();
-  //   }, []);
 
   return (
     <Container className="bgDashboard" maxWidth={false} sx={{ p: '0 !important' }}>

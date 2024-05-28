@@ -26,13 +26,13 @@ const ContentLandingComponent = () => {
               endIcon={<ArrowForward />}
               variant="contained"
               className="btn btnPrimary btnIcon"
-              onClick={() => router.push(`/auth/signup`)}
+              onClick={() => router.push(`/auth/user/signup`)}
             >
               Get Started
             </Button>
             <p className="label" style={{ textAlign: 'center' }}>
               Already have FlyHWG account?{' '}
-              <Link onClick={() => router.push(`/auth/signin`)} color="primary">
+              <Link onClick={() => router.push(`/auth/user/signin`)} color="primary">
                 Sign In
               </Link>
             </p>

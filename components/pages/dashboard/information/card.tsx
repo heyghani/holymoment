@@ -25,14 +25,6 @@ const useIsMobile = (query: string) => {
   return isMobile;
 };
 
-const menuItems = [
-  { text: 'Dashboard', icon: <ScanSmiley size={24} />, path: '/dashboard' },
-  { text: 'Notification', icon: <FileMagnifyingGlass size={24} />, path: '/dashboard/notification' },
-  { text: 'Download Center', icon: <ListChecks size={24} />, path: '/dashboard/download' },
-  { text: 'How It Works', icon: <Sunglasses size={24} />, path: '/dashboard/information' },
-  { text: 'Help', icon: <BoxArrowDown size={24} />, path: '/dashboard/help' }
-];
-
 const cardContents = [
   {
     id: 1,
