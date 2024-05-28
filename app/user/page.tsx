@@ -25,8 +25,8 @@ import { useRouter } from 'next/navigation';
 import { StoreContext } from '@/contexts/context';
 
 // import components
-import FindContentComponent from '@/components/pages/dashboard/main/findContent';
-import NoContentComponent from '@/components/pages/dashboard/main/noContent';
+import FindContentComponent from '@/components/pages/user/main/findContent';
+import NoContentComponent from '@/components/pages/user/main/noContent';
 
 // import interfaces
 import { IPhoto, IUserPhoto } from '@/libs/interfaces/user';

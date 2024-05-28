@@ -4,8 +4,8 @@ import { Box, Button, Container, Stack } from '@mui/material';
 import { CancelOutlined, CheckCircleOutlined } from '@mui/icons-material';
 
 // import components
-import GuideList from '@/components/pages/dashboard/information/guide';
-import ResponsiveCardSwiper from '@/components/pages/dashboard/information/card';
+import GuideList from '@/components/pages/user/information/guide';
+import ResponsiveCardSwiper from '@/components/pages/user/information/card';
 
 const InformationPage = () => {
   return (
