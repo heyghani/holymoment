@@ -7,7 +7,7 @@ import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import { CaretRight } from '@phosphor-icons/react';
+import { CaretRight, PlusCircle } from '@phosphor-icons/react';
 import Image from 'next/image';
 
 const PhotographerDashboardPage = () => {
@@ -15,8 +15,24 @@ const PhotographerDashboardPage = () => {
 
   return (
     <Box className="withPadding">
-      <Stack mt={6} mb={4} className="contentHeader" flexDirection={'row'} alignItems={'center'}>
+      <Stack
+        mt={6}
+        mb={4}
+        justifyContent={'space-between'}
+        className="contentHeader"
+        flexDirection={'row'}
+        alignItems={'center'}
+      >
         <h1>Dashboard</h1>
+        <Button
+          sx={{ maxWidth: 200 }}
+          variant="contained"
+          color="primary"
+          className="btn btnPrimary"
+          endIcon={<PlusCircle size={24} weight="bold" />}
+        >
+          Upload Photos
+        </Button>
       </Stack>
       <Box className="contentWrapper">
         <Grid container spacing={3}>
