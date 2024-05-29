@@ -5,3 +5,4 @@ export { signInSchema } from './auth';
 export { faceScanSchema } from './user';
 
 export { signInPhotgrapherSchema } from './photographer';
+export { singleUploadSchema } from './photographer';

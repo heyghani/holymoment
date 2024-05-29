@@ -9,3 +9,4 @@ export { getResultPhoto as resultPhotoService } from './user';
 export { default as cartService } from './cart';
 
 export { postSignInPhotographer as signInPhotographerService } from './photographer';
+export { postSingleUpload as singleUploadService } from './photographer';

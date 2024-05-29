@@ -1,8 +1,30 @@
-import { object, string } from 'yup';
+import { array, mixed, object, string } from 'yup';
 
 export const signInPhotgrapherSchema = (): any => {
   return object().shape({
     username: string().trim().required('Required'),
     password: string().trim().required('Required')
+  });
+};
+
+export const singleUploadSchema = (): any => {
+  return object().shape({
+    photo: mixed()
+      .required('Required')
+      .test(
+        'fileSize',
+        'File size is too large',
+        (value: any) => !value || (value && value.size <= 5 * 1024 * 1024) // 5MB limit
+      )
+      .test(
+        'fileType',
+        'Unsupported File Format',
+        (value: any) => !value || (value && ['image/jpeg', 'image/png'].includes(value.type))
+      ),
+    location: string().trim().required('Location is required'),
+    date_taken: string().trim().required('Date taken is required'),
+    time_taken: string().trim(),
+    price: string().trim().required('Price is required'),
+    event_tags: string().trim()
   });
 };
