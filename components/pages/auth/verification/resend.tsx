@@ -1,8 +1,7 @@
 // import modules
 import React from 'react';
-import Link from 'next/link';
 import PropTypes from 'prop-types';
-import { Typography } from '@mui/material';
+import { Link, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
 
 // import context
@@ -64,13 +63,11 @@ const ResendCode = ({ resendTime, phoneNumber }: { resendTime: number; phoneNumb
     <p className="label" style={{ textAlign: 'center' }}>
       Didn’t get your code?{' '}
       {canResend ? (
-        <Link href="#" onClick={handleResend} style={{ color: '#FFC90D' }}>
+        <Link onClick={handleResend} color="primary">
           Resend
         </Link>
       ) : (
-        <Typography component={'span'} style={{ fontSize: '14px' }}>
-          Resend in {formatTime(counter)}
-        </Typography>
+        <Link color="primary">Resend in {formatTime(counter)}</Link>
       )}
     </p>
   );

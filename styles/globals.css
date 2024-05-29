@@ -24,7 +24,7 @@ a {
 p {
   color: #8d8d8d;
   font-size: 14px;
-  letter-spacing: .5px;
+  letter-spacing: .25px;
   font-weight: 400;
   line-height: 24px;
 }
@@ -88,7 +88,7 @@ h6 {
 .card,
 .cardComponent {
   border-radius: 15px;
-  border: 1px solid #ffffff1a;
+  border: 1px solid #ffffff10;
   padding: 30px;
   background-color: #101010cc;
   max-width: 100%;
@@ -145,7 +145,7 @@ h3.MuiTypography-root {
 }
 
 hr.MuiDivider-root {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .bgCarousel {
@@ -618,7 +618,7 @@ h4.photoSubtitle,
 }
 
 .btnContent p {
-  font-size: 12px;
+  font-size: 14px;
   /* color: white; */
 }
 .bgDashboard .conditinalContent {
@@ -679,4 +679,18 @@ h4.photoSubtitle,
 .MuiTableContainer-root, 
 .MuiTable-root .MuiTableCell-root{
   border-bottom: 1px solid rgba(81, 81, 81, 0.5);
+}
+
+.iconPayment{
+  width: 52px;
+  height: 28px;
+  border-radius: 4px;
+  background-color: #3D3D3D33;
+  justify-content: center;
+  align-items: center;
+} 
+
+.disabled > *{
+  opacity: .25;
+  pointer-events: none;
 }

@@ -26,7 +26,7 @@ import { ContentSignUpComponent, WrapperSignUpComponent } from '@/components/pag
 import { Circle, CheckCircle, CaretRight, CaretLeft, ShoppingCart } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
-const CartPage = () => {
+const ReviewPage = () => {
   const router = useRouter();
   const items = [1, 2, 3, 4, 5];
   return (
@@ -165,4 +165,4 @@ const CartPage = () => {
   );
 };
 
-export default CartPage;
+export default ReviewPage;

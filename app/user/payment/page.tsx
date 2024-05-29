@@ -1,0 +1,232 @@
+'use client';
+
+// import modules
+import React from 'react';
+import Image from 'next/image';
+import {
+  Avatar,
+  Box,
+  Button,
+  Checkbox,
+  Container,
+  Divider,
+  FormControl,
+  IconButton,
+  Link,
+  MenuItem,
+  Select,
+  Stack,
+  Toolbar,
+  Typography
+} from '@mui/material';
+import Grid from '@mui/material/Grid';
+
+// import modules
+import { ContentSignUpComponent, WrapperSignUpComponent } from '@/components/pages/auth/signup/content';
+import { Circle, CheckCircle, CaretRight, CaretLeft, ShoppingCart } from '@phosphor-icons/react';
+import { useRouter } from 'next/navigation';
+
+const PaymentPage = () => {
+  const router = useRouter();
+  const items = [1, 2, 3, 4, 5];
+  return (
+    <Box className="withPadding">
+      <Stack
+        mt={6}
+        mb={4}
+        className="contentHeader"
+        flexDirection={'row'}
+        alignItems={'center'}
+        justifyContent={'space-between'}
+      >
+        <IconButton aria-label="back" onClick={() => router.back()}>
+          <CaretLeft size={24} />
+        </IconButton>
+        <h2>Payment</h2>
+        <Box width={32}></Box>
+      </Stack>
+      <Stack className="contentNav" flexDirection={'row'} gap={2} alignItems={'center'}>
+        <Box className="active" />
+        <Box className="active" />
+        <Box className="active" />
+      </Stack>
+      <Box mt={8} className="contentWrapper">
+        <Grid container spacing={3}>
+          <Grid item xs={7}>
+            <Stack gap={3}>
+              <Stack flexDirection={'column'} gap={3}>
+                <Stack
+                  className="btnContent withBg"
+                  flexDirection={'row'}
+                  justifyContent={'flex-start !important'}
+                  alignItems={'center'}
+                  gap={2}
+                  py={'30px !important'}
+                >
+                  <Checkbox
+                    icon={<Circle size={32} color="#ffffff" weight="light" />}
+                    checkedIcon={<CheckCircle size={32} color="#FFC90D" weight="light" />}
+                  />
+                  <Stack gap={1}>
+                    <Stack flexDirection={'row'} gap={0.5} alignItems={'center'}>
+                      <Typography noWrap component="h4" fontWeight={500}>
+                        Pay with
+                      </Typography>
+                      <Image
+                        src={'/assets/icon/payment/xendit.png'}
+                        alt="payment"
+                        height={32}
+                        width={75.4}
+                        unoptimized
+                      />
+                    </Stack>
+                    <Stack flexDirection={'row'} gap={0.5} alignItems={'center'}>
+                      <Stack className="iconPayment">
+                        <Image
+                          src={'/assets/icon/payment/qris.png'}
+                          alt="payment"
+                          height={12}
+                          width={32.51}
+                          unoptimized
+                        />
+                      </Stack>
+                      <Stack className="iconPayment">
+                        <Image
+                          src={'/assets/icon/payment/master.png'}
+                          alt="payment"
+                          height={16}
+                          width={28.89}
+                          unoptimized
+                        />
+                      </Stack>
+                      <Stack className="iconPayment">
+                        <Image
+                          src={'/assets/icon/payment/visa.png'}
+                          alt="payment"
+                          height={12}
+                          width={37.04}
+                          unoptimized
+                        />
+                      </Stack>
+                      <Stack className="iconPayment">
+                        <Image
+                          src={'/assets/icon/payment/union.png'}
+                          alt="payment"
+                          height={15}
+                          width={24}
+                          unoptimized
+                        />
+                      </Stack>
+                      <Stack className="iconPayment">
+                        <Typography noWrap component="h4" fontWeight={400}>
+                          +2
+                        </Typography>
+                      </Stack>
+                    </Stack>
+                    <p>Accept QRIS, e-Wallet, Bank Transfer, Virtual Account, and other various method.</p>
+                  </Stack>
+                </Stack>
+              </Stack>
+              <Stack flexDirection={'column'} gap={3}>
+                <Stack
+                  className="btnContent withBg disabled"
+                  flexDirection={'row'}
+                  justifyContent={'flex-start !important'}
+                  alignItems={'center'}
+                  gap={2}
+                  py={'30px !important'}
+                >
+                  <Checkbox
+                    icon={<Circle size={32} color="#ffffff" weight="light" />}
+                    checkedIcon={<CheckCircle size={32} color="#FFC90D" weight="light" />}
+                  />
+                  <Stack gap={1}>
+                    <Stack flexDirection={'row'} gap={1} alignItems={'center'}>
+                      <Image
+                        src={'/assets/icon/payment/holy.png'}
+                        alt="payment"
+                        height={14}
+                        width={21.58}
+                        unoptimized
+                      />
+                      <Typography noWrap component="h4" fontWeight={500}>
+                        Holy Dollar
+                      </Typography>
+                    </Stack>
+
+                    <p>Accept QRIS, e-Wallet, Bank Transfer, Virtual Account, and other various method.</p>
+                  </Stack>
+                </Stack>
+              </Stack>
+              <p className="label">
+                By clicking Pay with Credit/Debit Card, i agree to the THIRDPAYMENTGTWY{' '}
+                <Link color="primary">Terms & Conditions</Link>
+              </p>
+            </Stack>
+          </Grid>
+          <Grid item xs={5}>
+            <Box className="cardComponent" sx={{ gap: '0px !important' }}>
+              <h2>Checkout</h2>
+              <Stack mt={4} divider={<Divider />} flexDirection={'column'} gap={3}>
+                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                  <Box>
+                    <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                      Sub Total
+                    </Typography>
+                    <Typography noWrap component="p">
+                      2 Free Photos
+                    </Typography>
+                    <Typography noWrap component="p">
+                      2 Paid Photos
+                    </Typography>
+                  </Box>
+                  <Typography noWrap component="h3">
+                    IDR400,000
+                  </Typography>
+                </Stack>
+                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                  <Box>
+                    <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                      Tax
+                    </Typography>
+                    <Typography noWrap component="p">
+                      10% VAT
+                    </Typography>
+                  </Box>
+                  <Typography noWrap component="h3">
+                    IDR400,000
+                  </Typography>
+                </Stack>
+                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                  <Box>
+                    <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                      Discount
+                    </Typography>
+                    <Typography noWrap component="p">
+                      CODE: HWG100K
+                    </Typography>
+                  </Box>
+                  <Typography noWrap component="h3">
+                    - IDR100,000
+                  </Typography>
+                </Stack>
+              </Stack>
+
+              <Button
+                color="primary"
+                sx={{ mt: 5, mb: 0.5 }}
+                variant="contained"
+                className="btn btnPrimary"
+                onClick={() => router.push(`/user/payment`)}
+              >
+                Pay Now
+              </Button>
+            </Box>
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
+  );
+};
+
+export default PaymentPage;
