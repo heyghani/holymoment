@@ -384,6 +384,40 @@ hr.MuiDivider-root {
   background: linear-gradient(300deg, rgb(79 255 0) 30%, rgb(21 21 21) 100%);
 }
 
+.paymentStatusOverlay{
+  width: 500px;
+  height: 300px;
+  border-radius: 100%;
+  left: auto;
+  top: 0px;
+  right: -50px;
+  position: absolute;
+  filter: blur(100px);
+  transform: rotate(360deg);
+  opacity: 0.5;
+}
+
+.paymentStatusOverlay.success{
+  background: linear-gradient(300deg, rgb(79 255 0) 0%, rgb(21 21 21) 75%);
+
+}
+
+.paymentStatusOverlay.failed{
+  background: linear-gradient(300deg, rgb(255 0 0) 0%, rgb(21 21 21) 75%);
+}
+
+
+.paymentStatusOverlay.waiting{
+  background: linear-gradient(300deg, #E63E3E75 0%, #F3F80C50 100%);
+  opacity: 1;
+  transform: rotate(300deg);
+  top: -50px;
+  right: -100px;
+
+
+
+}
+
 .bgFace .top {
   position: relative;
   width: 100%;
