@@ -16,6 +16,13 @@ interface IResponseData {
   token?: string;
   image?: IUserPhoto;
   user?: IResponseUser;
+  location?: IResponseSelect[];
+  event?: IResponseSelect[];
+}
+
+export interface IResponseSelect {
+  id?: number;
+  name: string;
 }
 
 export interface IResponseUser {

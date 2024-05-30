@@ -26,8 +26,8 @@ const TimeComponent: FC<FieldProps & TextFieldProps> = props => {
         value={field.value ? dayjs(field.value, 'HH:mm:ss') : null}
         onChange={handleChange}
         disabled={disabled}
-        format="HH:mm:ss"
-        views={['hours', 'minutes', 'seconds']}
+        format="HH:mm"
+        views={['hours', 'minutes']}
         ampm={false}
         slotProps={{
           textField: {

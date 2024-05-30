@@ -72,36 +72,26 @@ export const postSingleUpload = async (body: FormData): Promise<IResponseHttp> =
     const session = await getLoginSession();
     const response = await axiosClient.post('/api/photographer/photo', body, {
       headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
+        'Content-Type': 'multipart/form-data',
         Authorization: `Bearer ${session?.session}`
       }
     });
 
     const { status, data } = response;
 
+    console.log(response);
+
     if (status >= 400 || !response) {
       throw new Error(data?.data?.message || 'Oops! Something went wrong');
     }
 
-    if (!data.data.token) {
-      throw new Error(data?.data?.message || 'Oops! Something went wrong');
-    }
-
-    const type: IResponseType = {
-      type: 'photographer',
-      roles: data.data.user.roles[0]
-    };
-
     return {
       isSuccess: true,
       status: status,
-      message: data.data.message || 'ok',
-      data: {
-        type
-      }
+      message: data.data.message || 'ok'
     } as IResponseHttp;
   } catch (error: any) {
+    console.log(error);
     let status = 500;
     let message = 'Oops! Something went wrong';
 
@@ -111,6 +101,98 @@ export const postSingleUpload = async (body: FormData): Promise<IResponseHttp> =
     }
 
     loggerUtils.error(`signin, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getPhotoLocation = async (): Promise<IResponseHttp> => {
+  try {
+    const response = await axiosClient.get('/api/location', {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    const dataWithIds = data.data.map((item: any, index: number) => ({
+      id: index + 1,
+      ...item
+    }));
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        location: dataWithIds
+      }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`user, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getPhotoEvent = async (): Promise<IResponseHttp> => {
+  try {
+    const response = await axiosClient.get('/api/event', {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    const dataWithIds = data.data.map((item: any, index: number) => ({
+      id: index + 1,
+      ...item
+    }));
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        event: dataWithIds
+      }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`user, ${error}`);
     return {
       isSuccess: false,
       status,

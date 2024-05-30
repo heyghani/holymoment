@@ -25,6 +25,6 @@ export const singleUploadSchema = (): any => {
     date_taken: string().trim().required('Date taken is required'),
     time_taken: string().trim(),
     price: string().trim().required('Price is required'),
-    event_tags: string().trim()
+    event_tags: array(string().trim())
   });
 };
