@@ -5,7 +5,7 @@ import { getLoginSession } from '@/libs/auth/session';
 const protectedRoutePatterns = [/^\/user(?:\/.*)?$/, /^\/photographer(?:\/.*)?$/];
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|assets|favicon.ico).*)']
+  matcher: ['/((?!api|_next/static|_next/image|assets|models|favicon.ico).*)']
 };
 
 const isRouteMatch = (patterns: RegExp[], path: string) => {
