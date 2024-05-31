@@ -3,10 +3,10 @@
 import { isAxiosError } from 'axios';
 
 // import auth
-import { getLoginSession } from '@/libs/auth/session';
+import { getLoginSession, setLoginSession } from '@/libs/auth/session';
 
 // import interfaces
-import { IResponseHttp } from '@/libs/interfaces/common';
+import { IResponseHttp, IResponseType } from '@/libs/interfaces/common';
 import {} from '@/libs/interfaces/auth';
 
 // import utils
@@ -28,6 +28,17 @@ export const postFaceScan = async (body: FormData): Promise<IResponseHttp> => {
     if (status >= 400 || !response) {
       throw new Error(data?.data?.message || 'Oops! Something went wrong');
     }
+
+    // update session information
+    const type: IResponseType = {
+      type: 'user',
+      isSelfie: true
+    };
+
+    await setLoginSession({
+      session: session?.session as string,
+      type: type
+    });
 
     return {
       isSuccess: true,
