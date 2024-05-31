@@ -10,6 +10,7 @@ export interface IPhoto {
   user_id: number;
   selfie: IPhotoSelfie;
   photo: IPhotoData;
+  is_at_cart: boolean;
   is_purchased: boolean;
 }
 
@@ -36,6 +37,6 @@ interface IPhotographer {
   id: number;
   name: string;
   user_id: number;
-  avatar?: string;
-  username?: string;
+  profile_image: string;
+  username: string;
 }

@@ -1,3 +1,5 @@
+import { IPhotoData } from './user';
+
 export interface IGetCurrentCart {
   promo_code: string;
 }
@@ -13,6 +15,12 @@ export interface ICheckoutPhoto {
 }
 
 export interface ICartPhotos {
-  plan_type: 'free' | 'paid' | null;
+  plan_type: 'free' | 'premium' | null;
   photoId: number;
+}
+
+export interface IPhotos {
+  photo_id: number;
+  photo: IPhotoData;
+  status: number;
 }

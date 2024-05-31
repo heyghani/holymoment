@@ -8,14 +8,18 @@ import Grid from '@mui/material/Grid';
 // import modules
 import { Circle, CheckCircle, CaretRight, CaretLeft, ShoppingCart } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
-import { localStorageUtils } from '@/utils';
-import { ICartPhotos } from '@/libs/interfaces/cart';
+
+// import services
+import { cartService } from '@/libs/services';
 
 // import utils
 import { encryptUtils, dateUtils, numberUtils } from '@/utils';
 
 // import interfaces
 import { IPhotoData } from '@/libs/interfaces/user';
+
+// import context
+import { StoreContext } from '@/contexts/context';
 
 interface MomentPageProps {
   params: {
@@ -26,14 +30,43 @@ interface MomentPageProps {
   };
 }
 
+interface IPhoto {
+  is_at_cart: boolean;
+  photo: IPhotoData;
+}
+
 const MomentPage: React.FC<MomentPageProps> = props => {
-  const { params, searchParams } = props;
+  const { searchParams } = props;
   const router = useRouter();
+  const { state, actions } = React.useContext(StoreContext);
   const [planType, setPlanType] = React.useState<string>('');
-  const photo: IPhotoData = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
+  const photo: IPhoto = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setPlanType(event.target.value);
+  };
+
+  const handleCart = async () => {
+    if (!photo.is_at_cart) {
+      try {
+        const response = await cartService.addPhoto({ photo_ids: [photo.photo.id] });
+        if (!response.isSuccess) {
+          throw new Error(response.message || 'Oops! Something went wrong');
+        }
+      } catch (error: any) {
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
+      } finally {
+        router.push(`/user`);
+      }
+    }
   };
 
   return (
@@ -58,7 +91,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
             <Stack justifyContent={'center'} height={550} alignContent={'center'}>
               <Box position={'relative'} width={'100%'}>
                 <img
-                  src={photo.url}
+                  src={photo.photo.url}
                   loading="lazy"
                   width={'100%'}
                   onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
@@ -80,7 +113,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                 <Stack flexDirection={'row'} alignItems={'center'}>
                   <ShoppingCart size={36} color="#ffffff" weight="fill" />
                   <Stack ml={2} flexDirection={'column'}>
-                    <h4>IDR{numberUtils.formatPrice(photo.price, ',')}</h4>
+                    <h4>IDR{numberUtils.formatPrice(photo.photo.price, ',')}</h4>
                     <p>Direct checkout this photo</p>
                   </Stack>
                 </Stack>
@@ -121,11 +154,11 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                   <Radio
                     icon={<Circle size={24} color="#ffffff" weight="light" />}
                     checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-                    checked={planType === 'paid'}
+                    checked={planType === 'premium'}
                     onChange={handleChange}
-                    value="paid"
+                    value="premium"
                     name="radio_plan_type"
-                    inputProps={{ 'aria-label': 'Paid' }}
+                    inputProps={{ 'aria-label': 'Premium' }}
                   />
                   <Stack ml={2} flexDirection={'column'}>
                     <h4>Premium Photos</h4>
@@ -139,25 +172,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                 endIcon={<ShoppingCart weight="bold" />}
                 variant="contained"
                 className="btn btnPrimary"
-                onClick={() => {
-                  const cartStorage = localStorageUtils.get('cartPhotos') || [];
-                  const isSelected = cartStorage.some((cart: ICartPhotos) => cart.photoId === +params.id);
-                  if (isSelected) {
-                    const result = cartStorage.filter((cart: ICartPhotos) => cart.photoId !== +params.id);
-                    localStorageUtils.set('cartPhotos', [
-                      ...result,
-                      { plan_type: planType || null, photoId: +params.id }
-                    ]);
-                  }
-
-                  if (!isSelected) {
-                    localStorageUtils.set('cartPhotos', [
-                      ...cartStorage,
-                      { plan_type: planType || null, photoId: +params.id }
-                    ]);
-                  }
-                  router.push(`/user`);
-                }}
+                onClick={handleCart}
               >
                 Add to Cart
               </Button>
@@ -166,8 +181,8 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         </Grid>
         <Grid mt={4} container spacing={3}>
           <Grid item xs={7}>
-            <h4 className="photoTitle">{photo.location || ''}</h4>
-            <h4 className="photoSubtitle">{dateUtils(photo.date_taken, 'MMMM DD, YYYY')}</h4>
+            <h4 className="photoTitle">{photo.photo.location || ''}</h4>
+            <h4 className="photoSubtitle">{dateUtils(photo.photo.date_taken, 'MMMM DD, YYYY')}</h4>
             <p className="label" style={{ marginTop: 30 }}>
               Something wrong on this photo? <Link color="primary">Report Here</Link>
             </p>
@@ -185,11 +200,11 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                 <Avatar
                   sx={{ width: 48, height: 48 }}
                   alt="HolyCam Official"
-                  src={photo.photographer.avatar || 'https://i.pravatar.cc/150?img=12'}
+                  src={photo.photo.photographer.profile_image}
                 />
                 <Stack ml={2} flexDirection={'column'}>
-                  <h3 style={{ fontSize: 18, fontWeight: 500 }}>{photo.photographer.name}</h3>
-                  <p style={{ color: '#8D8D8D', fontSize: 16 }}>{photo.photographer.username || '@holycam_jkt'}</p>
+                  <h3 style={{ fontSize: 18, fontWeight: 500 }}>{photo.photo.photographer.name}</h3>
+                  <p style={{ color: '#8D8D8D', fontSize: 16 }}>@{photo.photo.photographer.username}</p>
                 </Stack>
               </Stack>
             </Stack>

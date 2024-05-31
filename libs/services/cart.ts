@@ -12,13 +12,13 @@ import { IAddPhoto, ICheckoutPhoto, IGetCurrentCart } from '../interfaces/cart';
 // import utils
 import { axiosClient, loggerUtils } from '@/utils';
 
-const addPhoto = async (body: IAddPhoto): Promise<IResponseHttp> => {
+export const addPhoto = async (body: IAddPhoto): Promise<IResponseHttp> => {
   try {
     const session = await getLoginSession();
 
     const response = await axiosClient.post('/api/cart/add/photo', body, {
       headers: {
-        'Content-Type': 'multipart/form-data',
+        Accept: 'application/json',
         Authorization: `Bearer ${session?.session}`
       }
     });
@@ -52,12 +52,50 @@ const addPhoto = async (body: IAddPhoto): Promise<IResponseHttp> => {
   }
 };
 
-const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseHttp> => {
+export const removePhoto = async (param: { photoId: number }): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+
+    const response = await axiosClient.delete('/api/cart/remove/photo/' + param.photoId, {
+      headers: {
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok'
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`cart, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseHttp> => {
   try {
     const session = await getLoginSession();
     const response = await axiosClient.get('/api/cart/active?promo_code=' + param.promo_code || '', {
       headers: {
-        'Content-Type': 'application/json',
         Accept: 'application/json',
         Authorization: `Bearer ${session?.session}`
       }
@@ -74,9 +112,12 @@ const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseHttp> =>
       status: status,
       message: data.data.message || 'ok',
       data: {
-        user: {
-          fullname: data.data.name,
-          imageUrl: data.data.imageUrl || 'https://i.pravatar.cc/150?img=12'
+        cart: {
+          session_id: data.data.session_id,
+          is_current_active: data.data.is_current_active,
+          is_at_checkout: data.data.is_at_checkout,
+          photos: data.data.photos,
+          total: data.data.photos.length
         }
       }
     } as IResponseHttp;
@@ -98,7 +139,7 @@ const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseHttp> =>
   }
 };
 
-const checkoutPhoto = async (body: ICheckoutPhoto): Promise<IResponseHttp> => {
+export const checkoutPhoto = async (body: ICheckoutPhoto): Promise<IResponseHttp> => {
   try {
     const session = await getLoginSession();
 
@@ -138,7 +179,7 @@ const checkoutPhoto = async (body: ICheckoutPhoto): Promise<IResponseHttp> => {
   }
 };
 
-const payment = async (body: number[]): Promise<IResponseHttp> => {
+export const payment = async (body: number[]): Promise<IResponseHttp> => {
   try {
     const session = await getLoginSession();
 
@@ -177,12 +218,3 @@ const payment = async (body: number[]): Promise<IResponseHttp> => {
     } as IResponseHttp;
   }
 };
-
-const cartService = {
-  addPhoto,
-  getCurrentCart,
-  checkoutPhoto,
-  payment
-};
-
-export default cartService;

@@ -1,3 +1,4 @@
+import { IPhotos } from './cart';
 import { IUserPhoto } from './user';
 
 export interface ISession {
@@ -18,6 +19,7 @@ interface IResponseData {
   user?: IResponseUser;
   location?: IResponseSelect[];
   event?: IResponseSelect[];
+  cart?: IResponseCart;
 }
 
 export interface IResponseSelect {
@@ -34,6 +36,14 @@ export interface IResponseType {
   type: 'user' | 'photographer';
   roles?: IUserRole[];
   isSelfie?: boolean;
+}
+
+export interface IResponseCart {
+  session_id: string;
+  is_current_active: boolean;
+  is_at_checkout: boolean;
+  photos: IPhotos[];
+  total: number;
 }
 
 interface IUserRole {

@@ -30,13 +30,13 @@ import NoContentComponent from '@/components/pages/user/main/noContent';
 
 // import interfaces
 import { IPhoto, IUserPhoto } from '@/libs/interfaces/user';
-import { ICartPhotos } from '@/libs/interfaces/cart';
 
 // import services
-import { resultPhotoService } from '@/libs/services';
+import { resultPhotoService, cartService } from '@/libs/services';
 
 // import utils
-import { dateUtils, localStorageUtils, encryptUtils } from '@/utils';
+import { dateUtils, encryptUtils } from '@/utils';
+import { IResponseCart } from '@/libs/interfaces/common';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -51,11 +51,12 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     setValue(newValue);
   };
 
-  const [cartPhoto, setCartPhoto] = React.useState<ICartPhotos[]>([]);
+  const [totalCart, setTotalCart] = React.useState<number>(0);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [firstLoad, setFirstLoad] = React.useState<boolean>(false);
   const [bottomList, setBottomList] = React.useState<boolean>(false);
   const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
+  const [currentCart, setCurrentCart] = React.useState<IResponseCart>();
   const [pageData, setPageData] = React.useState<IUserPhoto>({
     image: [],
     page: 0,
@@ -118,27 +119,82 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
-  // Load selected images from local storage when the component mounts
   React.useEffect(() => {
-    const storedCartPhotos = localStorageUtils.get('cartPhotos');
-    if (storedCartPhotos) {
-      setCartPhoto(storedCartPhotos);
-    }
+    getCurrentCart();
   }, []);
 
-  const addToCart = (photoId: number) => {
-    setCartPhoto(prevSelected => {
-      const isSelected = prevSelected.some(cart => cart.photoId === photoId);
-      if (isSelected) {
-        const result = prevSelected.filter(cart => cart.photoId !== photoId);
-        localStorageUtils.set('cartPhotos', result);
-        return result;
+  const getCurrentCart = async () => {
+    try {
+      const response = await cartService.getCurrentCart({ promo_code: '' });
+      const { data } = response;
+      setCurrentCart(data?.cart);
+      setTotalCart(data?.cart?.total || 0);
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
+
+  const handleCart = async (param: { is_at_cart: boolean; photoId: number }) => {
+    try {
+      const { photoId, is_at_cart } = param;
+      setPageData(prevState => {
+        return {
+          ...prevState,
+          image: pageData.image.map(item =>
+            item.photo.id === param.photoId ? { ...item, is_at_cart: is_at_cart ? false : true } : item
+          )
+        };
+      });
+      setTotalCart(prevState => {
+        const value = is_at_cart ? prevState - 1 : prevState + 1;
+        return value;
+      });
+
+      if (is_at_cart) {
+        const cart = currentCart?.photos.find(item => item.photo.id === photoId);
+        const response = await cartService.removePhoto({ photoId: cart?.photo_id || 0 });
+        if (!response.isSuccess) {
+          throw new Error(response.message || 'Oops! Something went wrong');
+        }
       }
 
-      const result = [...prevSelected, { plan_type: null, photoId }];
-      localStorageUtils.set('cartPhotos', result);
-      return result;
-    });
+      if (!is_at_cart) {
+        const response = await cartService.addPhoto({ photo_ids: [photoId] });
+        if (!response.isSuccess) {
+          throw new Error(response.message || 'Oops! Something went wrong');
+        }
+      }
+    } catch (error: any) {
+      setPageData(prevState => {
+        return {
+          ...prevState,
+          image: pageData.image.map(item =>
+            item.photo.id === param.photoId ? { ...item, is_at_cart: param.is_at_cart ? true : false } : item
+          )
+        };
+      });
+      setTotalCart(prevState => {
+        const value = param.is_at_cart ? prevState + 1 : prevState - 1;
+        return value;
+      });
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
   };
 
   if (loading && !firstLoad) {
@@ -173,7 +229,9 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
               <ButtonBase
                 focusRipple
                 onClick={() => {
-                  const params = JSON.stringify(encryptUtils.encrypt(JSON.stringify(item.photo)));
+                  const params = JSON.stringify(
+                    encryptUtils.encrypt(JSON.stringify({ photo: item.photo, is_at_cart: item.is_at_cart }))
+                  );
                   router.push(`/user/moment/${item.id}?detail=${params}`);
                 }}
               >
@@ -193,11 +251,11 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                 position={value === 0 ? 'below' : 'bottom'}
                 actionIcon={
                   <Chip
-                    className={`btnAddCart ${cartPhoto.some(cart => cart.photoId === item.id) ? '' : 'hide'}`}
+                    className={`btnAddCart ${item.is_at_cart ? '' : 'hide'}`}
                     sx={{ marginRight: value === 0 ? 0 : 1 }}
                     label="On Cart"
                     icon={<ShoppingCart size={18} />}
-                    onClick={() => addToCart(item.id)}
+                    onClick={() => handleCart({ is_at_cart: item.is_at_cart, photoId: item.photo.id })}
                   />
                 }
               />
@@ -225,11 +283,14 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           color="primary"
           variant="contained"
           className="btn btnPrimary btnCart"
-          onClick={() => {
-            if (cartPhoto.length > 0) router.push(`/user/cart`);
+          onClick={async () => {
+            if (totalCart > 0) {
+              const nextRoute = '/user/cart';
+              router.push(nextRoute);
+            }
           }}
         >
-          <span>{cartPhoto.length} Photos Selected</span>
+          <span>{totalCart} Photos Selected</span>
           <Stack flexDirection="row" alignItems="center" gap={'5px'}>
             <span>
               <strong>Checkout</strong>
