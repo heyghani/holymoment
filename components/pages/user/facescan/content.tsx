@@ -1,8 +1,8 @@
 'use client';
 // import modules
 import Image from 'next/image';
-import { ArrowForward } from '@mui/icons-material';
-import { Box, Container, Stack, Button } from '@mui/material';
+import { Box, Container, Stack, Button, Alert } from '@mui/material';
+import { ArrowRight, CheckCircle, XCircle } from '@phosphor-icons/react';
 
 interface FaceScanProps {
   screenshot: string;
@@ -18,18 +18,43 @@ const FaceScanComponent = (props: FaceScanProps) => {
     <Container maxWidth="lg">
       <Stack spacing={2} className="stack">
         <Box className="top overlay">
-          <h2>{faceDetected ? 'Face Detected' : 'Face Not Detected'}</h2>
+          <h2>Face Scan</h2>
         </Box>
         <Box className="center">
-          <Image src={'/assets/center.png'} width={400} height={400} alt="center" priority={true} />
+          <Image
+            style={{ position: 'relative' }}
+            src={faceDetected ? '/assets/center.png' : '/assets/center-red.png'}
+            width={400}
+            height={400}
+            alt="center"
+            priority={true}
+          />
         </Box>
         <Box className="bottom">
-          <p>
-            Please place your face in the center of the field to start the Face Scan process. The clearer your face
-            appears in the photos, the more accurately we can search for your moments.
-          </p>
-          <Stack className="btnWrapper" gap={2}>
-            {screenshot && (
+          {faceDetected ? (
+            <>
+              <Alert icon={<CheckCircle />} variant="filled" severity="success" className="alertComponent">
+                Face Detected
+              </Alert>
+              <p>
+                Hold still, we are capturing your face
+                <br></br>
+                <br></br>
+              </p>
+            </>
+          ) : (
+            <>
+              <Alert icon={<XCircle />} variant="filled" severity="error" className="alertComponent">
+                Face not Detected
+              </Alert>
+              <p>
+                Oops! We could not see your face clearly.<br></br>
+                Please ensure your face is clearly visible to search your moment with us.
+              </p>
+            </>
+          )}
+          {screenshot && (
+            <Stack className="btnWrapper" gap={2}>
               <Button
                 color="primary"
                 variant="outlined"
@@ -41,20 +66,20 @@ const FaceScanComponent = (props: FaceScanProps) => {
               >
                 Retake
               </Button>
-            )}
 
-            <Button
-              color="primary"
-              endIcon={<ArrowForward />}
-              variant="contained"
-              className="btn btnPrimary btnIcon"
-              href=""
-              onClick={captureScreenshot}
-              disabled={!faceDetected}
-            >
-              Continue
-            </Button>
-          </Stack>
+              <Button
+                color="primary"
+                endIcon={<ArrowRight />}
+                variant="contained"
+                className="btn btnPrimary btnIcon"
+                href=""
+                onClick={captureScreenshot}
+                disabled={!faceDetected}
+              >
+                Continuesss
+              </Button>
+            </Stack>
+          )}
         </Box>
       </Stack>
     </Container>

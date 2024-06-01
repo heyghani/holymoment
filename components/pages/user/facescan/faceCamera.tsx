@@ -182,7 +182,7 @@ const FaceCameraComponent = () => {
         </>
       )}
 
-      <Box className={faceDetected ? 'statusOverlay detected' : 'statusOverlay notDetected'}></Box>
+      <Box className={faceDetected ? 'statusOverlay bold detected' : 'statusOverlay bold notDetected'}></Box>
 
       <FaceScanComponent
         screenshot={screenshot || ''}
