@@ -31,7 +31,39 @@ const FaceScanComponent = (props: FaceScanProps) => {
           />
         </Box>
         <Box className="bottom">
-          {faceDetected ? (
+          {screenshot ? (
+            <>
+              <p>
+                Are you ready to proceed with the Face Scan? Ensure your face is clearly positioned in the center of the
+                frame for optimal accuracy
+              </p>
+              <Stack className="btnWrapper" gap={2}>
+                <Button
+                  color="primary"
+                  variant="outlined"
+                  className="btn btnOutline"
+                  href=""
+                  onClick={() => {
+                    retakeVideo();
+                  }}
+                >
+                  Retake
+                </Button>
+
+                <Button
+                  color="primary"
+                  endIcon={<ArrowRight />}
+                  variant="contained"
+                  className="btn btnPrimary btnIcon"
+                  href=""
+                  onClick={captureScreenshot}
+                  disabled={!faceDetected}
+                >
+                  Continue
+                </Button>
+              </Stack>
+            </>
+          ) : faceDetected ? (
             <>
               <Alert icon={<CheckCircle />} variant="filled" severity="success" className="alertComponent">
                 Face Detected
@@ -52,33 +84,6 @@ const FaceScanComponent = (props: FaceScanProps) => {
                 Please ensure your face is clearly visible to search your moment with us.
               </p>
             </>
-          )}
-          {screenshot && (
-            <Stack className="btnWrapper" gap={2}>
-              <Button
-                color="primary"
-                variant="outlined"
-                className="btn btnOutline"
-                href=""
-                onClick={() => {
-                  retakeVideo();
-                }}
-              >
-                Retake
-              </Button>
-
-              <Button
-                color="primary"
-                endIcon={<ArrowRight />}
-                variant="contained"
-                className="btn btnPrimary btnIcon"
-                href=""
-                onClick={captureScreenshot}
-                disabled={!faceDetected}
-              >
-                Continuesss
-              </Button>
-            </Stack>
           )}
         </Box>
       </Stack>

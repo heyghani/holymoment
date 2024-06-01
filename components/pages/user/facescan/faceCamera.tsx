@@ -1,6 +1,5 @@
 'use client';
 // import modules
-import React from 'react';
 import Image from 'next/image';
 import * as faceapi from 'face-api.js';
 import { useRouter } from 'next/navigation';
@@ -23,6 +22,8 @@ import { faceScanService } from '@/libs/services';
 
 // import validation
 import { faceScanSchema } from '@/libs/validations';
+
+import React, { useEffect, useRef, useState } from 'react';
 
 const FaceCameraComponent = () => {
   const { actions } = React.useContext(StoreContext);
@@ -112,6 +113,7 @@ const FaceCameraComponent = () => {
         }
       } else {
         setFaceDetected(false);
+        handleStartTimer();
       }
     }, 500);
 
@@ -122,6 +124,7 @@ const FaceCameraComponent = () => {
     loadModels().then(() => {
       setScreenshot(null);
       startVideo().then(() => {
+        handleStartTimer();
         detectFace();
       });
     });
@@ -130,6 +133,7 @@ const FaceCameraComponent = () => {
   React.useEffect(() => {
     loadModels().then(() => {
       startVideo().then(() => {
+        handleStartTimer();
         detectFace();
       });
     });
@@ -164,6 +168,27 @@ const FaceCameraComponent = () => {
       }
     }
   });
+
+  const [stopTimer, setStopTimer] = useState(false);
+  const [startTimer, setStartTimer] = useState(false);
+  const [resetTimer, setResetTimer] = useState(false);
+
+  const handleTimerComplete = () => {
+    handleStopTimer();
+    captureScreenshot();
+  };
+
+  const handleStopTimer = () => {
+    setStopTimer(true);
+  };
+
+  const handleStartTimer = () => {
+    setStopTimer(false);
+    setStartTimer(true);
+    setResetTimer(true);
+    setTimeout(() => setResetTimer(false), 0); // Reset kembali ke false setelah rerender
+  };
+
   return (
     <Container className="bgFace" maxWidth={false} sx={{ p: '0 !important' }}>
       {screenshot ? (
@@ -181,6 +206,16 @@ const FaceCameraComponent = () => {
           <div className="canvas-container" ref={canvasContainerRef}></div>
         </>
       )}
+      {faceDetected ? (
+        <div className="countdown">
+          <Timer
+            onTimerComplete={handleTimerComplete}
+            stopTimer={stopTimer}
+            startTimer={startTimer}
+            resetTimer={resetTimer}
+          />
+        </div>
+      ) : null}
 
       <Box className={faceDetected ? 'statusOverlay bold detected' : 'statusOverlay bold notDetected'}></Box>
 
@@ -192,6 +227,62 @@ const FaceCameraComponent = () => {
       />
     </Container>
   );
+};
+
+interface TimerProps {
+  onTimerComplete: () => void;
+  stopTimer: boolean;
+  startTimer: boolean;
+  resetTimer: boolean;
+}
+
+const Timer: React.FC<TimerProps> = ({ onTimerComplete, stopTimer, startTimer, resetTimer }) => {
+  const [countdown, setCountdown] = useState(3);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    if (startTimer && !stopTimer) {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+
+      timerRef.current = setTimeout(() => {
+        onTimerComplete();
+      }, 3000);
+
+      const intervalId = setInterval(() => {
+        setCountdown(prev => {
+          if (prev <= 1) {
+            clearInterval(intervalId);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+
+      return () => {
+        clearInterval(intervalId);
+        if (timerRef.current) {
+          clearTimeout(timerRef.current);
+        }
+      };
+    }
+  }, [onTimerComplete, stopTimer, startTimer, resetTimer]);
+
+  useEffect(() => {
+    if (stopTimer && timerRef.current) {
+      clearTimeout(timerRef.current);
+      setCountdown(3);
+    }
+  }, [stopTimer]);
+
+  useEffect(() => {
+    if (resetTimer) {
+      setCountdown(3);
+    }
+  }, [resetTimer]);
+
+  return <h1>{stopTimer ? undefined : countdown}</h1>;
 };
 
 export default FaceCameraComponent;

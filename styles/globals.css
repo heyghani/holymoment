@@ -758,3 +758,17 @@ h4.photoSubtitle,
   margin-right: auto;
   margin-bottom: 20px;
 }
+
+.countdown{
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 3vh;
+  text-align: center;
+}
+
+.countdown h1{
+  font-size: 46px;
+  font-weight: 500;
+}
