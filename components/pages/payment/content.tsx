@@ -96,7 +96,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
       </Stack>
       <Box mt={8} className="contentWrapper">
         <Grid container spacing={3}>
-          <Grid item xs={7}>
+          <Grid item md={12} lg={7} maxWidth={'100vw'}>
             <Stack gap={3}>
               <Stack flexDirection={'column'} gap={3}>
                 <Stack
@@ -208,8 +208,8 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
               </p>
             </Stack>
           </Grid>
-          <Grid item xs={5}>
-            <Box className="cardComponent" sx={{ gap: '0px !important' }}>
+          <Grid item md={12} lg={5}>
+            <Box className="cardComponent mobileHidden" sx={{ gap: '0px !important' }}>
               <h2>Checkout</h2>
               <Stack mt={4} divider={<Divider />} flexDirection={'column'} gap={3}>
                 <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
@@ -286,6 +286,19 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
           </Grid>
         </Grid>
       </Box>
+      <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
+        <Box>
+          <Typography noWrap component="p">
+            Total Payment
+          </Typography>
+          <Typography noWrap component="h3">
+            IDR{numberUtils(cart?.total_price || 0, ',')}
+          </Typography>
+        </Box>
+        <Button color="primary" variant="contained" className="btn btnPrimary" onClick={handlePayment}>
+          Pay Now
+        </Button>
+      </Stack>
     </Box>
   );
 };
