@@ -53,7 +53,8 @@ const AutocompleteInput: FC<FieldProps & TextFieldProps & AutocompletedProps> = 
       getOptionLabel={option => option.name}
       noOptionsText="Location not listed"
       isOptionEqualToValue={(option, value) => value?.id === '' || option.id === value?.id}
-      onChange={(event: any, value: any) => form.setFieldValue(field.name, value?.name || 0)}
+      onChange={(event: any, value: any) => form.setFieldValue(field.name, value?.name || '')}
+      value={options.find(option => option.name === field.value) || null}
       PaperComponent={CustomPaper}
       popupIcon={<KeyboardArrowDown />}
       renderInput={params => (
@@ -71,7 +72,7 @@ const AutocompleteInput: FC<FieldProps & TextFieldProps & AutocompletedProps> = 
               }
             },
             '& .MuiOutlinedInput-root': {
-              padding: '6px',
+              padding: '2px',
               fontSize: '16px',
               fontFamily: 'inherit',
               fontWeight: '500',

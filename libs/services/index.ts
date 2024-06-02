@@ -12,3 +12,5 @@ export { getPhotoLocation as photoLocationService } from './photographer';
 export { getPhotoEvent as photoEventService } from './photographer';
 export { postSignInPhotographer as signInPhotographerService } from './photographer';
 export { postSingleUpload as singleUploadService } from './photographer';
+export { postTemporaryPhoto as tempUploadService } from './photographer';
+export { postBulkUpload as bulkUploadService } from './photographer';

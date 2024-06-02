@@ -20,6 +20,7 @@ interface IResponseData {
   location?: IResponseSelect[];
   event?: IResponseSelect[];
   cart?: IResponseCart;
+  session_id?: string;
 }
 
 export interface IResponseSelect {

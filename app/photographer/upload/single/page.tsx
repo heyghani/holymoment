@@ -19,7 +19,7 @@ const SingleUploadPage = () => {
         <h1>SINGLE UPLOAD</h1>
         <Box width={32}></Box>
       </Stack>
-      <Box mt={4} className="contentWrapper">
+      <Box mt={3} className="contentWrapper">
         <SingleUploadForm />
       </Box>
     </Box>

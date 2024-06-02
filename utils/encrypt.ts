@@ -23,7 +23,19 @@ const decrypt = (hash: { iv: string; content: string }) => {
   return decrpyted.toString();
 };
 
-export default {
+function encodeBase64(input: string): string {
+  return btoa(input);
+}
+
+// Decoding a base64 string
+function decodeBase64(base64: string): string {
+  return atob(base64);
+}
+
+const encryptUtils = {
   encrypt,
-  decrypt
+  decrypt,
+  encodeBase64,
+  decodeBase64
 };
+export default encryptUtils;

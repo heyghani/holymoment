@@ -52,14 +52,20 @@ const AutocompleteInput: FC<FieldProps & TextFieldProps & AutocompletedProps> = 
       multiple
       options={options}
       getOptionLabel={option => option.name}
-      noOptionsText="Data Tidak Ditemukan"
-      onChange={(event: any, value: any) => form.setFieldValue(field.name, [...value.map((val: any) => val.name)])}
+      noOptionsText="Event not listed"
+      onChange={(event: any, value: any) => {
+        form.setFieldValue(
+          field.name,
+          value.map((val: any) => val.name)
+        );
+      }}
+      value={options.filter(option => field.value.includes(option.name || option))}
       PaperComponent={CustomPaper}
       popupIcon={<KeyboardArrowDown />}
       renderInput={params => (
         <TextField
           {...params}
-          placeholder={props.placeholder}
+          placeholder={form.values[field.name].length > 0 ? '' : props.placeholder}
           error={error ?? Boolean(isTouched && errorMessage)}
           helperText={helperText ?? (isTouched && errorMessage)}
           sx={{
@@ -71,12 +77,11 @@ const AutocompleteInput: FC<FieldProps & TextFieldProps & AutocompletedProps> = 
               }
             },
             '& .MuiOutlinedInput-root': {
-              padding: '6px',
               fontSize: '16px',
               fontFamily: 'inherit',
               fontWeight: '500',
               borderRadius: '12px',
-
+              padding: '2px',
               '&.MuiInputBase-root': {
                 paddingLeft: '0.75rem',
                 paddingRight: '2.5rem'

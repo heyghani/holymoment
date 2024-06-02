@@ -40,7 +40,7 @@ const DateComponent: FC<FieldProps & TextFieldProps> = props => {
                 fontSize: '1rem',
                 fontFamily: 'inherit',
                 fontWeight: '500',
-                padding: '0.75rem',
+                padding: '7.5px',
                 '&::placeholder': {
                   color: '#8D8D8D',
                   fontWeight: '500',
@@ -69,7 +69,6 @@ const DateComponent: FC<FieldProps & TextFieldProps> = props => {
               sx: {
                 borderRadius: '12px',
                 '& .MuiOutlinedInput-root': {
-                  padding: '6px',
                   fontSize: '16px',
                   fontFamily: 'inherit',
                   fontWeight: '500',

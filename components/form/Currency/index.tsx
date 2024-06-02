@@ -43,8 +43,7 @@ const CurrencyComponent: React.FC<FieldProps & TextFieldProps> = props => {
         onKeyPress: handleKeyPress,
         maxLength: 7,
         sx: {
-          padding: '0.75rem 0',
-          fontSize: '24px',
+          fontSize: '18px',
           fontFamily: 'inherit',
           fontWeight: '400',
           color: 'white',
@@ -84,8 +83,8 @@ const CurrencyComponent: React.FC<FieldProps & TextFieldProps> = props => {
               border: 'none'
             },
             '&.MuiInputBase-root': {
-              paddingLeft: '0.75rem',
-              paddingRight: '0.75rem'
+              // paddingLeft: '0.75rem',
+              // paddingRight: '0.75rem'
             }
           },
           '.MuiInputAdornment-positionStart': {
@@ -98,7 +97,7 @@ const CurrencyComponent: React.FC<FieldProps & TextFieldProps> = props => {
         }
       }}
       FormHelperTextProps={{
-        sx: { position: 'absolute', top: '95px', fontSize: '12px' }
+        sx: { position: 'absolute', top: '75px', fontSize: '12px' }
       }}
     />
   );

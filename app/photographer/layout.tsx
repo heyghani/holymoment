@@ -84,11 +84,8 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
         >
           {props.children}
         </Box>
-
-        <Box sx={{ display: { xs: 'block', sm: 'none' } }}>
-          <NoMobileComponent />
-        </Box>
       </Box>
+      <NoMobileComponent />
     </Container>
   );
 };

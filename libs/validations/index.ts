@@ -6,5 +6,6 @@ export { faceScanSchema } from './user';
 
 export { signInPhotgrapherSchema } from './photographer';
 export { singleUploadSchema } from './photographer';
+export { bulkFormSchema } from './photographer';
 
 export * as cartSchema from './cart';

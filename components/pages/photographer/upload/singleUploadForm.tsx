@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Box, Button, Chip, Grid, IconButton, InputAdornment, Stack, Typography } from '@mui/material';
 import { ArrowsInSimple, ArrowsOutSimple, PlusCircle, TrashSimple } from '@phosphor-icons/react';
-import useCustomFormik from '@/hooks/useCustomFormik';
 import { FormikProvider, Form, Field } from 'formik';
 
 // import context
@@ -18,6 +17,9 @@ import AutoCompleted from '@/components/form/AutoCompleted';
 import CurrencyComponent from '@/components/form/Currency';
 import MultipleCompleted from '@/components/form/AutoCompleted/Multiple';
 import ModalResponse from './modalResponse';
+
+// import hooks
+import useCustomFormik from '@/hooks/useCustomFormik';
 
 // import interface
 import { IResponseSelect } from '@/libs/interfaces/common';
@@ -61,12 +63,14 @@ const SingleUploadForm = () => {
     validationSchema: singleUploadSchema,
     onSubmit: async payload => {
       if (payload.photo) {
+        payload.price = payload.price.replace(',', '');
+
         const formData = new FormData();
         formData.append('photo', payload.photo);
         formData.append('location', payload.location);
         formData.append('date_taken', payload.date_taken);
         formData.append('time_taken', payload.time_taken);
-        formData.append('price', payload.price.replace(',', ''));
+        formData.append('price', payload.price);
         payload.event_tags.forEach(tag => formData.append('event_tags[]', tag));
 
         // Log the FormData entries
@@ -89,10 +93,10 @@ const SingleUploadForm = () => {
   const handleSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
     if (selectedFile) {
-      const maxSizeInBytes = 5 * 1024 * 1024; // 5 MB as an example, adjust as needed
+      const maxSizeInBytes = 3 * 1024 * 1024; // 3 MB as an example, adjust as needed
       if (selectedFile.size > maxSizeInBytes) {
         actions.UPDATE_NOTIFICATION({
-          message: 'Melebihi ukuran file gambar (5 MB).',
+          message: 'Over maximum size allowed (3Mb)',
           position: {
             vertical: 'top',
             horizontal: 'center'
@@ -159,10 +163,10 @@ const SingleUploadForm = () => {
       <FormikProvider value={formik}>
         <Form>
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={12} md={12} lg={6}>
               {imagePreview ? (
                 <>
-                  <Box sx={{ position: 'relative', width: '100%', height: '100%', maxHeight: '60vh' }}>
+                  <Box sx={{ position: 'relative', width: '100%', height: '100%', maxHeight: '50vh' }}>
                     <Image
                       src={imagePreview}
                       layout="fill"
@@ -210,7 +214,7 @@ const SingleUploadForm = () => {
                     border: '1px dashed rgba(255, 255, 255, 0.5)',
                     borderRadius: '20px',
                     height: '100%',
-                    maxHeight: '60vh',
+                    maxHeight: '50vh',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
@@ -252,9 +256,9 @@ const SingleUploadForm = () => {
                 </Box>
               )}
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={12} md={12} lg={6}>
               <Box className="cardComponent" sx={{ gap: '0px !important' }}>
-                <Stack flexDirection={'column'} gap={2} p={2}>
+                <Stack flexDirection={'column'} gap={2} p={1.5}>
                   <Box>
                     <h2>PHOTO DETAILS</h2>
                   </Box>
@@ -278,7 +282,7 @@ const SingleUploadForm = () => {
                           />
                         </Stack>
                       </Grid>
-                      <Grid item xs={8}>
+                      <Grid item xs={7}>
                         <Stack gap={1} flexDirection={'column'}>
                           <Typography
                             sx={{ fontFamily: 'Work Sans', fontSize: '18px', fontWeight: 600, color: 'white' }}
@@ -294,7 +298,7 @@ const SingleUploadForm = () => {
                           />
                         </Stack>
                       </Grid>
-                      <Grid item xs={4}>
+                      <Grid item xs={5}>
                         <Stack gap={1} flexDirection={'column'}>
                           <Typography
                             sx={{ fontFamily: 'Work Sans', fontSize: '18px', fontWeight: 600, color: 'white' }}
@@ -331,7 +335,7 @@ const SingleUploadForm = () => {
                     </Grid>
                   </Box>
                 </Stack>
-                <Stack flexDirection={'column'} gap={2} p={2}>
+                <Stack flexDirection={'column'} gap={2} p={1.5}>
                   <Box>
                     <h2>PHOTO PRICE</h2>
                   </Box>
@@ -339,7 +343,6 @@ const SingleUploadForm = () => {
                     <Grid container spacing={2}>
                       <Grid item xs={12}>
                         <Stack
-                          gap={1}
                           flexDirection={'column'}
                           sx={{ background: 'rgba(255, 255, 255, 0.09)', borderRadius: '12px' }}
                         >
@@ -363,10 +366,10 @@ const SingleUploadForm = () => {
                     </Grid>
                   </Box>
                 </Stack>
-                <Stack flexDirection={'column'} gap={2} p={2}>
+                <Stack flexDirection={'column'} gap={2} p={1.5}>
                   <Button
                     color="primary"
-                    sx={{ mt: 5, mb: 0.5 }}
+                    sx={{ mt: 2, mb: 0.5 }}
                     variant="contained"
                     className="btn btnPrimary"
                     type="submit"

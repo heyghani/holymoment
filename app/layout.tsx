@@ -13,6 +13,7 @@ import SnackbarNotification from '@/components/notification/snackbar';
 import theme from '@/styles/theme';
 import '../styles/globals.css';
 import '../styles/responsive.css';
+import 'swiper/swiper-bundle.css';
 
 export const metadata: Metadata = {
   title: 'Holy Moment',

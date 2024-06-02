@@ -2,13 +2,23 @@
 // import modules
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { Box, Stack, IconButton, Typography, Button } from '@mui/material';
+import { Box, Stack, IconButton, Typography } from '@mui/material';
 import { CaretRight } from '@phosphor-icons/react';
+
+// import components
+import ModalBulkUpload from '@/components/pages/photographer/upload/modalBulkUpload';
 
 const UploadPage = () => {
   const router = useRouter();
 
-  const [modal, setModal] = React.useState();
+  const [modalBulk, setModalBulk] = React.useState<boolean>(false);
+
+  const handleBulkClose = () => {
+    setModalBulk(false);
+  };
+  const handleBulkOpen = () => {
+    setModalBulk(true);
+  };
 
   return (
     <Box className="withPadding">
@@ -30,7 +40,7 @@ const UploadPage = () => {
                 You can upload up to 250 photo with maximum 3Mb of each photo
               </Typography>
             </Box>
-            <IconButton aria-label="back" onClick={() => router.back()} color="primary">
+            <IconButton aria-label="back" onClick={handleBulkOpen} color="primary">
               <CaretRight size={32} />
             </IconButton>
           </Stack>
@@ -49,6 +59,7 @@ const UploadPage = () => {
           </Stack>
         </Box>
       </Box>
+      <ModalBulkUpload open={modalBulk} handleClose={handleBulkClose} />
     </Box>
   );
 };

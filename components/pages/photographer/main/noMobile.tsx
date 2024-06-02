@@ -21,7 +21,7 @@ const NoMobileComponent = () => {
           </ListItemIcon>
         </Toolbar>
       </AppBar>
-      <Container className="contentWrapper" maxWidth={false} sx={{ p: '0 !important' }}>
+      <Container className="contentDashboard" maxWidth={false} sx={{ p: '0 !important' }}>
         <Box className="statusOverlay notDetected"></Box>
         <Stack
           className="conditinalContent"

@@ -28,3 +28,13 @@ export const singleUploadSchema = (): any => {
     event_tags: array(string().trim())
   });
 };
+
+export const bulkFormSchema = (): any => {
+  return object().shape({
+    location: string().trim().required('Location is required'),
+    date_taken: string().trim().required('Date taken is required'),
+    time_taken: string().trim(),
+    price: string().trim().required('Price is required'),
+    event_tags: array(string().trim())
+  });
+};

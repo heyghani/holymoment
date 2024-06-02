@@ -30,7 +30,7 @@ const TextFieldComponent: React.FC<FieldProps & TextFieldProps> = props => {
         inputMode: props.inputMode === 'numeric' ? 'numeric' : 'text',
         onKeyPress: handleKeyPress,
         sx: {
-          padding: '0.75rem',
+          padding: '8px',
           fontSize: '16px',
           fontFamily: 'inherit',
           fontWeight: '400',
