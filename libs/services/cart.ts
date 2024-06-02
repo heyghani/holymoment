@@ -184,18 +184,9 @@ export const checkoutPhoto = async (body: ICheckoutPhoto): Promise<IResponseHttp
   }
 };
 
-export const payment = async (promo_code?: string): Promise<IResponseHttp> => {
+export const payment = async (body: IPaymentBody): Promise<IResponseHttp> => {
   try {
     const session = await getLoginSession();
-    const body: IPaymentBody = {
-      success_redirect_url: 'https://webhook.site/8729fade-ea85-4c2e-ab50-fc032f6b1c85',
-      failed_redirect_url: 'https://webhook.site/8729fade-ea85-4c2e-ab50-fc032f6b1c85'
-    };
-
-    if (promo_code) {
-      body.promo_code = promo_code;
-    }
-
     const response = await axiosClient.post('/api/cart/payment', body, {
       headers: {
         Accept: 'application/json',

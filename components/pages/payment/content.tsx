@@ -36,7 +36,12 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
     try {
       const promo_code = '';
       const nextRouter = `/user/payment/status`;
-      const response = await cartService.payment(promo_code);
+      const body = {
+        success_redirect_url: process.env.NEXT_PUBLIC_BASE_URL + '/payment/status?payment_status=success',
+        failed_redirect_url: process.env.NEXT_PUBLIC_BASE_URL + '/payment/status?payment_status=failed'
+      };
+
+      const response = await cartService.payment(body);
       const { data, isSuccess } = response;
 
       if (!response.isSuccess) {
