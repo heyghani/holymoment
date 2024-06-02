@@ -258,7 +258,8 @@
     max-width: 50%;
   }
 
-  .cartListDetail .MuiTypography-root{
+  .cartListDetail .MuiTypography-root,
+    .cartListDetail .MuiSelect-select{
     font-size: 14px !important;
   }
 
@@ -318,6 +319,18 @@
   .btnCheckoutMobile button.MuiButton-root{
     width: fit-content;
   }
+
+  .summaryCard.MuiGrid-root.MuiGrid-item{
+    padding-left: 0;
+    margin-left: 15px;
+    margin-bottom: 90px;
+  }
+
+  .summaryCard .cardComponent{
+    border-radius: 0;
+  }
+
+
 
 
 }

@@ -47,12 +47,12 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
       </Stack>
       <Box mt={8} className="contentWrapper">
         <Grid container spacing={5}>
-          <Grid item xs={7}>
+          <Grid item md={12} lg={7} maxWidth={'100vw'}>
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
               {cart?.photos.map(item => (
                 <Stack key={item.photo_id} className="cartList" flexDirection={'row'} alignItems={'center'} gap={4}>
                   <img src={item.photo.url} alt="" />
-                  <Box>
+                  <Box maxWidth={'50%'} className="cartListDetail">
                     <Typography noWrap component="h4" fontWeight={700}>
                       {item.photo.filename}
                     </Typography>
@@ -70,7 +70,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
               ))}
             </Stack>
           </Grid>
-          <Grid item xs={5}>
+          <Grid item md={12} lg={5} width={'100vw'} className="summaryCard">
             <Box className="cardComponent" sx={{ gap: '0px !important' }}>
               <h2>Checkout</h2>
               <Stack mt={4} divider={<Divider />} flexDirection={'column'} gap={3}>
@@ -155,7 +155,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                 color="primary"
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
-                className="btn btnPrimary"
+                className="btn btnPrimary mobileHidden"
                 onClick={() => router.push(`/user/payment`)}
               >
                 Place Order
@@ -164,6 +164,24 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
           </Grid>
         </Grid>
       </Box>
+      <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
+        <Box>
+          <Typography noWrap component="p">
+            Total Payment
+          </Typography>
+          <Typography noWrap component="h3">
+            IDR{numberUtils(cart?.total_price || 0, ',')}
+          </Typography>
+        </Box>
+        <Button
+          color="primary"
+          variant="contained"
+          className="btn btnPrimary "
+          onClick={() => router.push(`/user/payment`)}
+        >
+          Place Order
+        </Button>
+      </Stack>
     </>
   );
 };
