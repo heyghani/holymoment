@@ -772,3 +772,7 @@ h4.photoSubtitle,
   font-size: 46px;
   font-weight: 500;
 }
+
+.btnCheckoutMobile{
+  display: none;
+}

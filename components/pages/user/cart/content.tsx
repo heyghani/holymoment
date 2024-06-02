@@ -142,7 +142,7 @@ const CartContent: React.FC<CartContentProps> = props => {
         <Box />
         <Box />
       </Stack>
-      <Box mt={8} className="contentWrapper">
+      <Box mt={8} className="contentWrapper cartComponent">
         <Grid container spacing={5}>
           <Grid item md={12} lg={7} maxWidth={'100vw'}>
             <Typography ml={1} noWrap component="h3" color={'#8D8D8D'}>
@@ -175,7 +175,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                       onChange={() => handleSelectPhoto(item)}
                     />
                     <img src={item.photo.url} alt="" />
-                    <Box className="cartListDetail">
+                    <Box maxWidth={'50%'} className="cartListDetail">
                       <Typography noWrap component="h4" fontWeight={700}>
                         {item.photo.filename}
                       </Typography>
@@ -198,12 +198,12 @@ const CartContent: React.FC<CartContentProps> = props => {
               })}
             </Stack>
           </Grid>
-          <Grid item md={12} lg={5} className="checkoutCard">
-            <Box className="cardComponent" sx={{ gap: '0px !important' }}>
-              <h2 className="mobileHidden">Checkout</h2>
+          <Grid item md={12} lg={5} width={'100vw'}>
+            <Box className="cardComponent mobileHidden" sx={{ gap: '0px !important' }}>
+              <h2>Checkout</h2>
               <Stack mt={4} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
                 <Box>
-                  <Typography className="mobileHidden" noWrap component="h3" fontWeight={700} gutterBottom>
+                  <Typography noWrap component="h3" fontWeight={700} gutterBottom>
                     Total
                   </Typography>
                   <Typography noWrap component="p">
@@ -214,7 +214,6 @@ const CartContent: React.FC<CartContentProps> = props => {
                   IDR{numberUtils(totalPrice, ',')}
                 </Typography>
               </Stack>
-
               <Button
                 color="primary"
                 sx={{ mt: 5, mb: 0.5 }}
@@ -228,6 +227,19 @@ const CartContent: React.FC<CartContentProps> = props => {
           </Grid>
         </Grid>
       </Box>
+      <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
+        <Box>
+          <Typography noWrap component="p">
+            {paidCount} Paid Photos
+          </Typography>
+          <Typography noWrap component="h3">
+            IDR{numberUtils(totalPrice, ',')}
+          </Typography>
+        </Box>
+        <Button color="primary" variant="contained" className="btn btnPrimary" onClick={() => handleCheckout()}>
+          Checkout
+        </Button>
+      </Stack>
     </>
   );
 };
