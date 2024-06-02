@@ -14,7 +14,13 @@ import { useRouter } from 'next/navigation';
 import { IResponseCart } from '@/libs/interfaces/common';
 
 // import utils
-import { numberUtils } from '@/utils';
+import { numberUtils, encryptUtils } from '@/utils';
+
+// import services
+import { cartService } from '@/libs/services';
+
+// import context
+import { StoreContext } from '@/contexts/context';
 
 interface PaymentContentProps {
   cart?: IResponseCart;
@@ -23,7 +29,44 @@ interface PaymentContentProps {
 const PaymentContent: React.FC<PaymentContentProps> = props => {
   const { cart } = props;
   const router = useRouter();
+  const { state, actions } = React.useContext(StoreContext);
   const paid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
+
+  const handlePayment = async () => {
+    try {
+      const promo_code = '';
+      const nextRouter = `/user/payment/status`;
+      const response = await cartService.payment(promo_code);
+      const { data, isSuccess } = response;
+
+      if (!response.isSuccess) {
+        throw new Error(response.message || 'Oops! Something went wrong');
+      }
+
+      if (isSuccess) {
+        const params = JSON.stringify(
+          encryptUtils.encrypt(
+            JSON.stringify({
+              is_payment_pending: data?.payment?.checkout_url,
+              checkout_url: data?.payment?.checkout_url,
+              session_id: data?.payment?.session_id
+            })
+          )
+        );
+        router.push(`${nextRouter}?payment=${params}`);
+      }
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
 
   return (
     <Box className="withPadding">
@@ -230,7 +273,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
                 className="btn btnPrimary"
-                onClick={() => router.push(`/user/payment/status`)}
+                onClick={handlePayment}
               >
                 Pay Now
               </Button>

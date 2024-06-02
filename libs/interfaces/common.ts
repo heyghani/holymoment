@@ -21,6 +21,7 @@ interface IResponseData {
   event?: IResponseSelect[];
   cart?: IResponseCart;
   session_id?: string;
+  payment?: IResponsePayment;
 }
 
 export interface IResponseSelect {
@@ -50,6 +51,13 @@ export interface IResponseCart {
   taxes: ITaxes[];
   promos: IPromos[];
   total_price: number;
+}
+
+export interface IResponsePayment {
+  is_payment_pending: boolean;
+  checkout_url: string;
+  amount: number;
+  session_id: string;
 }
 
 interface IUserRole {

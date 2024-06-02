@@ -3,7 +3,14 @@
 import Image from 'next/image';
 import { Box, Button, Link, Stack } from '@mui/material';
 
-const PaymentWaitingComponent = () => {
+// import interface
+import { IPayment } from '@/app/user/payment/status/page';
+
+interface PaymentWaitingComponentPageProps {
+  payment: IPayment;
+}
+
+const PaymentWaitingComponent: React.FC<PaymentWaitingComponentPageProps> = props => {
   return (
     <Stack position={'relative'} className="conditinalContent" justifyContent="center" alignItems="center">
       <Box className="paymentStatusOverlay waiting"></Box>
@@ -21,7 +28,7 @@ const PaymentWaitingComponent = () => {
           sx={{ mt: 5, mb: 1, maxWidth: 250 }}
           variant="contained"
           className="btn btnPrimary"
-          onClick={() => {}}
+          onClick={() => (window.location.href = props.payment.checkout_url)}
         >
           Continue Payment
         </Button>

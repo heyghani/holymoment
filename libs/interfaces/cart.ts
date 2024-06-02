@@ -27,3 +27,9 @@ export interface IPhotos {
   status: number;
   plan_type?: PlanType;
 }
+
+export interface IPaymentBody {
+  success_redirect_url: string;
+  failed_redirect_url: string;
+  promo_code?: string;
+}
