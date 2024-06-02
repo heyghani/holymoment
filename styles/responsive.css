@@ -308,7 +308,7 @@
     display: flex;
     position: fixed;
     width: 100%;
-    padding: 20px;
+    padding: 20px 30px;
     align-items: center;
     margin-left: -25px;
     bottom: 0;
@@ -332,6 +332,31 @@
 
   .paymentGrid .MuiGrid-root{
     width: calc(100% + 10px);
+  }
+
+  .bgDashboard .conditinalContent h4{
+    /* font-size: 32px;
+    text-transform: uppercase; */
+    margin-top: 40px;
+  }
+
+  .bgDashboard .conditinalContent .btn.MuiButton-contained{
+    min-width: 100%;
+  }
+
+  .cardMobile{
+    padding: 0;
+    background: transparent;
+    height: auto;
+  }
+
+  .btnMobileWrap{
+    position: fixed;
+    width: 100%;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    bottom: 0;;
   }
 
 

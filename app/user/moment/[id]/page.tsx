@@ -87,8 +87,8 @@ const MomentPage: React.FC<MomentPageProps> = props => {
       </Stack>
       <Box className="contentWrapper">
         <Grid container spacing={5}>
-          <Grid item xs={7}>
-            <Stack justifyContent={'center'} height={550} alignContent={'center'}>
+          <Grid item md={12} lg={7}>
+            <Stack justifyContent={'center'} alignContent={'center'}>
               <Box position={'relative'} width={'100%'}>
                 <img
                   src={photo.photo.url}
@@ -100,9 +100,9 @@ const MomentPage: React.FC<MomentPageProps> = props => {
               </Box>
             </Stack>
           </Grid>
-          <Grid item xs={5}>
-            <Box className="cardComponent" height={550} sx={{ gap: '0px !important' }}>
-              <h2>Checkout</h2>
+          <Grid item md={12} lg={5}>
+            <Box className="cardComponent cardMobile" sx={{ gap: '0px !important' }}>
+              <h2 className="mobileHidden">Checkout</h2>
               <Stack
                 mt={4}
                 className="btnContent withBg"
@@ -166,28 +166,30 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                   </Stack>
                 </Stack>
               </Stack>
-              <Button
-                color="primary"
-                sx={{ mt: 5, mb: 0.5 }}
-                endIcon={<ShoppingCart weight="bold" />}
-                variant="contained"
-                className="btn btnPrimary"
-                onClick={handleCart}
-              >
-                Add to Cart
-              </Button>
+              <Box className="btnMobileWrap">
+                <Button
+                  color="primary"
+                  sx={{ mt: 5, mb: 0.5 }}
+                  endIcon={<ShoppingCart weight="bold" />}
+                  variant="contained"
+                  className="btn btnPrimary"
+                  onClick={handleCart}
+                >
+                  Add to Cart
+                </Button>
+              </Box>
             </Box>
           </Grid>
         </Grid>
-        <Grid mt={4} container spacing={3}>
-          <Grid item xs={7}>
+        <Grid mt={4} mb={{ xs: 12, sm: 4 }} container spacing={3}>
+          <Grid item md={12} lg={7}>
             <h4 className="photoTitle">{photo.photo.location || ''}</h4>
             <h4 className="photoSubtitle">{dateUtils(photo.photo.date_taken, 'MMMM DD, YYYY')}</h4>
             <p className="label" style={{ marginTop: 30 }}>
               Something wrong on this photo? <Link color="primary">Report Here</Link>
             </p>
           </Grid>
-          <Grid item xs={5}>
+          <Grid item md={12} lg={5}>
             <h4>CAPTURED BY</h4>
             <Stack
               mt={2}
