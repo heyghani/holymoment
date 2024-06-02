@@ -92,8 +92,8 @@ export const removePhoto = async (param: { photoId: number }): Promise<IResponse
 };
 
 export const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get('/api/cart/active?promo_code=' + param.promo_code || '', {
       headers: {
         Accept: 'application/json',

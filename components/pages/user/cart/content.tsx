@@ -189,9 +189,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                         <Select displayEmpty value={photo?.plan_type || ''} onChange={e => handleSelectPlan(e, item)}>
                           <MenuItem value="">Select Package</MenuItem>
                           <MenuItem value={'free'}>Free Photos</MenuItem>
-                          <MenuItem value={'premium'}>
-                            Premium - IDR{numberUtils.formatPrice(item.photo.price, ',')}
-                          </MenuItem>
+                          <MenuItem value={'premium'}>Premium - IDR{numberUtils(item.photo.price, ',')}</MenuItem>
                         </Select>
                       </FormControl>
                     </Box>
@@ -213,7 +211,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                   </Typography>
                 </Box>
                 <Typography noWrap component="h3">
-                  IDR{numberUtils.formatPrice(totalPrice, ',')}
+                  IDR{numberUtils(totalPrice, ',')}
                 </Typography>
               </Stack>
 

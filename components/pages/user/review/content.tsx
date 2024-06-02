@@ -63,9 +63,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                       By @{item.photo.photographer.username}
                     </Typography>
                     <Typography noWrap mt={2}>
-                      {item.status == 1
-                        ? 'Free Photos'
-                        : `Premium - IDR${numberUtils.formatPrice(item.photo.price, ',')}`}
+                      {item.status == 1 ? 'Free Photos' : `Premium - IDR${numberUtils(item.photo.price, ',')}`}
                     </Typography>
                   </Box>
                 </Stack>
@@ -89,7 +87,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                     </Typography>
                   </Box>
                   <Typography noWrap component="h3">
-                    IDR{numberUtils.formatPrice(paid || 0, ',')}
+                    IDR{numberUtils(paid || 0, ',')}
                   </Typography>
                 </Stack>
                 {cart?.taxes.map(tax => {
@@ -106,7 +104,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                         </Typography>
                       </Box>
                       <Typography noWrap component="h3">
-                        IDR{numberUtils.formatPrice(totalPaid, ',')}
+                        IDR{numberUtils(totalPaid, ',')}
                       </Typography>
                     </Stack>
                   );
@@ -130,7 +128,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                         </Typography>
                       </Box>
                       <Typography noWrap component="h3">
-                        - IDR{numberUtils.formatPrice(totalPaid, ',') || ''}
+                        - IDR{numberUtils(totalPaid, ',') || ''}
                       </Typography>
                     </Stack>
                   );

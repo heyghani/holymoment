@@ -113,7 +113,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                 <Stack flexDirection={'row'} alignItems={'center'}>
                   <ShoppingCart size={36} color="#ffffff" weight="fill" />
                   <Stack ml={2} flexDirection={'column'}>
-                    <h4>IDR{numberUtils.formatPrice(photo.photo.price, ',')}</h4>
+                    <h4>IDR{numberUtils(photo.photo.price, ',')}</h4>
                     <p>Direct checkout this photo</p>
                   </Stack>
                 </Stack>
