@@ -11,7 +11,7 @@ export interface IAddPhoto {
 export interface ICheckoutPhoto {
   paid: number[];
   free: number[];
-  promo_code: string;
+  promo_code?: string;
 }
 
 export interface ICartPhotos {
@@ -19,8 +19,11 @@ export interface ICartPhotos {
   photoId: number;
 }
 
+export type PlanType = '' | 'free' | 'premium';
+
 export interface IPhotos {
   photo_id: number;
   photo: IPhotoData;
   status: number;
+  plan_type?: PlanType;
 }

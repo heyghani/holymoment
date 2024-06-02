@@ -145,7 +145,7 @@ export const checkoutPhoto = async (body: ICheckoutPhoto): Promise<IResponseHttp
 
     const response = await axiosClient.post('/api/cart/checkout/photo', body, {
       headers: {
-        'Content-Type': 'multipart/form-data',
+        Accept: 'application/json',
         Authorization: `Bearer ${session?.session}`
       }
     });

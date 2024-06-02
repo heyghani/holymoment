@@ -1,0 +1,237 @@
+'use client';
+
+// import modules
+import React from 'react';
+import {
+  Box,
+  Grid,
+  Stack,
+  Button,
+  Typography,
+  Link,
+  Checkbox,
+  Divider,
+  FormControl,
+  MenuItem,
+  Select,
+  IconButton,
+  SelectChangeEvent
+} from '@mui/material';
+import { useRouter } from 'next/navigation';
+import { Circle, CheckCircle, CaretLeft } from '@phosphor-icons/react';
+
+// import context
+import { StoreContext } from '@/contexts/context';
+
+// import interfaces
+import { IResponseCart } from '@/libs/interfaces/common';
+import { ICheckoutPhoto, IPhotos, PlanType } from '@/libs/interfaces/cart';
+
+// import utils
+import { numberUtils } from '@/utils';
+
+// import services
+import { cartService } from '@/libs/services';
+import { cartSchema } from '@/libs/validations';
+
+interface CartContentProps {
+  cart?: IResponseCart;
+}
+
+const CartContent: React.FC<CartContentProps> = props => {
+  const { cart } = props;
+  const router = useRouter();
+  const { state, actions } = React.useContext(StoreContext);
+  const [cartPhoto, setCartPhoto] = React.useState(cart);
+  const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
+
+  const handleSelectPhoto = (item: IPhotos) => {
+    setSelectedPhoto(prevSelectedPhotos => {
+      if (prevSelectedPhotos.some(o => o.photo_id === item.photo_id)) {
+        return prevSelectedPhotos.filter(img => img.photo_id !== item.photo_id);
+      } else {
+        return [...prevSelectedPhotos, item];
+      }
+    });
+  };
+
+  const selectAllPhoto = () => {
+    if (selectedPhoto.length === cartPhoto?.photos.length) {
+      setSelectedPhoto([]);
+    } else {
+      cartPhoto && setSelectedPhoto(cartPhoto.photos);
+    }
+  };
+
+  const handleSelectPlan = (e: SelectChangeEvent, item: IPhotos) => {
+    setSelectedPhoto(prevSelectedPhotos => {
+      if (prevSelectedPhotos.some(o => o.photo_id === item.photo_id)) {
+        const prev = prevSelectedPhotos.filter(img => img.photo_id !== item.photo_id);
+        return [...prev, { ...item, plan_type: e.target.value as PlanType }];
+      }
+
+      return [...prevSelectedPhotos, { ...item, plan_type: e.target.value as PlanType }];
+    });
+  };
+
+  const getTotals = () => {
+    let totalPrice = 0;
+    let paidCount = 0;
+
+    selectedPhoto.forEach(item => {
+      if (item.plan_type === 'premium') {
+        totalPrice += item.photo.price;
+        paidCount += 1;
+      }
+    });
+
+    return { totalPrice, paidCount };
+  };
+
+  const { totalPrice, paidCount } = getTotals();
+
+  const handleCheckout = async () => {
+    try {
+      const nextRouter = '/user/review';
+      if (selectedPhoto.length > 0) {
+        cartSchema.checkoutSchema.validateSync(selectedPhoto, { abortEarly: false });
+        const body: ICheckoutPhoto = {
+          paid: [],
+          free: []
+        };
+        selectedPhoto.map(item => {
+          if (item.plan_type == 'free') body.free.push(item.photo_id);
+          if (item.plan_type == 'premium') body.paid.push(item.photo_id);
+        });
+        const response = await cartService.checkoutPhoto(body);
+        if (response.isSuccess) {
+          router.push(nextRouter);
+        }
+      }
+    } catch (err: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: err.inner[0].errors[0] || err.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
+
+  return (
+    <>
+      <Stack
+        mt={6}
+        mb={4}
+        className="contentHeader"
+        flexDirection={'row'}
+        alignItems={'center'}
+        justifyContent={'space-between'}
+      >
+        <IconButton aria-label="back" onClick={() => router.back()}>
+          <CaretLeft size={24} />
+        </IconButton>
+        <h2>Cart</h2>
+        <Box width={32}></Box>
+      </Stack>
+      <Stack className="contentNav" flexDirection={'row'} gap={2} alignItems={'center'}>
+        <Box className="active" />
+        <Box />
+        <Box />
+      </Stack>
+      <Box mt={8} className="contentWrapper">
+        <Grid container spacing={5}>
+          <Grid item xs={7}>
+            <Typography ml={1} noWrap component="h3" color={'#8D8D8D'}>
+              Your image will start downloading after payment process done
+            </Typography>
+            <Stack mt={4} mb={2} flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'}>
+              <Stack gap={4} flexDirection={'row'} alignItems={'center'}>
+                <Checkbox
+                  icon={<Circle size={24} color="#ffffff" weight="light" />}
+                  checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                  checked={selectedPhoto.length === cartPhoto?.photos.length}
+                  onChange={selectAllPhoto}
+                  indeterminate={selectedPhoto.length > 0 && selectedPhoto.length < (cartPhoto?.photos.length ?? 0)}
+                />
+                <Typography noWrap component="p">
+                  Select All
+                </Typography>
+              </Stack>
+              <Link color={'#8D8D8D'}>Edit</Link>
+            </Stack>
+            <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
+              {cartPhoto?.photos.map(item => {
+                const photo = selectedPhoto.find(o => o.photo_id === item.photo_id);
+                return (
+                  <Stack key={item.photo_id} className="cartList" flexDirection={'row'} alignItems={'center'} gap={4}>
+                    <Checkbox
+                      icon={<Circle size={24} color="#ffffff" weight="light" />}
+                      checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                      checked={selectedPhoto.some(o => o.photo_id === item.photo_id)}
+                      onChange={() => handleSelectPhoto(item)}
+                    />
+                    <img src={item.photo.url} alt="" />
+                    <Box>
+                      <Typography noWrap component="h4" fontWeight={700}>
+                        {item.photo.filename}
+                      </Typography>
+                      <Typography noWrap component="p" gutterBottom>
+                        {item.photo.location}
+                      </Typography>
+                      <Typography noWrap component="p" gutterBottom>
+                        By @{item.photo.photographer.username}
+                      </Typography>
+                      <FormControl sx={{ minWidth: 120 }} size="small">
+                        <Select displayEmpty value={photo?.plan_type || ''} onChange={e => handleSelectPlan(e, item)}>
+                          <MenuItem value="">Select Package</MenuItem>
+                          <MenuItem value={'free'}>Free Photos</MenuItem>
+                          <MenuItem value={'premium'}>
+                            Premium - IDR{numberUtils.formatPrice(item.photo.price, ',')}
+                          </MenuItem>
+                        </Select>
+                      </FormControl>
+                    </Box>
+                  </Stack>
+                );
+              })}
+            </Stack>
+          </Grid>
+          <Grid item xs={5}>
+            <Box className="cardComponent" sx={{ gap: '0px !important' }}>
+              <h2>Checkout</h2>
+              <Stack mt={4} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                <Box>
+                  <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                    Total
+                  </Typography>
+                  <Typography noWrap component="p">
+                    {paidCount} Paid Photos
+                  </Typography>
+                </Box>
+                <Typography noWrap component="h3">
+                  IDR{numberUtils.formatPrice(totalPrice, ',')}
+                </Typography>
+              </Stack>
+
+              <Button
+                color="primary"
+                sx={{ mt: 5, mb: 0.5 }}
+                variant="contained"
+                className="btn btnPrimary"
+                onClick={() => handleCheckout()}
+              >
+                Checkout
+              </Button>
+            </Box>
+          </Grid>
+        </Grid>
+      </Box>
+    </>
+  );
+};
+
+export default CartContent;
