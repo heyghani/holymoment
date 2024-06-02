@@ -57,8 +57,9 @@ interface IUserRole {
 }
 
 interface ITaxes {
-  taxe: string;
-  total: number;
+  id: number;
+  name: string;
+  value: string;
 }
 
 interface IPromos {

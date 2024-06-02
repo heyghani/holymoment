@@ -22,8 +22,7 @@ interface ReviewContentProps {
 const ReviewContent: React.FC<ReviewContentProps> = props => {
   const { cart } = props;
   const router = useRouter();
-  const totalPaid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
-  const discountValue = totalPaid - (cart?.total_price || 0);
+  const paid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
 
   return (
     <>
@@ -90,35 +89,52 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                     </Typography>
                   </Box>
                   <Typography noWrap component="h3">
-                    IDR{numberUtils.formatPrice(cart?.total_price || 0, ',')}
+                    IDR{numberUtils.formatPrice(paid || 0, ',')}
                   </Typography>
                 </Stack>
-                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
-                  <Box>
-                    <Typography noWrap component="h3" fontWeight={700} gutterBottom>
-                      Tax
-                    </Typography>
-                    <Typography noWrap component="p">
-                      10% VAT
-                    </Typography>
-                  </Box>
-                  <Typography noWrap component="h3">
-                    IDR400,000
-                  </Typography>
-                </Stack>
-                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
-                  <Box>
-                    <Typography noWrap component="h3" fontWeight={700} gutterBottom>
-                      Discount
-                    </Typography>
-                    <Typography noWrap component="p">
-                      CODE: {cart?.promos[0]?.code || ''}
-                    </Typography>
-                  </Box>
-                  <Typography noWrap component="h3">
-                    - IDR{numberUtils.formatPrice(discountValue, ',') || ''}
-                  </Typography>
-                </Stack>
+                {cart?.taxes.map(tax => {
+                  const taxPercentage = parseFloat(tax.value) / 100;
+                  const totalPaid: number = paid * taxPercentage;
+                  return (
+                    <Stack key={tax.id} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                      <Box>
+                        <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                          Tax
+                        </Typography>
+                        <Typography noWrap component="p">
+                          {tax.value + ' ' + tax.name}
+                        </Typography>
+                      </Box>
+                      <Typography noWrap component="h3">
+                        IDR{numberUtils.formatPrice(totalPaid, ',')}
+                      </Typography>
+                    </Stack>
+                  );
+                })}
+                {cart?.promos.map(promo => {
+                  const discountPercentage = parseFloat(promo.value) / 100;
+                  const totalPaid: number = paid * discountPercentage;
+                  return (
+                    <Stack
+                      key={promo.code}
+                      flexDirection={'row'}
+                      justifyContent={'space-between'}
+                      alignItems={'flex-end'}
+                    >
+                      <Box>
+                        <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                          Discount
+                        </Typography>
+                        <Typography noWrap component="p">
+                          CODE: {promo.code}
+                        </Typography>
+                      </Box>
+                      <Typography noWrap component="h3">
+                        - IDR{numberUtils.formatPrice(totalPaid, ',') || ''}
+                      </Typography>
+                    </Stack>
+                  );
+                })}
               </Stack>
               <Stack
                 mt={4}
