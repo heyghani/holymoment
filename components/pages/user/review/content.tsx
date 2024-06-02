@@ -88,7 +88,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                       {cart?.free_photos.length || 0} Free Photos
                     </Typography>
                     <Typography noWrap component="p">
-                      {cart?.free_photos.length || 0} Paid Photos
+                      {cart?.paid_photos.length || 0} Paid Photos
                     </Typography>
                   </Box>
                   <Typography noWrap component="h3">
