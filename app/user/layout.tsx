@@ -48,8 +48,8 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
   const [facescan, setFacescan] = React.useState(() => path === '/user/facescan');
 
   const [userProfile, setUserProfile] = React.useState<IResponseUser>({
-    fullname: 'User',
-    imageUrl: 'https://i.pravatar.cc/150?img=12'
+    fullname: 'Loading ...',
+    imageUrl: '/assets/profile-photographer.png'
   });
 
   const fetchData = async () => {

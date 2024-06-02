@@ -92,6 +92,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         }
       });
     } finally {
+      await new Promise(resolve => setTimeout(resolve, 3000));
       setLoading(false);
       if (!firstLoad) {
         setFirstLoad(true);

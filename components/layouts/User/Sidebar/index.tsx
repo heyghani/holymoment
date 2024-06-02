@@ -14,7 +14,8 @@ import {
   MenuItem,
   Popover,
   Stack,
-  Toolbar
+  Toolbar,
+  Typography
 } from '@mui/material';
 import { House, Bell, Question, SignOut, Lightbulb, Download, Control, CaretDown, Gear } from '@phosphor-icons/react';
 import { IResponseUser } from '@/libs/interfaces/common';
@@ -86,13 +87,18 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) =>
           onClick={handleClick}
           disableRipple
         >
-          <Stack flexDirection={'row'} alignItems={'center'} gap={2}>
-            <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
-            <h4
+          <Stack width={'100%'} flexDirection={'row'} alignItems={'center'} gap={2}>
+            <Avatar alt={user.fullname} src={user.imageUrl} />
+            <Typography
+              noWrap
+              component="h4"
+              fontWeight={500}
               style={{
                 fontSize: 14,
                 fontWeight: 400,
-                maxWidth: '120px',
+                width: '100%',
+                // maxWidth: '120px',
+                textAlign: 'left',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -100,7 +106,7 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) =>
               }}
             >
               {user.fullname}
-            </h4>
+            </Typography>
           </Stack>
         </Button>
         <Popover
