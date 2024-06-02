@@ -99,7 +99,7 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) =>
           disableRipple
         >
           <Stack flexDirection={'row'} alignItems={'center'} gap={2}>
-            <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
+            <Avatar alt={user.fullname} src={user.imageUrl} />
             <h4
               style={{
                 fontSize: 14,

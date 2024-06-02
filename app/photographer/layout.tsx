@@ -46,7 +46,7 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
 
   const [userProfile, setUserProfile] = React.useState<IResponseUser>({
     fullname: 'User',
-    imageUrl: 'https://i.pravatar.cc/150?img=12'
+    imageUrl: '/assets/profile-photographer.png'
   });
 
   return (
@@ -55,7 +55,7 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
         <AppBar position="fixed" sx={{ display: { xs: 'none', sm: 'block' } }}>
           <Toolbar>
             <ListItemIcon>
-              <Image width={176.23} height={28} alt="icon" src={'/assets/logo.png'} />
+              <Image width={295} height={28} alt="icon" src={'/assets/logo-photographer.png'} />
             </ListItemIcon>
           </Toolbar>
         </AppBar>
