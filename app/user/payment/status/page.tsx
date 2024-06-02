@@ -13,7 +13,8 @@ import { encryptUtils } from '@/utils';
 
 interface PaymentStatusPageProps {
   searchParams: {
-    payment: string;
+    payment?: string;
+    payment_status: 'success' | 'failed' | '';
   };
 }
 
@@ -25,13 +26,13 @@ export interface IPayment {
 
 const PaymentStatusPage: React.FC<PaymentStatusPageProps> = props => {
   const { searchParams } = props;
-  const payment: IPayment = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.payment)));
+  const payment: IPayment = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams?.payment || '')));
 
-  if (false) {
+  if (searchParams.payment_status == 'failed') {
     return <PaymentFailedComponent />;
   }
 
-  if (false) {
+  if (searchParams.payment_status == 'success') {
     return <PaymentSuccessComponent />;
   }
 
