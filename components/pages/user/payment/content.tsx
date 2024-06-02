@@ -39,6 +39,10 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
       const response = await cartService.payment(promo_code);
       const { data, isSuccess } = response;
 
+      if (!response.isSuccess) {
+        throw new Error(response.message || 'Oops! Something went wrong');
+      }
+
       if (isSuccess) {
         const params = JSON.stringify(
           encryptUtils.encrypt(
