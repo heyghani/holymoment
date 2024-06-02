@@ -144,12 +144,12 @@ const CartContent: React.FC<CartContentProps> = props => {
       </Stack>
       <Box mt={8} className="contentWrapper">
         <Grid container spacing={5}>
-          <Grid item xs={7}>
+          <Grid item md={12} lg={7} maxWidth={'100vw'}>
             <Typography ml={1} noWrap component="h3" color={'#8D8D8D'}>
               Your image will start downloading after payment process done
             </Typography>
-            <Stack mt={4} mb={2} flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'}>
-              <Stack gap={4} flexDirection={'row'} alignItems={'center'}>
+            <Stack mt={4} mb={3} flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'}>
+              <Stack className="cartSelect" gap={4} flexDirection={'row'} alignItems={'center'}>
                 <Checkbox
                   icon={<Circle size={24} color="#ffffff" weight="light" />}
                   checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
@@ -175,7 +175,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                       onChange={() => handleSelectPhoto(item)}
                     />
                     <img src={item.photo.url} alt="" />
-                    <Box>
+                    <Box className="cartListDetail">
                       <Typography noWrap component="h4" fontWeight={700}>
                         {item.photo.filename}
                       </Typography>
@@ -198,12 +198,12 @@ const CartContent: React.FC<CartContentProps> = props => {
               })}
             </Stack>
           </Grid>
-          <Grid item xs={5}>
+          <Grid item md={12} lg={5} className="checkoutCard">
             <Box className="cardComponent" sx={{ gap: '0px !important' }}>
-              <h2>Checkout</h2>
+              <h2 className="mobileHidden">Checkout</h2>
               <Stack mt={4} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
                 <Box>
-                  <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                  <Typography className="mobileHidden" noWrap component="h3" fontWeight={700} gutterBottom>
                     Total
                   </Typography>
                   <Typography noWrap component="p">
