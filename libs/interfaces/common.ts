@@ -44,9 +44,26 @@ export interface IResponseCart {
   is_at_checkout: boolean;
   photos: IPhotos[];
   total: number;
+  free_photos: IPhotos[];
+  paid_photos: IPhotos[];
+  taxes: ITaxes[];
+  promos: IPromos[];
+  total_price: number;
 }
 
 interface IUserRole {
   id: number;
   name: string;
+}
+
+interface ITaxes {
+  taxe: string;
+  total: number;
+}
+
+interface IPromos {
+  id: number;
+  name: string;
+  code: string;
+  value: string;
 }

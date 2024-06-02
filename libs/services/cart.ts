@@ -117,6 +117,11 @@ export const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseH
           is_current_active: data.data.is_current_active,
           is_at_checkout: data.data.is_at_checkout,
           photos: data.data.photos,
+          free_photos: data.data.free_photos,
+          paid_photos: data.data.paid_photos,
+          taxes: data.data.taxes,
+          promos: data.data.promos,
+          total_price: data.data.total,
           total: data.data.photos.length
         }
       }
