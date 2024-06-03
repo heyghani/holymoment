@@ -62,7 +62,6 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
       payload.price = payload.price.replace(',', '');
       const data = JSON.stringify(payload);
       const encryptedData = JSON.stringify(encryptUtils.encrypt(data));
-      console.log(encryptedData);
       router.push(`/photographer/upload/bulk?detail=${encryptUtils.encodeBase64(encryptedData)}`);
     }
   });

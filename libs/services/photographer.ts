@@ -90,7 +90,6 @@ export const postSingleUpload = async (body: FormData): Promise<IResponseHttp> =
       message: data.data.message || 'ok'
     } as IResponseHttp;
   } catch (error: any) {
-    console.log(error);
     let status = 500;
     let message = 'Oops! Something went wrong';
 
@@ -99,7 +98,7 @@ export const postSingleUpload = async (body: FormData): Promise<IResponseHttp> =
       status = error.response.status || status;
     }
 
-    loggerUtils.error(`signin, ${error}`);
+    loggerUtils.error(`single upload, ${error}`);
     return {
       isSuccess: false,
       status,
@@ -145,7 +144,7 @@ export const getPhotoLocation = async (): Promise<IResponseHttp> => {
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`user, ${error}`);
+    loggerUtils.error(`photographer, ${error}`);
     return {
       isSuccess: false,
       status,
@@ -191,7 +190,7 @@ export const getPhotoEvent = async (): Promise<IResponseHttp> => {
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`user, ${error}`);
+    loggerUtils.error(`photographer, ${error}`);
     return {
       isSuccess: false,
       status,
@@ -225,7 +224,6 @@ export const postTemporaryPhoto = async (body: FormData): Promise<IResponseHttp>
       }
     } as IResponseHttp;
   } catch (error: any) {
-    console.log(error.response);
     let status = 500;
     let message = 'Oops! Something went wrong';
 
@@ -234,7 +232,7 @@ export const postTemporaryPhoto = async (body: FormData): Promise<IResponseHttp>
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`user, ${error}`);
+    loggerUtils.error(`temp photo, ${error}`);
     return {
       isSuccess: false,
       status,
@@ -277,7 +275,7 @@ export const postBulkUpload = async (body: IBulkUpload): Promise<IResponseHttp> 
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`user, ${error}`);
+    loggerUtils.error(`bulk upload, ${error}`);
     return {
       isSuccess: false,
       status,

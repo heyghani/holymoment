@@ -63,15 +63,16 @@ const SingleUploadForm = () => {
     validationSchema: singleUploadSchema,
     onSubmit: async payload => {
       if (payload.photo) {
-        payload.price = payload.price.replace(',', '');
-
         const formData = new FormData();
         formData.append('photo', payload.photo);
         formData.append('location', payload.location);
         formData.append('date_taken', payload.date_taken);
-        formData.append('time_taken', payload.time_taken);
-        formData.append('price', payload.price);
-        payload.event_tags.forEach(tag => formData.append('event_tags[]', tag));
+        formData.append('price', payload.price.replace(',', ''));
+        formData.append('time_taken', payload.time_taken ? payload.time_taken : '00:00:00');
+
+        if (payload.event_tags.length > 0) {
+          payload.event_tags.forEach(tag => formData.append('event_tags[]', tag));
+        }
 
         // Log the FormData entries
         const res = await singleUploadService(formData);

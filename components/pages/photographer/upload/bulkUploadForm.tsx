@@ -2,7 +2,6 @@
 // import modules
 import React from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import {
   Backdrop,
   Box,
@@ -72,7 +71,6 @@ interface BulkUploadFormProps {
 }
 
 const BulkUploadForm = (props: BulkUploadFormProps) => {
-  const router = useRouter();
   const { data, locationList, eventList } = props;
   const { actions } = React.useContext(StoreContext);
 
@@ -226,12 +224,10 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
         photo: item.photo,
         location: item.data.location,
         date_taken: item.data.date_taken,
-        time_taken: item.data.time_taken || '00:00:000',
-        event_tags: item.data.event_tags || [],
-        price: item.data.price.replace(',', '')
+        price: item.data.price.replace(',', ''),
+        time_taken: item.data.time_taken || '00:00:00',
+        event_tags: item.data.event_tags || []
       }));
-
-      console.log(dataUpload);
 
       const res = await bulkUploadService({ photos: dataUpload });
 
@@ -247,6 +243,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
       }
     }
   });
+
   React.useEffect(() => {
     const updatedImagesList = imagesList.map(image => {
       if (image.url === imagePreview?.url) {
