@@ -32,7 +32,7 @@ const UploadPage = () => {
         <Box width={32}></Box>
       </Stack>
       <Box mt={4} className="contentWrapper">
-        <Box className="cardComponent" sx={{ gap: '0px !important', mb: 2 }}>
+        <Box className="cardComponent" sx={{ gap: '0px !important', mb: 2 }} onClick={handleBulkOpen}>
           <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'} gap={2}>
             <Box>
               <h2 style={{ textTransform: 'capitalize' }}>Bulk Upload</h2>
@@ -45,7 +45,11 @@ const UploadPage = () => {
             </IconButton>
           </Stack>
         </Box>
-        <Box className="cardComponent" sx={{ gap: '0px !important' }}>
+        <Box
+          className="cardComponent"
+          sx={{ gap: '0px !important' }}
+          onClick={() => router.push('/photographer/upload/single')}
+        >
           <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'} gap={2}>
             <Box>
               <h2 style={{ textTransform: 'capitalize' }}>Single Upload</h2>
