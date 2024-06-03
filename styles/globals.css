@@ -161,7 +161,7 @@ h3.MuiTypography-root {
 }
 
 hr.MuiDivider-root {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .bgCarousel {
@@ -568,9 +568,13 @@ hr.MuiDivider-root {
 }
 
 .imgGrid .MuiImageListItemBar-root {
-  padding: 10px;
+  padding: 10px 0;
   align-items: center;
   background-color: transparent;
+}
+
+.downloadPage .imgGrid .MuiImageListItemBar-title h3{
+  font-size: 18px;
 }
 
 .imgGrid .MuiImageListItem-root img {
@@ -699,6 +703,7 @@ h4.photoSubtitle,
 }
 
 .imgGrid .MuiButtonBase-root,
+.imgGrid img,
 .imgGrid .MuiButtonBase-root img {
   width: 100%;
 }
