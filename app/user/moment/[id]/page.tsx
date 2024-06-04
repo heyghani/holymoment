@@ -186,7 +186,10 @@ const MomentPage: React.FC<MomentPageProps> = props => {
             <h4 className="photoTitle">{photo.photo.location || ''}</h4>
             <h4 className="photoSubtitle">{dateUtils(photo.photo.date_taken, 'MMMM DD, YYYY')}</h4>
             <p className="label" style={{ marginTop: 30 }}>
-              Something wrong on this photo? <Link color="primary">Report Here</Link>
+              Something wrong on this photo?{' '}
+              <Link color="primary" onClick={() => router.push(`/user/report/1`)}>
+                Report Here
+              </Link>
             </p>
           </Grid>
           <Grid item md={12} lg={5}>

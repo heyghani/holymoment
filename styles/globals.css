@@ -172,6 +172,12 @@ hr.MuiDivider-root {
   width: 493px;
 }
 
+.textarea.MuiTextField-root fieldset{
+  border-color: #ffffff20;
+    border-radius: 10px;
+
+}
+
 .bgCarousel .stack,
 .bgFull .stack {
   flex-direction: row;
