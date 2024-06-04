@@ -1,6 +1,6 @@
 'use client';
 // import modules
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense } from 'react';
 import { Box, Stack } from '@mui/material';
 
 // import components

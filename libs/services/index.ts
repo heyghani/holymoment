@@ -14,3 +14,5 @@ export { postSignInPhotographer as signInPhotographerService } from './photograp
 export { postSingleUpload as singleUploadService } from './photographer';
 export { postTemporaryPhoto as tempUploadService } from './photographer';
 export { postBulkUpload as bulkUploadService } from './photographer';
+export { getContentPhotoList as contentListService } from './photographer';
+export { getNotificationPhotographer as photographerNotifService } from './photographer';

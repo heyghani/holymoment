@@ -1,0 +1,47 @@
+.custom-date-picker {
+  font-family: inherit;
+  width: 100%;
+}
+
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.custom-date-picker input {
+  width: 100%;
+  padding: 9px 24px 9px 12px;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 12px;
+  background: #8d8d8d;
+  color: #536580;
+}
+
+.custom-date-picker input::placeholder {
+  color: #536580;
+  font-weight: 500;
+  opacity: 0.5;
+}
+
+.custom-date-picker input:focus {
+  border: 1px solid #8d8d8d;
+}
+
+.custom-date-picker .react-datepicker__input-container {
+  display: block;
+}
+
+.react-datepicker__close-icon::after {
+  background-color: #ffc90d;
+  color: black;
+}
+
+.react-datepicker-popper {
+  left: 10px !important;
+}
+
+.react-datepicker-popper svg.react-datepicker__triangle {
+  left: 10px !important;
+}

@@ -14,6 +14,8 @@ import theme from '@/styles/theme';
 import '../styles/globals.css';
 import '../styles/responsive.css';
 import 'swiper/swiper-bundle.css';
+import 'react-datepicker/dist/react-datepicker.css';
+import '../styles/datepicker.css';
 
 export const metadata: Metadata = {
   title: 'Holy Moment',

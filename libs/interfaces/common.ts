@@ -1,5 +1,6 @@
 import { IPhotos } from './cart';
 import { IUserPhoto } from './user';
+import { IContentData } from './photographer';
 
 export interface ISession {
   session: string;
@@ -12,6 +13,13 @@ export interface IResponseHttp {
   data?: IResponseData;
 }
 
+export interface IReqQuery {
+  page?: string;
+  query?: string;
+  start_date?: string;
+  end_date?: string;
+}
+
 interface IResponseData {
   type?: IResponseType;
   token?: string;
@@ -22,6 +30,8 @@ interface IResponseData {
   cart?: IResponseCart;
   session_id?: string;
   payment?: IResponsePayment;
+  notification?: INotificationList;
+  content?: IContentList;
 }
 
 export interface IResponseSelect {
@@ -76,4 +86,20 @@ interface IPromos {
   name: string;
   code: string;
   value: string;
+}
+
+export interface INotificationList {
+  notification: INotification[];
+  page: number;
+  lastPage: number;
+  total: number;
+}
+
+export interface INotification {}
+
+export interface IContentList {
+  content: IContentData[] | [];
+  page: number;
+  lastPage: number;
+  total: number;
 }

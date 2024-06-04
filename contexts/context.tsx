@@ -21,6 +21,15 @@ export const INITIAL_STATE: InitialState = {
       vertical: 'top'
     },
     message: ''
+  },
+  filter: {
+    query: '',
+    start_date: '',
+    end_date: ''
+  },
+  pagination: {
+    currentPage: 0,
+    limit: 15
   }
 };
 

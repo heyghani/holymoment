@@ -18,7 +18,6 @@ import {
 } from '@mui/material';
 import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
-
 import { useRouter } from 'next/navigation';
 
 // import context
@@ -30,13 +29,13 @@ import NoContentComponent from '@/components/pages/user/main/noContent';
 
 // import interfaces
 import { IPhoto, IUserPhoto } from '@/libs/interfaces/user';
+import { IResponseCart } from '@/libs/interfaces/common';
 
 // import services
 import { resultPhotoService, cartService } from '@/libs/services';
 
 // import utils
 import { dateUtils, encryptUtils } from '@/utils';
-import { IResponseCart } from '@/libs/interfaces/common';
 
 interface DashboardPageProps {
   children?: React.ReactNode;

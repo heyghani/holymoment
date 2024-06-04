@@ -14,6 +14,8 @@ interface NotificationPosition {
 export interface InitialState {
   loginOTP: LoginOTP;
   notification: Notification;
+  filter: Filter;
+  pagination: Pagination;
 }
 
 export interface LoginOTP {
@@ -25,4 +27,15 @@ export interface Notification {
   type: AlertColor;
   position: NotificationPosition;
   message: string;
+}
+
+export interface Filter {
+  query?: string;
+  start_date?: string;
+  end_date?: string;
+}
+
+export interface Pagination {
+  currentPage: number;
+  limit: number;
 }
