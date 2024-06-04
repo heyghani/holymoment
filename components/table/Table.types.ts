@@ -12,6 +12,8 @@ export interface TableProps {
   placeholder?: string;
   loading?: boolean;
   toggleData?: any[];
+  type: 'content' | 'withdraw';
+  withFilter: boolean;
   action?: (props: any) => React.JSX.Element;
 }
 
@@ -26,13 +28,6 @@ export interface IHeadCell {
   render?: any;
 }
 
-// define table toggle filter props
-export interface TableToggleFilterProps {
-  value: string | undefined;
-  data: any[];
-  handleChange: (event: React.MouseEvent<HTMLElement>, value: string) => void;
-}
-
 // define table filter props
 export interface TableFilterProps {
   placeholder?: string;
@@ -43,17 +38,4 @@ export interface TableCustomCellProps {
   headCell: readonly IHeadCell[];
   item: any;
   action?: (id: string | number, type?: string | number) => React.JSX.Element;
-}
-
-// define table header props
-export interface TableHeaderProps {
-  headCell: IHeadCell;
-}
-
-// define table pagination actions props
-export interface TablePaginationActionsProps {
-  count: number;
-  page: number;
-  rowsPerPage: number;
-  onPageChange: (event: React.MouseEvent<HTMLButtonElement>, newPage: number) => void;
 }

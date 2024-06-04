@@ -36,6 +36,7 @@ import { StoreContext } from '@/contexts/context';
 // define table search
 const TableSearch = (props: TableFilterProps) => {
   const { state, actions } = React.useContext(StoreContext);
+  const [query, setQuery] = React.useState<string>('');
   const [dateRange, setDateRange] = React.useState<[Date | null, Date | null]>([null, null]);
   const [start_date, end_date] = dateRange;
 
@@ -55,6 +56,7 @@ const TableSearch = (props: TableFilterProps) => {
   const handleChangeDate = (event: any) => {
     actions.UPDATE_FILTER({
       ...state.filter,
+      query: query,
       start_date: start_date ? dayjs(start_date).format('YYYY-MM-DD') : '',
       end_date: end_date ? dayjs(end_date).format('YYYY-MM-DD') : ''
     });
@@ -72,6 +74,7 @@ const TableSearch = (props: TableFilterProps) => {
             type="search"
             onKeyDown={handleChangeQuery}
             placeholder={props.placeholder}
+            onChange={(e: any) => setQuery(e.target.value)}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
@@ -155,7 +158,7 @@ const TableCustomCell = (props: TableCustomCellProps) => {
         if (column.label.toLowerCase() === 'action' && props.action) {
           return (
             <TableCell align={column.align} key={column.label + props.item.id + idx} sx={{ paddingY: '8px' }}>
-              {props.action(props.item.uuid || props.item.session_id)}
+              {props.action(props.item.id || props.item.session_id)}
             </TableCell>
           );
         }
@@ -221,22 +224,9 @@ const TableComponent: React.FC<TableProps> = (props: TableProps) => {
     });
   };
 
-  const handleSearch = (event: any) => {
-    if (event.key == 'Enter') {
-      actions.UPDATE_FILTER({
-        ...state.filter,
-        query: event.target.value
-      });
-      actions.UPDATE_PAGINATION({
-        ...state.pagination,
-        currentPage: 1
-      });
-    }
-  };
-
   return (
     <Stack direction="column" alignItems="flex-start" justifyContent="center" gap={2}>
-      <TableSearch placeholder={props.placeholder} />
+      {props.withFilter ? <TableSearch placeholder={props.placeholder} /> : <></>}
       <Box
         sx={{ padding: '0!important', width: '100%', display: 'table', tableLayout: 'fixed', overflow: 'scroll' }}
         className={'cardComponent'}
@@ -249,7 +239,7 @@ const TableComponent: React.FC<TableProps> = (props: TableProps) => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {props.tableData?.length > 0 ? (
+              {!props.loading && props.tableData?.length > 0 ? (
                 props.tableData?.map((item: any, idx: number) => (
                   <TableRow key={idx}>
                     <TableCustomCell
@@ -265,20 +255,55 @@ const TableComponent: React.FC<TableProps> = (props: TableProps) => {
                     <TableRow>
                       <TableCell colSpan={props.headCell.length}>
                         <Stack alignItems="center" justifyContent="center" height={640}>
+                          <Image src={'/assets/gif/photos-frame.gif'} alt="Image" width={240} height={240} />
                           <Typography fontSize="20px">Loading...</Typography>
                         </Stack>
                       </TableCell>
                     </TableRow>
                   ) : (
-                    <TableRow>
-                      <TableCell colSpan={props.headCell.length}>
-                        <Stack alignItems="center" justifyContent="center" height={640}>
-                          <Typography fontSize="20px" fontWeight={600} mt={2}>
-                            No Data Available
-                          </Typography>
-                        </Stack>
-                      </TableCell>
-                    </TableRow>
+                    <>
+                      {state.filter.query ||
+                      state.filter.start_date ||
+                      (state.filter.end_date && props.totalData === 0) ? (
+                        <TableRow>
+                          <TableCell colSpan={props.headCell.length}>
+                            <Stack alignItems="center" justifyContent="center" height={640}>
+                              <Image src={'/assets/gif/general-negative.gif'} alt="Image" width={240} height={240} />
+
+                              <Typography fontSize="20px" fontWeight={600} mt={1} sx={{ color: 'white' }}>
+                                Data not found
+                              </Typography>
+                              <Typography fontSize="16px" fontWeight={400} sx={{ textAlign: 'center' }}>
+                                We couldn&apos;t find the data you&apos;re looking for
+                              </Typography>
+                            </Stack>
+                          </TableCell>
+                        </TableRow>
+                      ) : (
+                        <>
+                          {props.type === 'content' ? (
+                            <TableRow>
+                              <TableCell colSpan={props.headCell.length}>
+                                <Stack alignItems="center" justifyContent="center" height={640}>
+                                  <Image src={'/assets/gif/photos-frame.gif'} alt="Image" width={240} height={240} />
+
+                                  <Typography fontSize="20px" fontWeight={600} mt={2} sx={{ color: 'white' }}>
+                                    No content available
+                                  </Typography>
+                                  <Typography fontSize="16px" fontWeight={400} sx={{ textAlign: 'center' }}>
+                                    Once recorded, your data will paint the picture.
+                                    <br />
+                                    Start uploading some content now
+                                  </Typography>
+                                </Stack>
+                              </TableCell>
+                            </TableRow>
+                          ) : (
+                            <></>
+                          )}
+                        </>
+                      )}
+                    </>
                   )}
                 </>
               )}
@@ -286,11 +311,11 @@ const TableComponent: React.FC<TableProps> = (props: TableProps) => {
           </Table>
         </TableContainer>
 
-        <Stack flexDirection={'row'} alignItems={'center'} justifyContent={'space-between'} px={5} py={1.5}>
-          <Typography>
-            Showing {props.tableData.length} of {props.totalData} Result
-          </Typography>
-          {props.totalPage && props.totalPage > 0 && (
+        {props.totalPage && props.totalPage > 0 && (
+          <Stack flexDirection={'row'} alignItems={'center'} justifyContent={'space-between'} px={5} py={1.5}>
+            <Typography>
+              Showing {props.tableData.length} of {props.totalData} Result
+            </Typography>
             <Pagination
               color="primary"
               count={props.totalPage}
@@ -315,8 +340,8 @@ const TableComponent: React.FC<TableProps> = (props: TableProps) => {
                 />
               )}
             />
-          )}
-        </Stack>
+          </Stack>
+        )}
       </Box>
     </Stack>
   );

@@ -45,7 +45,7 @@ export const postSignInPhotographer = async (body: ISignInPhotographer): Promise
     return {
       isSuccess: true,
       status: status,
-      message: data.data.message || 'ok',
+      message: 'Welcome Back!',
       data: {
         type
       }
@@ -377,6 +377,96 @@ export const getContentPhotoList = async (body: IReqQuery): Promise<IResponseHtt
     }
 
     loggerUtils.error(`content, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getContentPhotoDetail = async (id: string): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.get(`/api/photographer/photosBySession/${id}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        contentDetail: {
+          id: data.data.id,
+          location: data.data.location,
+          total_photos: data.data.total_photos,
+          photo_date: data.data.photo_date,
+          session_id: data.data.session_id,
+          session_uploaded_at: data.data.session_uploaded_at,
+          photos: data.data.photos
+        }
+      }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`content, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const postUpdatePhotoDetail = async (id: string, body: FormData): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.post(`/api/photographer/photo/edit/${id}`, body, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`temp photo, ${error}`);
     return {
       isSuccess: false,
       status,

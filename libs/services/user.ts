@@ -43,7 +43,7 @@ export const postFaceScan = async (body: FormData): Promise<IResponseHttp> => {
     return {
       isSuccess: true,
       status: status,
-      message: data.data.message || 'Welcome'
+      message: `Your face scan is matched. We're finding photos that look like you!`
     } as IResponseHttp;
   } catch (error: any) {
     let status = 500;

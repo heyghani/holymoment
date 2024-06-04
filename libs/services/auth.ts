@@ -33,7 +33,7 @@ export const postVerification = async (body: IVerificationOTP): Promise<IRespons
     return {
       isSuccess: true,
       status: status,
-      message: data.data.message || 'ok'
+      message: 'Please verify your phone number we just sent a code via WhatsApp.'
     } as IResponseHttp;
   } catch (error: any) {
     let status = 500;
@@ -72,7 +72,7 @@ export const postSignUp = async (body: ISignUp): Promise<IResponseHttp> => {
     return {
       isSuccess: true,
       status: status,
-      message: data.data.message || 'ok'
+      message: 'Thanks for registering! Please verify your phone number we just sent a code via WhatsApp.'
     } as IResponseHttp;
   } catch (error: any) {
     let status = 500;
@@ -126,7 +126,7 @@ export const postSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
     return {
       isSuccess: true,
       status: status,
-      message: data.data.message || 'ok',
+      message: type.isSelfie ? 'Welcome Back!' : 'Now scan your face to find your moment!',
       data: {
         type
       }

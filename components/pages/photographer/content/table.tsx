@@ -66,18 +66,8 @@ const headCells: IHeadCell[] = [
   }
 ];
 
-// define action table
-const TableAction = (session_id: string) => {
-  const router = useRouter();
-
-  return (
-    <IconButton onClick={() => router.push(`/photographer/content/${session_id}`)} color="primary">
-      <CaretRight size={24} />
-    </IconButton>
-  );
-};
-
 interface TableContentProps {
+  setDetail: (id: string) => void;
   isLoading: boolean;
   data: IContentData[];
   page: number;
@@ -85,7 +75,7 @@ interface TableContentProps {
   totalData: number;
 }
 
-// define table non tender
+// define table
 const TableContent: React.FC<TableContentProps> = (props: TableContentProps) => {
   const listData = props.data?.map(value => {
     return {
@@ -94,8 +84,20 @@ const TableContent: React.FC<TableContentProps> = (props: TableContentProps) => 
       session_uploaded_at: dayjs(value.session_uploaded_at).format('ddd, DD MMMM YYYY')
     };
   });
+
+  // define action table
+  const TableAction = (id: string) => {
+    return (
+      <IconButton onClick={() => props.setDetail(id)} color="primary">
+        <CaretRight size={24} />
+      </IconButton>
+    );
+  };
+
   return (
     <Table
+      type="content"
+      withFilter
       headCell={headCells}
       placeholder="Search ID or Photo Location"
       tableData={listData || []}
@@ -109,5 +111,5 @@ const TableContent: React.FC<TableContentProps> = (props: TableContentProps) => 
   );
 };
 
-// export table non tender
+// export table
 export default TableContent;

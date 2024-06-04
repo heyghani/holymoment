@@ -1,5 +1,5 @@
 import { IPhotos } from './cart';
-import { IUserPhoto } from './user';
+import { IPhotoData, IUserPhoto } from './user';
 import { IContentData } from './photographer';
 
 export interface ISession {
@@ -32,6 +32,7 @@ interface IResponseData {
   payment?: IResponsePayment;
   notification?: INotificationList;
   content?: IContentList;
+  contentDetail?: IContentDetail;
 }
 
 export interface IResponseSelect {
@@ -102,4 +103,8 @@ export interface IContentList {
   page: number;
   lastPage: number;
   total: number;
+}
+
+export interface IContentDetail extends IContentData {
+  photos: IPhotoData[];
 }
