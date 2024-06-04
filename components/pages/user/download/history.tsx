@@ -37,13 +37,8 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
         <IconButton aria-label="back" onClick={() => router.back()}>
           <CaretLeft size={24} />
         </IconButton>
-        <h2>Review Payment</h2>
+        <h2>Transaction History</h2>
         <Box width={32}></Box>
-      </Stack>
-      <Stack className="contentNav" flexDirection={'row'} gap={2} alignItems={'center'}>
-        <Box className="active" />
-        <Box className="active" />
-        <Box />
       </Stack>
       <Box mt={8} className="contentWrapper">
         <Grid container spacing={5}>
@@ -139,22 +134,6 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
                   );
                 })}
               </Stack>
-              <Stack
-                mt={4}
-                className="btnContent withBg"
-                flexDirection={'row'}
-                justifyContent={'space-between'}
-                alignItems={'center'}
-              >
-                <Stack flexDirection={'row'} alignItems={'center'}>
-                  <ShoppingCart size={36} color="#ffffff" weight="fill" />
-                  <Stack ml={2} flexDirection={'column'}>
-                    <h4>HAVE DISCOUNT CODE?</h4>
-                    <p>Click to apply</p>
-                  </Stack>
-                </Stack>
-                <CaretRight size={20} color="#FFC90D" />
-              </Stack>
 
               <Button
                 color="primary"
@@ -184,7 +163,7 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
           className="btn btnPrimary "
           onClick={() => router.push(`/user/payment`)}
         >
-          Place Order
+          Download All
         </Button>
       </Stack>
     </>
