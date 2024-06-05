@@ -57,8 +57,8 @@ const FormLoginPhotographer = () => {
           <FormikField
             name="username"
             fieldType={FormikFieldType.TextField}
-            placeholder="Enter Email Address"
-            helperText="Email Address"
+            placeholder="Enter Username"
+            helperText="Username"
             type="text"
           />
           <FormikField

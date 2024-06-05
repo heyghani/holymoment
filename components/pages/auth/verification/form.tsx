@@ -47,10 +47,12 @@ const FormOTP = () => {
       let message: string = '';
 
       if (!res.isSuccess) {
-        if (limit < maxAttempt) {
-          message = `OTP is incorrect, you have ${maxAttempt - limit} attempt`;
-        } else {
-          message = `OTP is incorrect, please retry again after 1 hour`;
+        if (res.code == '2') {
+          message = res.message;
+          router.push('/auth/user/signin');
+        }
+        if (limit < maxAttempt - 1 && res.code == '1') {
+          message = `OTP is incorrect, you have ${maxAttempt - (limit + 1)} attempt`;
         }
         addLimit();
       }
@@ -72,6 +74,13 @@ const FormOTP = () => {
       });
     }
   });
+
+  React.useEffect(() => {
+    if (!state.loginOTP.phone_number || state.loginOTP.phone_number === '' || maxAttempt === limit) {
+      router.push('/auth/user/signin');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.loginOTP.phone_number, limit]);
 
   return (
     <FormikProvider value={formik}>

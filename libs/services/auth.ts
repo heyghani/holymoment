@@ -4,10 +4,10 @@ import { isAxiosError } from 'axios';
 import { redirect } from 'next/navigation';
 
 // import auth
-import { deleteLoginSession, setLoginSession } from '@/libs/auth/session';
+import { deleteLoginSession, getLoginSession, setLoginSession } from '@/libs/auth/session';
 
 // import interfaces
-import { IResponseHttp, IResponseType } from '@/libs/interfaces/common';
+import { IResponseHttp, IResponseType, ISession } from '@/libs/interfaces/common';
 import { ISignIn, ISignUp, IVerificationOTP } from '@/libs/interfaces/auth';
 
 // import utils
@@ -134,6 +134,7 @@ export const postSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
   } catch (error: any) {
     let status = 500;
     let message = 'Oops! Something went wrong';
+    console.log(error.response);
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
@@ -144,12 +145,20 @@ export const postSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
     return {
       isSuccess: false,
       status,
-      message
+      message,
+      code: error.response.data.data.code
     } as IResponseHttp;
   }
 };
 
 export const getSignOut = async () => {
+  const session = await getLoginSession();
+  const { type } = session as ISession;
+
   deleteLoginSession();
-  redirect('/');
+  if (type.type === 'photographer') {
+    redirect('/auth/photographer');
+  } else {
+    redirect('/');
+  }
 };

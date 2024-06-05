@@ -40,7 +40,7 @@ const DateComponent: FC<FieldProps & TextFieldProps> = props => {
                 fontSize: '1rem',
                 fontFamily: 'inherit',
                 fontWeight: '500',
-                padding: '7.5px',
+                padding: '7.5px 15px',
                 '&::placeholder': {
                   color: '#8D8D8D',
                   fontWeight: '500',

@@ -10,6 +10,7 @@ export interface IResponseHttp {
   isSuccess: boolean;
   status: number;
   message: string;
+  code?: string;
   data?: IResponseData;
 }
 
