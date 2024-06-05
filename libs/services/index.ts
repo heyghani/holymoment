@@ -18,3 +18,8 @@ export { getContentPhotoList as contentListService } from './photographer';
 export { getContentPhotoDetail as contentDetailService } from './photographer';
 export { getNotificationPhotographer as photographerNotifService } from './photographer';
 export { postUpdatePhotoDetail as updatePhotoDetailService } from './photographer';
+export { getTotalDownload as totalDownloadService } from './photographer';
+export { getTotalEarnings as totalEarningService } from './photographer';
+export { getTotalSold as totalSoldService } from './photographer';
+export { getTotalUploaded as totalUploadedService } from './photographer';
+export { getPhotoList as photoListService } from './photographer';

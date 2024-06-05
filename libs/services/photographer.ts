@@ -418,7 +418,7 @@ export const getContentPhotoDetail = async (id: string): Promise<IResponseHttp> 
         }
       }
     } as IResponseHttp;
-  } catch (error) {
+  } catch (error: any) {
     let status = 500;
     let message = 'Oops! Something went wrong';
 
@@ -467,6 +467,219 @@ export const postUpdatePhotoDetail = async (id: string, body: FormData): Promise
     }
 
     loggerUtils.error(`temp photo, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getTotalEarnings = async (): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.get(`/api/photographer/metric/earning`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: { total_earning: data.data.total_earning }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`earnings, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getTotalDownload = async (): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.get(`/api/photographer/metric/downloaded`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: { total_downloaded: data.data.total_downloaded }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`total downloaded, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getTotalSold = async (): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.get(`/api/photographer/metric/sold`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: { sold: data.data.sold }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`total sold, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getTotalUploaded = async (): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.get(`/api/photographer/metric/uploaded_photo`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: { total_uploaded_photo: data.data.total_uploaded_photo }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`earnings, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getPhotoList = async (page: number) => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.get(`/api/photographer/photos${page > 1 ? `?page=${page}` : ''}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        photoList: {
+          content: data.data,
+          page: data.meta.current_page,
+          lastPage: data.meta.last_page,
+          total: data.meta.total
+        }
+      }
+    } as IResponseHttp;
+  } catch (error: any) {
+    console.log(error.response);
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    loggerUtils.error(`user, ${error}`);
     return {
       isSuccess: false,
       status,

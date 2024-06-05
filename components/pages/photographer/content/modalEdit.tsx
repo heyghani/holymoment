@@ -33,6 +33,7 @@ interface ModalBulkProps {
   open: boolean;
   handleClose: () => void;
   data: IPhotoData | null;
+  id: string;
 }
 
 const ModalEdit = (props: ModalBulkProps) => {
@@ -69,20 +70,29 @@ const ModalEdit = (props: ModalBulkProps) => {
 
         if (res.isSuccess) {
           formik.resetForm();
-
           actions.UPDATE_NOTIFICATION({
             show: true,
             message: 'Photo details updated successfully!' || res.message,
-            type: res.isSuccess ? 'success' : 'error',
+            type: 'success',
             position: {
               vertical: 'top',
               horizontal: 'center'
             }
           });
+          window.location.href = `/photographer/content/${props.id}`;
           handleClose();
         }
 
         if (!res.isSuccess) {
+          actions.UPDATE_NOTIFICATION({
+            show: true,
+            message: res.message,
+            type: 'error',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          });
         }
       }
     }
@@ -169,6 +179,7 @@ const ModalEdit = (props: ModalBulkProps) => {
                             placeholder="Type photo location"
                             options={location}
                             value={formik.values.location}
+                            disabled
                           />
                         </Stack>
                       </Grid>

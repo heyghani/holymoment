@@ -1,5 +1,4 @@
 'use client';
-
 import React from 'react';
 import { usePathname } from 'next/navigation';
 import {
@@ -57,14 +56,18 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) =>
     { text: 'Help', icon: <Question size={24} />, path: '/photographer/help' }
   ];
 
-  const renderMenuItem = (text: string, icon: JSX.Element, path: string) => (
-    <ListItem key={path} className={pathname === path ? 'active' : ''}>
-      <ListItemButton onClick={() => (window.location.pathname = path)}>
-        <ListItemIcon>{icon}</ListItemIcon>
-        <ListItemText primary={text} />
-      </ListItemButton>
-    </ListItem>
-  );
+  const renderMenuItem = (text: string, icon: JSX.Element, path: string) => {
+    const isActive = path === '/photographer' ? pathname === path : pathname.startsWith(path);
+
+    return (
+      <ListItem key={path} className={isActive ? 'active' : ''}>
+        <ListItemButton onClick={() => (window.location.pathname = path)}>
+          <ListItemIcon>{icon}</ListItemIcon>
+          <ListItemText primary={text} />
+        </ListItemButton>
+      </ListItem>
+    );
+  };
 
   return (
     <Stack pb={4} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>

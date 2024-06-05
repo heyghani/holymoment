@@ -1,3 +1,5 @@
+import { IPhotoData } from './user';
+
 export interface IBulkUpload {
   photos: BulkImage[];
 }
@@ -18,4 +20,11 @@ export interface IContentData {
   photo_date: string;
   session_id: string;
   session_uploaded_at: string;
+}
+
+export interface IPhotoList {
+  content: IPhotoData[];
+  page: number;
+  lastPage: number;
+  total: number;
 }

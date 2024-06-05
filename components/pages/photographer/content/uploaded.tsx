@@ -17,9 +17,8 @@ import ContentDetail from './contentDetail';
 
 const UploadedContentComponent = () => {
   const { state, actions } = React.useContext(StoreContext);
-  const [isLoading, setIsLoading] = React.useState(true);
-  const [detailId, setDetailId] = React.useState<string | null>(null);
 
+  const [isLoading, setIsLoading] = React.useState(true);
   const [contentList, setContentList] = React.useState<IContentList>({
     content: [],
     page: 1,
@@ -50,29 +49,14 @@ const UploadedContentComponent = () => {
     fetchData();
   }, [state.pagination, state.filter]);
 
-  const handleSetDetail = (id: string) => {
-    setDetailId(id);
-  };
-
-  const handleClearDetail = () => {
-    setDetailId(null);
-  };
-
   return (
-    <>
-      {detailId ? (
-        <ContentDetail id={detailId} handleClear={handleClearDetail} />
-      ) : (
-        <TableContent
-          isLoading={isLoading}
-          data={contentList.content}
-          totalData={contentList.total}
-          page={contentList.page}
-          totalPage={contentList.lastPage}
-          setDetail={handleSetDetail}
-        />
-      )}
-    </>
+    <TableContent
+      isLoading={isLoading}
+      data={contentList.content}
+      totalData={contentList.total}
+      page={contentList.page}
+      totalPage={contentList.lastPage}
+    />
   );
 };
 

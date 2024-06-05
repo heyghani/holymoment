@@ -1,6 +1,6 @@
 import { IPhotos } from './cart';
 import { IPhotoData, IUserPhoto } from './user';
-import { IContentData } from './photographer';
+import { IContentData, IPhotoList } from './photographer';
 
 export interface ISession {
   session: string;
@@ -34,6 +34,11 @@ interface IResponseData {
   notification?: INotificationList;
   content?: IContentList;
   contentDetail?: IContentDetail;
+  total_earning?: string | number;
+  total_uploaded_photo?: string | number;
+  total_downloaded?: string | number;
+  sold?: string | number;
+  photoList?: IPhotoList;
 }
 
 export interface IResponseSelect {

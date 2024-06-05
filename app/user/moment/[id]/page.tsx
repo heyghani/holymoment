@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
-
 // import modules
 import React from 'react';
 import { Avatar, Box, Button, Divider, IconButton, Link, Stack, Radio } from '@mui/material';
@@ -95,6 +95,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                   loading="lazy"
                   width={'100%'}
                   onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
+                  alt=""
                 />
                 <div className="imgOverlay" />
               </Box>

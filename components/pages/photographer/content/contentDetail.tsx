@@ -33,7 +33,6 @@ import ModalEdit from './modalEdit';
 
 interface ContentDetailProps {
   id: string;
-  handleClear: () => void;
 }
 
 interface EditModalProps {
@@ -57,7 +56,6 @@ const BootstrapTooltip = styled(({ className, ...props }: TooltipProps) => (
 
 const ContentDetail = (props: ContentDetailProps) => {
   const router = useRouter();
-
   const [openEditModal, setOpenEditModal] = React.useState<EditModalProps>({ open: false, data: null });
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [contentDetail, setContentDetail] = React.useState<IContentDetail | null>(null);
@@ -91,10 +89,38 @@ const ContentDetail = (props: ContentDetailProps) => {
   return (
     <>
       {isLoading ? (
-        <Stack alignItems="center" justifyContent="center" height={640}>
-          <Image src={'/assets/gif/photos-frame.gif'} alt="Image" width={240} height={240} unoptimized />
-          <Typography fontSize="20px">Loading...</Typography>
-        </Stack>
+        <Grid container mt={3}>
+          <Grid item xs={12} mb={2}>
+            <Button
+              sx={{
+                color: 'white',
+                textTransform: 'capitalize',
+                fontSize: '20px',
+                fontWeight: '400',
+                ':hover': {
+                  background: 'none',
+                  border: 'none'
+                },
+                ':active': {
+                  background: 'none',
+                  border: 'none'
+                }
+              }}
+              variant="text"
+              disableRipple
+              startIcon={<CaretLeft size={20} />}
+              onClick={() => router.push('/photographer/content')}
+            >
+              Back
+            </Button>
+          </Grid>
+          <Grid item xs={12} mb={2}>
+            <Stack alignItems="center" justifyContent="center" height={640}>
+              <Image src={'/assets/gif/photos-frame.gif'} alt="Image" width={240} height={240} unoptimized />
+              <Typography fontSize="20px">Loading...</Typography>
+            </Stack>
+          </Grid>
+        </Grid>
       ) : (
         <Grid container mt={3}>
           <Grid item xs={12} mb={2}>
@@ -116,7 +142,7 @@ const ContentDetail = (props: ContentDetailProps) => {
               variant="text"
               disableRipple
               startIcon={<CaretLeft size={20} />}
-              onClick={() => props.handleClear()}
+              onClick={() => router.push('/photographer/content')}
             >
               Back
             </Button>
@@ -172,7 +198,13 @@ const ContentDetail = (props: ContentDetailProps) => {
             </Grid>
           </Grid>
           <Grid item xs={12} p={1} mb={3}>
-            <ImageList variant="masonry" className="imgGrid" cols={2} gap={20} sx={{ columnWidth: '100px' }}>
+            <ImageList
+              variant="masonry"
+              className="imgGrid"
+              cols={contentDetail && contentDetail?.photos.length > 1 ? 2 : 1}
+              gap={20}
+              sx={{ columnWidth: '100px' }}
+            >
               {contentDetail && contentDetail?.photos.length > 0 ? (
                 contentDetail.photos.map((item: IPhotoData) => (
                   <ImageListItem key={item.id}>
@@ -214,7 +246,12 @@ const ContentDetail = (props: ContentDetailProps) => {
       )}
       <Suspense fallback={<div></div>}>
         {openEditModal.data && (
-          <ModalEdit open={openEditModal.open} data={openEditModal.data} handleClose={handleCloseEditModal} />
+          <ModalEdit
+            open={openEditModal.open}
+            data={openEditModal.data}
+            handleClose={handleCloseEditModal}
+            id={props.id}
+          />
         )}
       </Suspense>
     </>

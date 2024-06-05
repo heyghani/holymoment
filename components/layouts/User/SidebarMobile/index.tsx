@@ -34,17 +34,18 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
     { text: 'Help', icon: <Question size={24} />, path: '/user/help' }
   ];
 
-  const renderMenuItem = (text: string, icon: JSX.Element, path: string) => (
-    <React.Fragment key={path}>
-      <ListItem className={pathname === path ? 'active' : ''}>
+  const renderMenuItem = (text: string, icon: JSX.Element, path: string) => {
+    const isActive = path === '/user' ? pathname === path : pathname.startsWith(path);
+
+    return (
+      <ListItem key={path} className={isActive ? 'active' : ''}>
         <ListItemButton onClick={() => (window.location.pathname = path)}>
           <ListItemIcon>{icon}</ListItemIcon>
           <ListItemText primary={text} />
         </ListItemButton>
       </ListItem>
-      <Divider />
-    </React.Fragment>
-  );
+    );
+  };
 
   return (
     <Stack pb={4} px={3} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>

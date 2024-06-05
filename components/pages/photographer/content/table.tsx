@@ -67,7 +67,6 @@ const headCells: IHeadCell[] = [
 ];
 
 interface TableContentProps {
-  setDetail: (id: string) => void;
   isLoading: boolean;
   data: IContentData[];
   page: number;
@@ -77,6 +76,7 @@ interface TableContentProps {
 
 // define table
 const TableContent: React.FC<TableContentProps> = (props: TableContentProps) => {
+  const router = useRouter();
   const listData = props.data?.map(value => {
     return {
       ...value,
@@ -88,7 +88,7 @@ const TableContent: React.FC<TableContentProps> = (props: TableContentProps) => 
   // define action table
   const TableAction = (id: string) => {
     return (
-      <IconButton onClick={() => props.setDetail(id)} color="primary">
+      <IconButton onClick={() => router.push(`/photographer/content/${id}`)} color="primary">
         <CaretRight size={24} />
       </IconButton>
     );

@@ -3,23 +3,17 @@
 import React from 'react';
 import { Container, Grid, Tab, Tabs } from '@mui/material';
 import { CloudArrowUp, DownloadSimple } from '@phosphor-icons/react';
+import { useRouter } from 'next/navigation';
 
 // import components
 import UploadContentComponent from '@/components/pages/photographer/content/uploaded';
-import DownloadContentComponent from '@/components/pages/photographer/content/downloaded';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
-const ContentPage = () => {
-  const { state, actions } = React.useContext(StoreContext);
+const ContentPage: React.FC = () => {
+  const router = useRouter();
 
   const [value, setValue] = React.useState(0);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
-    setValue(newValue);
-    if (value > 0) {
-      actions.CLEAR_STATE();
-    }
+    router.push('/photographer/content/download');
   };
 
   return (
@@ -36,7 +30,7 @@ const ContentPage = () => {
         </Grid>
       </Grid>
       <Container className="contentWrapper" maxWidth={false} sx={{ p: '0 !important' }}>
-        {value === 0 ? <UploadContentComponent /> : <DownloadContentComponent />}
+        <UploadContentComponent />
       </Container>
     </Container>
   );
