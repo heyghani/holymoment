@@ -2,40 +2,16 @@
 
 // import modules
 import React from 'react';
-import {
-  Box,
-  Grid,
-  Stack,
-  Button,
-  Typography,
-  Link,
-  Checkbox,
-  Divider,
-  FormControl,
-  MenuItem,
-  Select,
-  IconButton,
-  SelectChangeEvent
-} from '@mui/material';
+import { Box, Stack, Typography, Link, Button, ButtonBase } from '@mui/material';
 import Image from 'next/image';
-import {
-  Circle,
-  CheckCircle,
-  CaretLeft,
-  ListBullets,
-  File,
-  LockSimple,
-  CaretRight,
-  WhatsappLogo,
-  Bug
-} from '@phosphor-icons/react';
-
-// import utils
-import { numberUtils } from '@/utils';
+import { ListBullets, File, LockSimple, CaretRight, WhatsappLogo, Bug } from '@phosphor-icons/react';
+import { useRouter } from 'next/navigation';
 
 interface HelpContentProps {}
 
 const HelpContent: React.FC<HelpContentProps> = props => {
+  const router = useRouter();
+
   return (
     <>
       <Stack flexDirection={'column'} gap={4}>
@@ -46,107 +22,119 @@ const HelpContent: React.FC<HelpContentProps> = props => {
           </Typography>
         </Box>
         <Box>
-          <Stack
-            className="btnContent withBg"
-            flexDirection={'row'}
-            justifyContent={'space-between'}
-            alignItems={'center'}
-            sx={{ borderBottomLeftRadius: '0 !important', borderBottomRightRadius: '0 !important' }}
-          >
-            <Stack flexDirection={'row'} alignItems={'center'}>
-              <ListBullets size={24} color="white" />
-              <Box ml={2}>
-                <h4>FAQs</h4>
-                <p>Find our most common question</p>
-              </Box>
+          <ButtonBase className="btnHelp" onClick={() => router.push('/user/faq')}>
+            <Stack
+              className="btnContent withBg"
+              flexDirection={'row'}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              sx={{ borderBottomLeftRadius: '0 !important', borderBottomRightRadius: '0 !important' }}
+            >
+              <Stack flexDirection={'row'} alignItems={'center'}>
+                <ListBullets size={24} color="white" />
+                <Box ml={2}>
+                  <h4>FAQs</h4>
+                  <p>Find our most common question</p>
+                </Box>
+              </Stack>
+              <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
-            <CaretRight size={18} color={'#FFC90D'} />
-          </Stack>
-          <Stack
-            className="btnContent withBg"
-            flexDirection={'row'}
-            justifyContent={'space-between'}
-            alignItems={'center'}
-            sx={{ borderRadius: '0 !important', borderTop: '0 !important' }}
-          >
-            <Stack flexDirection={'row'} alignItems={'center'}>
-              <LockSimple size={24} color="white" />
-              <Box ml={2}>
-                <h4>Privacy Concern</h4>
-                <p>Learn how your data used on our platform</p>
-              </Box>
+          </ButtonBase>
+          <ButtonBase className="btnHelp" onClick={() => router.push('/user/privacy')}>
+            <Stack
+              className="btnContent withBg"
+              flexDirection={'row'}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              sx={{ borderRadius: '0 !important', borderTop: '0 !important' }}
+            >
+              <Stack flexDirection={'row'} alignItems={'center'}>
+                <LockSimple size={24} color="white" />
+                <Box ml={2}>
+                  <h4>Privacy Concern</h4>
+                  <p>Learn how your data used on our platform</p>
+                </Box>
+              </Stack>
+              <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
-            <CaretRight size={18} color={'#FFC90D'} />
-          </Stack>
-          <Stack
-            className="btnContent withBg"
-            flexDirection={'row'}
-            justifyContent={'space-between'}
-            alignItems={'center'}
-            sx={{ borderRadius: '0 !important', borderTop: '0 !important' }}
-          >
-            <Stack flexDirection={'row'} alignItems={'center'}>
-              <File size={24} color="white" />
-              <Box ml={2}>
-                <h4>Terms of Service</h4>
-                <p>Explore our Terms of Service details</p>
-              </Box>
+          </ButtonBase>
+          <ButtonBase className="btnHelp" onClick={() => router.push('/user/tnc')}>
+            <Stack
+              className="btnContent withBg"
+              flexDirection={'row'}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              sx={{ borderRadius: '0 !important', borderTop: '0 !important' }}
+            >
+              <Stack flexDirection={'row'} alignItems={'center'}>
+                <File size={24} color="white" />
+                <Box ml={2}>
+                  <h4>Terms of Service</h4>
+                  <p>Explore our Terms of Service details</p>
+                </Box>
+              </Stack>
+              <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
-            <CaretRight size={18} color={'#FFC90D'} />
-          </Stack>
-          <Stack
-            className="btnContent withBg"
-            flexDirection={'row'}
-            justifyContent={'space-between'}
-            alignItems={'center'}
-            sx={{ borderRadius: '0 !important', borderTop: '0 !important' }}
-          >
-            <Stack flexDirection={'row'} alignItems={'center'}>
-              <WhatsappLogo size={24} color={'white'} />
-              <Box ml={2}>
-                <h4>Direct chat</h4>
-                <p>Chat with our customer service now</p>
-              </Box>
+          </ButtonBase>
+          <ButtonBase className="btnHelp" onClick={() => router.push('/user/help')}>
+            <Stack
+              className="btnContent withBg"
+              flexDirection={'row'}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              sx={{ borderRadius: '0 !important', borderTop: '0 !important' }}
+            >
+              <Stack flexDirection={'row'} alignItems={'center'}>
+                <WhatsappLogo size={24} color={'white'} />
+                <Box ml={2}>
+                  <h4>Direct chat</h4>
+                  <p>Chat with our customer service now</p>
+                </Box>
+              </Stack>
+              <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
-            <CaretRight size={18} color={'#FFC90D'} />
-          </Stack>
-          <Stack
-            className="btnContent withBg"
-            flexDirection={'row'}
-            justifyContent={'space-between'}
-            alignItems={'center'}
-            sx={{
-              borderTopLeftRadius: '0 !important',
-              borderTopRightRadius: '0 !important',
-              borderTop: '0 !important'
-            }}
-          >
-            <Stack flexDirection={'row'} alignItems={'center'}>
-              <Bug size={24} color="white" />
-              <Box ml={2}>
-                <h4>Report bug</h4>
-                <p>Found a bug or want to share ideas?</p>
-              </Box>
+          </ButtonBase>
+          <ButtonBase className="btnHelp" onClick={() => router.push('/user/report')}>
+            <Stack
+              className="btnContent withBg"
+              flexDirection={'row'}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              sx={{
+                borderTopLeftRadius: '0 !important',
+                borderTopRightRadius: '0 !important',
+                borderTop: '0 !important'
+              }}
+            >
+              <Stack flexDirection={'row'} alignItems={'center'}>
+                <Bug size={24} color="white" />
+                <Box ml={2}>
+                  <h4>Report bug</h4>
+                  <p>Found a bug or want to share ideas?</p>
+                </Box>
+              </Stack>
+              <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
-            <CaretRight size={18} color={'#FFC90D'} />
-          </Stack>
+          </ButtonBase>
         </Box>
-        <Stack
-          className="btnContent withBg"
-          flexDirection={'row'}
-          justifyContent={'space-between'}
-          alignItems={'center'}
-        >
-          <Stack flexDirection={'row'} alignItems={'center'}>
-            <Image src={'/assets/logo-notext.png'} alt={''} height={24} width={24} />
+        <ButtonBase className="btnHelp" href="https://hwgroup.id">
+          <Stack
+            className="btnContent withBg"
+            flexDirection={'row'}
+            justifyContent={'space-between'}
+            alignItems={'center'}
+          >
+            <Stack flexDirection={'row'} alignItems={'center'}>
+              <Image src={'/assets/logo-notext.png'} alt={''} height={24} width={24} />
 
-            <Box ml={2}>
-              <h4>Go to HW Group Website</h4>
-              <p>https://hwgroup.id</p>
-            </Box>
+              <Box ml={2}>
+                <h4>Go to HW Group Website</h4>
+                <p>https://hwgroup.id</p>
+              </Box>
+            </Stack>
+            <CaretRight size={18} color={'#FFC90D'} />
           </Stack>
-          <CaretRight size={18} color={'#FFC90D'} />
-        </Stack>
+        </ButtonBase>
       </Stack>
     </>
   );

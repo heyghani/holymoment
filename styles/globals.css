@@ -787,3 +787,67 @@ h4.photoSubtitle,
 .btnCheckoutMobile{
   display: none;
 }
+
+.accordionComponent .MuiAccordion-root{
+  border-bottom: 1px solid #ffffff25;
+}
+
+.accordionComponent p{
+  color: white;
+  font-size: 18px;
+  font-weight: 300;
+}
+
+
+.accordionComponent .MuiAccordion-root .MuiAccordionSummary-content {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.accordionComponent .MuiAccordion-root .MuiAccordionSummary-root{
+  display: flex;
+  flex-direction: row;
+  padding: 4px 0;
+ 
+}
+
+.accordionComponent .MuiAccordionDetails-root{
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.accordionComponent .css-ounldo-MuiAccordionDetails-root{
+  padding: 8px 0px 24px;
+
+}
+.privacyContent li{
+  margin-bottom: 5px;
+  color: #8D8D8D;
+
+}
+
+.privacyContent ol{
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+  .privacyContent p{
+  margin-bottom: 20px;
+  color: #8D8D8D;
+}
+
+.privacyContent p,
+.privacyContent li{
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 32px;
+}
+
+.btnHelp,
+  .btnHelp .btnContent{
+  width: 100%;
+}
+
+.btnHelp .btnContent h4{
+  text-align: left;
+}
