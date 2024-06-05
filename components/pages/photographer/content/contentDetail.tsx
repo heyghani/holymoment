@@ -172,13 +172,7 @@ const ContentDetail = (props: ContentDetailProps) => {
             </Grid>
           </Grid>
           <Grid item xs={12} p={1} mb={3}>
-            <ImageList
-              variant="masonry"
-              className="imgGrid"
-              cols={contentDetail && contentDetail?.photos.length > 1 ? 2 : 1}
-              gap={20}
-              sx={{ columnWidth: '100px' }}
-            >
+            <ImageList variant="masonry" className="imgGrid" cols={2} gap={20} sx={{ columnWidth: '100px' }}>
               {contentDetail && contentDetail?.photos.length > 0 ? (
                 contentDetail.photos.map((item: IPhotoData) => (
                   <ImageListItem key={item.id}>
