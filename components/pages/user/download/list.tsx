@@ -4,6 +4,7 @@ import React from 'react';
 import {
   Box,
   Button,
+  CircularProgress,
   Divider,
   ImageList,
   ImageListItem,
@@ -16,25 +17,119 @@ import {
 import { DownloadSimple } from '@phosphor-icons/react';
 import { ArrowForwardIos } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
+import { useInView } from 'react-intersection-observer';
 
-interface DownloadListContentProps {}
+// import interfaces
+import { IDownloadPhoto, IPhoto } from '@/libs/interfaces/download';
+
+// import context
+import { StoreContext } from '@/contexts/context';
+
+// import services
+import { downloadService } from '@/libs/services';
+
+// import components
+// import FindContentComponent from '@/components/pages/user/main/findContent';
+import NoContentComponent from '@/components/pages/user/main/noContent';
+
+// import utils
+import { dateUtils } from '@/utils';
+
+interface DownloadListContentProps {
+  purchasedPhoto: IDownloadPhoto;
+}
 
 const DownloadListContent: React.FC<DownloadListContentProps> = props => {
   const router = useRouter();
-  const dummy = [1, 2, 3, 4, 5];
+
+  const { state, actions } = React.useContext(StoreContext);
+  const [pageData, setPageData] = React.useState<IDownloadPhoto>(props.purchasedPhoto);
+  const [loading, setLoading] = React.useState<boolean>(true);
+  const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
+  const [bottomList, setBottomList] = React.useState<boolean>(false);
+
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const { page } = pageData;
+      const nextPage = page + 1;
+      const response = await downloadService.getPurchasedPhoto(nextPage);
+      const { data } = response;
+
+      if (nextPage === data?.image?.page!) {
+        setPageData({
+          ...pageData,
+          image: [...pageData.image, ...data?.download?.image!],
+          page: data?.image?.page!,
+          lastPage: data?.image?.lastPage!,
+          total: data?.image?.total!
+        });
+      }
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    } finally {
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      setLoading(false);
+    }
+  };
+
+  React.useEffect(() => {
+    if (inView && pageData.page + 1 <= pageData.lastPage) {
+      fetchData();
+    }
+
+    if (inView && pageData.page + 1 > pageData.lastPage) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Oops! That we have for now',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+      setBottomList(true);
+      // await new Promise(resolve => setTimeout(resolve, 3000));
+      // setLoading(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView]);
+
+  React.useEffect(() => {
+    if (bottomList) {
+      const timer = setTimeout(() => {
+        setLoading(false);
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [bottomList]);
+
+  if (!loading && pageData.page == 1 && pageData.image.length == 0) {
+    return <NoContentComponent bottomList={bottomList} customRef={ref} />;
+  }
+
   return (
     <Box className="withPadding downloadPage">
       <Toolbar />
       <h1>Download</h1>
       <Stack mt={3} flexDirection={'column'} gap={4} divider={<Divider />}>
-        {dummy.map(item => (
-          <Box mt={4} key={item}>
+        {pageData?.image.map((item: IPhoto) => (
+          <Box mt={4} key={item.session_id}>
             <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'} mb={4}>
               <Box>
                 <Typography component={'h4'} color={'#8D8D8D'}>
                   Purchased on
                 </Typography>
-                <h3>April 19, 2024</h3>
+                <h3>{dateUtils(item.purchased_at, 'MMMM DD, YYYY')}</h3>
               </Box>
               <Link className="linkBack" onClick={() => router.push(`/user/download/1`)} mb={0.5}>
                 <span>VIEW TRANSACTION</span>
@@ -42,31 +137,27 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
               </Link>
             </Stack>
             <ImageList variant="masonry" className="imgGrid" cols={1} gap={20} sx={{ columnWidth: '100px' }}>
-              {dummy.map(child => (
-                <ImageListItem key={child}>
+              {item.photos.map(child => (
+                <ImageListItem key={child.photo.filename}>
                   <Box position={'relative'} width={'100%'}>
-                    <img
-                      src={`https://customer-api-files.s3.ap-southeast-3.amazonaws.com/hwmomentv2/2024/May/31/dwksd4Kj1c5db33e-a567-4dbf-82ab-91d73f3d8bce.jpg?w=248&fit=crop&auto=format`}
-                      loading="lazy"
-                      // onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
-                    />
+                    <img src={child.photo.url} loading="lazy" />
                     <div className="imgOverlay" />
                   </Box>
                   <ImageListItemBar
                     title={
                       <>
                         <Typography noWrap fontWeight={800} component={'h3'}>
-                          DSC00121.jpg
+                          {child.photo.filename}
                         </Typography>
                         <Typography component={'h3'} color={'#8D8D8D'}>
-                          HW Helen’s Night Mart
+                          {child.photo.location}
                         </Typography>
                         <Typography component={'h3'} color={'#8D8D8D'}>
-                          December 12, 2023
+                          {dateUtils(child.photo.date_taken, 'MMMM DD, YYYY')}
                         </Typography>
                       </>
                     }
-                    subtitle={<p>By @holycam_jkt</p>}
+                    subtitle={<p>By {child.photo.photographer.username}</p>}
                     position={'below'}
                     actionIcon={
                       <Button
@@ -87,6 +178,20 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
           </Box>
         ))}
       </Stack>
+      {loading && pageData && pageData.image.length > 0 ? (
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            height: '150px'
+          }}
+        >
+          <CircularProgress />
+        </Box>
+      ) : null}
+      <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
     </Box>
   );
 };

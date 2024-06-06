@@ -7,6 +7,7 @@ export { postFaceScan as faceScanService } from './user';
 export { getUserMe as userProfileService } from './user';
 export { getResultPhoto as resultPhotoService } from './user';
 export * as cartService from './cart';
+export * as downloadService from './download';
 
 export { getPhotoLocation as photoLocationService } from './photographer';
 export { getPhotoEvent as photoEventService } from './photographer';
