@@ -78,7 +78,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         // Re-fetch if the response status is 202
         if (response.status === 202) {
           // Wait for 5 seconds before re-fetching
-          await new Promise(resolve => setTimeout(resolve, 5000));
+          await new Promise(resolve => setTimeout(resolve, 15000));
         }
       } while (response.status === 202);
 
