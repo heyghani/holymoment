@@ -28,3 +28,12 @@ export interface IPhotoList {
   lastPage: number;
   total: number;
 }
+
+export interface IWithdrawData {
+  id: number;
+  status: 'Accepted' | 'Rejected' | 'Recieved';
+  requested_at: 'string';
+  payout_request: number;
+  destination_bank: 'string';
+  destination_value: 'string';
+}

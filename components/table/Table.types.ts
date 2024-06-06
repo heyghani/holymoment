@@ -33,6 +33,11 @@ export interface TableFilterProps {
   placeholder?: string;
 }
 
+// define table header props
+export interface TableHeaderProps {
+  headCell: IHeadCell;
+}
+
 // define table custom cell props
 export interface TableCustomCellProps {
   headCell: readonly IHeadCell[];

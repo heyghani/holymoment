@@ -1,6 +1,6 @@
 import { IPhotos } from './cart';
 import { IPhotoData, IUserPhoto } from './user';
-import { IContentData, IPhotoList } from './photographer';
+import { IContentData, IPhotoList, IWithdrawData } from './photographer';
 import { IDownloadPhoto } from './download';
 
 export interface ISession {
@@ -43,6 +43,7 @@ interface IResponseData {
   photoList?: IPhotoList;
   download?: IDownloadPhoto;
   url_download?: string;
+  withdrawList: IWithdrawList;
 }
 
 export interface IResponseSelect {
@@ -117,4 +118,11 @@ export interface IContentList {
 
 export interface IContentDetail extends IContentData {
   photos: IPhotoData[];
+}
+
+export interface IWithdrawList {
+  data: IWithdrawData[] | [];
+  page: number;
+  lastPage: number;
+  total: number;
 }

@@ -687,3 +687,56 @@ export const getPhotoList = async (page: number) => {
     } as IResponseHttp;
   }
 };
+
+export const getWithdrawList = async (body: IReqQuery): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const queryString = Object.keys(body)
+      .filter(key => body[key as keyof IReqQuery] !== undefined && body[key as keyof IReqQuery] !== '')
+      .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(body[key as keyof IReqQuery] as string)}`)
+      .join('&');
+
+    const response = await axiosClient.get(`/api/photographer/withdraw/history?${queryString}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        withdrawList: {
+          data: data.data,
+          page: data.meta.current_page,
+          total: data.meta.total,
+          lastPage: data.meta.last_page
+        }
+      }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`content, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};

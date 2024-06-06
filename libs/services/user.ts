@@ -163,12 +163,7 @@ export const getResultPhoto = async (page: number): Promise<IResponseHttp> => {
       status,
       message,
       data: {
-        image: {
-          image: [],
-          page: 0,
-          lastPage: 0,
-          total: 0
-        }
+        inProgress: false
       }
     } as IResponseHttp;
   }

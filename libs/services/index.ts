@@ -24,3 +24,4 @@ export { getTotalEarnings as totalEarningService } from './photographer';
 export { getTotalSold as totalSoldService } from './photographer';
 export { getTotalUploaded as totalUploadedService } from './photographer';
 export { getPhotoList as photoListService } from './photographer';
+export { getWithdrawList as withdrawListService } from './photographer';

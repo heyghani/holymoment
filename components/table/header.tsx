@@ -17,39 +17,15 @@ const TableHeader: React.FC<TableHeaderProps> = (props: TableHeaderProps) => {
 
   const { state, actions } = React.useContext(StoreContext);
 
-  const handleRequestSort = (event: React.MouseEvent<unknown>, property: string) => {
-    const isAsc = state.filter.column === property && (state.filter.direction === 'ASC' || !state.filter.direction);
-    actions.UPDATE_FILTER({
-      ...state.filter,
-      column: property,
-      direction: isAsc ? 'DESC' : 'ASC'
-    });
-  };
-
   return (
     <TableCell
       key={headCell.id + headCell.label}
       align={headCell.align}
       padding={headCell.disablePadding ? 'none' : 'normal'}
-      sortDirection={
-        state.filter.column === headCell.id
-          ? (state.filter.direction?.toLowerCase() as SortDirection) || undefined
-          : false
-      }
       sx={{ fontSize: '16px', fontWeight: '600', paddingY: '25px' }}
     >
       {headCell.sort ? (
-        <TableSortLabel
-          active={state.filter.column === headCell.id}
-          direction={
-            state.filter.column === headCell.id
-              ? (state.filter.direction?.toLowerCase() as SortDirection) || undefined
-              : 'asc'
-          }
-          onClick={e => handleRequestSort(e, headCell.id)}
-          key={headCell.id + headCell.label}
-          sx={{ fill: 'white' }}
-        >
+        <TableSortLabel key={headCell.id + headCell.label} sx={{ fill: 'white' }}>
           {headCell.label.toLowerCase() === 'action' ? '' : headCell.label}
         </TableSortLabel>
       ) : (

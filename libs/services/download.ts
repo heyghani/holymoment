@@ -1,6 +1,8 @@
 'use server';
 // import modules
-import { isAxiosError } from 'axios';
+import axios, { isAxiosError } from 'axios';
+import fs from 'fs';
+import path from 'path';
 
 // import auth
 import { getLoginSession } from '@/libs/auth/session';
@@ -10,6 +12,7 @@ import { IResponseHttp } from '@/libs/interfaces/common';
 
 // import utils
 import { axiosClient, encryptUtils, loggerUtils } from '@/utils';
+import { generateFileName } from '@/utils/generateFileName';
 
 export const getPurchasedPhoto = async (page: number): Promise<IResponseHttp> => {
   const session = await getLoginSession();
@@ -111,10 +114,10 @@ export const viewTransaction = async (param: { downloadId: number }): Promise<IR
   }
 };
 
-export const downloadPhoto = async (param: { url: string; filename: string }): Promise<any> => {
+export const downloadPhoto = async (url: string): Promise<any> => {
   try {
     const session = await getLoginSession();
-    const response = await fetch('https://dev-holymoment-v2-be.holywings.id/api/photo/download/2', {
+    const response = await fetch(url, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${session?.session}`
@@ -138,6 +141,39 @@ export const downloadPhoto = async (param: { url: string; filename: string }): P
     }
 
     loggerUtils.error(`cart, ${error}`);
-    throw new Error(message);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
   }
 };
+
+// export const downloadPhoto = async (url: string) => {
+//   try {
+//     // Fetch the image
+//     const session = await getLoginSession();
+//     const response = await axios.get(url, {
+//       headers: {
+//         Authorization: `Bearer ${session?.session}` // Add your authorization token here
+//         // Add other headers if necessary
+//       },
+//       responseType: 'arraybuffer' // This is important to handle binary data
+//     });
+
+//     console.log(response);
+
+//     // Generate a unique filename
+//     const filename = generateFileName();
+//     const filePath = path.resolve('./public/downloads', `${filename}.jpg`);
+
+//     // Save the image to the filesystem
+//     fs.writeFileSync(filePath, response.data);
+
+//     // Return the path to the client for download
+//     return;
+//   } catch (error: any) {
+//     console.log(error.response);
+//     console.error('Error downloading the image:', error);
+//   }
+// };

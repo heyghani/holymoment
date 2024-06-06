@@ -19,7 +19,8 @@ import {
   Chip,
   Grid,
   Pagination,
-  PaginationItem
+  PaginationItem,
+  Avatar
 } from '@mui/material';
 import { CaretLeft, CaretRight, MagnifyingGlass } from '@phosphor-icons/react';
 import ReactDatePicker from 'react-datepicker';
@@ -181,6 +182,19 @@ const TableCustomCell = (props: TableCustomCellProps) => {
           );
         }
 
+        if (column.label.toLowerCase() === 'amount') {
+          <TableCell
+            align={column.align}
+            key={column.label + idx + props.item.id}
+            sx={{
+              fontSize: '16px',
+              paddingY: '8px'
+            }}
+          >
+            {props.item[column.id]}
+          </TableCell>;
+        }
+
         if (column.label.toLowerCase() === 'status') {
           return (
             <TableCell
@@ -191,7 +205,64 @@ const TableCustomCell = (props: TableCustomCellProps) => {
                 paddingY: '8px'
               }}
             >
-              <Chip label={props.item[column.id]} />
+              <Chip
+                label={props.item[column.id]}
+                sx={{
+                  background:
+                    props.item[column.id] === 'Accepted'
+                      ? '#259420'
+                      : props.item[column.id] === 'Rejected'
+                        ? '#942020'
+                        : props.item[column.id] === 'Received'
+                          ? '#1F2C9B'
+                          : '#BA8623'
+                }}
+              />
+            </TableCell>
+          );
+        }
+
+        if (column.label.toLowerCase() === 'destination') {
+          return (
+            <TableCell
+              align={column.align}
+              key={column.label + props.item.id + idx}
+              sx={{
+                fontSize: '16px',
+                paddingY: '8px'
+              }}
+            >
+              {/* // eslint-disable-next-line @next/next/no-img-element */}
+              <Box
+                sx={{
+                  width: '100%',
+                  height: '20px',
+                  position: 'relative'
+                }}
+              >
+                <Image src="/assets/icon/payment/bca.png" alt="Natacha" layout="fill" objectFit="cover" />
+              </Box>
+              {props.item[column.id].destination_value}
+            </TableCell>
+          );
+        }
+
+        if (column.label.toLowerCase() === 'notes') {
+          return (
+            <TableCell
+              align={column.align}
+              key={column.label + idx + props.item.id}
+              sx={{
+                fontSize: '16px',
+                paddingY: '8px',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                wordBreak: 'break-word',
+                maxWidth: '200px'
+              }}
+            >
+              {props.item[column.id]}
             </TableCell>
           );
         }
@@ -230,6 +301,7 @@ const TableComponent: React.FC<TableProps> = (props: TableProps) => {
       <Box
         sx={{ padding: '0!important', width: '100%', display: 'table', tableLayout: 'fixed', overflow: 'scroll' }}
         className={'cardComponent'}
+        mt={3}
       >
         <TableContainer>
           <Table>
@@ -238,17 +310,32 @@ const TableComponent: React.FC<TableProps> = (props: TableProps) => {
                 {props.headCell?.map((item, idx) => <TableHeader key={'head' + item.id + idx} headCell={item} />)}
               </TableRow>
             </TableHead>
-            <TableBody>
+            <TableBody sx={{ minHeight: 640 }}>
               {!props.loading && props.tableData?.length > 0 ? (
-                props.tableData?.map((item: any, idx: number) => (
-                  <TableRow key={idx}>
-                    <TableCustomCell
-                      headCell={props.headCell}
-                      item={item}
-                      action={props.action ? props.action : undefined}
-                    />
-                  </TableRow>
-                ))
+                <>
+                  {props.tableData?.map((item: any, idx: number) => (
+                    <TableRow key={idx}>
+                      <TableCustomCell
+                        headCell={props.headCell}
+                        item={item}
+                        action={props.action ? props.action : undefined}
+                      />
+                    </TableRow>
+                  ))}
+                  {props.tableData.length < 15 ? (
+                    <TableRow>
+                      <TableCell colSpan={props.headCell.length}>
+                        <Stack
+                          alignItems="center"
+                          justifyContent="center"
+                          height={49 * (15 - props.tableData.length)}
+                        ></Stack>
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    <></>
+                  )}
+                </>
               ) : (
                 <>
                   {props.loading ? (
@@ -299,7 +386,20 @@ const TableComponent: React.FC<TableProps> = (props: TableProps) => {
                               </TableCell>
                             </TableRow>
                           ) : (
-                            <></>
+                            <TableRow>
+                              <TableCell colSpan={props.headCell.length}>
+                                <Stack alignItems="center" justifyContent="center" height={640}>
+                                  <Image src={'/assets/DataNotFound.png'} alt="Image" width={192} height={115} />
+
+                                  <Typography fontSize="20px" fontWeight={600} mt={2} sx={{ color: 'white' }}>
+                                    No data available
+                                  </Typography>
+                                  <Typography fontSize="16px" fontWeight={400} sx={{ textAlign: 'center' }}>
+                                    Once recorded, your data will showed here.
+                                  </Typography>
+                                </Stack>
+                              </TableCell>
+                            </TableRow>
                           )}
                         </>
                       )}
