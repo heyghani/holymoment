@@ -855,4 +855,50 @@ h4.photoSubtitle,
   text-align: left;
 }
 
+.notifPage.withImg{
+ position: relative;
+}
+
+.notifPage.withImg img{
+  
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+}
+
+
+.notifPage.withImg .imgWrap{
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: -1;
+
+
+}
+
+.notifPage.withImg .imgWrap:before{
+  background: rgb(0,0,0);
+  background: linear-gradient(0deg, rgba(0,0,0,1) 25%, rgba(255,13,13,0) 100%);
+    width: 100%;
+    height: 300px;
+    position: absolute;
+    bottom: 0;
+    content: '';
+}
+.notifPage.withImg .imgWrap:after{
+  background: rgb(0,0,0);
+    background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(255,13,13,0) 50%);
+    width: 100%;
+    height: 200px;
+    position: absolute;
+    top: 0px;
+    left: 0;
+    content: '';
+}
+
+.notifPage.withImg .notifContent{
+  margin-top: 400px;
+}
+
+
 

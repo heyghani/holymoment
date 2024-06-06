@@ -13,7 +13,7 @@ const NotificationList: React.FC<NotificationListProps> = props => {
   const router = useRouter();
 
   return (
-    <ButtonBase className="btnNotif" onClick={() => router.push('/user/faq')}>
+    <ButtonBase className="btnNotif" onClick={() => router.push('/user/notification/1')}>
       <Stack className="btnContent" flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-start'}>
         <Stack flexGrow={2} flexDirection={'row'} alignItems={'flex-start'} justifyContent={'flex-start'}>
           <Flag size={24} color="white" />
