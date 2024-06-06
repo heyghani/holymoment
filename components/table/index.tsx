@@ -20,7 +20,8 @@ import {
   Grid,
   Pagination,
   PaginationItem,
-  Avatar
+  Avatar,
+  Icon
 } from '@mui/material';
 import { CaretLeft, CaretRight, MagnifyingGlass } from '@phosphor-icons/react';
 import ReactDatePicker from 'react-datepicker';
@@ -232,16 +233,7 @@ const TableCustomCell = (props: TableCustomCellProps) => {
                 paddingY: '8px'
               }}
             >
-              {/* // eslint-disable-next-line @next/next/no-img-element */}
-              <Box
-                sx={{
-                  width: '100%',
-                  height: '20px',
-                  position: 'relative'
-                }}
-              >
-                <Image src="/assets/icon/payment/bca.png" alt="Natacha" layout="fill" objectFit="cover" />
-              </Box>
+              <Image src="/assets/icon/payment/bca.png" height={10} width={34} alt="" style={{ marginRight: '5px' }} />
               {props.item[column.id].destination_value}
             </TableCell>
           );

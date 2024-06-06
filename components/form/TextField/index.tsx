@@ -38,7 +38,7 @@ const TextFieldComponent: React.FC<FieldProps & TextFieldProps> = props => {
           '&::placeholder': {
             color: '#8D8D8D',
             fontWeight: '500',
-            opacity: '1'
+            opacity: '0.3'
           },
 
           '&[type=number]': {

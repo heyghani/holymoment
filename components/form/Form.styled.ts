@@ -27,7 +27,7 @@ export const FormikSelectPlaceholder = styled(InputLabel)(({ theme }) => ({
 }));
 
 export const FormikSelectMenu = styled(MenuItem)(({ theme }) => ({
-  fontSize: '0.75rem',
+  fontSize: '1rem',
   '&.Mui-selected': {
     background: '#00000014'
   },

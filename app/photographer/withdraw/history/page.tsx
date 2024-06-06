@@ -5,13 +5,69 @@ import { Button, Container, Grid, Stack, Tab, Tabs } from '@mui/material';
 import { ClockCounterClockwise, Money } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
+// import components
+import TableRequest from '@/components/pages/photographer/withdraw/tableRequest';
+import ModalWithdraw from '@/components/pages/photographer/withdraw/modalWithdraw';
+
+// import context
+import { StoreContext } from '@/contexts/context';
+
+// import interfaces
+import { IWithdrawList } from '@/libs/interfaces/common';
+
+// import services
+import { withdrawListService } from '@/libs/services';
+
 const WithdrawHistoryPage: React.FC = () => {
   const router = useRouter();
+  const { state, actions } = React.useContext(StoreContext);
 
+  const [isLoading, setIsLoading] = React.useState<boolean>(true);
+  const [openModal, setOpenModal] = React.useState<boolean>(false);
   const [value, setValue] = React.useState(1);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     router.push('/photographer/withdraw');
   };
+
+  const [withdrawList, setWithdrawList] = React.useState<IWithdrawList>({
+    data: [],
+    page: 1,
+    total: 0,
+    lastPage: 0
+  });
+
+  const handleOpenModal = () => {
+    setOpenModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
+
+  React.useEffect(() => {
+    const fetchData = async () => {
+      setIsLoading(true);
+
+      const request = {
+        page: state.pagination.currentPage.toString() || '1',
+        query: state.filter.query || '',
+        start_date: state.filter.start_date || '',
+        end_date: state.filter.end_date || ''
+      };
+
+      const res = await withdrawListService(request);
+
+      if (res.data?.withdrawList) {
+        setWithdrawList(res.data.withdrawList);
+      }
+    };
+
+    fetchData();
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 1000);
+  }, [state.pagination, state.filter]);
+
   return (
     <Container className="withPadding" maxWidth={false}>
       <Grid container>
@@ -26,6 +82,7 @@ const WithdrawHistoryPage: React.FC = () => {
                 fontSize: '16px',
                 padding: '8px 24px'
               }}
+              onClick={handleOpenModal}
             >
               Request Withdraw
             </Button>
@@ -38,7 +95,16 @@ const WithdrawHistoryPage: React.FC = () => {
           </Tabs>
         </Grid>
       </Grid>
-      <Container className="contentWrapper" maxWidth={false} sx={{ p: '0 !important' }}></Container>
+      <Container className="contentWrapper" maxWidth={false} sx={{ p: '0 !important' }}>
+        <TableRequest
+          isLoading={isLoading}
+          data={withdrawList.data}
+          page={withdrawList.page}
+          totalPage={withdrawList.lastPage}
+          totalData={withdrawList.total}
+        />
+      </Container>
+      <ModalWithdraw open={openModal} handleClose={handleCloseModal} />
     </Container>
   );
 };

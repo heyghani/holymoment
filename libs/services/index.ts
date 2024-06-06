@@ -26,3 +26,5 @@ export { getTotalSold as totalSoldService } from './photographer';
 export { getTotalUploaded as totalUploadedService } from './photographer';
 export { getPhotoList as photoListService } from './photographer';
 export { getWithdrawList as withdrawListService } from './photographer';
+export { getBalanceInfo as balanceInfoService } from './photographer';
+export { postWithdrawRequest as withdrawRequestService } from './photographer';

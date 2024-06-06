@@ -140,7 +140,7 @@ const ModalEdit = (props: ModalBulkProps) => {
         PaperProps={{
           sx: {
             position: 'relative',
-            background: '#101010',
+            background: '#0A0A0A',
             borderRadius: '12px',
             border: '1px solid #FFFFFF12',
             padding: '58px 18px 18px 18px',

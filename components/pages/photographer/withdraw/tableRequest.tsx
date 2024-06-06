@@ -11,7 +11,7 @@ import Table from '@/components/table';
 
 // import interfaces
 import { IHeadCell } from '@/components/table/Table.types';
-import { IContentData, IWithdrawData } from '@/libs/interfaces/photographer';
+import { IWithdrawData } from '@/libs/interfaces/photographer';
 
 // import utils
 import { formatPrice } from '@/utils/convertNumber';
@@ -37,7 +37,7 @@ const headCells: IHeadCell[] = [
     align: 'left',
     disablePadding: false,
     sort: false,
-    label: 'status'
+    label: 'Status'
   },
   {
     id: 'req_amount',
@@ -82,7 +82,8 @@ const TableRequest: React.FC<TableContentProps> = (props: TableContentProps) => 
       destination: {
         destination_value: value.destination_value,
         destination_bank: value.destination_bank
-      }
+      },
+      notes: 'lorem ipsum dolor amet'
     };
   });
 

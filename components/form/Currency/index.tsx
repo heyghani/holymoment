@@ -6,10 +6,8 @@ import { FieldProps, getIn } from 'formik';
 // import MUI components
 import { TextField, TextFieldProps } from '@mui/material';
 
-// define formatting function
-const formatNumber = (value: string) => {
-  return value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-};
+// import utils
+import { formatPrice } from '@/utils/convertNumber';
 
 // define base input component
 const CurrencyComponent: React.FC<FieldProps & TextFieldProps> = props => {
@@ -25,7 +23,7 @@ const CurrencyComponent: React.FC<FieldProps & TextFieldProps> = props => {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formattedValue = formatNumber(e.target.value.replace(/,/g, ''));
+    const formattedValue = formatPrice(e.target.value, ',');
     form.setFieldValue(field.name, formattedValue);
   };
 
@@ -33,7 +31,7 @@ const CurrencyComponent: React.FC<FieldProps & TextFieldProps> = props => {
     <TextField
       {...field}
       {...props}
-      value={formatNumber(field.value || '')}
+      value={field.value || ''}
       error={error ?? Boolean(isTouched && errorMessage)}
       helperText={helperText ?? (isTouched && errorMessage)}
       onChange={handleChange}
@@ -81,10 +79,6 @@ const CurrencyComponent: React.FC<FieldProps & TextFieldProps> = props => {
             },
             '&.Mui-focused fieldset': {
               border: 'none'
-            },
-            '&.MuiInputBase-root': {
-              // paddingLeft: '0.75rem',
-              // paddingRight: '0.75rem'
             }
           },
           '.MuiInputAdornment-positionStart': {

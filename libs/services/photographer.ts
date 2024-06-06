@@ -8,7 +8,7 @@ import { getLoginSession, setLoginSession } from '@/libs/auth/session';
 // import interfaces
 import { IReqQuery, IResponseHttp, IResponseType } from '@/libs/interfaces/common';
 import { ISignInPhotographer } from '@/libs/interfaces/auth';
-import { IBulkUpload } from '@/libs/interfaces/photographer';
+import { IBulkUpload, IWithdrawRequest } from '@/libs/interfaces/photographer';
 
 // import utils
 import { axiosClient, loggerUtils } from '@/utils';
@@ -733,6 +733,87 @@ export const getWithdrawList = async (body: IReqQuery): Promise<IResponseHttp> =
     }
 
     loggerUtils.error(`content, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const getBalanceInfo = async (): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.get(`/api/photographer/withdraw/balance`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: { total_earning: data.data.balance }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`earnings, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const postWithdrawRequest = async (body: IWithdrawRequest) => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.post(`/api/photographer/withdraw/process`, body, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'Request Withdraw has been submitted'
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`earnings, ${error}`);
     return {
       isSuccess: false,
       status,

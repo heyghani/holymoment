@@ -24,11 +24,12 @@ body {
   background: #000000;
 }
 
-input, select {
+input,
+select {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   -webkit-background-clip: text !important;
-  background-clip:  text !important;
+  background-clip: text !important;
 }
 
 a {
@@ -40,7 +41,7 @@ a {
 p {
   color: #8d8d8d;
   font-size: 14px;
-  letter-spacing: .25px;
+  letter-spacing: 0.25px;
   font-weight: 400;
   line-height: 24px;
 }
@@ -172,10 +173,9 @@ hr.MuiDivider-root {
   width: 493px;
 }
 
-.textarea.MuiTextField-root fieldset{
+.textarea.MuiTextField-root fieldset {
   border-color: #ffffff20;
-    border-radius: 10px;
-
+  border-radius: 10px;
 }
 
 .bgCarousel .stack,
@@ -397,13 +397,13 @@ hr.MuiDivider-root {
   background: linear-gradient(300deg, rgb(79 255 0) 30%, rgb(21 21 21) 100%);
 }
 
-.statusOverlay.bold{
+.statusOverlay.bold {
   width: 1000px;
   height: 500px;
-  opacity: .5;
+  opacity: 0.5;
 }
 
-.paymentStatusOverlay{
+.paymentStatusOverlay {
   width: 500px;
   height: 300px;
   border-radius: 100%;
@@ -416,25 +416,20 @@ hr.MuiDivider-root {
   opacity: 0.5;
 }
 
-.paymentStatusOverlay.success{
+.paymentStatusOverlay.success {
   background: linear-gradient(300deg, rgb(79 255 0) 0%, rgb(21 21 21) 75%);
-
 }
 
-.paymentStatusOverlay.failed{
+.paymentStatusOverlay.failed {
   background: linear-gradient(300deg, rgb(255 0 0) 0%, rgb(21 21 21) 75%);
 }
 
-
-.paymentStatusOverlay.waiting{
-  background: linear-gradient(300deg, #E63E3E75 0%, #F3F80C50 100%);
+.paymentStatusOverlay.waiting {
+  background: linear-gradient(300deg, #e63e3e75 0%, #f3f80c50 100%);
   opacity: 1;
   transform: rotate(300deg);
   top: -50px;
   right: -100px;
-
-
-
 }
 
 .bgFace .top {
@@ -579,7 +574,7 @@ hr.MuiDivider-root {
   background-color: transparent;
 }
 
-.downloadPage .imgGrid .MuiImageListItemBar-title h3{
+.downloadPage .imgGrid .MuiImageListItemBar-title h3 {
   font-size: 18px;
 }
 
@@ -745,22 +740,21 @@ h4.photoSubtitle,
   border-bottom: 1px solid rgba(81, 81, 81, 0.5);
 }
 
-.iconPayment{
+.iconPayment {
   width: 52px;
   height: 28px;
   border-radius: 4px;
-  background-color: #3D3D3D33;
+  background-color: #3d3d3d33;
   justify-content: center;
   align-items: center;
-} 
+}
 
-.disabled > *{
-  opacity: .25;
+.disabled > * {
+  opacity: 0.25;
   pointer-events: none;
 }
 
-
-.alertComponent{
+.alertComponent {
   border-radius: 6px;
   color: white;
   font-size: 16px;
@@ -770,7 +764,7 @@ h4.photoSubtitle,
   margin-bottom: 20px;
 }
 
-.countdown{
+.countdown {
   position: absolute;
   z-index: 1;
   left: 0;
@@ -779,80 +773,74 @@ h4.photoSubtitle,
   text-align: center;
 }
 
-.countdown h1{
+.countdown h1 {
   font-size: 46px;
   font-weight: 500;
 }
 
-.btnCheckoutMobile{
+.btnCheckoutMobile {
   display: none;
 }
 
-.accordionComponent .MuiAccordion-root{
+.accordionComponent .MuiAccordion-root {
   border-bottom: 1px solid #ffffff25;
 }
 
-.accordionComponent p{
+.accordionComponent p {
   color: white;
   font-size: 18px;
   font-weight: 300;
 }
-
 
 .accordionComponent .MuiAccordion-root .MuiAccordionSummary-content {
   margin-left: 0;
   margin-right: 0;
 }
 
-.accordionComponent .MuiAccordion-root .MuiAccordionSummary-root{
+.accordionComponent .MuiAccordion-root .MuiAccordionSummary-root {
   display: flex;
   flex-direction: row;
   padding: 4px 0;
- 
 }
 
-.accordionComponent .MuiAccordionDetails-root{
+.accordionComponent .MuiAccordionDetails-root {
   padding-left: 0;
   padding-right: 0;
 }
 
-.accordionComponent .css-ounldo-MuiAccordionDetails-root{
+.accordionComponent .css-ounldo-MuiAccordionDetails-root {
   padding: 8px 0px 24px;
-
 }
-.privacyContent li{
+.privacyContent li {
   margin-bottom: 5px;
-  color: #8D8D8D;
-
+  color: #8d8d8d;
 }
 
-.privacyContent ol{
+.privacyContent ol {
   padding-left: 20px;
   margin-bottom: 20px;
 }
 
-  .privacyContent p{
+.privacyContent p {
   margin-bottom: 20px;
-  color: #8D8D8D;
+  color: #8d8d8d;
 }
 
 .privacyContent p,
-.privacyContent li{
+.privacyContent li {
   font-size: 18px;
   font-weight: 300;
   line-height: 32px;
 }
 
 .btnNotif,
-  .btnNotif .btnContent,
-    .btnHelp,
-  .btnHelp .btnContent{
+.btnNotif .btnContent,
+.btnHelp,
+.btnHelp .btnContent {
   width: 100%;
 }
 
 .btnNotif .btnContent h4,
-  .btnHelp .btnContent h4{
+.btnHelp .btnContent h4 {
   text-align: left;
 }
-
-

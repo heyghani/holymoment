@@ -37,3 +37,9 @@ export interface IWithdrawData {
   destination_bank: 'string';
   destination_value: 'string';
 }
+
+export interface IWithdrawRequest {
+  payout_request: number;
+  payout_target: string;
+  payout_target_value: string;
+}

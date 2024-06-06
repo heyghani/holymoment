@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 
 // import components
 import TableRequest from '@/components/pages/photographer/withdraw/tableRequest';
+import ModalWithdraw from '@/components/pages/photographer/withdraw/modalWithdraw';
 
 // import context
 import { StoreContext } from '@/contexts/context';
@@ -22,6 +23,7 @@ const WithdrawPage: React.FC = () => {
   const { state, actions } = React.useContext(StoreContext);
 
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
+  const [openModal, setOpenModal] = React.useState<boolean>(false);
   const [value, setValue] = React.useState(0);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     router.push('/photographer/withdraw/history');
@@ -34,10 +36,13 @@ const WithdrawPage: React.FC = () => {
     lastPage: 0
   });
 
-  const handleOpenModal = async () => {
-    console.log('test');
+  const handleOpenModal = () => {
+    setOpenModal(true);
   };
 
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
   React.useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
@@ -76,7 +81,7 @@ const WithdrawPage: React.FC = () => {
                 fontSize: '16px',
                 padding: '8px 24px'
               }}
-              onClick={() => handleOpenModal()}
+              onClick={handleOpenModal}
             >
               Request Withdraw
             </Button>
@@ -98,6 +103,7 @@ const WithdrawPage: React.FC = () => {
           totalData={withdrawList.total}
         />
       </Container>
+      <ModalWithdraw open={openModal} handleClose={handleCloseModal} />
     </Container>
   );
 };

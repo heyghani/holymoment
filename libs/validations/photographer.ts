@@ -1,4 +1,4 @@
-import { array, mixed, object, string } from 'yup';
+import { array, mixed, number, object, string } from 'yup';
 
 export const signInPhotgrapherSchema = (): any => {
   return object().shape({
@@ -36,5 +36,13 @@ export const bulkFormSchema = (): any => {
     time_taken: string().trim(),
     price: string().trim().required('Price is required'),
     event_tags: array(string().trim())
+  });
+};
+
+export const withdrawSchema = (): any => {
+  return object().shape({
+    payout_request: string().trim().required('Payout nominal is required'),
+    payout_target: number().min(1, 'Bank Destination is required').required('Bank Destination is required'),
+    payout_target_value: string().trim().required('Bank Account Number is required')
   });
 };
