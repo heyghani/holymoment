@@ -52,7 +52,7 @@ export const getPurchasedPhoto = async (page: number): Promise<IResponseHttp> =>
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`cart, ${error}`);
+    loggerUtils.error(`download, ${error}`);
     return {
       isSuccess: false,
       status,
@@ -143,7 +143,7 @@ export const downloadPhoto = async (url: string): Promise<any> => {
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`cart, ${error}`);
+    loggerUtils.error(`download, ${error}`);
     return {
       isSuccess: false,
       status,

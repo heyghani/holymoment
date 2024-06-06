@@ -188,7 +188,12 @@ const MomentPage: React.FC<MomentPageProps> = props => {
             <h4 className="photoSubtitle">{dateUtils(photo.photo.date_taken, 'MMMM DD, YYYY')}</h4>
             <p className="label" style={{ marginTop: 30 }}>
               Something wrong on this photo?{' '}
-              <Link color="primary" onClick={() => router.push(`/user/moment/report/1`)}>
+              <Link
+                color="primary"
+                onClick={() => {
+                  router.push(`/user/moment/report/${photo.photo.id}?detail=${searchParams.detail}`);
+                }}
+              >
                 Report Here
               </Link>
             </p>

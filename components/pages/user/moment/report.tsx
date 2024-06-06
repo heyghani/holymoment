@@ -15,15 +15,25 @@ import {
   Toolbar,
   Typography
 } from '@mui/material';
-import { CheckCircle, Circle, DownloadSimple } from '@phosphor-icons/react';
-import { ArrowForwardIos } from '@mui/icons-material';
+import { CheckCircle, Circle } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
-interface MomentReportContentProps {}
+// import interfaces
+import { IResponseReportContent } from '@/libs/interfaces/common';
+import { IPhoto } from '@/libs/interfaces/user';
+
+// import utils
+import { dateUtils } from '@/utils';
+
+interface MomentReportContentProps {
+  reportContent?: IResponseReportContent;
+  photo: IPhoto;
+}
 
 const MomentReportContent: React.FC<MomentReportContentProps> = props => {
+  const { reportContent, photo } = props;
   const router = useRouter();
-  const dummy = [1, 2, 3, 4, 5];
+
   return (
     <Box className="withPadding downloadPage">
       <Toolbar />
@@ -43,9 +53,9 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
           <ImageListItem>
             <Box position={'relative'} width={'100%'}>
               <img
-                src={`https://customer-api-files.s3.ap-southeast-3.amazonaws.com/hwmomentv2/2024/May/31/dwksd4Kj1c5db33e-a567-4dbf-82ab-91d73f3d8bce.jpg?w=248&fit=crop&auto=format`}
+                src={photo.photo.url}
                 loading="lazy"
-                // onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
+                onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
               />
               <div className="imgOverlay" />
             </Box>
@@ -53,12 +63,12 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
               title={
                 <>
                   <Typography noWrap fontWeight={800} component={'h3'}>
-                    HW Helen’s Night Mart
+                    {photo.photo.location}
                   </Typography>
-                  <Typography component={'h3'}>December 12, 2023</Typography>
+                  <Typography component={'h3'}>{dateUtils(photo.photo.date_taken, 'MMMM DD, YYYY')}</Typography>
                 </>
               }
-              subtitle={<p>By @holycam_jkt</p>}
+              subtitle={<p>By {photo.photo.photographer.username}</p>}
               position={'below'}
             />
           </ImageListItem>
@@ -66,62 +76,23 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
         <Box>
           <h2>WHAT WOULD YOU LIKE TO REPORT?</h2>
           <Stack flexDirection={'column'} gap={3} mt={5}>
-            <Stack
-              className="btnContent withBg"
-              flexDirection={'row'}
-              justifyContent={'flex-start !important'}
-              alignItems={'center'}
-              gap={2}
-            >
-              <Checkbox
-                icon={<Circle size={24} color="#E7E7E740" weight="light" />}
-                checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-              />
+            {reportContent?.types.map(content => (
+              <Stack
+                key={content}
+                className="btnContent withBg"
+                flexDirection={'row'}
+                justifyContent={'flex-start !important'}
+                alignItems={'center'}
+                gap={2}
+              >
+                <Checkbox
+                  icon={<Circle size={24} color="#E7E7E740" weight="light" />}
+                  checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                />
 
-              <Typography component={'h4'}>I am in this photo and would like it removed.</Typography>
-            </Stack>
-            <Stack
-              className="btnContent withBg"
-              flexDirection={'row'}
-              justifyContent={'flex-start !important'}
-              alignItems={'center'}
-              gap={2}
-            >
-              <Checkbox
-                icon={<Circle size={24} color="#E7E7E740" weight="light" />}
-                checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-              />
-
-              <Typography component={'h4'}>I am not in this photo</Typography>
-            </Stack>
-            <Stack
-              className="btnContent withBg"
-              flexDirection={'row'}
-              justifyContent={'flex-start !important'}
-              alignItems={'center'}
-              gap={2}
-            >
-              <Checkbox
-                icon={<Circle size={24} color="#E7E7E740" weight="light" />}
-                checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-              />
-
-              <Typography component={'h4'}>Inappropriate Content</Typography>
-            </Stack>
-            <Stack
-              className="btnContent withBg"
-              flexDirection={'row'}
-              justifyContent={'flex-start !important'}
-              alignItems={'center'}
-              gap={2}
-            >
-              <Checkbox
-                icon={<Circle size={24} color="#E7E7E740" weight="light" />}
-                checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-              />
-
-              <Typography component={'h4'}>Other (please specify)</Typography>
-            </Stack>
+                <Typography component={'h4'}>{content}</Typography>
+              </Stack>
+            ))}
           </Stack>
         </Box>
         <Box>

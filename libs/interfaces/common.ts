@@ -44,6 +44,12 @@ interface IResponseData {
   download?: IDownloadPhoto;
   url_download?: string;
   withdrawList: IWithdrawList;
+  report_content?: IResponseReportContent;
+}
+
+export interface IResponseReportContent {
+  types: string[];
+  status: number;
 }
 
 export interface IResponseSelect {
