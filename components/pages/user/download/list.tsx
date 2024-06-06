@@ -98,20 +98,20 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
     }
   }, [bottomList]);
 
-  const downloadImage = async (photos: any) => {
+  const downloadImage = async (photo: IPhotoDownload) => {
     try {
       if (clickDownload) {
         throw new Error('to much click');
       }
       setClickDownload(true);
-      const data = await downloadService.downloadPhoto(photos.download_url);
+      const data = await downloadService.downloadPhoto(photo.download_url);
       const arrayBuffer = encryptUtils.base64ToArrayBuffer(data);
 
       const blob = new Blob([arrayBuffer], { type: 'image/png' });
       const downloadUrl = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = downloadUrl;
-      link.download = photos.photo.filename;
+      link.download = photo.photo.filename;
       document.body.appendChild(link);
       link.click();
       link.remove();

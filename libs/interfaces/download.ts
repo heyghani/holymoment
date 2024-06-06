@@ -9,14 +9,14 @@ export interface IDownloadPhoto {
 
 export interface IPhoto {
   session_id: string;
-  photos: {
-    photo: IPhotoDownload;
-  }[];
+  photos: IPhotoDownload[];
   payment_gateway: number;
   purchased_at: string;
 }
 
-export interface IPhotoDownload extends IPhotoData {
+export interface IPhotoDownload {
   download_url: string;
   is_downloaded: boolean;
+  photo: IPhotoData;
+  status: number;
 }
