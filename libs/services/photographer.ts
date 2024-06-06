@@ -670,7 +670,6 @@ export const getPhotoList = async (page: number) => {
       }
     } as IResponseHttp;
   } catch (error: any) {
-    console.log(error.response);
     let status = 500;
     let message = 'Oops! Something went wrong';
 

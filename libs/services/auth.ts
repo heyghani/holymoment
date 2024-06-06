@@ -134,7 +134,6 @@ export const postSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
   } catch (error: any) {
     let status = 500;
     let message = 'Oops! Something went wrong';
-    console.log(error.response);
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;

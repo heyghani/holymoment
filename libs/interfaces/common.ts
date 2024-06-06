@@ -113,7 +113,17 @@ export interface INotificationList {
   total: number;
 }
 
-export interface INotification {}
+export interface INotification {
+  id: number;
+  title: string;
+  short_content: string;
+  content: string;
+  icon: string | null;
+  banner_image: string | null;
+  notification_type: 'Content' | 'Report' | 'Withdraw' | 'Download' | 'Welcome';
+  payload: any;
+  is_read: boolean;
+}
 
 export interface IContentList {
   content: IContentData[] | [];

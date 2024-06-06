@@ -5,6 +5,7 @@ import { Box, Container, Grid, Stack } from '@mui/material';
 
 // import components
 import NoNotificationComponent from '@/components/pages/photographer/notification/noNotification';
+import NotificationContent from '@/components/pages/notification/content';
 
 // import interfaces
 import { INotificationList } from '@/libs/interfaces/common';
@@ -19,7 +20,6 @@ const PhotographerNotificationPage = () => {
   React.useEffect(() => {
     async function fetchData() {
       const dataNotification = await photographerNotifService();
-      console.log(dataNotification);
 
       if (dataNotification.data?.notification) {
         setNotificationList(dataNotification.data?.notification);
@@ -38,7 +38,7 @@ const PhotographerNotificationPage = () => {
       <Container className="contentWrapper" maxWidth={false} sx={{ p: '0 !important' }}>
         <Suspense fallback={<div></div>}>
           {!isLoading && notificationList && notificationList.notification.length > 0 ? (
-            <></>
+            <NotificationContent />
           ) : (
             <NoNotificationComponent />
           )}

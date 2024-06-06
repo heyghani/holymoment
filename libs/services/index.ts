@@ -6,6 +6,7 @@ export { postSignIn as signInService } from './auth';
 export { postFaceScan as faceScanService } from './user';
 export { getUserMe as userProfileService } from './user';
 export { getResultPhoto as resultPhotoService } from './user';
+export { getNotificationUser as notificationUserService } from './user';
 export * as cartService from './cart';
 export * as downloadService from './download';
 export * as reportContent from './reportContent';

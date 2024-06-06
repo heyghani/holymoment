@@ -6,37 +6,41 @@ import { Box, Stack, Typography, Link, Button, ButtonBase, Divider, Chip } from 
 import Image from 'next/image';
 import { ListBullets, File, LockSimple, CaretRight, WhatsappLogo, Bug, Flag, Circle } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
+import { INotification } from '@/libs/interfaces/common';
 
-interface NotificationListProps {}
+interface NotificationListProps {
+  data: INotification;
+}
 
 const NotificationList: React.FC<NotificationListProps> = props => {
   const router = useRouter();
 
+  const handleNotification = async (id: string) => {
+    router.push(`/user/notification/${id}`);
+
+    // const resRead = await readNotificationUserService(id)
+  };
+
   return (
-    <ButtonBase className="btnNotif" onClick={() => router.push('/user/notification/1')}>
+    <ButtonBase className="btnNotif" onClick={() => handleNotification(props.data.id.toString())}>
       <Stack className="btnContent" flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-start'}>
         <Stack flexGrow={2} flexDirection={'row'} alignItems={'flex-start'} justifyContent={'flex-start'}>
           <Flag size={24} color="white" />
           <Stack ml={3} alignItems={'flex-start'} flexGrow={2}>
             <Typography component={'h4'} fontSize={'18px !important'} fontWeight={500}>
-              Report #81237422 Success
+              {props.data.title}
             </Typography>
             <Typography noWrap mb={3} component={'p'} fontSize={'16px !important'}>
-              Thank you for reporting the issue. We have received your report and...
+              {props.data.short_content}
             </Typography>
-            <Chip
-              label="READ"
-              variant="outlined"
-              deleteIcon={<CaretRight size={16} color="white" />}
-              onDelete={() => {}}
-            />
+            <Chip label="READ" variant="outlined" deleteIcon={<CaretRight size={16} color="white" />} />
           </Stack>
         </Stack>
         <Stack flexGrow={1} alignItems={'flex-end'} gap={2}>
           <Typography component={'h6'} fontSize={12} color={'#8D8D8D'} fontWeight={500}>
             April 18, 2024
           </Typography>
-          <Circle size={12} color={'#FFC90D'} weight="fill" />
+          {props.data.is_read ? <></> : <Circle size={12} color={'#FFC90D'} weight="fill" />}
         </Stack>
       </Stack>
     </ButtonBase>

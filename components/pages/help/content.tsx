@@ -5,12 +5,15 @@ import React from 'react';
 import { Box, Stack, Typography, Link, Button, ButtonBase } from '@mui/material';
 import Image from 'next/image';
 import { ListBullets, File, LockSimple, CaretRight, WhatsappLogo, Bug } from '@phosphor-icons/react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 interface HelpContentProps {}
 
 const HelpContent: React.FC<HelpContentProps> = props => {
   const router = useRouter();
+  const pathname = usePathname();
+
+  const masterPath = pathname === '/user/help' ? 'user' : 'photographer';
 
   return (
     <>
@@ -22,7 +25,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
           </Typography>
         </Box>
         <Box>
-          <ButtonBase className="btnHelp" onClick={() => router.push('/user/faq')}>
+          <ButtonBase className="btnHelp" onClick={() => router.push(`/${masterPath}/faq`)}>
             <Stack
               className="btnContent withBg"
               flexDirection={'row'}
@@ -40,7 +43,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
               <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
           </ButtonBase>
-          <ButtonBase className="btnHelp" onClick={() => router.push('/user/privacy')}>
+          <ButtonBase className="btnHelp" onClick={() => router.push(`/${masterPath}/privacy`)}>
             <Stack
               className="btnContent withBg"
               flexDirection={'row'}
@@ -58,7 +61,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
               <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
           </ButtonBase>
-          <ButtonBase className="btnHelp" onClick={() => router.push('/user/tnc')}>
+          <ButtonBase className="btnHelp" onClick={() => router.push(`/${masterPath}/tnc`)}>
             <Stack
               className="btnContent withBg"
               flexDirection={'row'}
@@ -76,7 +79,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
               <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
           </ButtonBase>
-          <ButtonBase className="btnHelp" onClick={() => router.push('/user/help')}>
+          <ButtonBase className="btnHelp" onClick={() => router.push(`/${masterPath}/help`)}>
             <Stack
               className="btnContent withBg"
               flexDirection={'row'}
@@ -94,7 +97,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
               <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
           </ButtonBase>
-          <ButtonBase className="btnHelp" onClick={() => router.push('/user/report')}>
+          <ButtonBase className="btnHelp" onClick={() => router.push(`/${masterPath}/report`)}>
             <Stack
               className="btnContent withBg"
               flexDirection={'row'}
