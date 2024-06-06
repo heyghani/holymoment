@@ -25,6 +25,7 @@ export interface IReqQuery {
 interface IResponseData {
   type?: IResponseType;
   token?: string;
+  inProgress?: boolean;
   image?: IUserPhoto;
   user?: IResponseUser;
   location?: IResponseSelect[];

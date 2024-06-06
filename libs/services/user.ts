@@ -126,11 +126,20 @@ export const getResultPhoto = async (page: number): Promise<IResponseHttp> => {
       throw new Error(data?.data?.message || 'Oops! Something went wrong');
     }
 
+    if (status == 202) {
+      return {
+        data: {
+          inProgress: true
+        }
+      } as IResponseHttp;
+    }
+
     return {
       isSuccess: true,
       status: status,
       message: data.data.message || 'ok',
       data: {
+        inProgress: false,
         image: {
           image: data.data,
           page: data.meta.current_page,

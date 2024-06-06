@@ -76,11 +76,11 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         data = response.data;
 
         // Re-fetch if the response status is 202
-        if (response.status === 202) {
-          // Wait for 5 seconds before re-fetching
+        if (data?.inProgress) {
+          // Wait for 15 seconds before re-fetching
           await new Promise(resolve => setTimeout(resolve, 15000));
         }
-      } while (response.status === 202);
+      } while (data?.inProgress);
 
       if (response.status == 200 && nextPage === data?.image?.page!) {
         setPageData({
