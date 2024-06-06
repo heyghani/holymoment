@@ -1,18 +1,18 @@
 'use server';
 // import modules
 import axios, { isAxiosError } from 'axios';
-import fs from 'fs';
-import path from 'path';
 
 // import auth
 import { getLoginSession } from '@/libs/auth/session';
+
+// import constant
+import { API_URL } from '@/libs/common/constant';
 
 // import interfaces
 import { IResponseHttp } from '@/libs/interfaces/common';
 
 // import utils
 import { axiosClient, encryptUtils, loggerUtils } from '@/utils';
-import { generateFileName } from '@/utils/generateFileName';
 
 export const getPurchasedPhoto = async (page: number): Promise<IResponseHttp> => {
   const session = await getLoginSession();
@@ -96,7 +96,7 @@ export const viewTransaction = async (param: { downloadId: number }): Promise<IR
         }
       }
     } as IResponseHttp;
-  } catch (error) {
+  } catch (error: any) {
     let status = 500;
     let message = 'Oops! Something went wrong';
 
@@ -115,23 +115,26 @@ export const viewTransaction = async (param: { downloadId: number }): Promise<IR
 };
 
 export const downloadPhoto = async (url: string): Promise<any> => {
+  const id = url.split(API_URL as string)?.[1];
+
   try {
     const session = await getLoginSession();
-    const response = await fetch(url, {
+    const response = await axiosClient.get(`${id}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${session?.session}`
-      }
+      },
+      responseType: 'arraybuffer'
     });
 
-    if (!response.ok) {
+    if (response.status >= 400) {
       throw new Error('Network response was not ok');
     }
 
-    const arrayBuffer = await response.arrayBuffer();
+    const arrayBuffer = response.data;
 
     return encryptUtils.arrayBufferToBase64(arrayBuffer);
-  } catch (error) {
+  } catch (error: any) {
     let status = 500;
     let message = 'Oops! Something went wrong';
 
@@ -148,32 +151,3 @@ export const downloadPhoto = async (url: string): Promise<any> => {
     } as IResponseHttp;
   }
 };
-
-// export const downloadPhoto = async (url: string) => {
-//   try {
-//     // Fetch the image
-//     const session = await getLoginSession();
-//     const response = await axios.get(url, {
-//       headers: {
-//         Authorization: `Bearer ${session?.session}` // Add your authorization token here
-//         // Add other headers if necessary
-//       },
-//       responseType: 'arraybuffer' // This is important to handle binary data
-//     });
-
-//     console.log(response);
-
-//     // Generate a unique filename
-//     const filename = generateFileName();
-//     const filePath = path.resolve('./public/downloads', `${filename}.jpg`);
-
-//     // Save the image to the filesystem
-//     fs.writeFileSync(filePath, response.data);
-
-//     // Return the path to the client for download
-//     return;
-//   } catch (error: any) {
-//     console.log(error.response);
-//     console.error('Error downloading the image:', error);
-//   }
-// };
