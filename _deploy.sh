@@ -18,10 +18,10 @@ git pull origin develop
 
 echo_time "Building docker now"
 
-docker stop $(docker ps -q --filter ancestor=hw-moment-fe-dev )
+docker stop $(docker ps -q --filter ancestor=hw-fe)
 
 docker build --no-cache -t hw-moment-fe-dev .
 
-docker run -d -p 4000:3000 hw-moment-fe-dev
+docker run -d -p 4000:3000 --name hw-fe hw-moment-fe-dev
 
 echo_time "Done"
