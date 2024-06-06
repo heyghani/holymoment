@@ -20,7 +20,7 @@ import { useRouter } from 'next/navigation';
 import { useInView } from 'react-intersection-observer';
 
 // import interfaces
-import { IDownloadPhoto, IPhoto } from '@/libs/interfaces/download';
+import { IDownloadPhoto, IPhoto, IPhotoDownload } from '@/libs/interfaces/download';
 
 // import context
 import { StoreContext } from '@/contexts/context';
@@ -34,6 +34,8 @@ import NoContentComponent from '@/components/pages/user/main/noContent';
 
 // import utils
 import { dateUtils, encryptUtils } from '@/utils';
+import { getLoginSession } from '@/libs/auth/session';
+import { downloadPhoto } from '@/libs/services/download';
 
 interface DownloadListContentProps {
   purchasedPhoto: IDownloadPhoto;
@@ -97,16 +99,16 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
     }
   }, [bottomList]);
 
-  const downloadImage = async (param: { url: string; filename: string }) => {
+  const downloadImage = async (photos: any) => {
     try {
-      const data = await downloadService.downloadPhoto(param);
+      const data = await downloadService.downloadPhoto(photos.download_url);
       const arrayBuffer = encryptUtils.base64ToArrayBuffer(data);
 
       const blob = new Blob([arrayBuffer], { type: 'image/png' });
       const downloadUrl = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = downloadUrl;
-      link.download = param.filename;
+      link.download = photos.photo.filename;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -145,7 +147,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
               </Link>
             </Stack>
             <ImageList variant="masonry" className="imgGrid" cols={1} gap={20} sx={{ columnWidth: '100px' }}>
-              {item.photos.map(child => (
+              {item.photos.map((child, index: number) => (
                 <ImageListItem key={child.photo.filename}>
                   <Box position={'relative'} width={'100%'}>
                     <img src={child.photo.url} loading="lazy" />
@@ -156,7 +158,8 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                       <>
                         <Typography noWrap fontWeight={800} component={'h3'}>
                           {child.photo.filename}
-                        </Typography>
+                        </Typography>{' '}
+                        i: number
                         <Typography component={'h3'} color={'#8D8D8D'}>
                           {child.photo.location}
                         </Typography>
@@ -175,7 +178,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                         variant="contained"
                         className="btn btnPrimary"
                         onClick={() => {
-                          downloadImage({ url: child.photo.download_url, filename: child.photo.filename });
+                          downloadImage(child);
                         }}
                       >
                         Download
