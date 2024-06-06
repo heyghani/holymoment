@@ -90,8 +90,6 @@ const PhotographerDashboardPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  console.log(dashboardData.earningsTotal);
-
   return (
     <Box className="withPadding">
       <Stack

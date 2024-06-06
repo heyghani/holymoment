@@ -159,7 +159,6 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                         <Typography noWrap fontWeight={800} component={'h3'}>
                           {child.photo.filename}
                         </Typography>{' '}
-                        i: number
                         <Typography component={'h3'} color={'#8D8D8D'}>
                           {child.photo.location}
                         </Typography>
