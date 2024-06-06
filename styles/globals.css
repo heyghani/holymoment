@@ -161,7 +161,7 @@ h3.MuiTypography-root {
 }
 
 hr.MuiDivider-root {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 .bgCarousel {
@@ -843,11 +843,16 @@ h4.photoSubtitle,
   line-height: 32px;
 }
 
-.btnHelp,
+.btnNotif,
+  .btnNotif .btnContent,
+    .btnHelp,
   .btnHelp .btnContent{
   width: 100%;
 }
 
-.btnHelp .btnContent h4{
+.btnNotif .btnContent h4,
+  .btnHelp .btnContent h4{
   text-align: left;
 }
+
+
