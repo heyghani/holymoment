@@ -68,10 +68,21 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     try {
       const { page } = pageData;
       const nextPage = page + 1;
-      const response = await resultPhotoService(nextPage);
-      const { data } = response;
+      let response;
+      let data;
 
-      if (nextPage === data?.image?.page!) {
+      do {
+        response = await resultPhotoService(nextPage);
+        data = response.data;
+
+        // Re-fetch if the response status is 202
+        if (response.status === 202) {
+          // Wait for 5 seconds before re-fetching
+          await new Promise(resolve => setTimeout(resolve, 5000));
+        }
+      } while (response.status === 202);
+
+      if (response.status == 200 && nextPage === data?.image?.page!) {
         setPageData({
           ...pageData,
           image: [...pageData.image, ...data?.image?.image!],
@@ -91,7 +102,6 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         }
       });
     } finally {
-      await new Promise(resolve => setTimeout(resolve, 3000));
       setLoading(false);
       if (!firstLoad) {
         setFirstLoad(true);
