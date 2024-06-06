@@ -9,7 +9,7 @@ import { getLoginSession } from '@/libs/auth/session';
 import { IResponseHttp } from '@/libs/interfaces/common';
 
 // import utils
-import { axiosClient, loggerUtils } from '@/utils';
+import { axiosClient, encryptUtils, loggerUtils } from '@/utils';
 
 export const getPurchasedPhoto = async (page: number): Promise<IResponseHttp> => {
   const session = await getLoginSession();
@@ -108,5 +108,36 @@ export const viewTransaction = async (param: { downloadId: number }): Promise<IR
       status,
       message
     } as IResponseHttp;
+  }
+};
+
+export const downloadPhoto = async (param: { url: string; filename: string }): Promise<any> => {
+  try {
+    const session = await getLoginSession();
+    const response = await fetch('https://dev-holymoment-v2-be.holywings.id/api/photo/download/2', {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+
+    const arrayBuffer = await response.arrayBuffer();
+
+    return encryptUtils.arrayBufferToBase64(arrayBuffer);
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`cart, ${error}`);
+    throw new Error(message);
   }
 };

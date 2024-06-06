@@ -33,7 +33,7 @@ import { downloadService } from '@/libs/services';
 import NoContentComponent from '@/components/pages/user/main/noContent';
 
 // import utils
-import { dateUtils } from '@/utils';
+import { dateUtils, encryptUtils } from '@/utils';
 
 interface DownloadListContentProps {
   purchasedPhoto: IDownloadPhoto;
@@ -76,7 +76,6 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
         }
       });
     } finally {
-      await new Promise(resolve => setTimeout(resolve, 3000));
       setLoading(false);
     }
   };
@@ -87,31 +86,34 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
     }
 
     if (inView && pageData.page + 1 > pageData.lastPage) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: 'Oops! That we have for now',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
       setBottomList(true);
-      // await new Promise(resolve => setTimeout(resolve, 3000));
-      // setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
   React.useEffect(() => {
     if (bottomList) {
-      const timer = setTimeout(() => {
-        setLoading(false);
-      }, 3000);
-
-      return () => clearTimeout(timer);
+      setLoading(false);
     }
   }, [bottomList]);
+
+  const downloadImage = async (param: { url: string; filename: string }) => {
+    try {
+      const data = await downloadService.downloadPhoto(param);
+      const arrayBuffer = encryptUtils.base64ToArrayBuffer(data);
+
+      const blob = new Blob([arrayBuffer], { type: 'image/png' });
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = param.filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (error) {
+      console.error('Failed to fetch and download image:', error);
+    }
+  };
 
   if (!loading && pageData.page == 1 && pageData.image.length == 0) {
     return <NoContentComponent bottomList={bottomList} customRef={ref} />;
@@ -131,7 +133,13 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                 </Typography>
                 <h3>{dateUtils(item.purchased_at, 'MMMM DD, YYYY')}</h3>
               </Box>
-              <Link className="linkBack" onClick={() => router.push(`/user/download/1`)} mb={0.5}>
+              <Link
+                className="linkBack"
+                onClick={() => {
+                  router.push(`/user/download/1`);
+                }}
+                mb={0.5}
+              >
                 <span>VIEW TRANSACTION</span>
                 <ArrowForwardIos sx={{ fontSize: '12px' }} />
               </Link>
@@ -166,7 +174,9 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                         endIcon={<DownloadSimple weight="bold" />}
                         variant="contained"
                         className="btn btnPrimary"
-                        // onClick={handleCart}
+                        onClick={() => {
+                          downloadImage({ url: child.photo.download_url, filename: child.photo.filename });
+                        }}
                       >
                         Download
                       </Button>

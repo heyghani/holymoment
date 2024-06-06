@@ -32,10 +32,32 @@ function decodeBase64(base64: string): string {
   return atob(base64);
 }
 
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  let binary = '';
+  let bytes = new Uint8Array(buffer);
+  let len = bytes.byteLength;
+  for (let i = 0; i < len; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary); // Use btoa to encode to base64
+}
+
+function base64ToArrayBuffer(base64: string): ArrayBuffer {
+  let binaryString = atob(base64);
+  let len = binaryString.length;
+  let bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+  return bytes.buffer;
+}
+
 const encryptUtils = {
   encrypt,
   decrypt,
   encodeBase64,
-  decodeBase64
+  decodeBase64,
+  arrayBufferToBase64,
+  base64ToArrayBuffer
 };
 export default encryptUtils;
