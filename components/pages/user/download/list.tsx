@@ -34,8 +34,6 @@ import NoContentComponent from '@/components/pages/user/main/noContent';
 
 // import utils
 import { dateUtils, encryptUtils } from '@/utils';
-import { getLoginSession } from '@/libs/auth/session';
-import { downloadPhoto } from '@/libs/services/download';
 
 interface DownloadListContentProps {
   purchasedPhoto: IDownloadPhoto;
@@ -45,6 +43,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
   const router = useRouter();
 
   const { state, actions } = React.useContext(StoreContext);
+  const [clickDownload, setClickDownload] = React.useState<boolean>(false);
   const [pageData, setPageData] = React.useState<IDownloadPhoto>(props.purchasedPhoto);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
@@ -101,6 +100,10 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
 
   const downloadImage = async (photos: any) => {
     try {
+      if (clickDownload) {
+        throw new Error('to much click');
+      }
+      setClickDownload(true);
       const data = await downloadService.downloadPhoto(photos.download_url);
       const arrayBuffer = encryptUtils.base64ToArrayBuffer(data);
 
@@ -112,8 +115,19 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
       document.body.appendChild(link);
       link.click();
       link.remove();
-    } catch (error) {
-      console.error('Failed to fetch and download image:', error);
+    } catch (error: any) {
+      console.error(error);
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Something Went Wrong',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    } finally {
+      setClickDownload(false);
     }
   };
 
@@ -176,6 +190,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                         endIcon={<DownloadSimple weight="bold" />}
                         variant="contained"
                         className="btn btnPrimary"
+                        disabled={clickDownload}
                         onClick={() => {
                           downloadImage(child);
                         }}
