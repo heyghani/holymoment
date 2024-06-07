@@ -14,7 +14,8 @@ import {
   Toolbar,
   Tabs,
   Tab,
-  ButtonBase
+  ButtonBase,
+  Typography
 } from '@mui/material';
 import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
@@ -231,7 +232,9 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       <Toolbar />
       <Stack spacing={1}>
         <h1>Result</h1>
-        <p>Found {pageData?.total} moments that include you</p>
+        <Typography component={'p'} fontSize={20} fontWeight={300}>
+          Found {pageData?.total} moments that include you
+        </Typography>
       </Stack>
       <Tabs value={value} onChange={handleChange} className="tabView">
         <Tab icon={<Rectangle size={24} />} iconPosition="start" label="Thumbnail" />

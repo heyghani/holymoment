@@ -467,6 +467,17 @@
     width: 48px;
   }
 
+  .rowFixed{
+    width: 100%;
+    right: 0;
+    padding: 0 20px;
+  }
+
+  .rowFixed .btnBlur{
+  height: 36px !important;
+
+  }
+
 
 
 }
