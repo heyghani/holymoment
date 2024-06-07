@@ -271,15 +271,20 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                 subtitle={value === 0 ? `${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}` : ''}
                 position={value === 0 ? 'below' : 'bottom'}
                 actionIcon={
-                  !item.is_purchased ? (
-                    <Chip
-                      className={`btnAddCart ${item.is_at_cart ? '' : 'hide'}`}
-                      sx={{ marginRight: value === 0 ? 0 : 1 }}
-                      label="On Cart"
-                      icon={<ShoppingCart size={18} />}
-                      onClick={() => handleCart({ is_at_cart: item.is_at_cart, photoId: item.photo.id })}
-                    />
-                  ) : null
+                  <Chip
+                    className={`btnAddCart ${item.is_at_cart ? '' : 'hide'}`}
+                    sx={{ marginRight: value === 0 ? 0 : 1 }}
+                    label={item.is_purchased ? 'Purchased' : 'On Cart'}
+                    icon={item.is_purchased ? undefined : <ShoppingCart size={18} />}
+                    onClick={() => {
+                      if (item.is_purchased) {
+                        router.push(`/user/download`);
+                        return;
+                      }
+
+                      handleCart({ is_at_cart: item.is_at_cart, photoId: item.photo.id });
+                    }}
+                  />
                 }
               />
             </ImageListItem>
