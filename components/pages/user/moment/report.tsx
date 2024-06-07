@@ -11,13 +11,13 @@ import {
   ImageListItemBar,
   Link,
   Stack,
-  TextField,
+  // TextField,
   Toolbar,
   Typography
 } from '@mui/material';
 import { CheckCircle, Circle } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
-import { Form, FormikProvider } from 'formik';
+import { Field, Form, FormikProvider } from 'formik';
 
 // import interfaces
 import { IResponseReportContent } from '@/libs/interfaces/common';
@@ -37,6 +37,7 @@ import { reportContentService } from '@/libs/services';
 
 // import context
 import { StoreContext } from '@/contexts/context';
+import TextFieldComponent from '@/components/form/TextField';
 
 interface MomentReportContentProps {
   reportContent?: IResponseReportContent;
@@ -148,15 +149,17 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
             </Box>
             <Box>
               <h2>PLEASE SPECIFY</h2>
-              <TextField
+              <Field
+                component={TextFieldComponent}
                 sx={{ marginTop: 5, marginBottom: 5 }}
                 fullWidth
                 className="textarea"
                 placeholder="Please Describe the Issue in Detail"
                 multiline
                 rows={4}
+                name="description"
                 variant="outlined"
-                onChange={e => formik.setFieldValue('description', e.target.value)}
+                value={formik.values.description}
               />
               <Button
                 type="submit"
