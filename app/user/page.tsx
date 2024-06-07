@@ -171,6 +171,17 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       if (is_at_cart) {
         const cart = currentCart?.photos.find(item => item.photo.id === photoId);
         const response = await cartService.removePhoto({ photoId: cart?.photo_id || 0 });
+        if (response.isSuccess) {
+          actions.UPDATE_NOTIFICATION({
+            show: true,
+            message: 'Your photo has been successfully removed from the cart.',
+            type: 'warning',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          });
+        }
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
@@ -178,6 +189,17 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
 
       if (!is_at_cart) {
         const response = await cartService.addPhoto({ photo_ids: [photoId] });
+        if (response.isSuccess) {
+          actions.UPDATE_NOTIFICATION({
+            show: true,
+            message: 'Your photo has been successfully added to the cart!',
+            type: 'info',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          });
+        }
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
@@ -260,13 +282,15 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                 subtitle={value === 0 ? `${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}` : ''}
                 position={value === 0 ? 'below' : 'bottom'}
                 actionIcon={
-                  <Chip
-                    className={`btnAddCart ${item.is_at_cart ? '' : 'hide'}`}
-                    sx={{ marginRight: value === 0 ? 0 : 1 }}
-                    label="On Cart"
-                    icon={<ShoppingCart size={18} />}
-                    onClick={() => handleCart({ is_at_cart: item.is_at_cart, photoId: item.photo.id })}
-                  />
+                  !item.is_purchased ? (
+                    <Chip
+                      className={`btnAddCart ${item.is_at_cart ? '' : 'hide'}`}
+                      sx={{ marginRight: value === 0 ? 0 : 1 }}
+                      label="On Cart"
+                      icon={<ShoppingCart size={18} />}
+                      onClick={() => handleCart({ is_at_cart: item.is_at_cart, photoId: item.photo.id })}
+                    />
+                  ) : null
                 }
               />
             </ImageListItem>
@@ -293,11 +317,10 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           color="primary"
           variant="contained"
           className="btn btnPrimary btnCart"
+          style={{ display: totalCart > 0 ? '' : 'none' }}
           onClick={async () => {
-            if (totalCart > 0) {
-              const nextRoute = '/user/cart';
-              router.push(nextRoute);
-            }
+            const nextRoute = '/user/cart';
+            router.push(nextRoute);
           }}
         >
           <span>{totalCart} Photos Selected</span>
