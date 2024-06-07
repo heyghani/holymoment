@@ -1,5 +1,7 @@
 'use client';
 // import modules
+import Image from 'next/image';
+
 import React from 'react';
 import {
   Box,
@@ -16,15 +18,59 @@ import {
   Toolbar,
   Typography
 } from '@mui/material';
-import { CaretLeft, CheckCircle, Circle, DownloadSimple } from '@phosphor-icons/react';
+import { CaretLeft, CheckCircle, Circle, DownloadSimple, Plus, PlusCircle } from '@phosphor-icons/react';
 import { ArrowForwardIos } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
+import { StoreContext } from '@/contexts/context';
+import useCustomFormik from '@/hooks/useCustomFormik';
 
 interface ReportContentProps {}
+interface IPhotosList {
+  file: Blob | null;
+  name: string;
+  resolution: string;
+}
 
 const ReportContent: React.FC<ReportContentProps> = props => {
+  const { actions } = React.useContext(StoreContext);
+  const [image, setImage] = React.useState<IPhotosList | null>(null);
+  const [imagePreview, setImagePreview] = React.useState<string>('');
+
   const router = useRouter();
   const dummy = [1, 2, 3, 4, 5];
+
+  const handleSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = event.target.files?.[0];
+    if (selectedFile) {
+      const maxSizeInBytes = 3 * 1024 * 1024; // 3 MB as an example, adjust as needed
+      if (selectedFile.size > maxSizeInBytes) {
+        actions.UPDATE_NOTIFICATION({
+          message: 'Over maximum size allowed (3Mb)',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          },
+          show: true,
+          type: 'error'
+        });
+        return;
+      }
+
+      const objectUrl = URL.createObjectURL(selectedFile);
+
+      // Get image resolution
+      const img = new window.Image() as HTMLImageElement;
+      img.onload = () => {
+        const resolution = `${img.width}px x ${img.height}px`;
+        setImage({ file: selectedFile, name: selectedFile.name, resolution });
+      };
+      img.src = objectUrl;
+      setImagePreview(objectUrl);
+      // formik.setFieldValue('photo', selectedFile);
+      event.currentTarget.value = '';
+    }
+  };
+
   return (
     <Box className="withPadding">
       <Stack
@@ -88,16 +134,37 @@ const ReportContent: React.FC<ReportContentProps> = props => {
           />
         </Box>
         <Box>
-          <h2>Upload Screenshot</h2>
-          <TextField
-            sx={{ marginTop: 5, marginBottom: 5 }}
-            fullWidth
-            className="textarea"
-            placeholder="Please Describe the Issue in Detail"
-            multiline
-            rows={4}
-            variant="outlined"
-          />
+          <h2>UPLOAD SCREENSHOT</h2>
+          {imagePreview ? (
+            <Box
+              component="label"
+              className="withBorder"
+              sx={{
+                margin: '40px 0',
+                backgroundImage: `url(${imagePreview}) !important`,
+                ':hover': {
+                  backgroundColor: '#ffffff10'
+                }
+              }}
+            ></Box>
+          ) : (
+            <Button
+              component="label"
+              className="withBorder"
+              disableRipple
+              sx={{
+                margin: '40px 0',
+                ':hover': {
+                  backgroundColor: '#ffffff10'
+                }
+              }}
+            >
+              <Stack alignItems="center" gap={2}>
+                <Plus size={32} color="white" />
+                <input type="file" hidden accept="image/png, image/jpeg" onChange={handleSelect} />
+              </Stack>
+            </Button>
+          )}
           <Button
             color="primary"
             variant="contained"
