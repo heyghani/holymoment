@@ -51,15 +51,17 @@ const CartContent: React.FC<CartContentProps> = props => {
       const photo = cartPhoto;
       cartStorage.map((cart: ICartPhotos) => {
         const photoIdx = cartPhoto.photos.findIndex(o => o.photo.id == cart.photoId);
-        photo.photos[photoIdx].plan_type = cart.plan_type as PlanType;
-        setSelectedPhoto(prevSelectedPhotos => {
-          if (prevSelectedPhotos.some(o => o.photo_id == photo.photos[photoIdx].photo_id)) {
-            const prev = prevSelectedPhotos.filter(img => img.photo_id != photo.photos[photoIdx].photo_id);
-            return [...prev, photo.photos[photoIdx]];
-          } else {
-            return [...prevSelectedPhotos, photo.photos[photoIdx]];
-          }
-        });
+        if (photoIdx > -1) {
+          photo.photos[photoIdx].plan_type = cart.plan_type as PlanType;
+          setSelectedPhoto(prevSelectedPhotos => {
+            if (prevSelectedPhotos.some(o => o.photo_id == photo.photos[photoIdx].photo_id)) {
+              const prev = prevSelectedPhotos.filter(img => img.photo_id != photo.photos[photoIdx].photo_id);
+              return [...prev, photo.photos[photoIdx]];
+            } else {
+              return [...prevSelectedPhotos, photo.photos[photoIdx]];
+            }
+          });
+        }
       });
     }
   }, []);
