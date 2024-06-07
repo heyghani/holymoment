@@ -47,25 +47,34 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   };
 
   const handleCart = async () => {
-    if (!photo.is_at_cart) {
-      try {
+    try {
+      if (!photo.is_at_cart) {
         const response = await cartService.addPhoto({ photo_ids: [photo.photo.id] });
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
-      } catch (error: any) {
-        actions.UPDATE_NOTIFICATION({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        });
-      } finally {
-        router.push(`/user`);
       }
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    } finally {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Your photo has been successfully added to the cart!',
+        type: 'info',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+      router.push(`/user`);
     }
   };
 
