@@ -3,26 +3,16 @@
 import Image from 'next/image';
 
 import React from 'react';
-import {
-  Box,
-  Button,
-  Checkbox,
-  Divider,
-  IconButton,
-  ImageList,
-  ImageListItem,
-  ImageListItemBar,
-  Link,
-  Stack,
-  TextField,
-  Toolbar,
-  Typography
-} from '@mui/material';
-import { CaretLeft, CheckCircle, Circle, DownloadSimple, Plus, PlusCircle } from '@phosphor-icons/react';
-import { ArrowForwardIos } from '@mui/icons-material';
+import { Box, Button, Checkbox, Divider, IconButton, Stack, Typography } from '@mui/material';
+import { CaretLeft, CheckCircle, Circle, Plus } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 import { StoreContext } from '@/contexts/context';
 import useCustomFormik from '@/hooks/useCustomFormik';
+import { Field, Form, FormikProvider } from 'formik';
+import { reportBugSchema } from '@/libs/validations';
+import TextFieldComponent from '@/components/form/TextField';
+import TextAreaComponent from '@/components/form/TextField/textArea';
+import { reportBugService } from '@/libs/services';
 
 interface ReportContentProps {}
 interface IPhotosList {
@@ -35,9 +25,9 @@ const ReportContent: React.FC<ReportContentProps> = props => {
   const { actions } = React.useContext(StoreContext);
   const [image, setImage] = React.useState<IPhotosList | null>(null);
   const [imagePreview, setImagePreview] = React.useState<string>('');
+  const [checked, setChecked] = React.useState<{ bug: boolean; idea: boolean }>({ bug: false, idea: false });
 
   const router = useRouter();
-  const dummy = [1, 2, 3, 4, 5];
 
   const handleSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
@@ -66,10 +56,68 @@ const ReportContent: React.FC<ReportContentProps> = props => {
       };
       img.src = objectUrl;
       setImagePreview(objectUrl);
-      // formik.setFieldValue('photo', selectedFile);
+      formik.setFieldValue('screenshot', selectedFile);
       event.currentTarget.value = '';
     }
   };
+
+  const handleChange = (e: any) => {
+    if (e.target.name === 'idea') {
+      setChecked({ bug: false, idea: true });
+    }
+
+    if (e.target.name === 'bug') {
+      setChecked({ bug: true, idea: false });
+    }
+  };
+
+  const formik = useCustomFormik({
+    initialValues: {
+      type: '',
+      description: '',
+      screenshot: null
+    },
+    validationSchema: reportBugSchema,
+    onSubmit: async payload => {
+      if (payload.screenshot) {
+        const formData = new FormData();
+        formData.append('screenshot', payload.screenshot);
+        formData.append('type', payload.type);
+        formData.append('description', payload.description);
+
+        // Log the FormData entries
+        let res = await reportBugService(formData);
+
+        if (res.isSuccess) {
+          formik.resetForm();
+          setImage(null);
+          setImagePreview('');
+          router.push('/');
+        }
+
+        actions.UPDATE_NOTIFICATION({
+          message: res.message,
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          },
+          show: true,
+          type: res.isSuccess ? 'success' : 'error'
+        });
+      }
+    }
+  });
+
+  React.useEffect(() => {
+    if (checked.bug) {
+      formik.setFieldValue('type', 'I found bug on HolyMoment');
+    }
+
+    if (checked.idea) {
+      formik.setFieldValue('type', 'Just sharing some ideas');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checked]);
 
   return (
     <Box className="withPadding">
@@ -87,94 +135,113 @@ const ReportContent: React.FC<ReportContentProps> = props => {
         <h2>Report Bug</h2>
         <Box width={32}></Box>
       </Stack>
-      <Stack mt={5} flexDirection={'column'} gap={5} divider={<Divider />}>
-        <Box>
-          <h2>WHAT WOULD YOU LIKE TO REPORT?</h2>
-          <Stack flexDirection={'column'} gap={3} mt={5}>
-            <Stack
-              className="btnContent withBg"
-              flexDirection={'row'}
-              justifyContent={'flex-start !important'}
-              alignItems={'center'}
-              gap={2}
-            >
-              <Checkbox
-                icon={<Circle size={24} color="#E7E7E740" weight="light" />}
-                checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-              />
+      <FormikProvider value={formik}>
+        <Form>
+          <Stack mt={5} flexDirection={'column'} gap={5} divider={<Divider />}>
+            <Box>
+              <h2>WHAT WOULD YOU LIKE TO REPORT?</h2>
+              <Stack flexDirection={'column'} gap={3} mt={5}>
+                <Field
+                  component={TextFieldComponent}
+                  size="small"
+                  name="type"
+                  value={formik.values.type}
+                  sx={{ display: 'none' }}
+                />
+                <Stack
+                  className="btnContent withBg"
+                  flexDirection={'row'}
+                  justifyContent={'flex-start !important'}
+                  alignItems={'center'}
+                  gap={2}
+                >
+                  <Checkbox
+                    icon={<Circle size={24} color="#E7E7E740" weight="light" />}
+                    checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                    name="bug"
+                    checked={checked.bug}
+                    onChange={e => handleChange(e)}
+                  />
 
-              <Typography component={'h4'}>I found bug on Holymoment</Typography>
-            </Stack>
-            <Stack
-              className="btnContent withBg"
-              flexDirection={'row'}
-              justifyContent={'flex-start !important'}
-              alignItems={'center'}
-              gap={2}
-            >
-              <Checkbox
-                icon={<Circle size={24} color="#E7E7E740" weight="light" />}
-                checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-              />
+                  <Typography component={'h4'}>I found bug on Holymoment</Typography>
+                </Stack>
+                <Stack
+                  className="btnContent withBg"
+                  flexDirection={'row'}
+                  justifyContent={'flex-start !important'}
+                  alignItems={'center'}
+                  gap={2}
+                >
+                  <Checkbox
+                    icon={<Circle size={24} color="#E7E7E740" weight="light" />}
+                    checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                    name="idea"
+                    checked={checked.idea}
+                    onChange={e => handleChange(e)}
+                  />
 
-              <Typography component={'h4'}>Just sharing some ideas</Typography>
-            </Stack>
-          </Stack>
-        </Box>
-        <Box>
-          <h2>TELL US THE DETAILS</h2>
-          <TextField
-            sx={{ marginTop: 5, marginBottom: 1 }}
-            fullWidth
-            className="textarea"
-            placeholder="Please Describe the Issue in Detail"
-            multiline
-            rows={4}
-            variant="outlined"
-          />
-        </Box>
-        <Box>
-          <h2>UPLOAD SCREENSHOT</h2>
-          {imagePreview ? (
-            <Box
-              component="label"
-              className="withBorder"
-              sx={{
-                margin: '40px 0',
-                backgroundImage: `url(${imagePreview}) !important`,
-                ':hover': {
-                  backgroundColor: '#ffffff10'
-                }
-              }}
-            ></Box>
-          ) : (
-            <Button
-              component="label"
-              className="withBorder"
-              disableRipple
-              sx={{
-                margin: '40px 0',
-                ':hover': {
-                  backgroundColor: '#ffffff10'
-                }
-              }}
-            >
-              <Stack alignItems="center" gap={2}>
-                <Plus size={32} color="white" />
-                <input type="file" hidden accept="image/png, image/jpeg" onChange={handleSelect} />
+                  <Typography component={'h4'}>Just sharing some ideas</Typography>
+                </Stack>
               </Stack>
-            </Button>
-          )}
-          <Button
-            color="primary"
-            variant="contained"
-            className="btn btnPrimary "
-            onClick={() => router.push(`/user/payment`)}
-          >
-            Report
-          </Button>
-        </Box>
-      </Stack>
+            </Box>
+            <Box>
+              <h2>TELL US THE DETAILS</h2>
+              <Field
+                component={TextAreaComponent}
+                fullWidth
+                name="description"
+                className="textarea"
+                placeholder="Please Describe the Issue in Detail"
+                rows={5}
+                sx={{ mt: 2 }}
+                value={formik.values.description}
+              />
+            </Box>
+            <Box>
+              <h2>UPLOAD SCREENSHOT</h2>
+              {imagePreview ? (
+                <Box
+                  component="label"
+                  className="withBorder"
+                  sx={{
+                    margin: '40px 0',
+                    backgroundImage: `url(${imagePreview}) !important`,
+                    ':hover': {
+                      backgroundColor: '#ffffff10'
+                    }
+                  }}
+                ></Box>
+              ) : (
+                <Button
+                  component="label"
+                  className="withBorder"
+                  disableRipple
+                  sx={{
+                    margin: '40px 0',
+                    ':hover': {
+                      backgroundColor: '#ffffff10'
+                    }
+                  }}
+                >
+                  <Stack alignItems="center" gap={2}>
+                    <Plus size={32} color="white" />
+                    <input type="file" hidden accept="image/png, image/jpeg" onChange={handleSelect} />
+                  </Stack>
+                </Button>
+              )}
+              <Button
+                color="primary"
+                variant="contained"
+                className="btn btnPrimary"
+                type="submit"
+                disabled={formik.isSubmitting || !formik.isValid || !formik.dirty}
+              >
+                Report
+              </Button>
+            </Box>
+          </Stack>
+        </Form>
+      </FormikProvider>
     </Box>
   );
 };

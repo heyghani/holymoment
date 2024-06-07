@@ -35,7 +35,7 @@ const SelectComponent: React.FC<FieldProps & TextFieldProps & SelectComponentPro
             margin: '0.3rem 0.8rem'
           },
           '.MuiSelect-select': {
-            padding: '0.5315rem 1rem 0.5315rem 1rem'
+            padding: '0.5rem 1rem 0.5rem 1rem'
           }
         },
         MenuProps: {
@@ -50,11 +50,17 @@ const SelectComponent: React.FC<FieldProps & TextFieldProps & SelectComponentPro
         sx: { mt: 1, ml: 0, fontSize: '12px' } // Adjust as needed
       }}
     >
-      <FormikSelectMenu value={0}>-- Select Bank --</FormikSelectMenu>
+      <FormikSelectMenu value={'0'}>-- Select Bank --</FormikSelectMenu>
       {options?.map((data, index) => (
-        <FormikSelectMenu key={index} value={data.id}>
-          <Box>
-            <Image src="/assets/icon/payment/bca.png" height={10} width={34} alt="" style={{ marginRight: '5px' }} />
+        <FormikSelectMenu key={index} value={data.name}>
+          <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+            <Image
+              src={`/assets/icon/bank/${data.name.toLowerCase()}.png`}
+              height={20}
+              width={20}
+              alt=""
+              style={{ marginRight: '5px' }}
+            />
             {data.name}
           </Box>
         </FormikSelectMenu>

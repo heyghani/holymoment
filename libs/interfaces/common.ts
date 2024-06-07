@@ -30,6 +30,7 @@ interface IResponseData {
   user?: IResponseUser;
   location?: IResponseSelect[];
   event?: IResponseSelect[];
+  bankList?: IResponseSelect[];
   cart?: IResponseCart;
   session_id?: string;
   payment?: IResponsePayment;
@@ -55,6 +56,7 @@ export interface IResponseReportContent {
 export interface IResponseSelect {
   id?: number;
   name: string;
+  icon?: string;
 }
 
 export interface IResponseUser {

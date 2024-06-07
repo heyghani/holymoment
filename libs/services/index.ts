@@ -10,6 +10,7 @@ export { getNotificationUser as notificationUserService } from './user';
 export * as cartService from './cart';
 export * as downloadService from './download';
 export * as reportContentService from './reportContent';
+export { postReportBug as reportBugService } from './common';
 
 export { getPhotoLocation as photoLocationService } from './photographer';
 export { getPhotoEvent as photoEventService } from './photographer';
@@ -29,3 +30,4 @@ export { getPhotoList as photoListService } from './photographer';
 export { getWithdrawList as withdrawListService } from './photographer';
 export { getBalanceInfo as balanceInfoService } from './photographer';
 export { postWithdrawRequest as withdrawRequestService } from './photographer';
+export { getAllBankData as allBankDataService } from './photographer';

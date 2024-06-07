@@ -10,3 +10,5 @@ export { bulkFormSchema } from './photographer';
 
 export * as cartSchema from './cart';
 export * as reportSchema from './reportContent';
+
+export { reportBugSchema } from './common';

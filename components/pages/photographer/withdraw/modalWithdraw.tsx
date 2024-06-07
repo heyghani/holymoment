@@ -29,26 +29,19 @@ import { StoreContext } from '@/contexts/context';
 import useCustomFormik from '@/hooks/useCustomFormik';
 
 // import services
-import { balanceInfoService, withdrawRequestService } from '@/libs/services';
+import { allBankDataService, balanceInfoService, withdrawRequestService } from '@/libs/services';
 
 // import utils
 import { formatPrice } from '@/utils/convertNumber';
 
 // import validation
 import { withdrawSchema } from '@/libs/validations/photographer';
+import { IResponseSelect } from '@/libs/interfaces/common';
 
 interface ModalBulkProps {
   open: boolean;
   handleClose: () => void;
 }
-
-const dummy = [
-  {
-    id: 1,
-    icon: 'string',
-    name: 'Bank BCA'
-  }
-];
 
 const CustomSwitch = styled(Switch)(({ theme }) => ({
   width: 28,
@@ -96,6 +89,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
   const { open, handleClose } = props;
 
   const [balanceInfo, setBalanceInfo] = React.useState<number>(0);
+  const [bankList, setBankList] = React.useState<IResponseSelect[] | []>([]);
   const [withdrawAll, setWithdrawAll] = React.useState<boolean>(false);
 
   const formik = useCustomFormik({
@@ -122,10 +116,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
     onSubmit: async payload => {
       const data = {
         payout_request: parseInt(payload.payout_request.replace(/,/g, '')),
-        payout_target: dummy
-          .filter(item => item.id === parseInt(payload.payout_target))[0]
-          .name.replace('Bank ', '')
-          .toLowerCase(),
+        payout_target: bankList.filter(item => item.name === payload.payout_target)[0].name.toLowerCase(),
         payout_target_value: payload.payout_target_value
       };
 
@@ -152,9 +143,13 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
   React.useEffect(() => {
     async function fetchData() {
       const data = await balanceInfoService();
+      const bankList = await allBankDataService();
 
       if (data.data?.total_earning) {
         setBalanceInfo(parseInt(data.data?.total_earning as string));
+      }
+      if (bankList.data?.bankList) {
+        setBankList(bankList.data?.bankList);
       }
     }
     fetchData();
@@ -274,7 +269,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
                           component={SelectComponent}
                           size="small"
                           name="payout_target"
-                          options={dummy || []}
+                          options={bankList || []}
                           value={formik.values.payout_target}
                         />
                       </Stack>

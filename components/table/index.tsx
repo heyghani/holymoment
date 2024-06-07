@@ -230,10 +230,19 @@ const TableCustomCell = (props: TableCustomCellProps) => {
               key={column.label + props.item.id + idx}
               sx={{
                 fontSize: '16px',
-                paddingY: '8px'
+                paddingY: '8px',
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center'
               }}
             >
-              <Image src="/assets/icon/payment/bca.png" height={10} width={34} alt="" style={{ marginRight: '5px' }} />
+              <Image
+                src={`/assets/icon/bank/${props.item[column.id].destination_bank.toLowerCase()}.png`}
+                height={30}
+                width={30}
+                alt=""
+                style={{ marginRight: '5px' }}
+              />
               {props.item[column.id].destination_value}
             </TableCell>
           );

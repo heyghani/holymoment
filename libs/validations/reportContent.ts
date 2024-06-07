@@ -1,4 +1,4 @@
-import { number, object, string } from 'yup';
+import { mixed, number, object, string } from 'yup';
 
 export const reportContentSchema = (): any => {
   return object().shape({
