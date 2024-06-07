@@ -9,3 +9,4 @@ export { singleUploadSchema } from './photographer';
 export { bulkFormSchema } from './photographer';
 
 export * as cartSchema from './cart';
+export * as reportSchema from './reportContent';

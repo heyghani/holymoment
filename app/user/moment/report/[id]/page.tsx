@@ -3,7 +3,7 @@ import React from 'react';
 import MomentReportContent from '@/components/pages/user/moment/report';
 
 // import services
-import { reportContent } from '@/libs/services';
+import { reportContentService } from '@/libs/services';
 
 // import interfaces
 import { IPhoto } from '@/libs/interfaces/user';
@@ -12,7 +12,7 @@ import { IPhoto } from '@/libs/interfaces/user';
 import { encryptUtils } from '@/utils';
 
 const getReportContentType = async () => {
-  const res = await reportContent.getReportContent();
+  const res = await reportContentService.getReportContent();
   return res;
 };
 

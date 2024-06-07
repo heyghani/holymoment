@@ -9,7 +9,7 @@ export { getResultPhoto as resultPhotoService } from './user';
 export { getNotificationUser as notificationUserService } from './user';
 export * as cartService from './cart';
 export * as downloadService from './download';
-export * as reportContent from './reportContent';
+export * as reportContentService from './reportContent';
 
 export { getPhotoLocation as photoLocationService } from './photographer';
 export { getPhotoEvent as photoEventService } from './photographer';

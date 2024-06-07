@@ -17,6 +17,7 @@ import {
 } from '@mui/material';
 import { CheckCircle, Circle } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
+import { Form, FormikProvider } from 'formik';
 
 // import interfaces
 import { IResponseReportContent } from '@/libs/interfaces/common';
@@ -24,6 +25,18 @@ import { IPhoto } from '@/libs/interfaces/user';
 
 // import utils
 import { dateUtils } from '@/utils';
+
+// import hooks
+import useCustomFormik from '@/hooks/useCustomFormik';
+
+// import validations
+import { reportSchema } from '@/libs/validations';
+
+// import services
+import { reportContentService } from '@/libs/services';
+
+// import context
+import { StoreContext } from '@/contexts/context';
 
 interface MomentReportContentProps {
   reportContent?: IResponseReportContent;
@@ -33,6 +46,40 @@ interface MomentReportContentProps {
 const MomentReportContent: React.FC<MomentReportContentProps> = props => {
   const { reportContent, photo } = props;
   const router = useRouter();
+  const { state, actions } = React.useContext(StoreContext);
+
+  const formik = useCustomFormik({
+    initialValues: {
+      type: '',
+      photo_id: photo.photo.id,
+      description: ''
+    },
+    validationSchema: reportSchema.reportContentSchema(),
+    onSubmit: async payload => {
+      try {
+        await reportContentService.reportContent(payload);
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: 'Report Submitted' || '',
+          type: 'success',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
+      } catch (error: any) {
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
+      }
+    }
+  });
 
   return (
     <Box className="withPadding downloadPage">
@@ -73,48 +120,57 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
             />
           </ImageListItem>
         </ImageList>
-        <Box>
-          <h2>WHAT WOULD YOU LIKE TO REPORT?</h2>
-          <Stack flexDirection={'column'} gap={3} mt={5}>
-            {reportContent?.types.map(content => (
-              <Stack
-                key={content}
-                className="btnContent withBg"
-                flexDirection={'row'}
-                justifyContent={'flex-start !important'}
-                alignItems={'center'}
-                gap={2}
-              >
-                <Checkbox
-                  icon={<Circle size={24} color="#E7E7E740" weight="light" />}
-                  checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-                />
+        <FormikProvider value={formik}>
+          <Form>
+            <Box>
+              <h2>WHAT WOULD YOU LIKE TO REPORT?</h2>
+              <Stack flexDirection={'column'} gap={3} mt={5}>
+                {reportContent?.types.map(content => (
+                  <Stack
+                    key={content}
+                    className="btnContent withBg"
+                    flexDirection={'row'}
+                    justifyContent={'flex-start !important'}
+                    alignItems={'center'}
+                    gap={2}
+                  >
+                    <Checkbox
+                      icon={<Circle size={24} color="#E7E7E740" weight="light" />}
+                      checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                      onChange={e => formik.setFieldValue('type', formik.values.type == content ? '' : content)}
+                      checked={content == formik.values.type ? true : false}
+                    />
 
-                <Typography component={'h4'}>{content}</Typography>
+                    <Typography component={'h4'}>{content}</Typography>
+                  </Stack>
+                ))}
               </Stack>
-            ))}
-          </Stack>
-        </Box>
-        <Box>
-          <h2>PLEASE SPECIFY</h2>
-          <TextField
-            sx={{ marginTop: 5, marginBottom: 5 }}
-            fullWidth
-            className="textarea"
-            placeholder="Please Describe the Issue in Detail"
-            multiline
-            rows={4}
-            variant="outlined"
-          />
-          <Button
-            color="primary"
-            variant="contained"
-            className="btn btnPrimary "
-            onClick={() => router.push(`/user/payment`)}
-          >
-            Report
-          </Button>
-        </Box>
+            </Box>
+            <Box>
+              <h2>PLEASE SPECIFY</h2>
+              <TextField
+                sx={{ marginTop: 5, marginBottom: 5 }}
+                fullWidth
+                className="textarea"
+                placeholder="Please Describe the Issue in Detail"
+                multiline
+                rows={4}
+                variant="outlined"
+                onChange={e => formik.setFieldValue('description', e.target.value)}
+              />
+              <Button
+                type="submit"
+                color="primary"
+                variant="contained"
+                className="btn btnPrimary "
+                disabled={formik.isSubmitting || !formik.isValid || !formik.dirty}
+                // onClick={() => router.push(`/user/payment`)}
+              >
+                Report
+              </Button>
+            </Box>
+          </Form>
+        </FormikProvider>
       </Stack>
     </Box>
   );
