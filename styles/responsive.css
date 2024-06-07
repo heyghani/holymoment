@@ -359,6 +359,67 @@
     bottom: 0;;
   }
 
+  .downloadPage h3{
+    font-size: 14px;
+
+  }
+
+
+  .downloadPage .imgGrid .MuiImageListItemBar-title h3{
+    font-size: 14px;
+  font-family: var(--font-work-sans) !important;
+  }
+
+  .downloadPage h4{
+    font-size: 12px;
+  font-family: var(--font-work-sans) !important;
+
+  }
+
+  .downloadPage .btn.MuiButton-contained{
+    font-size: 12px;
+    padding: 0px 10px;
+    height: 35px;
+  font-family: var(--font-work-sans) !important;
+
+  }
+
+  .downloadPage .linkBack.MuiLink-root span{
+    font-size: 12px;
+  }
+
+  .btnHelp h4{
+    font-size: 14px;
+  }
+
+  .btnHelp p{
+    font-size: 12px !important;
+    text-align: left;
+  }
+
+  .privacyContent h1{
+    font-size: 18px;
+    line-height: 32px;
+  }
+
+  .privacyContent h6{
+    font-size: 14px;
+  }
+  
+
+  .privacyContent p, .privacyContent li{
+    font-size: 14px !important;
+    line-height: 24px;
+  }
+
+  .reportPage .MuiCheckbox-root{
+    padding: 0;
+  }
+
+
+
+
+
 
 }
 

@@ -83,7 +83,7 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
   });
 
   return (
-    <Box className="withPadding downloadPage">
+    <Box className="withPadding reportPage">
       <Toolbar />
       <h1>Report Content</h1>
       <Typography mt={1} component={'p'} fontSize={20} fontWeight={300}>
@@ -147,7 +147,7 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
                 ))}
               </Stack>
             </Box>
-            <Box>
+            <Box mt={8}>
               <h2>PLEASE SPECIFY</h2>
               <Field
                 component={TextFieldComponent}

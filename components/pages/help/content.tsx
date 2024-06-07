@@ -19,7 +19,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
     <>
       <Stack flexDirection={'column'} gap={4}>
         <Box>
-          <h1>Help Page</h1>
+          <h1>Help Center</h1>
           <Typography mt={1} component={'p'} fontSize={20} fontWeight={300}>
             Explore FAQs and find answer to the most common question or reach out directly for assistance
           </Typography>

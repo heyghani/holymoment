@@ -120,7 +120,7 @@ const ReportContent: React.FC<ReportContentProps> = props => {
   }, [checked]);
 
   return (
-    <Box className="withPadding">
+    <Box className="withPadding reportPage">
       <Stack
         mt={6}
         mb={8}
