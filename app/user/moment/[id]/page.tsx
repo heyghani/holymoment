@@ -13,13 +13,14 @@ import { useRouter } from 'next/navigation';
 import { cartService } from '@/libs/services';
 
 // import utils
-import { encryptUtils, dateUtils, numberUtils } from '@/utils';
+import { encryptUtils, dateUtils, numberUtils, localStorageUtils } from '@/utils';
 
 // import interfaces
 import { IPhotoData } from '@/libs/interfaces/user';
 
 // import context
 import { StoreContext } from '@/contexts/context';
+import { ICartPhotos } from '@/libs/interfaces/cart';
 
 interface MomentPageProps {
   params: {
@@ -48,6 +49,17 @@ const MomentPage: React.FC<MomentPageProps> = props => {
 
   const handleCart = async () => {
     try {
+      const cartStorage = localStorageUtils.get('cartPhotos') || [];
+      const isSelected = cartStorage.some((cart: ICartPhotos) => cart.photoId === photo.photo.id);
+      if (isSelected) {
+        const result = cartStorage.filter((cart: ICartPhotos) => cart.photoId !== photo.photo.id);
+        localStorageUtils.set('cartPhotos', [...result, { plan_type: planType || null, photoId: photo.photo.id }]);
+      }
+
+      if (!isSelected) {
+        localStorageUtils.set('cartPhotos', [...cartStorage, { plan_type: planType || null, photoId: photo.photo.id }]);
+      }
+
       if (!photo.is_at_cart) {
         const response = await cartService.addPhoto({ photo_ids: [photo.photo.id] });
         if (!response.isSuccess) {
@@ -67,7 +79,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
     } finally {
       actions.UPDATE_NOTIFICATION({
         show: true,
-        message: 'Your photo has been successfully added to the cart!',
+        message: '1 moment has been added to your cart',
         type: 'info',
         position: {
           vertical: 'top',

@@ -171,17 +171,6 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       if (is_at_cart) {
         const cart = currentCart?.photos.find(item => item.photo.id === photoId);
         const response = await cartService.removePhoto({ photoId: cart?.photo_id || 0 });
-        if (response.isSuccess) {
-          actions.UPDATE_NOTIFICATION({
-            show: true,
-            message: 'Your photo has been successfully removed from the cart.',
-            type: 'warning',
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            }
-          });
-        }
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
@@ -192,7 +181,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         if (response.isSuccess) {
           actions.UPDATE_NOTIFICATION({
             show: true,
-            message: 'Your photo has been successfully added to the cart!',
+            message: `1 moment has been added to your cart`,
             type: 'info',
             position: {
               vertical: 'top',

@@ -25,10 +25,10 @@ import { StoreContext } from '@/contexts/context';
 
 // import interfaces
 import { IResponseCart } from '@/libs/interfaces/common';
-import { ICheckoutPhoto, IPhotos, PlanType } from '@/libs/interfaces/cart';
+import { ICartPhotos, ICheckoutPhoto, IPhotos, PlanType } from '@/libs/interfaces/cart';
 
 // import utils
-import { numberUtils } from '@/utils';
+import { numberUtils, localStorageUtils } from '@/utils';
 
 // import services
 import { cartService } from '@/libs/services';
@@ -44,6 +44,25 @@ const CartContent: React.FC<CartContentProps> = props => {
   const { state, actions } = React.useContext(StoreContext);
   const [cartPhoto, setCartPhoto] = React.useState(cart);
   const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
+
+  React.useEffect(() => {
+    if (cartPhoto) {
+      const cartStorage = localStorageUtils.get('cartPhotos') || [];
+      const photo = cartPhoto;
+      cartStorage.map((cart: ICartPhotos) => {
+        const photoIdx = cartPhoto.photos.findIndex(o => o.photo.id == cart.photoId);
+        photo.photos[photoIdx].plan_type = cart.plan_type as PlanType;
+        setSelectedPhoto(prevSelectedPhotos => {
+          if (prevSelectedPhotos.some(o => o.photo_id == photo.photos[photoIdx].photo_id)) {
+            const prev = prevSelectedPhotos.filter(img => img.photo_id != photo.photos[photoIdx].photo_id);
+            return [...prev, photo.photos[photoIdx]];
+          } else {
+            return [...prevSelectedPhotos, photo.photos[photoIdx]];
+          }
+        });
+      });
+    }
+  }, []);
 
   const handleSelectPhoto = (item: IPhotos) => {
     setSelectedPhoto(prevSelectedPhotos => {
