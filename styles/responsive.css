@@ -417,6 +417,32 @@
   }
 
 
+  .notificationPage h4{
+    font-size: 12px;
+  }
+
+  .notificationPage h6{
+    font-size: 10px;
+    text-align: right;
+  }
+
+  .notificationPage svg{
+    width: 18px;
+    height: 18px;
+  }
+
+  .notifPage.withImg{
+    position: inherit;
+  }
+
+  .notifPage.withImg .imgWrap{
+    top: 0;
+  }
+
+  .notificationPage .btnNotif .btnContent{
+
+  }
+
 
 
 

@@ -120,7 +120,7 @@ const NotificationPage = () => {
   }
 
   return (
-    <Box className="withPadding" sx={{ minHeight: '100vh' }}>
+    <Box className="withPadding notificationPage" sx={{ minHeight: '100vh' }}>
       <Stack mt={6} mb={6}>
         <h1>NOTIFICATION</h1>
       </Stack>

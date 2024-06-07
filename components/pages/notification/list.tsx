@@ -24,10 +24,10 @@ const NotificationList: React.FC<NotificationListProps> = props => {
   return (
     <ButtonBase className="btnNotif" onClick={() => handleNotification(props.data.id.toString())}>
       <Stack className="btnContent" flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-start'}>
-        <Stack flexGrow={2} flexDirection={'row'} alignItems={'flex-start'} justifyContent={'flex-start'}>
+        <Stack flexGrow={2} mr={1} flexDirection={'row'} alignItems={'flex-start'} justifyContent={'flex-start'}>
           <Flag size={24} color="white" />
-          <Stack ml={3} alignItems={'flex-start'} flexGrow={2}>
-            <Typography component={'h4'} fontSize={'18px !important'} fontWeight={500}>
+          <Stack ml={2} alignItems={'flex-start'} flexGrow={2}>
+            <Typography noWrap component={'h4'} fontSize={'18px !important'} fontWeight={500}>
               {props.data.title}
             </Typography>
             <Typography noWrap mb={3} component={'p'} fontSize={'16px !important'}>
