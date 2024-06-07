@@ -18,11 +18,7 @@ interface PaymentPageProps {}
 const PaymentPage: React.FC<PaymentPageProps> = async props => {
   const currentCart = await fetchCurrentCart();
 
-  return (
-    <Box className="withPadding">
-      <PaymentContent cart={currentCart.data?.cart} />
-    </Box>
-  );
+  return <PaymentContent cart={currentCart.data?.cart} />;
 };
 
 export default PaymentPage;

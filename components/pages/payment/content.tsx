@@ -74,7 +74,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
   };
 
   return (
-    <Box className="withPadding">
+    <Box className="withPadding paymentPage">
       <Stack
         mt={6}
         mb={4}
