@@ -20,7 +20,7 @@ const PaymentSuccessComponent: React.FC<PaymentSuccessPageProps> = props => {
   React.useEffect(() => {
     const timer = setTimeout(() => {
       router.push(`/user/orderplaced?session_id=${param.session_id}`);
-    }, 10000); // 10 seconds
+    }, 3000); // 3 seconds
 
     return () => clearTimeout(timer);
   }, []);

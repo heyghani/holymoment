@@ -9,21 +9,23 @@ import PaymentSuccessComponent from '@/components/pages/payment/status/success';
 // import PaymentWaitingComponent from '@/components/pages/payment/status/waiting';
 
 interface PaymentStatusPageProps {
+  params: {
+    id: string;
+  };
   searchParams: {
-    session_id: string;
     payment_status: 'success' | 'failed' | '';
   };
 }
 
 const PaymentStatusPage: React.FC<PaymentStatusPageProps> = props => {
-  const { searchParams } = props;
+  const { searchParams, params } = props;
 
   if (searchParams.payment_status == 'failed') {
     return <PaymentFailedComponent />;
   }
 
   if (searchParams.payment_status == 'success') {
-    return <PaymentSuccessComponent param={searchParams} />;
+    return <PaymentSuccessComponent param={{ session_id: params.id, ...searchParams }} />;
   }
 
   // if (searchParams.is_payment_pending) {
