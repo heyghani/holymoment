@@ -1,26 +1,24 @@
 // import modules
 import React from 'react';
-import DownloadListContent from '@/components/pages/user/download/list';
 
 // import services
 import { downloadService } from '@/libs/services';
 import OrderPlacedList from '@/components/pages/user/orderplaced/list';
 
-const fetchPurchasedPhoto = async (promo_code: string = '') => {
-  const res = await downloadService.getPurchasedPhoto(0);
-  return (
-    res.data?.download || {
-      image: [],
-      page: 0,
-      lastPage: 1,
-      total: 0
-    }
-  );
+const fetchPurchasedPhoto = async (session_id: string) => {
+  const res = await downloadService.viewTransaction(session_id);
+  return res;
 };
 
-const OrderPlacedPage = async () => {
-  const purchasedPhoto = await fetchPurchasedPhoto();
-  return <OrderPlacedList purchasedPhoto={purchasedPhoto} />;
+interface OrderPlacePageProps {
+  searchParams: {
+    session_id: string;
+  };
+}
+
+const OrderPlacedPage: React.FC<OrderPlacePageProps> = async props => {
+  const purchasedPhoto = await fetchPurchasedPhoto(props.searchParams.session_id);
+  return <OrderPlacedList purchasedPhoto={purchasedPhoto.data?.view_transaction} />;
 };
 
 export default OrderPlacedPage;

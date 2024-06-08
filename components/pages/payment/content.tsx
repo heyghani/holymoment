@@ -35,10 +35,9 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
   const handlePayment = async () => {
     try {
       const promo_code = '';
-      const nextRouter = `/user/payment/status`;
       const body = {
-        success_redirect_url: process.env.NEXT_PUBLIC_BASE_URL + '/payment/status?payment_status=success',
-        failed_redirect_url: process.env.NEXT_PUBLIC_BASE_URL + '/payment/status?payment_status=failed'
+        success_redirect_url: `${process.env.NEXT_PUBLIC_BASE_URL}/user/payment/status/${cart?.session_id}?payment_status=success`,
+        failed_redirect_url: `${process.env.NEXT_PUBLIC_BASE_URL}/user/payment/status/${cart?.session_id}?payment_status=failed`
       };
 
       const response = await cartService.payment(body);
@@ -49,16 +48,9 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
       }
 
       if (isSuccess) {
-        const params = JSON.stringify(
-          encryptUtils.encrypt(
-            JSON.stringify({
-              is_payment_pending: data?.payment?.checkout_url,
-              checkout_url: data?.payment?.checkout_url,
-              session_id: data?.payment?.session_id
-            })
-          )
-        );
-        router.push(`${nextRouter}?payment=${params}`);
+        if (data?.payment?.is_payment_pending) {
+          window.location.href = data.payment.checkout_url;
+        }
       }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({

@@ -3,12 +3,7 @@
 import Image from 'next/image';
 import { Box, Button, Link, Stack } from '@mui/material';
 
-// import interface
-import { IPayment } from '@/app/user/payment/status/page';
-
-interface PaymentWaitingComponentPageProps {
-  payment: IPayment;
-}
+interface PaymentWaitingComponentPageProps {}
 
 const PaymentWaitingComponent: React.FC<PaymentWaitingComponentPageProps> = props => {
   return (
@@ -23,13 +18,7 @@ const PaymentWaitingComponent: React.FC<PaymentWaitingComponentPageProps> = prop
         <p>
           We are waiting for your payment on Xendit. Please proceed before<br></br>10 Jan 2023, 13:45
         </p>
-        <Button
-          color="primary"
-          sx={{ mt: 5, mb: 1, maxWidth: 250 }}
-          variant="contained"
-          className="btn btnPrimary"
-          onClick={() => (window.location.href = props.payment.checkout_url)}
-        >
+        <Button color="primary" sx={{ mt: 5, mb: 1, maxWidth: 250 }} variant="contained" className="btn btnPrimary">
           Continue Payment
         </Button>
         <p className="label">

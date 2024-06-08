@@ -1,9 +1,30 @@
 'use client';
 // import modules
-import Image from 'next/image';
-import { Box, Button, Link, Stack } from '@mui/material';
 
-const PaymentSuccessComponent = () => {
+import React from 'react';
+import Image from 'next/image';
+import { Box, Button, Stack } from '@mui/material';
+import { useRouter } from 'next/navigation';
+
+interface PaymentSuccessPageProps {
+  param: {
+    session_id: string;
+    payment_status: 'success' | 'failed' | '';
+  };
+}
+
+const PaymentSuccessComponent: React.FC<PaymentSuccessPageProps> = props => {
+  const { param } = props;
+  const router = useRouter();
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      router.push(`/user/orderplaced?session_id=${param.session_id}`);
+    }, 10000); // 10 seconds
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <Stack position={'relative'} className="conditinalContent" justifyContent="center" alignItems="center">
       <Box className="paymentStatusOverlay success"></Box>
