@@ -61,10 +61,10 @@ export const getPurchasedPhoto = async (page: number): Promise<IResponseHttp> =>
   }
 };
 
-export const viewTransaction = async (param: { downloadId: number }): Promise<IResponseHttp> => {
+export const viewTransaction = async (session_id: string): Promise<IResponseHttp> => {
   const session = await getLoginSession();
   try {
-    const response = await axiosClient.get('/api/photo/download/' + param.downloadId, {
+    const response = await axiosClient.get('/api/photos/purchased/' + session_id, {
       headers: {
         Accept: 'application/json',
         Authorization: `Bearer ${session?.session}`
@@ -82,18 +82,7 @@ export const viewTransaction = async (param: { downloadId: number }): Promise<IR
       status: status,
       message: data.data.message || 'ok',
       data: {
-        cart: {
-          session_id: data.data.session_id,
-          is_current_active: data.data.is_current_active,
-          is_at_checkout: data.data.is_at_checkout,
-          photos: data.data.photos,
-          free_photos: data.data.free_photos,
-          paid_photos: data.data.paid_photos,
-          taxes: data.data.taxes,
-          promos: data.data.promos,
-          total_price: data.data.total,
-          total: data.data.photos.length
-        }
+        view_transaction: { ...data.data }
       }
     } as IResponseHttp;
   } catch (error: any) {

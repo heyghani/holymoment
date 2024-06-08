@@ -10,19 +10,20 @@ import { CaretRight, CaretLeft, ShoppingCart } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 // import interface
-import { IResponseCart } from '@/libs/interfaces/common';
+import { IResponseViewTransaction } from '@/libs/interfaces/common';
 
 // import utils
-import { numberUtils } from '@/utils';
+import { numberUtils, dateUtils } from '@/utils';
 
 interface DownloadHistoryContentProps {
-  cart?: IResponseCart;
+  transaction?: IResponseViewTransaction;
 }
 
 const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
-  const { cart } = props;
+  const { transaction } = props;
   const router = useRouter();
-  const paid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
+  const paid = transaction?.paid.reduce((sum, item) => sum + item.photo.price, 0) || 0;
+  let totalPayment = paid;
 
   return (
     <>
@@ -44,55 +45,81 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
         <Grid container spacing={5}>
           <Grid item md={12} lg={7} maxWidth={'100vw'}>
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
-              {cart?.photos.map(item => {
-                if (item.status > 0) {
-                  return (
-                    <Stack key={item.photo_id} className="cartList" flexDirection={'row'} alignItems={'center'} gap={4}>
-                      <img src={item.photo.url} alt="" />
-                      <Box maxWidth={'50%'} className="cartListDetail">
-                        <Typography noWrap component="h4" fontWeight={700}>
-                          {item.photo.filename}
-                        </Typography>
-                        <Typography noWrap component="p" gutterBottom>
-                          {item.photo.location}
-                        </Typography>
-                        <Typography noWrap component="p" gutterBottom>
-                          By @{item.photo.photographer.username}
-                        </Typography>
-                        <Typography noWrap mt={2}>
-                          {item.status == 1 ? 'Free Photos' : `Premium - IDR${numberUtils(item.photo.price, ',')}`}
-                        </Typography>
-                      </Box>
-                    </Stack>
-                  );
-                }
-                return null;
-              })}
+              {transaction?.photos.map(item => (
+                <Stack key={item.download_url} className="cartList" flexDirection={'row'} alignItems={'center'} gap={4}>
+                  <img src={item.photo.url} alt="" />
+                  <Box maxWidth={'50%'} className="cartListDetail">
+                    <Typography noWrap component="h4" fontWeight={700}>
+                      {item.photo.filename}
+                    </Typography>
+                    <Typography noWrap component="p" gutterBottom>
+                      {item.photo.location}
+                    </Typography>
+                    <Typography noWrap component="p" gutterBottom>
+                      By @{item.photo.photographer.username}
+                    </Typography>
+                    <Typography noWrap mt={2}>
+                      {item.status == 1 ? 'Free Photos' : `Premium - IDR${numberUtils(item.photo.price, ',')}`}
+                    </Typography>
+                  </Box>
+                </Stack>
+              ))}
             </Stack>
           </Grid>
           <Grid item md={12} lg={5} width={'100vw'} className="summaryCard">
             <Box className="cardComponent" sx={{ gap: '0px !important' }}>
-              <h2>Checkout</h2>
+              <h2>ORDER SUMMARY</h2>
               <Stack mt={4} divider={<Divider />} flexDirection={'column'} gap={3}>
+                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                  <Box>
+                    <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                      Transaction ID
+                    </Typography>
+                    <Typography noWrap component="p">
+                      {transaction?.session_id}
+                    </Typography>
+                  </Box>
+                </Stack>
+                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                  <Box>
+                    <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                      Transaction Date
+                    </Typography>
+                    <Typography noWrap component="p">
+                      {transaction?.purchased_at ? dateUtils(transaction?.purchased_at, 'MMMM DD, YYYY • hh:mma') : ''}
+                    </Typography>
+                  </Box>
+                </Stack>
+                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                  <Box>
+                    <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                      Payment Method
+                    </Typography>
+                    <Typography noWrap component="p">
+                      {transaction?.payment_gateway}
+                    </Typography>
+                  </Box>
+                </Stack>
                 <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
                   <Box>
                     <Typography noWrap component="h3" fontWeight={700} gutterBottom>
                       Sub Total
                     </Typography>
                     <Typography noWrap component="p">
-                      {cart?.free_photos.length || 0} Free Photos
+                      {transaction?.free.length || 0} Free Photos
                     </Typography>
                     <Typography noWrap component="p">
-                      {cart?.paid_photos.length || 0} Paid Photos
+                      {transaction?.paid.length || 0} Paid Photos
                     </Typography>
                   </Box>
                   <Typography noWrap component="h3">
                     IDR{numberUtils(paid || 0, ',')}
                   </Typography>
                 </Stack>
-                {cart?.taxes.map(tax => {
+                {transaction?.taxes.map(tax => {
                   const taxPercentage = parseFloat(tax.value) / 100;
                   const totalPaid: number = paid * taxPercentage;
+                  totalPayment = totalPayment - totalPaid;
                   return (
                     <Stack key={tax.id} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
                       <Box>
@@ -109,9 +136,10 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
                     </Stack>
                   );
                 })}
-                {cart?.promos.map(promo => {
+                {transaction?.promos.map(promo => {
                   const discountPercentage = parseFloat(promo.value) / 100;
                   const totalPaid: number = paid * discountPercentage;
+                  totalPayment = totalPayment - totalPaid;
                   return (
                     <Stack
                       key={promo.code}
@@ -133,17 +161,22 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
                     </Stack>
                   );
                 })}
+                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                  <Box>
+                    <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+                      Total Payment
+                    </Typography>
+                  </Box>
+                  <Typography noWrap component="h3">
+                    IDR{numberUtils(totalPayment || 0, ',')}
+                  </Typography>
+                </Stack>
+                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                  <Button color="primary" variant="contained" className="btn btnPrimary ">
+                    Download All
+                  </Button>
+                </Stack>
               </Stack>
-
-              <Button
-                color="primary"
-                sx={{ mt: 5, mb: 0.5 }}
-                variant="contained"
-                className="btn btnPrimary mobileHidden"
-                onClick={() => router.push(`/user/payment`)}
-              >
-                Place Order
-              </Button>
             </Box>
           </Grid>
         </Grid>
@@ -154,7 +187,7 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
             Total Payment
           </Typography>
           <Typography noWrap component="h3">
-            IDR{numberUtils(cart?.total_price || 0, ',')}
+            IDR{numberUtils(totalPayment || 0, ',')}
           </Typography>
         </Box>
         <Button

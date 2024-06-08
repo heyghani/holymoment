@@ -1,7 +1,7 @@
 import { IPhotos } from './cart';
 import { IPhotoData, IUserPhoto } from './user';
 import { IContentData, IPhotoList, IWithdrawData } from './photographer';
-import { IDownloadPhoto } from './download';
+import { IDownloadPhoto, IPhotoDownload } from './download';
 
 export interface ISession {
   session: string;
@@ -43,6 +43,7 @@ interface IResponseData {
   sold?: string | number;
   photoList?: IPhotoList;
   download?: IDownloadPhoto;
+  view_transaction?: IResponseViewTransaction;
   url_download?: string;
   withdrawList: IWithdrawList;
   report_content?: IResponseReportContent;
@@ -143,4 +144,15 @@ export interface IWithdrawList {
   page: number;
   lastPage: number;
   total: number;
+}
+
+export interface IResponseViewTransaction {
+  session_id: string;
+  photos: IPhotoDownload[];
+  payment_gateway: string;
+  purchased_at: string;
+  taxes: ITaxes[];
+  promos: IPromos[];
+  free: IPhotoDownload[];
+  paid: IPhotoDownload[];
 }

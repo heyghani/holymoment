@@ -152,7 +152,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
               <Link
                 className="linkBack"
                 onClick={() => {
-                  router.push(`/user/download/1`);
+                  router.push(`/user/download/${item.session_id}`);
                 }}
                 mb={0.5}
               >

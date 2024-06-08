@@ -5,22 +5,26 @@ import { Box } from '@mui/material';
 // import components
 
 // import services
-import { cartService } from '@/libs/services';
+import { downloadService } from '@/libs/services';
 import DownloadHistoryContent from '@/components/pages/user/download/history';
 
-const fetchCurrentCart = async (promo_code: string = '') => {
-  const res = await cartService.getCurrentCart({ promo_code });
+const fetchDownloadTransaction = async (session_id: string) => {
+  const res = await downloadService.viewTransaction(session_id);
   return res;
 };
 
-interface DownloadHistoryPageProps {}
+interface DownloadHistoryPageProps {
+  params: {
+    id: string;
+  };
+}
 
 const DownloadHistoryPage: React.FC<DownloadHistoryPageProps> = async props => {
-  const currentCart = await fetchCurrentCart();
+  const transaction = await fetchDownloadTransaction(props.params.id);
 
   return (
     <Box className="withPadding">
-      <DownloadHistoryContent cart={currentCart.data?.cart} />
+      <DownloadHistoryContent transaction={transaction.data?.view_transaction} />
     </Box>
   );
 };
