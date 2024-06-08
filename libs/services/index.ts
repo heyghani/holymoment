@@ -6,11 +6,9 @@ export { postSignIn as signInService } from './auth';
 export { postFaceScan as faceScanService } from './user';
 export { getUserMe as userProfileService } from './user';
 export { getResultPhoto as resultPhotoService } from './user';
-export { getNotificationUser as notificationUserService } from './user';
 export * as cartService from './cart';
 export * as downloadService from './download';
 export * as reportContentService from './reportContent';
-export { postReportBug as reportBugService } from './common';
 
 export { getPhotoLocation as photoLocationService } from './photographer';
 export { getPhotoEvent as photoEventService } from './photographer';
@@ -31,3 +29,8 @@ export { getWithdrawList as withdrawListService } from './photographer';
 export { getBalanceInfo as balanceInfoService } from './photographer';
 export { postWithdrawRequest as withdrawRequestService } from './photographer';
 export { getAllBankData as allBankDataService } from './photographer';
+
+export { postReportBug as reportBugService } from './common';
+export { getNotification as notificationService } from './common';
+export { getNotificationById as notificationIdService } from './common';
+export { postNotificationById as readNotificationService } from './common';

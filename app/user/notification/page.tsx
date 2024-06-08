@@ -15,7 +15,7 @@ import { StoreContext } from '@/contexts/context';
 import { INotificationList } from '@/libs/interfaces/common';
 
 // import services
-import { notificationUserService, photographerNotifService } from '@/libs/services';
+import { notificationService, photographerNotifService } from '@/libs/services';
 
 const NotificationPage = () => {
   const { state, actions } = React.useContext(StoreContext);
@@ -36,7 +36,7 @@ const NotificationPage = () => {
     try {
       const { page } = pageData;
       const nextPage = page + 1;
-      const res = await notificationUserService(nextPage);
+      const res = await notificationService(nextPage);
 
       if (!res.isSuccess) {
         throw new Error(res.message);

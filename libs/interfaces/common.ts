@@ -35,6 +35,7 @@ interface IResponseData {
   session_id?: string;
   payment?: IResponsePayment;
   notification?: INotificationList;
+  notificationDetail?: INotification;
   content?: IContentList;
   contentDetail?: IContentDetail;
   total_earning?: string | number;
@@ -123,7 +124,7 @@ export interface INotification {
   content: string;
   icon: string | null;
   banner_image: string | null;
-  notification_type: 'Content' | 'Report' | 'Withdraw' | 'Download' | 'Welcome';
+  notification_type: 'Content' | 'OpenApp' | 'Redirect' | 'DirectAccess' | 'Download';
   payload: any;
   is_read: boolean;
 }
