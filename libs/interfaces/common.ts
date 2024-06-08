@@ -42,6 +42,7 @@ interface IResponseData {
   total_uploaded_photo?: string | number;
   total_downloaded?: string | number;
   sold?: string | number;
+  photo: IPhotoData;
   photoList?: IPhotoList;
   download?: IDownloadPhoto;
   view_transaction?: IResponseViewTransaction;

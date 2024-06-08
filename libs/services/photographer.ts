@@ -87,7 +87,8 @@ export const postSingleUpload = async (body: FormData): Promise<IResponseHttp> =
     return {
       isSuccess: true,
       status: status,
-      message: data.data.message || 'ok'
+      message: data.data.message || 'ok',
+      data: { photo: data.data }
     } as IResponseHttp;
   } catch (error: any) {
     let status = 500;

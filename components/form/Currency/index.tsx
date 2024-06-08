@@ -23,7 +23,9 @@ const CurrencyComponent: React.FC<FieldProps & TextFieldProps> = props => {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formattedValue = formatPrice(e.target.value, ',');
+    // revert without comma
+    const revertValue = e.target.value.replace(/,/g, '');
+    const formattedValue = formatPrice(revertValue, ',');
     form.setFieldValue(field.name, formattedValue);
   };
 

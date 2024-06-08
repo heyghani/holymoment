@@ -30,6 +30,7 @@ import { photoEventService, photoLocationService, singleUploadService } from '@/
 // import validation
 import { singleUploadSchema } from '@/libs/validations';
 import ModalPreview from './modalPreview';
+import { encryptUtils } from '@/utils';
 
 interface IPhotosList {
   file: Blob | null;
@@ -82,6 +83,11 @@ const SingleUploadForm = () => {
           formik.resetForm();
           setImage(null);
           setImagePreview('');
+
+          const data = res.data?.photo;
+          router.push(
+            `/photographer/upload/success?detail=${encryptUtils.encodeBase64(JSON.stringify(encryptUtils.encrypt(JSON.stringify(data))))}`
+          );
         }
 
         if (!res.isSuccess) {
