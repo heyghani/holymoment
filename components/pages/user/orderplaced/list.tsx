@@ -6,6 +6,7 @@ import {
   Button,
   CircularProgress,
   Divider,
+  IconButton,
   ImageList,
   ImageListItem,
   ImageListItemBar,
@@ -14,10 +15,12 @@ import {
   Toolbar,
   Typography
 } from '@mui/material';
-import { DownloadSimple } from '@phosphor-icons/react';
+import { CaretLeft, DownloadSimple } from '@phosphor-icons/react';
 import { ArrowForwardIos } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
 import { useInView } from 'react-intersection-observer';
+
+import Image from 'next/image';
 
 // import interfaces
 import { IDownloadPhoto, IPhoto, IPhotoDownload } from '@/libs/interfaces/download';
@@ -137,7 +140,26 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
 
   return (
     <Box className="withPadding downloadPage">
-      <Toolbar />
+      <Stack
+        mt={6}
+        mb={4}
+        className="contentHeader"
+        flexDirection={'row'}
+        alignItems={'center'}
+        justifyContent={'space-between'}
+      >
+        <IconButton aria-label="back" onClick={() => router.back()}>
+          <CaretLeft size={24} />
+        </IconButton>
+        <h2>Order Placed</h2>
+        <Box width={32}></Box>
+      </Stack>
+      <Stack mb={3} className="contentNav" flexDirection={'row'} gap={2} alignItems={'center'}>
+        <Box className="active" />
+        <Box className="active" />
+        <Box className="active" />
+      </Stack>
+      <Image src={'/assets/gif/general-positive.gif'} alt="Payment Success" height={500 / 2} width={500 / 2} />
       <h1>
         Thank You for Capturing<br></br>Moments with Us!
       </h1>
