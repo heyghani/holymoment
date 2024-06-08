@@ -59,15 +59,16 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
     onSubmit: async payload => {
       try {
         await reportContentService.reportContent(payload);
-        actions.UPDATE_NOTIFICATION({
-          show: true,
-          message: 'Report Submitted' || '',
-          type: 'success',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        });
+        router.push(`/user/moment/report/status`);
+        // actions.UPDATE_NOTIFICATION({
+        //   show: true,
+        //   message: 'Report Submitted' || '',
+        //   type: 'success',
+        //   position: {
+        //     vertical: 'top',
+        //     horizontal: 'center'
+        //   }
+        // });
       } catch (error: any) {
         actions.UPDATE_NOTIFICATION({
           show: true,
