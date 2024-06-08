@@ -187,7 +187,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                       <Button
                         color="primary"
                         // endIcon={<DownloadSimple size={32} />}
-                        endIcon={<DownloadSimple weight="bold" />}
+                        endIcon={clickDownload ? undefined : <DownloadSimple weight="bold" />}
                         variant="contained"
                         className="btn btnPrimary"
                         disabled={clickDownload}
@@ -195,7 +195,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                           downloadImage(child);
                         }}
                       >
-                        Download
+                        {clickDownload ? <CircularProgress size={20} /> : `Download`}
                       </Button>
                     }
                   />
