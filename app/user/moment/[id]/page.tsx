@@ -2,7 +2,7 @@
 'use client';
 // import modules
 import React from 'react';
-import { Avatar, Box, Button, Divider, IconButton, Link, Stack, Radio } from '@mui/material';
+import { Avatar, Box, Button, Divider, IconButton, Link, Stack, Radio, ButtonBase } from '@mui/material';
 import Grid from '@mui/material/Grid';
 
 // import modules
@@ -125,22 +125,29 @@ const MomentPage: React.FC<MomentPageProps> = props => {
           <Grid item md={12} lg={5}>
             <Box className="cardComponent cardMobile" sx={{ gap: '0px !important' }}>
               <h2 className="mobileHidden">Checkout</h2>
-              <Stack
-                mt={4}
-                className="btnContent withBg"
-                flexDirection={'row'}
-                justifyContent={'space-between'}
-                alignItems={'center'}
+              <ButtonBase
+                onClick={() => {
+                  router.push(`/user/moment/checkout/${photo.photo.id}?detail=${searchParams.detail}`);
+                }}
               >
-                <Stack flexDirection={'row'} alignItems={'center'}>
-                  <ShoppingCart size={36} color="#ffffff" weight="fill" />
-                  <Stack ml={2} flexDirection={'column'}>
-                    <h4>IDR{numberUtils(photo.photo.price, ',')}</h4>
-                    <p>Direct checkout this photo</p>
+                <Stack
+                  mt={4}
+                  className="btnContent withBg"
+                  sx={{ width: '100%' }}
+                  flexDirection={'row'}
+                  justifyContent={'space-between'}
+                  alignItems={'center'}
+                >
+                  <Stack flexDirection={'row'} alignItems={'center'}>
+                    <ShoppingCart size={36} color="#ffffff" weight="fill" />
+                    <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
+                      <h4>IDR{numberUtils(photo.photo.price, ',')}</h4>
+                      <p>Direct checkout this photo</p>
+                    </Stack>
                   </Stack>
+                  <CaretRight size={20} color="#FFC90D" />
                 </Stack>
-                <CaretRight size={20} color="#FFC90D" />
-              </Stack>
+              </ButtonBase>
               <Divider sx={{ my: 4 }} />
               <Stack
                 className="btnContent withBg"

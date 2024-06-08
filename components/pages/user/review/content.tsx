@@ -162,7 +162,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                   }}
                 >
                   <Stack flexDirection={'row'} alignItems={'center'}>
-                    <ShoppingCart size={36} color="#ffffff" weight="fill" />
+                    <Box component="img" src={'/assets/discount.png'} alt="" width={36} height={36} />
                     <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
                       <h4>HAVE DISCOUNT CODE?</h4>
                       <p>Click to apply</p>
