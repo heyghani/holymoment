@@ -922,3 +922,7 @@ h4.photoSubtitle,
   gap: 1rem;
   text-transform: inherit;
 }
+
+.MuiInputBase-input.MuiInput-input{
+  padding: 15px 0;
+}

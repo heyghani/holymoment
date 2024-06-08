@@ -2,7 +2,7 @@
 
 // import modules
 import React from 'react';
-import { Box, Button, Divider, IconButton, Stack, Typography } from '@mui/material';
+import { Box, Button, ButtonBase, Divider, IconButton, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid';
 
 // import modules
@@ -14,6 +14,7 @@ import { IResponseCart } from '@/libs/interfaces/common';
 
 // import utils
 import { numberUtils } from '@/utils';
+import ModalDiscount from '../discount/modalDiscount';
 
 interface ReviewContentProps {
   cart?: IResponseCart;
@@ -23,6 +24,15 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
   const { cart } = props;
   const router = useRouter();
   const paid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
+
+  const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
+    open: false,
+    type: 'failed'
+  });
+
+  const handleCloseModal = () => {
+    setOpenModal({ open: false, type: 'success' });
+  };
 
   return (
     <>
@@ -146,13 +156,19 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                 justifyContent={'space-between'}
                 alignItems={'center'}
               >
-                <Stack flexDirection={'row'} alignItems={'center'}>
-                  <ShoppingCart size={36} color="#ffffff" weight="fill" />
-                  <Stack ml={2} flexDirection={'column'}>
-                    <h4>HAVE DISCOUNT CODE?</h4>
-                    <p>Click to apply</p>
+                <ButtonBase
+                  onClick={() => {
+                    setOpenModal({ open: true, type: 'success' });
+                  }}
+                >
+                  <Stack flexDirection={'row'} alignItems={'center'}>
+                    <ShoppingCart size={36} color="#ffffff" weight="fill" />
+                    <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
+                      <h4>HAVE DISCOUNT CODE?</h4>
+                      <p>Click to apply</p>
+                    </Stack>
                   </Stack>
-                </Stack>
+                </ButtonBase>
                 <CaretRight size={20} color="#FFC90D" />
               </Stack>
 
@@ -187,6 +203,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
           Place Order
         </Button>
       </Stack>
+      <ModalDiscount open={openModal.open} handleClose={handleCloseModal} />
     </>
   );
 };
