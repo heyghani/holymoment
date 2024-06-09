@@ -340,7 +340,13 @@ const CartContent: React.FC<CartContentProps> = props => {
             IDR{numberUtils(totalPrice, ',')}
           </Typography>
         </Box>
-        <Button color="primary" variant="contained" className="btn btnPrimary" onClick={() => handleCheckout()}>
+        <Button
+          color="primary"
+          variant="contained"
+          className="btn btnPrimary"
+          disabled={selectedPhoto.length > 0 ? false : true}
+          onClick={() => handleCheckout()}
+        >
           Checkout
         </Button>
       </Stack>
