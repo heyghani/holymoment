@@ -82,8 +82,10 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
       if (promo) {
         body.promo_code = promo.code;
       }
+      if (props.type == 'direct_checkout') {
+        body.session_id = cart?.session_id;
+      }
 
-      console.log('body', body);
       const response = await cartService.payment(body);
       const { data, isSuccess } = response;
 
