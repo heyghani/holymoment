@@ -87,6 +87,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
         className="btn btnOutline"
         onClick={async () => {
           localStorageUtils.remove('cartPhotos');
+          localStorageUtils.remove('promo_code');
           await signOut();
         }}
         startIcon={<SignOut size={24} />}

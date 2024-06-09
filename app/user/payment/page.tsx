@@ -1,6 +1,5 @@
 // import modules
 import React from 'react';
-import { Box } from '@mui/material';
 
 // import components
 import PaymentContent from '@/components/pages/payment/content';

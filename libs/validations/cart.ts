@@ -5,3 +5,9 @@ export const checkoutSchema = array().of(
     plan_type: string().oneOf(['free', 'premium']).required('Please select package options')
   })
 );
+
+export const modalDisountSchema = (): any => {
+  return object().shape({
+    discount_code: string().required('    ')
+  });
+};

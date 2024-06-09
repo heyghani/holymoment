@@ -1,8 +1,6 @@
 'use client';
 // import modules
 import React from 'react';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { Button } from '@mui/material';
 import { Form, FormikProvider } from 'formik';
 
@@ -16,39 +14,46 @@ import { StoreContext } from '@/contexts/context';
 import useCustomFormik from '@/hooks/useCustomFormik';
 
 // import service
-import { verificationService } from '@/libs/services';
+import { cartService } from '@/libs/services';
 
 // import validation
-import { verificationSchema } from '@/libs/validations';
+import { cartSchema } from '@/libs/validations';
 
-const FormDiscount = () => {
+// import utils
+import { localStorageUtils } from '@/utils';
+
+interface FormDiscountPageProps {
+  handleClose: () => void;
+  fetchCurrentCart: (promo_code?: string) => void;
+}
+
+const FormDiscount: React.FC<FormDiscountPageProps> = props => {
   const { actions } = React.useContext(StoreContext);
-  const router = useRouter();
 
   const formik = useCustomFormik({
     initialValues: {
-      phone_number: ''
+      discount_code: ''
     },
-    validationSchema: verificationSchema,
+    validationSchema: cartSchema.modalDisountSchema(),
     onSubmit: async payload => {
-      const nextRoute = '/auth/user/verification';
-      const res = await verificationService(payload);
-      if (res.isSuccess) {
-        actions.LOGIN_OTP({
-          phone_number: payload.phone_number
-        });
-        router.push(nextRoute);
-      }
-
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: res.message || '',
-        type: res.isSuccess ? 'success' : 'error',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
+      try {
+        const response = await cartService.checkPromo({ promo_code: payload.discount_code });
+        if (response.isSuccess) {
+          localStorageUtils.set('promo_code', JSON.stringify(response.data?.promo));
+          await props.fetchCurrentCart(response.data?.promo?.code);
+          props.handleClose();
         }
-      });
+      } catch (error: any) {
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
+      }
     }
   });
 
@@ -59,9 +64,8 @@ const FormDiscount = () => {
           name="discount_code"
           fieldType={FormikFieldType.TextField}
           placeholder="Enter discount code"
-          // helperText="Mobile Number"
           type="text"
-          inputMode="numeric"
+          // inputMode="numeric"
           htmlAttributes={{ min: 0 }}
         />
         <Button

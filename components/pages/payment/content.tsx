@@ -11,10 +11,11 @@ import { Circle, CheckCircle, CaretLeft } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 // import interfaces
-import { IResponseCart } from '@/libs/interfaces/common';
+import { IPromos, IResponseCart } from '@/libs/interfaces/common';
+import { IPaymentBody } from '@/libs/interfaces/cart';
 
 // import utils
-import { numberUtils, encryptUtils } from '@/utils';
+import { numberUtils, localStorageUtils } from '@/utils';
 
 // import services
 import { cartService } from '@/libs/services';
@@ -27,18 +28,44 @@ interface PaymentContentProps {
 }
 
 const PaymentContent: React.FC<PaymentContentProps> = props => {
-  const { cart } = props;
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
+  const [cart, setCart] = React.useState(props.cart);
   const paid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
+
+  React.useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      const promo = localStorageUtils.get('promo_code');
+      const response = await cartService.getCurrentCart({ promo_code: promo?.code || '' });
+      const { data } = response;
+      setCart(data?.cart);
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
 
   const handlePayment = async () => {
     try {
-      const promo_code = '';
-      const body = {
+      const body: IPaymentBody = {
         success_redirect_url: `${process.env.NEXT_PUBLIC_BASE_URL}/user/payment/status/${cart?.session_id}?payment_status=success`,
         failed_redirect_url: `${process.env.NEXT_PUBLIC_BASE_URL}/user/payment/status/${cart?.session_id}?payment_status=failed`
       };
+      const promo: IPromos | undefined = localStorageUtils.get('promo_code');
+      if (promo) {
+        body.promo_code = promo.code;
+      }
 
       const response = await cartService.payment(body);
       const { data, isSuccess } = response;
@@ -49,6 +76,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
 
       if (isSuccess) {
         if (data?.payment?.is_payment_pending) {
+          localStorageUtils.remove('promo_code');
           window.location.href = data.payment.checkout_url;
         }
       }

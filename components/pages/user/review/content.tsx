@@ -10,28 +10,61 @@ import { CaretRight, CaretLeft, ShoppingCart } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 // import interface
-import { IResponseCart } from '@/libs/interfaces/common';
+import { IPromos, IResponseCart } from '@/libs/interfaces/common';
 
 // import utils
-import { numberUtils } from '@/utils';
+import { localStorageUtils, numberUtils } from '@/utils';
 import ModalDiscount from '../discount/modalDiscount';
+
+// import services
+import { cartService } from '@/libs/services';
+
+// import context
+import { StoreContext } from '@/contexts/context';
 
 interface ReviewContentProps {
   cart?: IResponseCart;
 }
 
 const ReviewContent: React.FC<ReviewContentProps> = props => {
-  const { cart } = props;
   const router = useRouter();
-  const paid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
+  const { state, actions } = React.useContext(StoreContext);
+  const [cart, setCart] = React.useState(props.cart);
+  const [promo, setPromo] = React.useState<string>('');
+  const paid = props.cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
 
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
     open: false,
     type: 'failed'
   });
 
+  React.useEffect(() => {
+    localStorageUtils.remove('promo_code');
+    fetchData();
+  }, []);
+
   const handleCloseModal = () => {
     setOpenModal({ open: false, type: 'success' });
+  };
+
+  const fetchData = async (promo_code?: string) => {
+    try {
+      const discount_code = promo_code || '';
+      setPromo(discount_code);
+      const response = await cartService.getCurrentCart({ promo_code: discount_code });
+      const { data } = response;
+      setCart(data?.cart);
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
   };
 
   return (
@@ -149,28 +182,30 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                   );
                 })}
               </Stack>
-              <Stack
-                mt={4}
-                className="btnContent withBg"
-                flexDirection={'row'}
-                justifyContent={'space-between'}
-                alignItems={'center'}
-              >
-                <ButtonBase
-                  onClick={() => {
-                    setOpenModal({ open: true, type: 'success' });
-                  }}
+              {!promo ? (
+                <Stack
+                  mt={4}
+                  className="btnContent withBg"
+                  flexDirection={'row'}
+                  justifyContent={'space-between'}
+                  alignItems={'center'}
                 >
-                  <Stack flexDirection={'row'} alignItems={'center'}>
-                    <Box component="img" src={'/assets/discount.png'} alt="" width={36} height={36} />
-                    <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
-                      <h4>HAVE DISCOUNT CODE?</h4>
-                      <p>Click to apply</p>
+                  <ButtonBase
+                    onClick={() => {
+                      setOpenModal({ open: true, type: 'success' });
+                    }}
+                  >
+                    <Stack flexDirection={'row'} alignItems={'center'}>
+                      <Box component="img" src={'/assets/discount.png'} alt="" width={36} height={36} />
+                      <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
+                        <h4>HAVE DISCOUNT CODE?</h4>
+                        <p>Click to apply</p>
+                      </Stack>
                     </Stack>
-                  </Stack>
-                </ButtonBase>
-                <CaretRight size={20} color="#FFC90D" />
-              </Stack>
+                  </ButtonBase>
+                  <CaretRight size={20} color="#FFC90D" />
+                </Stack>
+              ) : null}
 
               <Button
                 color="primary"
@@ -203,7 +238,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
           Place Order
         </Button>
       </Stack>
-      <ModalDiscount open={openModal.open} handleClose={handleCloseModal} />
+      <ModalDiscount open={openModal.open} handleClose={handleCloseModal} fetchCurrentCart={fetchData} />
     </>
   );
 };

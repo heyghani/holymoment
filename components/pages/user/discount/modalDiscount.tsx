@@ -1,20 +1,18 @@
 'use client';
 // import modules
 import React from 'react';
-import { useRouter } from 'next/navigation';
-import { Box, Button, Dialog, DialogContent, DialogContentText, IconButton, Stack } from '@mui/material';
-import { ArrowForward } from '@mui/icons-material';
+import { Box, Dialog, DialogContent, IconButton, Stack } from '@mui/material';
 import FormDiscount from '@/components/form/Discount/form';
 import { X } from '@phosphor-icons/react';
 
 interface ModalDiscountProps {
   open: boolean;
   handleClose: () => void;
+  fetchCurrentCart: (promo_code?: string) => void;
 }
 
 const ModalDiscount = (props: ModalDiscountProps) => {
   const { open, handleClose } = props;
-  const router = useRouter();
   return (
     <React.Fragment>
       <Dialog
@@ -50,7 +48,7 @@ const ModalDiscount = (props: ModalDiscountProps) => {
               </IconButton>
             </Stack>
 
-            <FormDiscount />
+            <FormDiscount fetchCurrentCart={props.fetchCurrentCart} handleClose={handleClose} />
           </DialogContent>
         </>
       </Dialog>

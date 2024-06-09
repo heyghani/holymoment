@@ -14,6 +14,11 @@ export interface ICheckoutPhoto {
   promo_code?: string;
 }
 
+export interface IDirectCheckoutPhoto {
+  photo: number;
+  promo_code: string;
+}
+
 export interface ICartPhotos {
   plan_type: 'free' | 'premium' | null;
   photoId: number;

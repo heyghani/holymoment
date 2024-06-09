@@ -145,6 +145,7 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) =>
           <MenuItem
             onClick={() => {
               localStorageUtils.remove('cartPhotos');
+              localStorageUtils.remove('promo_code');
               signOut();
             }}
             sx={{ paddingY: '10px' }}

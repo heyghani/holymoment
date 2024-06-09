@@ -49,6 +49,7 @@ interface IResponseData {
   url_download?: string;
   withdrawList: IWithdrawList;
   report_content?: IResponseReportContent;
+  promo?: IPromos;
 }
 
 export interface IResponseReportContent {
@@ -104,7 +105,7 @@ interface ITaxes {
   value: string;
 }
 
-interface IPromos {
+export interface IPromos {
   id: number;
   name: string;
   code: string;

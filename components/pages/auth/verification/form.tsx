@@ -60,6 +60,7 @@ const FormOTP = () => {
       if (res.isSuccess) {
         message = res.message;
         localStorageUtils.remove('cartPhotos');
+        localStorageUtils.remove('promo_code');
         router.push(res.data?.type?.isSelfie ? '/user' : '/user/facescan');
       }
 
