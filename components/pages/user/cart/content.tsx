@@ -15,7 +15,8 @@ import {
   MenuItem,
   Select,
   IconButton,
-  SelectChangeEvent
+  SelectChangeEvent,
+  Chip
 } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { Circle, CheckCircle, CaretLeft } from '@phosphor-icons/react';
@@ -43,9 +44,11 @@ const CartContent: React.FC<CartContentProps> = props => {
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const [cartPhoto, setCartPhoto] = React.useState(cart);
+  const [edit, setEdit] = React.useState(false);
   const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
 
   React.useEffect(() => {
+    console.log(cartPhoto);
     if (cartPhoto) {
       const cartStorage = localStorageUtils.get('cartPhotos') || [];
       const photo = cartPhoto;
@@ -182,13 +185,27 @@ const CartContent: React.FC<CartContentProps> = props => {
                   Select All
                 </Typography>
               </Stack>
-              <Link color={'#8D8D8D'}>Edit</Link>
+              <Link
+                onClick={() => {
+                  setEdit(!edit);
+                }}
+                color={edit ? '#8D8D8D' : '#ffffff'}
+              >
+                {edit ? 'Edit' : 'Apply Edit'}
+              </Link>
             </Stack>
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
               {cartPhoto?.photos.map(item => {
                 const photo = selectedPhoto.find(o => o.photo_id === item.photo_id);
                 return (
-                  <Stack key={item.photo_id} className="cartList" flexDirection={'row'} alignItems={'center'} gap={4}>
+                  <Stack
+                    position={'relative'}
+                    key={item.photo_id}
+                    className="cartList"
+                    flexDirection={'row'}
+                    alignItems={'center'}
+                    gap={4}
+                  >
                     <Checkbox
                       icon={<Circle size={24} color="#ffffff" weight="light" />}
                       checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
@@ -214,6 +231,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                         </Select>
                       </FormControl>
                     </Box>
+                    <Chip className={`btnDelete ${!edit ? '' : 'hide'}`} label={'Remove'} onClick={() => {}} />
                   </Stack>
                 );
               })}

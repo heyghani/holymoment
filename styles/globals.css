@@ -610,6 +610,31 @@ h4.photoSubtitle,
   padding: 0 6px;
   flex-direction: row-reverse;
   gap: 5px;
+  background-color: #00000040;
+  backdrop-filter: blur(12px);
+}
+
+.btnDelete {
+  /* border: 1px solid #ffffff; */
+  font-weight: 400;
+  padding: 0 6px;
+  flex-direction: row-reverse;
+  gap: 5px;
+  color: #FF470D;
+  background-color: #FF470D66;
+  backdrop-filter: blur(12px);
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+}
+
+.btnDelete:hover {
+  background-color: #FF470D70;
+
+}
+
+.btnDelete.hide{
+  display: none;
 }
 
 .btnAddCart .MuiTouchRipple-root {
@@ -656,6 +681,8 @@ h4.photoSubtitle,
   border-radius: 50px;
   z-index: -1;
 }
+
+
 
 .btnText.MuiButtonBase-root.MuiButton-root {
   text-transform: none;
