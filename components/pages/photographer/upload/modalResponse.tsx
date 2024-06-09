@@ -14,6 +14,7 @@ interface ModalResponseProps {
 const ModalResponse = (props: ModalResponseProps) => {
   const { type, open, handleClose } = props;
   const router = useRouter();
+
   return (
     <React.Fragment>
       <Dialog

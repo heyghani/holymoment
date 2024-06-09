@@ -30,16 +30,13 @@ import MultipleCompleted from '@/components/form/AutoCompleted/Multiple';
 import ModalResponse from './modalResponse';
 import ModalPreview from './modalPreview';
 import ImageSwiper from './imageSwiper';
+import ModalUploadProgress from './bulkUploadModal';
 
 // import hooks
 import useCustomFormik from '@/hooks/useCustomFormik';
 
 // import interfaces
 import { IResponseSelect } from '@/libs/interfaces/common';
-import { BulkImage, IBulkUpload } from '@/libs/interfaces/photographer';
-
-// import services
-import { bulkUploadService, tempUploadService } from '@/libs/services';
 
 // import validation
 import { bulkFormSchema } from '@/libs/validations';
@@ -58,9 +55,10 @@ interface ImageData {
 }
 
 interface IPhotosList {
+  session_id: string;
   name: string;
   resolution: string;
-  photo: string;
+  photo: File;
   url: string;
   data: ImageData;
 }
@@ -75,10 +73,10 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
   const { data, locationList, eventList } = props;
   const { actions } = React.useContext(StoreContext);
 
-  const [loadingSubmit, setLoadingSubmit] = React.useState<boolean>(false);
-  const [imagesList, setImagesList] = React.useState<IPhotosList[]>([]);
-  const [imagePreview, setImagePreview] = React.useState<IPhotosList | null>(null);
   const [openPreview, setOpenPreview] = React.useState<boolean>(false);
+  const [imagesList, setImagesList] = React.useState<IPhotosList[]>([]);
+  const [showUpload, setShowUpload] = React.useState<boolean>(false);
+  const [imagePreview, setImagePreview] = React.useState<IPhotosList | null>(null);
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
     open: false,
     type: 'failed'
@@ -108,48 +106,45 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
         const img = new window.Image() as HTMLImageElement;
         img.onload = async () => {
           const resolution = `${img.width}px x ${img.height}px`;
-          // Upload temp image and get session_id
-          const formData = new FormData();
-          formData.append('photo', file);
-          const response = await tempUploadService(formData);
 
-          if (response.isSuccess && response.data?.session_id) {
-            setImagesList(prev => {
-              if (prev) {
-                return [
-                  ...prev,
-                  {
-                    name: file.name,
-                    resolution,
-                    photo: response.data?.session_id as string,
-                    url: URL.createObjectURL(file),
-                    data
-                  }
-                ];
-              } else {
-                return [
-                  {
-                    name: file.name,
-                    resolution,
-                    photo: response.data?.session_id as string,
-                    url: URL.createObjectURL(file),
-                    data
-                  }
-                ];
-              }
-            });
-            setImagePreview(
-              imagesList.length > 0
-                ? imagesList[0]
-                : {
-                    name: file.name,
-                    resolution,
-                    photo: response.data?.session_id as string,
-                    url: URL.createObjectURL(file),
-                    data
-                  }
-            );
-          }
+          setImagesList(prev => {
+            if (prev) {
+              return [
+                ...prev,
+                {
+                  session_id: '',
+                  name: file.name,
+                  resolution,
+                  photo: file,
+                  url: URL.createObjectURL(file),
+                  data
+                }
+              ];
+            } else {
+              return [
+                {
+                  session_id: '',
+                  name: file.name,
+                  resolution,
+                  photo: file,
+                  url: URL.createObjectURL(file),
+                  data
+                }
+              ];
+            }
+          });
+          setImagePreview(
+            imagesList.length > 0
+              ? imagesList[0]
+              : {
+                  session_id: '',
+                  name: file.name,
+                  resolution,
+                  photo: file,
+                  url: URL.createObjectURL(file),
+                  data
+                }
+          );
         };
 
         img.onerror = () => {
@@ -186,7 +181,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
     formik.setFieldValue('location', item[0].data.location);
     formik.setFieldValue('date_taken', item[0].data.date_taken);
     formik.setFieldValue('time_taken', item[0].data.time_taken);
-    formik.setFieldValue('price', item[0].data.price);
+    formik.setFieldValue('price', formatPrice(item[0].data.price, ','));
     formik.setFieldValue('event_tags', item[0].data.event_tags);
   };
 
@@ -195,7 +190,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
       formik.setFieldValue('location', imagePreview.data.location);
       formik.setFieldValue('date_taken', imagePreview.data.date_taken);
       formik.setFieldValue('time_taken', imagePreview.data.time_taken);
-      formik.setFieldValue('price', imagePreview.data.price);
+      formik.setFieldValue('price', formatPrice(imagePreview.data.price, ','));
       formik.setFieldValue('event_tags', imagePreview.data.event_tags);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -209,42 +204,18 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
     setOpenPreview(false);
   };
 
-  const formik = useCustomFormik({
-    initialValues: {
-      location: data.location,
-      date_taken: data.date_taken,
-      time_taken: data.time_taken,
-      price: data.price,
-      event_tags: data.event_tags
-    },
-    validationSchema: bulkFormSchema,
-    onSubmit: async payload => {
-      setLoadingSubmit(true);
+  const handleCloseUpload = () => {
+    setShowUpload(false);
+  };
 
-      const dataUpload: BulkImage[] = imagesList.map(item => ({
-        photo: item.photo,
-        location: item.data.location,
-        date_taken: item.data.date_taken,
-        price: item.data.price,
-        time_taken: item.data.time_taken || '00:00:00',
-        event_tags: item.data.event_tags || []
-      }));
+  const handleOpenResponse = (open: boolean, type: 'success' | 'failed') => {
+    setOpenModal({ open, type });
+  };
 
-      const res = await bulkUploadService({ photos: dataUpload });
-
-      if (res.isSuccess) {
-        setLoadingSubmit(false);
-        setOpenModal({ open: true, type: 'success' });
-        formik.resetForm();
-        setImagesList([]);
-      }
-
-      if (!res.isSuccess) {
-        setLoadingSubmit(false);
-        setOpenModal({ open: true, type: 'failed' });
-      }
-    }
-  });
+  const handleReset = () => {
+    formik.resetForm();
+    setImagesList([]);
+  };
 
   const handleEarning = (price: string) => {
     if (price === '') return '0';
@@ -254,6 +225,30 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
 
     return formatPrice(earning.toString(), ',');
   };
+
+  const handleUpdateSession = (index: number, sessionId: string) => {
+    setImagesList(prevImagesList => {
+      const updatedList = [...prevImagesList];
+      if (index >= 0 && index < updatedList.length) {
+        updatedList[index] = { ...updatedList[index], session_id: sessionId };
+      }
+      return updatedList;
+    });
+  };
+
+  const formik = useCustomFormik({
+    initialValues: {
+      location: data.location,
+      date_taken: data.date_taken,
+      time_taken: data.time_taken,
+      price: formatPrice(data.price, ','),
+      event_tags: data.event_tags
+    },
+    validationSchema: bulkFormSchema,
+    onSubmit: async payload => {
+      setShowUpload(true);
+    }
+  });
 
   React.useEffect(() => {
     const updatedImagesList = imagesList.map(image => {
@@ -491,7 +486,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
                     variant="contained"
                     className="btn btnPrimary"
                     type="submit"
-                    disabled={formik.isSubmitting || !formik.isValid || imagesList.length === 0}
+                    disabled={formik.isSubmitting || !formik.isValid || imagesList.length === 0 || showUpload}
                   >
                     Upload
                   </Button>
@@ -507,9 +502,14 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
         image={!imagePreview ? (imagesList.length > 0 ? imagesList[0].url : '') : imagePreview.url}
         handleClose={handleClosePreview}
       />
-      <Backdrop sx={{ color: '#fff', zIndex: theme => theme.zIndex.drawer + 1 }} open={loadingSubmit}>
-        <CircularProgress color="primary" />
-      </Backdrop>
+      <ModalUploadProgress
+        show={showUpload}
+        uploadList={imagesList}
+        handleReset={handleReset}
+        handleClose={handleCloseUpload}
+        setUploadList={handleUpdateSession}
+        handleOpenResponse={handleOpenResponse}
+      />
     </>
   );
 };

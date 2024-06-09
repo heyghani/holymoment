@@ -30,6 +30,7 @@ export { getBalanceInfo as balanceInfoService } from './photographer';
 export { postWithdrawRequest as withdrawRequestService } from './photographer';
 export { getAllBankData as allBankDataService } from './photographer';
 
+export { getSessionToken as tokenService } from './common';
 export { postReportBug as reportBugService } from './common';
 export { getNotification as notificationService } from './common';
 export { getNotificationById as notificationIdService } from './common';

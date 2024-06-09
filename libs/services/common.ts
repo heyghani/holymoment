@@ -4,6 +4,11 @@ import { isAxiosError } from 'axios';
 import { getLoginSession } from '../auth/session';
 import { IResponseHttp } from '../interfaces/common';
 
+export const getSessionToken = async () => {
+  const session = await getLoginSession();
+  return session?.session;
+};
+
 export const postReportBug = async (body: FormData): Promise<IResponseHttp> => {
   try {
     const session = await getLoginSession();

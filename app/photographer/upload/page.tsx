@@ -6,7 +6,7 @@ import { Box, Stack, IconButton, Typography } from '@mui/material';
 import { CaretRight } from '@phosphor-icons/react';
 
 // import components
-import ModalBulkUpload from '@/components/pages/photographer/upload/modalBulkUpload';
+import ModalBulkUpload from '@/components/pages/photographer/upload/bulkFormModal';
 
 const UploadPage = () => {
   const router = useRouter();

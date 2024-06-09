@@ -268,6 +268,7 @@ export const postBulkUpload = async (body: IBulkUpload): Promise<IResponseHttp> 
       }
     } as IResponseHttp;
   } catch (error: any) {
+    console.log(error.response);
     let status = 500;
     let message = 'Oops! Something went wrong';
 
@@ -855,6 +856,55 @@ export const getAllBankData = async (): Promise<IResponseHttp> => {
     }
 
     loggerUtils.error(`total downloaded, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const postTemporaryPhoto2 = async (
+  body: FormData,
+  onProgress: (percentage: number) => void
+): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.post('/api/photographer/temporary/photo', body, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+        Authorization: `Bearer ${session?.session}`
+      },
+      onUploadProgress: progressEvent => {
+        const percentage = Math.round((progressEvent.loaded * 100) / progressEvent.total!);
+        onProgress(percentage);
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        session_id: data.data.session_id
+      }
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`temp photo, ${error}`);
     return {
       isSuccess: false,
       status,

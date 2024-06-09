@@ -1,7 +1,8 @@
 'use client';
 // import modules
 import React, { Suspense } from 'react';
-import { Box, Divider, Grid, Stack, Typography } from '@mui/material';
+import { useRouter } from 'next/navigation';
+import { Avatar, Box, Button, Divider, Grid, Stack, Typography } from '@mui/material';
 import { encryptUtils } from '@/utils';
 import { IPhotoData } from '@/libs/interfaces/user';
 import dayjs from 'dayjs';
@@ -14,6 +15,7 @@ interface SuccessPageProps {
 }
 
 const UploadSuccessPage: React.FC<SuccessPageProps> = props => {
+  const router = useRouter();
   const detailDecode = encryptUtils.decodeBase64(props.searchParams.detail);
   const detailData: IPhotoData = JSON.parse(encryptUtils.decrypt(JSON.parse(detailDecode)));
 
@@ -83,7 +85,13 @@ const UploadSuccessPage: React.FC<SuccessPageProps> = props => {
                   <Grid xs={6}>
                     <Box>
                       <h3>CAPTURED BY</h3>
-                      <Stack></Stack>
+                      <Stack flexDirection={'row'} alignItems={'center'} gap={2} mt={2}>
+                        <Avatar src={detailData.photographer.profile_image} sx={{ height: '50px', width: '50px' }} />
+                        <Box>
+                          <h3>{detailData.photographer.name}</h3>
+                          <Typography>@{detailData.photographer.username}</Typography>
+                        </Box>
+                      </Stack>
                     </Box>
                   </Grid>
                   <Grid xs={6}>
@@ -117,6 +125,11 @@ const UploadSuccessPage: React.FC<SuccessPageProps> = props => {
                     </Box>
                   </Grid>
                 </Grid>
+              </Grid>
+              <Grid item xs={12}>
+                <Button variant="contained" className="btn btnPrimary" onClick={() => router.push('/')}>
+                  View Dashboard
+                </Button>
               </Grid>
             </Grid>
           )}
