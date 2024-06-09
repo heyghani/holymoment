@@ -182,7 +182,7 @@ const ContentDetail = (props: ContentDetailProps) => {
                     {/* <Chip
                       label="Edit"
                       icon={<PencilSimple size={16} />}
-                      //   onClick={handleOpenEditModal}
+                      onClick={handleOpenEditModal}
                       variant="outlined"
                       sx={{
                         backgroundColor: 'rgba(255, 255, 255, 0.2)',
