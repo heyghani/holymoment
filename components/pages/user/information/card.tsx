@@ -2,6 +2,7 @@
 import React from 'react';
 import { Card, CardContent, Typography, Box, Stack, CardHeader } from '@mui/material';
 import { BoxArrowDown, FileMagnifyingGlass, ListChecks, ScanSmiley, Sunglasses } from '@phosphor-icons/react';
+import { Visibility } from '@mui/icons-material';
 
 const useIsMobile = (query: string) => {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -94,7 +95,10 @@ const cardContents = [
 ];
 
 const CardComponent = ({ icon, title, content }: { icon: any; title: string; content: string }) => (
-  <Card sx={{ minWidth: 180, maxWidth: 185, borderRadius: '10px' }}>
+  <Card
+    className="btnContent withBg"
+    sx={{ maxWidth: 200, minWidth: 200, borderRadius: '10px', padding: '0px !important' }}
+  >
     <CardHeader avatar={icon} />
     <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
       <Typography variant="h5" component="div" sx={{ fontSize: '18px!important' }}>
@@ -111,31 +115,11 @@ const ResponsiveCardCarousel = () => {
   const isMobile = useIsMobile('(max-width: 700px)');
 
   return (
-    <Box sx={{ flexGrow: 1, p: 2 }}>
-      {isMobile ? (
-        <Box
-          sx={{
-            display: 'flex',
-            overflowX: 'auto',
-            '&::-webkit-scrollbar': { display: 'none' },
-            '-ms-overflow-style': 'none',
-            'scrollbar-width': 'none'
-          }}
-        >
-          {cardContents.map(card => (
-            <Box key={card.id} sx={{ flex: '0 0 auto', pr: 2 }}>
-              <CardComponent icon={card.icon} title={card.title} content={card.content} />
-            </Box>
-          ))}
-        </Box>
-      ) : (
-        <Stack direction={'row'} gap={'20px'}>
-          {cardContents.map(card => (
-            <CardComponent icon={card.icon} title={card.title} content={card.content} key={card.id} />
-          ))}
-        </Stack>
-      )}
-    </Box>
+    <Stack flexDirection={'row'} gap={2} sx={{ mt: 2, pr: 4 }}>
+      {cardContents.map(card => (
+        <CardComponent key={card.id} icon={card.icon} title={card.title} content={card.content} />
+      ))}
+    </Stack>
   );
 };
 

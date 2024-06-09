@@ -188,6 +188,7 @@
 
   .bgDashboard .contentDashboard {
     padding: 25px;
+    width: 100%;
   }
 
   .bgDashboard .contentDashboard p {
@@ -476,6 +477,11 @@
   .rowFixed .btnBlur{
   height: 36px !important;
 
+  }
+
+  .overflowSlide{
+    overflow: auto;
+    width: 100%;
   }
 
 
