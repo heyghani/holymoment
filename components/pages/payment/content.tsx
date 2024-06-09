@@ -91,6 +91,11 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
       }
 
       if (isSuccess) {
+        if (data?.payment?.amount == 0) {
+          router.push(`/user/payment/status/${cart?.session_id}?payment_status=success`);
+          return;
+        }
+
         if (data?.payment?.is_payment_pending) {
           localStorageUtils.remove('promo_code');
           window.location.href = data.payment.checkout_url;
