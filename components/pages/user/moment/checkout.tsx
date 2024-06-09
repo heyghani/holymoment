@@ -195,7 +195,7 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                 >
                   <Stack flexDirection={'row'} alignItems={'center'}>
                     <Box component="img" src={'/assets/discount.png'} alt="" width={36} height={36} />
-                    <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
+                    <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'} textAlign={'left'}>
                       <h4>HAVE DISCOUNT CODE?</h4>
                       <p>Click to apply</p>
                     </Stack>
@@ -208,10 +208,10 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                 color="primary"
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
-                className="btn btnPrimary mobileHidden"
+                className="btn btnPrimary"
                 onClick={() => router.push(`/user/payment?id=${cart?.paid_photos[0].photo.id}&is_direct_checkout=true`)}
               >
-                Place Order
+                Place Orderss
               </Button>
             </Box>
           </Grid>

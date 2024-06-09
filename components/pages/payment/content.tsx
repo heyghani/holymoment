@@ -355,6 +355,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
       </Box>
       <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
         <Button
+          sx={{ width: '100% !important' }}
           color="primary"
           variant="contained"
           className="btn btnPrimary"
