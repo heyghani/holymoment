@@ -3,16 +3,15 @@ import React from 'react';
 import MomentReportContent from '@/components/pages/user/moment/report';
 
 // import services
-import { reportContentService } from '@/libs/services';
-
-// import interfaces
-import { IPhoto } from '@/libs/interfaces/user';
-
-// import utils
-import { encryptUtils } from '@/utils';
+import { reportContentService, downloadService } from '@/libs/services';
 
 const getReportContentType = async () => {
   const res = await reportContentService.getReportContent();
+  return res;
+};
+
+const getDetailPhoto = async (photoId: number) => {
+  const res = await downloadService.detailPhoto(photoId);
   return res;
 };
 
@@ -28,8 +27,8 @@ interface ReportPageProps {
 const ReportPage: React.FC<ReportPageProps> = async props => {
   const { searchParams } = props;
   const reportContent = await getReportContentType();
-  const photo: IPhoto = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
-  return <MomentReportContent reportContent={reportContent.data?.report_content} photo={photo} />;
+  const photo = await getDetailPhoto(props.params.id);
+  return <MomentReportContent reportContent={reportContent.data?.report_content} photo={photo.data?.detail_photo} />;
 };
 
 export default ReportPage;

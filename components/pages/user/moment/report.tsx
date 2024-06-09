@@ -9,9 +9,7 @@ import {
   ImageList,
   ImageListItem,
   ImageListItemBar,
-  Link,
   Stack,
-  // TextField,
   Toolbar,
   Typography
 } from '@mui/material';
@@ -21,7 +19,7 @@ import { Field, Form, FormikProvider } from 'formik';
 
 // import interfaces
 import { IResponseReportContent } from '@/libs/interfaces/common';
-import { IPhoto } from '@/libs/interfaces/user';
+import { IPhotoData } from '@/libs/interfaces/user';
 
 // import utils
 import { dateUtils } from '@/utils';
@@ -41,7 +39,7 @@ import TextFieldComponent from '@/components/form/TextField';
 
 interface MomentReportContentProps {
   reportContent?: IResponseReportContent;
-  photo: IPhoto;
+  photo?: IPhotoData;
 }
 
 const MomentReportContent: React.FC<MomentReportContentProps> = props => {
@@ -52,7 +50,7 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
   const formik = useCustomFormik({
     initialValues: {
       type: '',
-      photo_id: photo.photo.id,
+      photo_id: photo?.id || 0,
       description: ''
     },
     validationSchema: reportSchema.reportContentSchema(),
@@ -102,7 +100,7 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
           <ImageListItem>
             <Box position={'relative'} width={'100%'}>
               <img
-                src={photo.photo.url}
+                src={photo?.url}
                 loading="lazy"
                 onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
               />
@@ -112,12 +110,12 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
               title={
                 <>
                   <Typography noWrap fontWeight={800} component={'h3'}>
-                    {photo.photo.location}
+                    {photo?.location}
                   </Typography>
-                  <Typography component={'h3'}>{dateUtils(photo.photo.date_taken, 'MMMM DD, YYYY')}</Typography>
+                  <Typography component={'h3'}>{photo && dateUtils(photo.date_taken, 'MMMM DD, YYYY')}</Typography>
                 </>
               }
-              subtitle={<p>By {photo.photo.photographer.username}</p>}
+              subtitle={<p>By {photo?.photographer.username}</p>}
               position={'below'}
             />
           </ImageListItem>
@@ -168,7 +166,6 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
                 variant="contained"
                 className="btn btnPrimary "
                 disabled={formik.isSubmitting || !formik.isValid || !formik.dirty}
-                // onClick={() => router.push(`/user/payment`)}
               >
                 Report
               </Button>

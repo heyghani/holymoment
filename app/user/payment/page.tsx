@@ -12,12 +12,29 @@ const fetchCurrentCart = async (promo_code: string = '') => {
   return res;
 };
 
-interface PaymentPageProps {}
+const directCheckout = async (photoId: number) => {
+  const res = await cartService.directCheckoutPhoto({ photo: photoId });
+  return res;
+};
+
+interface PaymentPageProps {
+  searchParams: {
+    id: number;
+    is_direct_checkout: boolean;
+  };
+}
 
 const PaymentPage: React.FC<PaymentPageProps> = async props => {
-  const currentCart = await fetchCurrentCart();
+  let currentCart;
+  if (props.searchParams.id && props.searchParams.is_direct_checkout) {
+    const res = await directCheckout(props.searchParams.id);
+    currentCart = res.data?.direct_checkout;
+  } else {
+    const res = await fetchCurrentCart();
+    currentCart = res.data?.cart;
+  }
 
-  return <PaymentContent cart={currentCart.data?.cart} />;
+  return <PaymentContent cart={currentCart} />;
 };
 
 export default PaymentPage;

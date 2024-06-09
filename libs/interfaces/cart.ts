@@ -16,7 +16,7 @@ export interface ICheckoutPhoto {
 
 export interface IDirectCheckoutPhoto {
   photo: number;
-  promo_code: string;
+  promo_code?: string;
 }
 
 export interface ICartPhotos {

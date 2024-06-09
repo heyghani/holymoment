@@ -11,7 +11,7 @@ import { Circle, CheckCircle, CaretLeft } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 // import interfaces
-import { IPromos, IResponseCart } from '@/libs/interfaces/common';
+import { IPromos, IResponseCart, IResponseDirectCheckout } from '@/libs/interfaces/common';
 import { IPaymentBody } from '@/libs/interfaces/cart';
 
 // import utils
@@ -24,7 +24,7 @@ import { cartService } from '@/libs/services';
 import { StoreContext } from '@/contexts/context';
 
 interface PaymentContentProps {
-  cart?: IResponseCart;
+  cart?: IResponseCart | IResponseDirectCheckout;
 }
 
 const PaymentContent: React.FC<PaymentContentProps> = props => {
@@ -312,7 +312,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
             Total Payment
           </Typography>
           <Typography noWrap component="h3">
-            IDR{numberUtils(cart?.total_price || 0, ',')}
+            IDR{numberUtils(cart?.total || 0, ',')}
           </Typography>
         </Box>
         <Button color="primary" variant="contained" className="btn btnPrimary" onClick={handlePayment}>

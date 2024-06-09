@@ -2,75 +2,63 @@
 'use client';
 // import modules
 import React from 'react';
-import { Avatar, Box, Button, Divider, IconButton, Link, Stack, Radio, ButtonBase, Typography } from '@mui/material';
+import { Avatar, Box, Button, Divider, IconButton, Link, Stack, ButtonBase, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid';
 
 // import modules
-import { Circle, CheckCircle, CaretRight, CaretLeft, ShoppingCart } from '@phosphor-icons/react';
+import { CaretRight, CaretLeft } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 // import services
 import { cartService } from '@/libs/services';
 
 // import utils
-import { encryptUtils, dateUtils, numberUtils, localStorageUtils } from '@/utils';
+import { dateUtils, numberUtils, localStorageUtils } from '@/utils';
 
 // import interfaces
-import { IPhotoData } from '@/libs/interfaces/user';
-import { IResponseCart } from '@/libs/interfaces/common';
+import { IResponseDirectCheckout } from '@/libs/interfaces/common';
 
 // import context
 import { StoreContext } from '@/contexts/context';
-import { ICartPhotos } from '@/libs/interfaces/cart';
-import { IResponseReportContent } from '@/libs/interfaces/common';
-import { IPhoto } from '@/libs/interfaces/user';
+import { IDirectCheckoutPhoto } from '@/libs/interfaces/cart';
+
 import ModalDiscount from '@/components/pages/user/discount/modalDiscount';
 
 interface DirectCheckoutContentProps {
-  searchParams?: string;
-  photo: IPhoto;
-  cart?: IResponseCart;
+  cart?: IResponseDirectCheckout;
 }
 
 const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
-  const { searchParams, photo, cart } = props;
-
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
-  const [planType, setPlanType] = React.useState<string>('');
-  const paid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
+  const paid = props.cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
+  const [promo, setPromo] = React.useState<string>('');
+  const [cart, setCart] = React.useState(props.cart);
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
     open: false,
     type: 'failed'
   });
 
+  React.useEffect(() => {
+    localStorageUtils.remove('promo_code');
+    fetchData();
+  }, []);
+
   const handleCloseModal = () => {
     setOpenModal({ open: false, type: 'success' });
   };
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setPlanType(event.target.value);
-  };
-
-  const handleCart = async () => {
+  const fetchData = async (promo_code?: string) => {
     try {
-      const cartStorage = localStorageUtils.get('cartPhotos') || [];
-      const isSelected = cartStorage.some((cart: ICartPhotos) => cart.photoId === photo.photo.id);
-      if (isSelected) {
-        const result = cartStorage.filter((cart: ICartPhotos) => cart.photoId !== photo.photo.id);
-        localStorageUtils.set('cartPhotos', [...result, { plan_type: planType || null, photoId: photo.photo.id }]);
-      }
-
-      if (!isSelected) {
-        localStorageUtils.set('cartPhotos', [...cartStorage, { plan_type: planType || null, photoId: photo.photo.id }]);
-      }
-
-      if (!photo.is_at_cart) {
-        const response = await cartService.addPhoto({ photo_ids: [photo.photo.id] });
-        if (!response.isSuccess) {
-          throw new Error(response.message || 'Oops! Something went wrong');
-        }
-      }
+      const discount_code = promo_code || '';
+      setPromo(discount_code);
+      const body: IDirectCheckoutPhoto = {
+        photo: cart?.paid_photos[0].photo.id || 0
+      };
+      if (discount_code) body.promo_code = discount_code;
+      const response = await cartService.directCheckoutPhoto(body);
+      const { data } = response;
+      setCart(data?.direct_checkout);
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,
@@ -81,17 +69,6 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
           horizontal: 'center'
         }
       });
-    } finally {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: '1 moment has been added to your cart',
-        type: 'info',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
-      router.push(`/user`);
     }
   };
 
@@ -122,7 +99,7 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
             <Stack justifyContent={'center'} alignContent={'center'}>
               <Box position={'relative'} width={'100%'}>
                 <img
-                  src={photo.photo.url}
+                  src={cart?.paid_photos[0].photo.url || ''}
                   loading="lazy"
                   width={'100%'}
                   onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
@@ -196,35 +173,37 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                   );
                 })}
               </Stack>
-              <Stack
-                mt={4}
-                className="btnContent withBg"
-                flexDirection={'row'}
-                justifyContent={'space-between'}
-                alignItems={'center'}
-              >
-                <ButtonBase
-                  onClick={() => {
-                    setOpenModal({ open: true, type: 'success' });
-                  }}
+              {!promo ? (
+                <Stack
+                  mt={4}
+                  className="btnContent withBg"
+                  flexDirection={'row'}
+                  justifyContent={'space-between'}
+                  alignItems={'center'}
                 >
-                  <Stack flexDirection={'row'} alignItems={'center'}>
-                    <Box component="img" src={'/assets/discount.png'} alt="" width={36} height={36} />
-                    <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
-                      <h4>HAVE DISCOUNT CODE?</h4>
-                      <p>Click to apply</p>
+                  <ButtonBase
+                    onClick={() => {
+                      setOpenModal({ open: true, type: 'success' });
+                    }}
+                  >
+                    <Stack flexDirection={'row'} alignItems={'center'}>
+                      <Box component="img" src={'/assets/discount.png'} alt="" width={36} height={36} />
+                      <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
+                        <h4>HAVE DISCOUNT CODE?</h4>
+                        <p>Click to apply</p>
+                      </Stack>
                     </Stack>
-                  </Stack>
-                </ButtonBase>
-                <CaretRight size={20} color="#FFC90D" />
-              </Stack>
+                  </ButtonBase>
+                  <CaretRight size={20} color="#FFC90D" />
+                </Stack>
+              ) : null}
 
               <Button
                 color="primary"
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
                 className="btn btnPrimary mobileHidden"
-                onClick={() => router.push(`/user/payment`)}
+                onClick={() => router.push(`/user/payment?id=${cart?.paid_photos[0].photo.id}&is_direct_checkout=true`)}
               >
                 Place Order
               </Button>
@@ -233,15 +212,17 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
         </Grid>
         <Grid mt={4} mb={{ xs: 12, sm: 4 }} container spacing={3}>
           <Grid item md={12} lg={7}>
-            <h4 className="photoTitle">{photo.photo.location || ''}</h4>
-            <h4 className="photoSubtitle">{dateUtils(photo.photo.date_taken, 'MMMM DD, YYYY')}</h4>
+            <h4 className="photoTitle">{cart?.paid_photos[0].photo.location || ''}</h4>
+            <h4 className="photoSubtitle">
+              {cart && dateUtils(cart?.paid_photos[0].photo.date_taken, 'MMMM DD, YYYY')}
+            </h4>
             <p className="label" style={{ marginTop: 30 }}>
               Something wrong on this photo?{' '}
               <Link
                 color="primary"
-                onClick={() => {
-                  router.push(`/user/moment/report/${photo.photo.id}?detail=${searchParams}`);
-                }}
+                // onClick={() => {
+                //   router.push(`/user/moment/report/${cart?.paid_photos[0]photo.id}?detail=${searchParams}`);
+                // }}
               >
                 Report Here
               </Link>
@@ -260,18 +241,18 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                 <Avatar
                   sx={{ width: 48, height: 48 }}
                   alt="HolyCam Official"
-                  src={photo.photo.photographer.profile_image}
+                  src={cart?.paid_photos[0].photo.photographer.profile_image}
                 />
                 <Stack ml={2} flexDirection={'column'}>
-                  <h3 style={{ fontSize: 18, fontWeight: 500 }}>{photo.photo.photographer.name}</h3>
-                  <p style={{ color: '#8D8D8D', fontSize: 16 }}>@{photo.photo.photographer.username}</p>
+                  <h3 style={{ fontSize: 18, fontWeight: 500 }}>{cart?.paid_photos[0].photo.photographer.name}</h3>
+                  <p style={{ color: '#8D8D8D', fontSize: 16 }}>@{cart?.paid_photos[0].photo.photographer.username}</p>
                 </Stack>
               </Stack>
             </Stack>
           </Grid>
         </Grid>
       </Box>
-      <ModalDiscount open={openModal.open} handleClose={handleCloseModal} />
+      <ModalDiscount fetchCurrentCart={fetchData} open={openModal.open} handleClose={handleCloseModal} />
     </Box>
   );
 };

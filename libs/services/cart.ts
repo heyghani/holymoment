@@ -121,8 +121,7 @@ export const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseH
           paid_photos: data.data.paid_photos,
           taxes: data.data.taxes,
           promos: data.data.promos,
-          total_price: data.data.total,
-          total: data.data.photos.length
+          total: data.data.total
         }
       }
     } as IResponseHttp;
@@ -288,7 +287,10 @@ export const directCheckoutPhoto = async (body: IDirectCheckoutPhoto): Promise<I
     return {
       isSuccess: true,
       status: status,
-      message: data.data.message || 'ok'
+      message: data.data.message || 'ok',
+      data: {
+        direct_checkout: data.data
+      }
     } as IResponseHttp;
   } catch (error: any) {
     let status = 500;

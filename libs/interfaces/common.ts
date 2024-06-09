@@ -50,6 +50,8 @@ interface IResponseData {
   withdrawList: IWithdrawList;
   report_content?: IResponseReportContent;
   promo?: IPromos;
+  direct_checkout?: IResponseDirectCheckout;
+  detail_photo?: IPhotoData;
 }
 
 export interface IResponseReportContent {
@@ -85,6 +87,21 @@ export interface IResponseCart {
   taxes: ITaxes[];
   promos: IPromos[];
   total_price: number;
+}
+
+export interface IResponseDirectCheckout {
+  session_id: string;
+  payment_status: number;
+  user_id: number;
+  is_current_active: boolean;
+  is_at_checkout: boolean;
+  checkout_at: string | null;
+  photos: IPhotos[];
+  total: number;
+  free_photos: IPhotos[];
+  paid_photos: IPhotos[];
+  taxes: ITaxes[];
+  promos: IPromos[];
 }
 
 export interface IResponsePayment {

@@ -253,10 +253,8 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
               <ButtonBase
                 focusRipple
                 onClick={() => {
-                  const params = JSON.stringify(
-                    encryptUtils.encrypt(JSON.stringify({ photo: item.photo, is_at_cart: item.is_at_cart }))
-                  );
-                  router.push(`/user/moment/${item.id}?detail=${params}`);
+                  const params = JSON.stringify(encryptUtils.encrypt(JSON.stringify({ is_at_cart: item.is_at_cart })));
+                  router.push(`/user/moment/${item.photo.id}?detail=${params}`);
                 }}
               >
                 <Box position={'relative'} width={'100%'}>

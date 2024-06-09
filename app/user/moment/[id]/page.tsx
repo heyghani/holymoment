@@ -10,17 +10,17 @@ import { Circle, CheckCircle, CaretRight, CaretLeft, ShoppingCart } from '@phosp
 import { useRouter } from 'next/navigation';
 
 // import services
-import { cartService } from '@/libs/services';
+import { cartService, downloadService } from '@/libs/services';
 
 // import utils
 import { encryptUtils, dateUtils, numberUtils, localStorageUtils } from '@/utils';
 
 // import interfaces
 import { IPhotoData } from '@/libs/interfaces/user';
+import { ICartPhotos } from '@/libs/interfaces/cart';
 
 // import context
 import { StoreContext } from '@/contexts/context';
-import { ICartPhotos } from '@/libs/interfaces/cart';
 
 interface MomentPageProps {
   params: {
@@ -31,17 +31,39 @@ interface MomentPageProps {
   };
 }
 
-interface IPhoto {
+interface IDetail {
   is_at_cart: boolean;
-  photo: IPhotoData;
 }
 
 const MomentPage: React.FC<MomentPageProps> = props => {
-  const { searchParams } = props;
+  const { searchParams, params } = props;
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const [planType, setPlanType] = React.useState<string>('');
-  const photo: IPhoto = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
+  const [photo, setPhoto] = React.useState<IPhotoData>();
+  const detail: IDetail = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
+
+  React.useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      const response = await downloadService.detailPhoto(params.id);
+      const { data } = response;
+      setPhoto(data?.detail_photo);
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setPlanType(event.target.value);
@@ -50,18 +72,18 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   const handleCart = async () => {
     try {
       const cartStorage = localStorageUtils.get('cartPhotos') || [];
-      const isSelected = cartStorage.some((cart: ICartPhotos) => cart.photoId === photo.photo.id);
+      const isSelected = cartStorage.some((cart: ICartPhotos) => cart.photoId === photo?.id);
       if (isSelected) {
-        const result = cartStorage.filter((cart: ICartPhotos) => cart.photoId !== photo.photo.id);
-        localStorageUtils.set('cartPhotos', [...result, { plan_type: planType || null, photoId: photo.photo.id }]);
+        const result = cartStorage.filter((cart: ICartPhotos) => cart.photoId !== photo?.id);
+        localStorageUtils.set('cartPhotos', [...result, { plan_type: planType || null, photoId: photo?.id }]);
       }
 
       if (!isSelected) {
-        localStorageUtils.set('cartPhotos', [...cartStorage, { plan_type: planType || null, photoId: photo.photo.id }]);
+        localStorageUtils.set('cartPhotos', [...cartStorage, { plan_type: planType || null, photoId: photo?.id }]);
       }
 
-      if (!photo.is_at_cart) {
-        const response = await cartService.addPhoto({ photo_ids: [photo.photo.id] });
+      if (!detail.is_at_cart && photo) {
+        const response = await cartService.addPhoto({ photo_ids: [photo.id] });
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
@@ -112,7 +134,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
             <Stack justifyContent={'center'} alignContent={'center'}>
               <Box position={'relative'} width={'100%'}>
                 <img
-                  src={photo.photo.url}
+                  src={photo?.url}
                   loading="lazy"
                   width={'100%'}
                   onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
@@ -127,7 +149,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
               <h2 className="mobileHidden">Checkout</h2>
               <ButtonBase
                 onClick={() => {
-                  router.push(`/user/moment/checkout/${photo.photo.id}?detail=${searchParams.detail}`);
+                  router.push(`/user/moment/checkout/${params.id}`);
                 }}
               >
                 <Stack
@@ -141,7 +163,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                   <Stack flexDirection={'row'} alignItems={'center'}>
                     <ShoppingCart size={36} color="#ffffff" weight="fill" />
                     <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
-                      <h4>IDR{numberUtils(photo.photo.price, ',')}</h4>
+                      <h4>IDR{numberUtils(photo?.price || 0, ',')}</h4>
                       <p>Direct checkout this photo</p>
                     </Stack>
                   </Stack>
@@ -212,14 +234,14 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         </Grid>
         <Grid mt={4} mb={{ xs: 12, sm: 4 }} container spacing={3}>
           <Grid item md={12} lg={7}>
-            <h4 className="photoTitle">{photo.photo.location || ''}</h4>
-            <h4 className="photoSubtitle">{dateUtils(photo.photo.date_taken, 'MMMM DD, YYYY')}</h4>
+            <h4 className="photoTitle">{photo?.location || ''}</h4>
+            <h4 className="photoSubtitle">{photo && dateUtils(photo?.date_taken, 'MMMM DD, YYYY')}</h4>
             <p className="label" style={{ marginTop: 30 }}>
               Something wrong on this photo?{' '}
               <Link
                 color="primary"
                 onClick={() => {
-                  router.push(`/user/moment/report/${photo.photo.id}?detail=${searchParams.detail}`);
+                  router.push(`/user/moment/report/${params.id}`);
                 }}
               >
                 Report Here
@@ -236,14 +258,10 @@ const MomentPage: React.FC<MomentPageProps> = props => {
               alignItems={'center'}
             >
               <Stack flexDirection={'row'} alignItems={'center'}>
-                <Avatar
-                  sx={{ width: 48, height: 48 }}
-                  alt="HolyCam Official"
-                  src={photo.photo.photographer.profile_image}
-                />
+                <Avatar sx={{ width: 48, height: 48 }} alt="HolyCam Official" src={photo?.photographer.profile_image} />
                 <Stack ml={2} flexDirection={'column'}>
-                  <h3 style={{ fontSize: 18, fontWeight: 500 }}>{photo.photo.photographer.name}</h3>
-                  <p style={{ color: '#8D8D8D', fontSize: 16 }}>@{photo.photo.photographer.username}</p>
+                  <h3 style={{ fontSize: 18, fontWeight: 500 }}>{photo?.photographer.name}</h3>
+                  <p style={{ color: '#8D8D8D', fontSize: 16 }}>@{photo?.photographer.username}</p>
                 </Stack>
               </Stack>
             </Stack>
