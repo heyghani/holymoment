@@ -55,7 +55,7 @@ const WithdrawHistoryPage: React.FC = () => {
         end_date: state.filter.end_date || ''
       };
 
-      const res = await withdrawListService(request);
+      const res = await withdrawListService(request, false);
 
       if (res.data?.withdrawList) {
         setWithdrawList(res.data.withdrawList);

@@ -48,13 +48,14 @@ const WithdrawPage: React.FC = () => {
       setIsLoading(true);
 
       const request = {
+        isPending: true,
         page: state.pagination.currentPage.toString() || '1',
         query: state.filter.query || '',
         start_date: state.filter.start_date || '',
         end_date: state.filter.end_date || ''
       };
 
-      const res = await withdrawListService(request);
+      const res = await withdrawListService(request, true);
 
       if (res.data?.withdrawList) {
         setWithdrawList(res.data.withdrawList);
