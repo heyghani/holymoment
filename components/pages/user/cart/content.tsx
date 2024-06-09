@@ -39,12 +39,19 @@ interface CartContentProps {
   cart?: IResponseCart;
 }
 
+interface Errors {
+  [index: number]: {
+    [field: string]: string;
+  };
+}
+
 const CartContent: React.FC<CartContentProps> = props => {
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const [cartPhoto, setCartPhoto] = React.useState(props.cart);
   const [edit, setEdit] = React.useState(false);
   const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
+  const [errors, setErrors] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     fetchData();
@@ -154,6 +161,7 @@ const CartContent: React.FC<CartContentProps> = props => {
         }
       }
     } catch (err: any) {
+      setErrors(true);
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: err.inner[0].errors[0] || err.message || '',
@@ -274,7 +282,12 @@ const CartContent: React.FC<CartContentProps> = props => {
                         By @{item.photo.photographer.username}
                       </Typography>
                       <FormControl sx={{ minWidth: 120 }} size="small">
-                        <Select displayEmpty value={photo?.plan_type || ''} onChange={e => handleSelectPlan(e, item)}>
+                        <Select
+                          error={photo && errors && !photo?.plan_type ? true : false}
+                          displayEmpty
+                          value={photo?.plan_type || ''}
+                          onChange={e => handleSelectPlan(e, item)}
+                        >
                           <MenuItem value="">Select Package</MenuItem>
                           <MenuItem value={'free'}>Free Photos</MenuItem>
                           <MenuItem value={'premium'}>Premium - IDR{numberUtils(item.photo.price, ',')}</MenuItem>
