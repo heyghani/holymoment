@@ -220,17 +220,6 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
         <Button color="primary" variant="outlined" className="btn btnOutline btnBlur" onClick={() => router.push('/')}>
           Go Home
         </Button>
-        <Button
-          color="primary"
-          variant="contained"
-          className="btn btnPrimary"
-          onClick={async () => {
-            const nextRoute = '/user/cart';
-            router.push(nextRoute);
-          }}
-        >
-          Download All
-        </Button>
       </Stack>
     </Box>
   );
