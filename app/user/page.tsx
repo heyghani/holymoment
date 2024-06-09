@@ -139,7 +139,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       const response = await cartService.getCurrentCart({ promo_code: '' });
       const { data } = response;
       setCurrentCart(data?.cart);
-      setTotalCart(data?.cart?.total || 0);
+      setTotalCart(data?.cart?.photos.length || 0);
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,
