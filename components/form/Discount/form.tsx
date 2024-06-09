@@ -52,6 +52,9 @@ const FormDiscount: React.FC<FormDiscountPageProps> = props => {
             type: 'success'
           });
         }
+        if (!response.isSuccess) {
+          throw new Error(response.message || 'Oops! Something went wrong');
+        }
       } catch (error: any) {
         actions.UPDATE_NOTIFICATION({
           show: true,

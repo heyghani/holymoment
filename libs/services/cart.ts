@@ -238,6 +238,7 @@ export const checkPromo = async (body: { promo_code: string }): Promise<IRespons
     const { status, data } = response;
 
     if (status >= 400 || !response) {
+      console.log('response', response);
       throw new Error(data?.data?.message || 'Oops! Something went wrong');
     }
 
@@ -254,7 +255,7 @@ export const checkPromo = async (body: { promo_code: string }): Promise<IRespons
     let message = 'Oops! Something went wrong';
 
     if (isAxiosError(error) && error.response) {
-      message = error.response.data?.data?.message || message;
+      message = error.response.data?.message || message;
       status = error.response.data?.data?.status || status;
     }
 
