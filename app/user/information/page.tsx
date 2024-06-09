@@ -37,14 +37,14 @@ const InformationPage = () => {
               </p>
             </Box>
             <Box>
-              <Button variant="contained" color="primary" className="btn btnPrimary" disableRipple>
+              <Button variant="contained" color="primary" href="#discover" className="btn btnPrimary" disableRipple>
                 Learn More
               </Button>
             </Box>
           </Stack>
         </Box>
       </Stack>
-      <Container className="withPadding" maxWidth={false}>
+      <Container id="discover" className="withPadding" maxWidth={false}>
         <h2>Discover Our Process</h2>
         <Box mt={2}>
           <ResponsiveCardSwiper />
