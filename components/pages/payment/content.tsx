@@ -34,6 +34,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
   const { state, actions } = React.useContext(StoreContext);
   const [cart, setCart] = React.useState(props.cart);
   const paid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
+  const [selectedMethod, setSelectedMethod] = React.useState('');
 
   React.useEffect(() => {
     fetchData();
@@ -108,6 +109,16 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
     }
   };
 
+  const handleSelectMethod = (value: string) => {
+    setSelectedMethod(prev => {
+      if (prev == value) {
+        return '';
+      }
+
+      return value;
+    });
+  };
+
   return (
     <Box className="withPadding paymentPage">
       <Stack
@@ -145,6 +156,8 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
                   <Checkbox
                     icon={<Circle size={32} color="#ffffff" weight="light" />}
                     checkedIcon={<CheckCircle size={32} color="#FFC90D" weight="light" />}
+                    checked={selectedMethod == 'xendit'}
+                    onChange={() => handleSelectMethod('xendit')}
                   />
                   <Stack gap={1}>
                     <Stack flexDirection={'row'} gap={0.5} alignItems={'center'}>
@@ -218,6 +231,8 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
                   <Checkbox
                     icon={<Circle size={32} color="#ffffff" weight="light" />}
                     checkedIcon={<CheckCircle size={32} color="#FFC90D" weight="light" />}
+                    checked={selectedMethod == 'holy_dollar'}
+                    onChange={() => handleSelectMethod('holy_dollar')}
                   />
                   <Stack gap={1}>
                     <Stack flexDirection={'row'} gap={1} alignItems={'center'}>
@@ -323,6 +338,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
                 className="btn btnPrimary"
+                disabled={selectedMethod ? false : true}
                 onClick={handlePayment}
               >
                 Pay Now
@@ -340,7 +356,13 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
             IDR{numberUtils(cart?.total || 0, ',')}
           </Typography>
         </Box>
-        <Button color="primary" variant="contained" className="btn btnPrimary" onClick={handlePayment}>
+        <Button
+          color="primary"
+          variant="contained"
+          className="btn btnPrimary"
+          disabled={selectedMethod ? false : true}
+          onClick={handlePayment}
+        >
           Pay Now
         </Button>
       </Stack>

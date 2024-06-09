@@ -323,6 +323,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
                 className="btn btnPrimary"
+                disabled={selectedPhoto.length > 0 ? false : true}
                 onClick={() => handleCheckout()}
               >
                 Checkout
