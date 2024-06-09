@@ -50,7 +50,6 @@ const BulkUploadProgress: React.FC<BulkUploadProgressProps> = props => {
 
         xhr.onload = function () {
           if (xhr.status >= 200 && xhr.status < 300) {
-            console.log('Upload successful');
             setRetry(false);
             setError(false);
             try {

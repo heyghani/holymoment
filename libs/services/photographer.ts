@@ -268,7 +268,6 @@ export const postBulkUpload = async (body: IBulkUpload): Promise<IResponseHttp> 
       }
     } as IResponseHttp;
   } catch (error: any) {
-    console.log(error.response);
     let status = 500;
     let message = 'Oops! Something went wrong';
 

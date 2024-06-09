@@ -92,10 +92,10 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
           }
         }}
       >
-        <DialogTitle>
+        <DialogContent>
           <h3>File Upload</h3>
           <Typography sx={{ textTransform: 'capitalize' }}>Uploading {uploadList.length} photos...</Typography>
-        </DialogTitle>
+        </DialogContent>
         <DialogContent sx={{ p: 2, mb: 2 }}>
           <Grid container spacing={2}>
             {uploadList && uploadList.length > 0 ? (
