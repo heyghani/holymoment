@@ -460,6 +460,7 @@ hr.MuiDivider-root {
   flex-direction: row;
 }
 
+
 .bgFace .bottom .btnWrapper button {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
@@ -614,7 +615,7 @@ h4.photoSubtitle,
   backdrop-filter: blur(12px);
 }
 
-.btnDelete {
+.btnDelete.MuiButtonBase-root.MuiChip-root {
   /* border: 1px solid #ffffff; */
   font-weight: 400;
   padding: 0 6px;
@@ -825,7 +826,7 @@ h4.photoSubtitle,
 }
 
 .btnCheckoutMobile {
-  display: none;
+  display: none !important;
 }
 
 .accordionComponent .MuiAccordion-root {

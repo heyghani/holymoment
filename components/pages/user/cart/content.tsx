@@ -189,9 +189,9 @@ const CartContent: React.FC<CartContentProps> = props => {
                 onClick={() => {
                   setEdit(!edit);
                 }}
-                color={edit ? '#8D8D8D' : '#ffffff'}
+                color={!edit ? '#8D8D8D' : '#ffffff'}
               >
-                {edit ? 'Edit' : 'Apply Edit'}
+                {!edit ? 'Edit' : 'Apply Edit'}
               </Link>
             </Stack>
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
@@ -231,7 +231,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                         </Select>
                       </FormControl>
                     </Box>
-                    <Chip className={`btnDelete ${!edit ? '' : 'hide'}`} label={'Remove'} onClick={() => {}} />
+                    {edit ? <Chip className={`btnDelete`} label={'Remove'} onClick={() => {}} /> : null}
                   </Stack>
                 );
               })}

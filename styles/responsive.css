@@ -305,7 +305,7 @@
   }
 
   .btnCheckoutMobile{
-    display: flex;
+    display: flex !important;
     position: fixed;
     width: 100%;
     padding: 20px 30px;

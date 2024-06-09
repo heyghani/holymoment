@@ -42,6 +42,15 @@ const FormDiscount: React.FC<FormDiscountPageProps> = props => {
           localStorageUtils.set('promo_code', JSON.stringify(response.data?.promo));
           await props.fetchCurrentCart(response.data?.promo?.code);
           props.handleClose();
+          actions.UPDATE_NOTIFICATION({
+            message: response.message,
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            },
+            show: true,
+            type: 'success'
+          });
         }
       } catch (error: any) {
         actions.UPDATE_NOTIFICATION({
