@@ -117,8 +117,13 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
                   </Typography>
                 </Stack>
                 {transaction?.taxes.map(tax => {
-                  const taxPercentage = parseFloat(tax.value) / 100;
-                  const totalPaid: number = paid * taxPercentage;
+                  let totalPaid: number = 0;
+                  if (tax.discount_type == 'Percentage') {
+                    const taxPercentage = parseFloat(tax.value) / 100;
+                    totalPaid = paid * taxPercentage;
+                  }
+
+                  if (tax.discount_type == 'FixPrice') totalPaid = tax.raw_value;
                   totalPayment = totalPayment - totalPaid;
                   return (
                     <Stack key={tax.id} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>

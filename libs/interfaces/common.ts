@@ -120,6 +120,8 @@ interface ITaxes {
   id: number;
   name: string;
   value: string;
+  discount_type: 'FixPrice' | 'Percentage';
+  raw_value: number;
 }
 
 export interface IPromos {
