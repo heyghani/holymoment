@@ -147,8 +147,13 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                   );
                 })}
                 {cart?.promos.map(promo => {
-                  const discountPercentage = parseFloat(promo.value) / 100;
-                  const totalPaid: number = paid * discountPercentage;
+                  let totalPaid: number = 0;
+                  if (promo.discount_type == 'Percentage') {
+                    const discountPercentage = parseFloat(promo.value) / 100;
+                    totalPaid = paid * discountPercentage;
+                  }
+
+                  if (promo.discount_type == 'FixPrice') totalPaid = promo.raw_value;
                   return (
                     <Stack
                       key={promo.code}

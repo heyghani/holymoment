@@ -127,6 +127,8 @@ export interface IPromos {
   name: string;
   code: string;
   value: string;
+  discount_type: 'FixPrice' | 'Percentage';
+  raw_value: number;
 }
 
 export interface INotificationList {
