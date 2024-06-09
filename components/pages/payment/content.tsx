@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 
 // import interfaces
 import { IPromos, IResponseCart, IResponseDirectCheckout } from '@/libs/interfaces/common';
-import { IPaymentBody } from '@/libs/interfaces/cart';
+import { IDirectCheckoutPhoto, IPaymentBody } from '@/libs/interfaces/cart';
 
 // import utils
 import { numberUtils, localStorageUtils } from '@/utils';
@@ -25,6 +25,8 @@ import { StoreContext } from '@/contexts/context';
 
 interface PaymentContentProps {
   cart?: IResponseCart | IResponseDirectCheckout;
+  type: 'direct_checkout' | 'cart' | '';
+  id: number;
 }
 
 const PaymentContent: React.FC<PaymentContentProps> = props => {
@@ -39,10 +41,23 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
 
   const fetchData = async () => {
     try {
-      const promo = localStorageUtils.get('promo_code');
-      const response = await cartService.getCurrentCart({ promo_code: promo?.code || '' });
-      const { data } = response;
-      setCart(data?.cart);
+      const promo: IPromos | undefined = localStorageUtils.get('promo_code');
+      let response;
+      if (props.type == 'direct_checkout') {
+        const body: IDirectCheckoutPhoto = {
+          photo: props.id
+        };
+        if (promo) {
+          body.promo_code = promo.code;
+        }
+        response = await cartService.directCheckoutPhoto(body);
+        setCart(response.data?.direct_checkout);
+      }
+
+      if (props.type == 'cart') {
+        response = await cartService.getCurrentCart({ promo_code: promo?.code || '' });
+        setCart(response.data?.cart);
+      }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,

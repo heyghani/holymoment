@@ -26,15 +26,18 @@ interface PaymentPageProps {
 
 const PaymentPage: React.FC<PaymentPageProps> = async props => {
   let currentCart;
+  let type: '' | 'direct_checkout' | 'cart';
   if (props.searchParams.id && props.searchParams.is_direct_checkout) {
     const res = await directCheckout(props.searchParams.id);
+    type = 'direct_checkout';
     currentCart = res.data?.direct_checkout;
   } else {
+    type = 'cart';
     const res = await fetchCurrentCart();
     currentCart = res.data?.cart;
   }
 
-  return <PaymentContent cart={currentCart} />;
+  return <PaymentContent cart={currentCart} type={type} id={props.searchParams.id} />;
 };
 
 export default PaymentPage;
