@@ -227,14 +227,6 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
         </Grid>
       </Box>
       <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
-        <Box>
-          <Typography noWrap component="p">
-            Total Payment
-          </Typography>
-          <Typography noWrap component="h3">
-            IDR{numberUtils(cart?.total_price || 0, ',')}
-          </Typography>
-        </Box>
         <Button
           color="primary"
           variant="contained"

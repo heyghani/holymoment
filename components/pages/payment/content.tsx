@@ -83,6 +83,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
         body.promo_code = promo.code;
       }
 
+      console.log('body', body);
       const response = await cartService.payment(body);
       const { data, isSuccess } = response;
 
@@ -353,14 +354,6 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
         </Grid>
       </Box>
       <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
-        <Box>
-          <Typography noWrap component="p">
-            Total Payment
-          </Typography>
-          <Typography noWrap component="h3">
-            IDR{numberUtils(cart?.total || 0, ',')}
-          </Typography>
-        </Box>
         <Button
           color="primary"
           variant="contained"
