@@ -32,7 +32,6 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const paid = props.cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
-  const [promo, setPromo] = React.useState<string>('');
   const [cart, setCart] = React.useState(props.cart);
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
     open: false,
@@ -51,7 +50,6 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
   const fetchData = async (promo_code?: string) => {
     try {
       const discount_code = promo_code || '';
-      setPromo(discount_code);
       const body: IDirectCheckoutPhoto = {
         photo: cart?.paid_photos[0].photo.id || 0
       };
@@ -173,30 +171,28 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                   );
                 })}
               </Stack>
-              {!promo ? (
-                <Stack
-                  mt={4}
-                  className="btnContent withBg"
-                  flexDirection={'row'}
-                  justifyContent={'space-between'}
-                  alignItems={'center'}
+              <Stack
+                mt={4}
+                className="btnContent withBg"
+                flexDirection={'row'}
+                justifyContent={'space-between'}
+                alignItems={'center'}
+              >
+                <ButtonBase
+                  onClick={() => {
+                    setOpenModal({ open: true, type: 'success' });
+                  }}
                 >
-                  <ButtonBase
-                    onClick={() => {
-                      setOpenModal({ open: true, type: 'success' });
-                    }}
-                  >
-                    <Stack flexDirection={'row'} alignItems={'center'}>
-                      <Box component="img" src={'/assets/discount.png'} alt="" width={36} height={36} />
-                      <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
-                        <h4>HAVE DISCOUNT CODE?</h4>
-                        <p>Click to apply</p>
-                      </Stack>
+                  <Stack flexDirection={'row'} alignItems={'center'}>
+                    <Box component="img" src={'/assets/discount.png'} alt="" width={36} height={36} />
+                    <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
+                      <h4>HAVE DISCOUNT CODE?</h4>
+                      <p>Click to apply</p>
                     </Stack>
-                  </ButtonBase>
-                  <CaretRight size={20} color="#FFC90D" />
-                </Stack>
-              ) : null}
+                  </Stack>
+                </ButtonBase>
+                <CaretRight size={20} color="#FFC90D" />
+              </Stack>
 
               <Button
                 color="primary"
