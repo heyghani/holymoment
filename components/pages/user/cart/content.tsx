@@ -40,12 +40,15 @@ interface CartContentProps {
 }
 
 const CartContent: React.FC<CartContentProps> = props => {
-  const { cart } = props;
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
-  const [cartPhoto, setCartPhoto] = React.useState(cart);
+  const [cartPhoto, setCartPhoto] = React.useState(props.cart);
   const [edit, setEdit] = React.useState(false);
   const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
+
+  React.useEffect(() => {
+    fetchData();
+  }, []);
 
   React.useEffect(() => {
     if (cartPhoto) {
@@ -67,6 +70,25 @@ const CartContent: React.FC<CartContentProps> = props => {
       });
     }
   }, []);
+
+  const fetchData = async (promo_code?: string) => {
+    try {
+      const discount_code = promo_code || '';
+      const response = await cartService.getCurrentCart({ promo_code: discount_code });
+      const { data } = response;
+      setCartPhoto(data?.cart);
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
 
   const handleSelectPhoto = (item: IPhotos) => {
     setSelectedPhoto(prevSelectedPhotos => {
@@ -135,6 +157,35 @@ const CartContent: React.FC<CartContentProps> = props => {
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: err.inner[0].errors[0] || err.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
+
+  const handleRemoveCart = async (item: IPhotos) => {
+    try {
+      const response = await cartService.removePhoto({ photoId: item.photo_id });
+      if (response.isSuccess) {
+        fetchData();
+        setSelectedPhoto(prevSelectedPhotos => {
+          if (prevSelectedPhotos.some(o => o.photo_id === item.photo_id)) {
+            return prevSelectedPhotos.filter(img => img.photo_id !== item.photo_id);
+          } else {
+            return [...prevSelectedPhotos];
+          }
+        });
+      }
+      if (!response.isSuccess) {
+        throw new Error(response.message || 'Oops! Something went wrong');
+      }
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
         type: 'warning',
         position: {
           vertical: 'top',
@@ -230,7 +281,9 @@ const CartContent: React.FC<CartContentProps> = props => {
                         </Select>
                       </FormControl>
                     </Box>
-                    {edit ? <Chip className={`btnDelete`} label={'Remove'} onClick={() => {}} /> : null}
+                    {edit ? (
+                      <Chip className={`btnDelete`} label={'Remove'} onClick={() => handleRemoveCart(item)} />
+                    ) : null}
                   </Stack>
                 );
               })}
