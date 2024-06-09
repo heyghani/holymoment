@@ -49,6 +49,7 @@ const AutocompleteInput: FC<FieldProps & TextFieldProps & AutocompletedProps> = 
 
   return (
     <Autocomplete
+      disabled={props.disabled}
       multiple
       options={options}
       getOptionLabel={option => option.name}

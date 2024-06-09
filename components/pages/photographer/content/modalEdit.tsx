@@ -1,6 +1,6 @@
 'use client';
 //import modules
-import React from 'react';
+import React, { Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import { FormikProvider, Form, Field } from 'formik';
 import { Box, Button, Dialog, DialogContent, Grid, InputAdornment, Stack, Typography } from '@mui/material';
@@ -28,6 +28,7 @@ import { photoLocationService, photoEventService, updatePhotoDetailService } fro
 
 // import validation
 import { bulkFormSchema } from '@/libs/validations';
+import { formatPrice } from '@/utils/convertNumber';
 
 interface ModalBulkProps {
   open: boolean;
@@ -45,20 +46,28 @@ const ModalEdit = (props: ModalBulkProps) => {
   const [event, setEvent] = React.useState<IResponseSelect[]>([{ id: 1, name: 'Select Event' }]);
   const [updated, setUpdated] = React.useState<boolean>(true);
 
+  const formatInitialValue = {
+    location: data?.location || '',
+    date_taken: data?.date_taken || '',
+    time_taken: data?.time_taken || '',
+    price: formatPrice(data?.price.toString() as string, ',') || '',
+    event_tags: []
+  };
+
   const formik = useCustomFormik({
     initialValues: {
-      location: data?.location || '',
-      date_taken: data?.date_taken || '',
-      time_taken: data?.time_taken || '',
-      price: data?.price.toString() || '',
-      event_tags: []
+      location: formatInitialValue.location,
+      date_taken: formatInitialValue.date_taken,
+      time_taken: formatInitialValue.time_taken,
+      price: formatInitialValue.price,
+      event_tags: formatInitialValue.event_tags
     },
     validationSchema: bulkFormSchema,
     onSubmit: async payload => {
       const formData = new FormData();
       formData.append('location', payload.location);
       formData.append('date_taken', payload.date_taken);
-      formData.append('price', payload.price.replace(',', ''));
+      formData.append('price', payload.price);
       formData.append('time_taken', payload.time_taken ? payload.time_taken : '00:00:00');
 
       if (payload.event_tags.length > 0) {
@@ -114,10 +123,18 @@ const ModalEdit = (props: ModalBulkProps) => {
     fetchData();
   }, []);
 
+  const handleEarning = (price: string) => {
+    if (price === '') return '0';
+
+    const priceInt = parseInt(price.replace(/,/g, ''));
+    const earning = priceInt - 20000;
+
+    return formatPrice(earning.toString(), ',');
+  };
+
   // checking is value updated or not
   React.useEffect(() => {
     const formValue = formik.values;
-    formValue.price = formValue.price.replace(',', '');
 
     const initialValue = {
       location: data?.location || '',
@@ -135,7 +152,10 @@ const ModalEdit = (props: ModalBulkProps) => {
     <React.Fragment>
       <Dialog
         open={open}
-        onClose={handleClose}
+        onClose={() => {
+          handleClose();
+          formik.resetForm();
+        }}
         maxWidth={'md'}
         PaperProps={{
           sx: {
@@ -230,6 +250,7 @@ const ModalEdit = (props: ModalBulkProps) => {
                             options={event}
                             value={formik.values.event_tags}
                             placeholder="Type event tag for this photo"
+                            disabled
                           />
                         </Stack>
                       </Grid>
@@ -243,30 +264,34 @@ const ModalEdit = (props: ModalBulkProps) => {
                     </Typography>
                   </Box>
                   <Box>
-                    <Grid container spacing={2}>
-                      <Grid item xs={12}>
-                        <Stack
-                          flexDirection={'column'}
-                          sx={{ background: 'rgba(255, 255, 255, 0.09)', borderRadius: '12px' }}
-                        >
-                          <Field
-                            component={CurrencyComponent}
-                            size="small"
-                            name="price"
-                            value={formik.values.price}
-                            inputMode="numeric"
-                            InputProps={{
-                              startAdornment: <InputAdornment position="start">Rp</InputAdornment>
-                            }}
-                          />
-                          <Typography
-                            sx={{ fontFamily: 'Work Sans', fontSize: '14px', fontWeight: 400, ml: 1.5, mb: 1.5 }}
-                          >
-                            Your earnings: Rp{parseInt(formik.values.price.replace(',', '')) - 20000 || 0}
-                          </Typography>
-                        </Stack>
-                      </Grid>
-                    </Grid>
+                    <Suspense fallback={<div></div>}>
+                      {formatInitialValue.price && (
+                        <Grid container spacing={2}>
+                          <Grid item xs={12}>
+                            <Stack
+                              flexDirection={'column'}
+                              sx={{ background: 'rgba(255, 255, 255, 0.09)', borderRadius: '12px' }}
+                            >
+                              <Field
+                                component={CurrencyComponent}
+                                size="small"
+                                name="price"
+                                value={formik.values.price}
+                                inputMode="numeric"
+                                InputProps={{
+                                  startAdornment: <InputAdornment position="start">Rp</InputAdornment>
+                                }}
+                              />
+                              <Typography
+                                sx={{ fontFamily: 'Work Sans', fontSize: '14px', fontWeight: 400, ml: 1.5, mb: 1.5 }}
+                              >
+                                Your earnings: Rp{handleEarning(formik.values.price)}
+                              </Typography>
+                            </Stack>
+                          </Grid>
+                        </Grid>
+                      )}
+                    </Suspense>
                   </Box>
                 </Stack>
                 <Stack flexDirection={'column'} gap={2}>

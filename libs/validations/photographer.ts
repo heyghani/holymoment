@@ -1,4 +1,6 @@
-import { array, mixed, number, object, string } from 'yup';
+import dayjs from 'dayjs';
+import { array, mixed, object, string } from 'yup';
+require('dayjs/locale/id');
 
 export const signInPhotgrapherSchema = (): any => {
   return object().shape({

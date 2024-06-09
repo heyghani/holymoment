@@ -32,7 +32,6 @@ const UploadSuccessPage: React.FC<SuccessPageProps> = props => {
     findResolution();
   }, [detailData.url]);
 
-  console.log(detailData);
   return (
     <Box className="withPadding">
       <Stack className="contentNav" flexDirection={'row'} gap={2} alignItems={'center'} mt={6} mb={1}>

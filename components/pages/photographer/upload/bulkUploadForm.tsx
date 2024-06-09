@@ -43,6 +43,7 @@ import { bulkUploadService, tempUploadService } from '@/libs/services';
 
 // import validation
 import { bulkFormSchema } from '@/libs/validations';
+import { formatPrice } from '@/utils/convertNumber';
 
 // custom parse format dayjs
 const customParseFormat = require('dayjs/plugin/customParseFormat');
@@ -224,7 +225,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
         photo: item.photo,
         location: item.data.location,
         date_taken: item.data.date_taken,
-        price: item.data.price.replace(',', ''),
+        price: item.data.price,
         time_taken: item.data.time_taken || '00:00:00',
         event_tags: item.data.event_tags || []
       }));
@@ -235,6 +236,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
         setLoadingSubmit(false);
         setOpenModal({ open: true, type: 'success' });
         formik.resetForm();
+        setImagesList([]);
       }
 
       if (!res.isSuccess) {
@@ -243,6 +245,15 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
       }
     }
   });
+
+  const handleEarning = (price: string) => {
+    if (price === '') return '0';
+
+    const priceInt = parseInt(price.replace(/,/g, ''));
+    const earning = priceInt - 20000;
+
+    return formatPrice(earning.toString(), ',');
+  };
 
   React.useEffect(() => {
     const updatedImagesList = imagesList.map(image => {
@@ -466,7 +477,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
                           <Typography
                             sx={{ fontFamily: 'Work Sans', fontSize: '14px', fontWeight: 400, ml: 1.5, mb: 1.5 }}
                           >
-                            Your earnings: Rp{parseInt(formik.values.price.replace(',', '')) - 20000 || 0}
+                            Your earnings: Rp{handleEarning(formik.values.price)}
                           </Typography>
                         </Stack>
                       </Grid>

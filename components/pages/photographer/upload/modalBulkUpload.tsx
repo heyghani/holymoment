@@ -36,6 +36,7 @@ import { encryptUtils } from '@/utils';
 
 // import validation
 import { bulkFormSchema } from '@/libs/validations';
+import { formatPrice } from '@/utils/convertNumber';
 
 interface ModalBulkProps {
   open: boolean;
@@ -81,6 +82,15 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
     }
     fetchData();
   }, []);
+
+  const handleEarning = (price: string) => {
+    if (price === '') return '0';
+
+    const priceInt = parseInt(price.replace(/,/g, ''));
+    const earning = priceInt - 20000;
+
+    return formatPrice(earning.toString(), ',');
+  };
 
   return (
     <React.Fragment>
@@ -216,7 +226,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
                           <Typography
                             sx={{ fontFamily: 'Work Sans', fontSize: '14px', fontWeight: 400, ml: 1.5, mb: 1.5 }}
                           >
-                            Your earnings: Rp{parseInt(formik.values.price.replace(',', '')) - 20000 || 0}
+                            Your earnings: Rp{handleEarning(formik.values.price)}
                           </Typography>
                         </Stack>
                       </Grid>

@@ -61,7 +61,6 @@ const ContentDetail = (props: ContentDetailProps) => {
   const [contentDetail, setContentDetail] = React.useState<IContentDetail | null>(null);
 
   const handleOpenEditModal = (data: IPhotoData) => {
-    data.date_taken = dayjs(data?.date_taken).format('DD-MM-YYYY');
     setOpenEditModal({ open: true, data: data });
   };
 

@@ -55,7 +55,7 @@ const CardImage: React.FC<{
                 position: 'relative'
               }}
             >
-              <Image src={image} alt="Image" fill />
+              <Image src={image} alt="Image" fill style={{ objectFit: 'cover' }} />
             </CardContent>
           </Card>
         </BootstrapTooltip>

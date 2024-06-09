@@ -41,7 +41,6 @@ const CurrencyComponent: React.FC<FieldProps & TextFieldProps> = props => {
         ...props.inputProps,
         inputMode: props.inputMode === 'numeric' ? 'numeric' : 'text',
         onKeyPress: handleKeyPress,
-        maxLength: 7,
         sx: {
           fontSize: '18px',
           fontFamily: 'inherit',

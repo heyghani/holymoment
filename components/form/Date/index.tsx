@@ -17,16 +17,17 @@ const DateComponent: FC<FieldProps & TextFieldProps> = props => {
   const errorMessage = getIn(form.errors, field.name);
 
   const handleChange = (value: Dayjs | null) => {
-    form.setFieldValue(field.name, value ? value.format('DD-MM-YYYY') : '');
+    form.setFieldValue(field.name, value ? value.format('YYYY-MM-DD') : '');
   };
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <DatePicker
-        value={field.value ? dayjs(field.value, 'DD-MM-YYYY') : null}
+        disabled={props.disabled}
+        disableFuture
+        value={field.value ? dayjs(field.value, 'YYYY-MM-DD') : null}
         onChange={handleChange}
         format="DD MMMM YYYY"
-        disabled={disabled}
         slotProps={{
           textField: {
             fullWidth: true,

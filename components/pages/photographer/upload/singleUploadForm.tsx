@@ -31,6 +31,7 @@ import { photoEventService, photoLocationService, singleUploadService } from '@/
 import { singleUploadSchema } from '@/libs/validations';
 import ModalPreview from './modalPreview';
 import { encryptUtils } from '@/utils';
+import { formatPrice } from '@/utils/convertNumber';
 
 interface IPhotosList {
   file: Blob | null;
@@ -68,7 +69,7 @@ const SingleUploadForm = () => {
         formData.append('photo', payload.photo);
         formData.append('location', payload.location);
         formData.append('date_taken', payload.date_taken);
-        formData.append('price', payload.price.replace(',', ''));
+        formData.append('price', payload.price.replace(/,/g, ''));
         formData.append('time_taken', payload.time_taken ? payload.time_taken : '00:00:00');
 
         if (payload.event_tags.length > 0) {
@@ -85,9 +86,11 @@ const SingleUploadForm = () => {
           setImagePreview('');
 
           const data = res.data?.photo;
-          router.push(
-            `/photographer/upload/success?detail=${encryptUtils.encodeBase64(JSON.stringify(encryptUtils.encrypt(JSON.stringify(data))))}`
-          );
+          setTimeout(() => {
+            router.push(
+              `/photographer/upload/success?detail=${encryptUtils.encodeBase64(JSON.stringify(encryptUtils.encrypt(JSON.stringify(data))))}`
+            );
+          }, 3000);
         }
 
         if (!res.isSuccess) {
@@ -147,6 +150,15 @@ const SingleUploadForm = () => {
 
   const handleClosePreview = () => {
     setOpenPreview(false);
+  };
+
+  const handleEarning = (price: string) => {
+    if (price === '') return '0';
+
+    const priceInt = parseInt(price.replace(/,/g, ''));
+    const earning = priceInt - 20000;
+
+    return formatPrice(earning.toString(), ',');
   };
 
   React.useEffect(() => {
@@ -366,7 +378,7 @@ const SingleUploadForm = () => {
                           <Typography
                             sx={{ fontFamily: 'Work Sans', fontSize: '14px', fontWeight: 400, ml: 1.5, mb: 1.5 }}
                           >
-                            Your earnings: Rp{parseInt(formik.values.price.replace(',', '')) - 20000 || 0}
+                            Your earnings: Rp{handleEarning(formik.values.price)}
                           </Typography>
                         </Stack>
                       </Grid>
