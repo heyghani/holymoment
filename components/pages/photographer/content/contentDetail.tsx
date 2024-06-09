@@ -179,7 +179,7 @@ const ContentDetail = (props: ContentDetailProps) => {
                     </Typography>
                   </Stack>
                   <Stack flexDirection={'column'} alignItems={'start'}>
-                    <Chip
+                    {/* <Chip
                       label="Edit"
                       icon={<PencilSimple size={16} />}
                       //   onClick={handleOpenEditModal}
@@ -190,7 +190,7 @@ const ContentDetail = (props: ContentDetailProps) => {
                         padding: '8px',
                         fontSize: '16px'
                       }}
-                    />
+                    /> */}
                   </Stack>
                 </Stack>
               </Grid>
