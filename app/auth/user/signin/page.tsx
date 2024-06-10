@@ -23,7 +23,7 @@ const SignInPage = () => {
                 <span className="mobileHidden">Back</span>
               </Link>
               <h2>Sign In</h2>
-              <p className="mobileHidden">Sign in with FlyHWG account</p>
+              <p className="mobileHidden">Sign in with Holywings apps account</p>
             </Stack>
             <FormSignIn />
           </Box>

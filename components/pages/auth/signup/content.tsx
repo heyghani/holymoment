@@ -20,10 +20,10 @@ export const ContentSignUpComponent = () => {
     <Box className={checked ? 'backdrop' : 'mobileHidden'}>
       <Box className="content">
         <Image src={'/assets/logo2.png'} width={88} height={88} alt="logo" />
-        <h2>Registering an account on Holymoment grants you access to FlyHWG apps.</h2>
+        <h2>Registering an account on Holymoment grants you access to Holywings apps apps.</h2>
         <p>
-          Experience seamless connectivity between Holymoment and FlyHWG apps with Single Sign-On. Register once on
-          Holymoment to access both platforms effortlessly, ensuring a unified user experience.
+          Experience seamless connectivity between Holymoment and Holywings apps apps with Single Sign-On. Register once
+          on Holymoment to access both platforms effortlessly, ensuring a unified user experience.
         </p>
         <Button
           color="primary"
