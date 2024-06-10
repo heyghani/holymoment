@@ -63,6 +63,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     lastPage: 1,
     total: 0
   });
+  const [isLoadingCart, setIsLoadingCart] = React.useState<boolean>(false);
 
   const fetchData = async () => {
     setLoading(true);
@@ -153,9 +154,10 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     }
   };
 
-  const handleCart = async (param: { is_at_cart: boolean; photoId: number }) => {
+  const handleCart = async (param: { is_at_cart: boolean; photoId: number; is_paid_premium: boolean }) => {
     try {
-      const { photoId, is_at_cart } = param;
+      setIsLoadingCart(true);
+      const { photoId, is_at_cart, is_paid_premium } = param;
       setPageData(prevState => {
         return {
           ...prevState,
@@ -169,15 +171,15 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         return value;
       });
 
-      if (is_at_cart) {
-        const cart = currentCart?.photos.find(item => item.photo.id === photoId);
+      const cart = currentCart?.photos.find(item => item.photo.id === photoId);
+      if (is_at_cart && cart) {
         const response = await cartService.removePhoto({ photoId: cart?.photo_id || 0 });
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
       }
 
-      if (!is_at_cart) {
+      if (!is_at_cart || (is_at_cart && !is_paid_premium)) {
         const response = await cartService.addPhoto({ photo_ids: [photoId] });
         if (response.isSuccess) {
           actions.UPDATE_NOTIFICATION({
@@ -216,6 +218,8 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           horizontal: 'center'
         }
       });
+    } finally {
+      setIsLoadingCart(false);
     }
   };
 
@@ -272,20 +276,36 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                 subtitle={value === 0 ? `${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}` : ''}
                 position={value === 0 ? 'below' : 'bottom'}
                 actionIcon={
-                  <Chip
-                    className={`btnAddCart ${item.is_at_cart ? '' : 'hide'}`}
-                    sx={{ marginRight: value === 0 ? 0 : 1 }}
-                    label={item.is_purchased ? 'Purchased' : 'On Cart'}
-                    icon={item.is_purchased ? undefined : <ShoppingCart size={18} />}
-                    onClick={() => {
-                      if (item.is_purchased) {
-                        router.push(`/user/download`);
-                        return;
+                  isLoadingCart ? (
+                    <CircularProgress />
+                  ) : (
+                    <Chip
+                      className={`btnAddCart ${item.is_at_cart ? '' : 'hide'}`}
+                      sx={{ marginRight: value === 0 ? 0 : 1 }}
+                      label={
+                        item.is_paid_premium && item.is_purchased
+                          ? 'Purchased'
+                          : item.is_purchased && !item.is_paid_premium
+                            ? 'Claimed'
+                            : item.is_at_cart
+                              ? 'On Cart'
+                              : ''
                       }
-
-                      handleCart({ is_at_cart: item.is_at_cart, photoId: item.photo.id });
-                    }}
-                  />
+                      icon={item.is_paid_premium && item.is_purchased ? undefined : <ShoppingCart size={18} />}
+                      disabled={isLoadingCart ? true : false}
+                      onClick={() => {
+                        if (item.is_paid_premium && item.is_purchased) {
+                          router.push(`/user/download`);
+                          return;
+                        }
+                        handleCart({
+                          is_at_cart: item.is_at_cart,
+                          photoId: item.photo.id,
+                          is_paid_premium: item.is_paid_premium
+                        });
+                      }}
+                    />
+                  )
                 }
               />
             </ImageListItem>

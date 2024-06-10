@@ -12,6 +12,7 @@ export interface IPhoto {
   photo: IPhotoData;
   is_at_cart: boolean;
   is_purchased: boolean;
+  is_paid_premium: boolean;
 }
 
 export interface IPhotoSelfie {
