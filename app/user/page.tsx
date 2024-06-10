@@ -171,16 +171,19 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         return value;
       });
 
-      const cart = currentCart?.photos.find(item => item.photo.id === photoId);
-      if (is_at_cart && cart) {
+      if (is_at_cart) {
+        const cart = currentCart?.photos.find(item => item.photo.id === photoId);
         const response = await cartService.removePhoto({ photoId: cart?.photo_id || 0 });
+        await getCurrentCart();
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
+        return;
       }
 
       if (!is_at_cart || (is_at_cart && !is_paid_premium)) {
         const response = await cartService.addPhoto({ photo_ids: [photoId] });
+        await getCurrentCart();
         if (response.isSuccess) {
           actions.UPDATE_NOTIFICATION({
             show: true,
@@ -277,7 +280,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                 position={value === 0 ? 'below' : 'bottom'}
                 actionIcon={
                   isLoadingCart ? (
-                    <CircularProgress />
+                    <CircularProgress size={25} />
                   ) : (
                     <Chip
                       className={`btnAddCart ${item.is_at_cart ? '' : 'hide'}`}
