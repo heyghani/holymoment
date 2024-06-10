@@ -210,7 +210,7 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                 className="btn btnPrimary"
                 onClick={() => router.push(`/user/payment?id=${cart?.paid_photos[0].photo.id}&is_direct_checkout=true`)}
               >
-                Place Orderss
+                Place Orders
               </Button>
             </Box>
           </Grid>
