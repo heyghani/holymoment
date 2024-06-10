@@ -171,8 +171,8 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         return value;
       });
 
-      if (is_at_cart) {
-        const cart = currentCart?.photos.find(item => item.photo.id === photoId);
+      const cart = currentCart?.photos.find(item => item.photo.id === photoId);
+      if (cart) {
         const response = await cartService.removePhoto({ photoId: cart?.photo_id || 0 });
         await getCurrentCart();
         if (!response.isSuccess) {
@@ -224,6 +224,19 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     } finally {
       setIsLoadingCart(false);
     }
+  };
+
+  const getLabel = (item: IPhoto) => {
+    if (item.is_paid_premium && item.is_purchased) {
+      return 'Purchased';
+    }
+    if (currentCart?.photos.some(o => o.photo.id == item.photo.id)) {
+      return 'On Cart';
+    }
+    if (item.is_purchased && !item.is_paid_premium) {
+      return 'Claimed';
+    }
+    return null;
   };
 
   if (loading && !firstLoad) {
@@ -283,17 +296,9 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                     <CircularProgress size={25} />
                   ) : (
                     <Chip
-                      className={`btnAddCart ${item.is_at_cart ? '' : 'hide'}`}
+                      className={`btnAddCart ${currentCart?.photos.some(o => o.photo.id == item.photo.id) ? 'hide' : ''}`}
                       sx={{ marginRight: value === 0 ? 0 : 1 }}
-                      label={
-                        item.is_paid_premium && item.is_purchased
-                          ? 'Purchased'
-                          : item.is_purchased && !item.is_paid_premium
-                            ? 'Claimed'
-                            : item.is_at_cart
-                              ? 'On Cart'
-                              : ''
-                      }
+                      label={getLabel(item)}
                       icon={item.is_paid_premium && item.is_purchased ? undefined : <ShoppingCart size={18} />}
                       disabled={isLoadingCart ? true : false}
                       onClick={() => {
