@@ -89,7 +89,6 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
       <Stack className="contentNav" flexDirection={'row'} gap={2} alignItems={'center'}>
         <Box className="active" />
         <Box />
-        <Box />
       </Stack>
       <Box mt={8} className="contentWrapper">
         <Grid container spacing={5}>

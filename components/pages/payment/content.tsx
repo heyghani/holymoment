@@ -146,7 +146,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
       <Stack className="contentNav" flexDirection={'row'} gap={2} alignItems={'center'}>
         <Box className="active" />
         <Box className="active" />
-        <Box className="active" />
+        {props.type == 'cart' ? <Box className="active" /> : null}
       </Stack>
       <Box mt={8} className="contentWrapper">
         <Grid container spacing={3}>
