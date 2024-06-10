@@ -296,7 +296,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                     <CircularProgress size={25} />
                   ) : (
                     <Chip
-                      className={`btnAddCart ${currentCart?.photos.some(o => o.photo.id == item.photo.id) ? 'hide' : ''}`}
+                      className={`btnAddCart ${getLabel(item) ? '' : 'hide'}`}
                       sx={{ marginRight: value === 0 ? 0 : 1 }}
                       label={getLabel(item)}
                       icon={item.is_paid_premium && item.is_purchased ? undefined : <ShoppingCart size={18} />}
@@ -306,6 +306,8 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                           router.push(`/user/download`);
                           return;
                         }
+                        console.log('item', item);
+                        console.log('getLabel', getLabel(item));
                         handleCart({
                           is_at_cart: item.is_at_cart,
                           photoId: item.photo.id,
