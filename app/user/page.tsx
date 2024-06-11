@@ -306,8 +306,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                           router.push(`/user/download`);
                           return;
                         }
-                        console.log('item', item);
-                        console.log('getLabel', getLabel(item));
+
                         handleCart({
                           is_at_cart: item.is_at_cart,
                           photoId: item.photo.id,

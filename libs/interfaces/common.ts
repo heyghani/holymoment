@@ -51,7 +51,13 @@ interface IResponseData {
   report_content?: IResponseReportContent;
   promo?: IPromos;
   direct_checkout?: IResponseDirectCheckout;
-  detail_photo?: IPhotoData;
+  detail_photo?: IResponseDetailPhoto;
+}
+
+export interface IResponseDetailPhoto extends IPhotoData {
+  is_at_cart: boolean;
+  is_purchased: boolean;
+  is_paid_premium: boolean;
 }
 
 export interface IResponseReportContent {

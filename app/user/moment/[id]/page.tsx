@@ -39,7 +39,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   const { searchParams, params } = props;
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
-  const [planType, setPlanType] = React.useState<string>('free');
+  const [planType, setPlanType] = React.useState<string>('');
   const [photo, setPhoto] = React.useState<IResponseDetailPhoto>();
   const detail: IDetail = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
   const isPurchasedFree = photo?.is_purchased && !photo.is_paid_premium ? true : false;
@@ -53,6 +53,8 @@ const MomentPage: React.FC<MomentPageProps> = props => {
       const response = await downloadService.detailPhoto(params.id);
       const { data } = response;
       setPhoto(data?.detail_photo);
+      const isPurchasedFree = data?.detail_photo?.is_purchased && !data?.detail_photo?.is_paid_premium ? true : false;
+      setPlanType(isPurchasedFree ? 'premium' : 'free');
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,
