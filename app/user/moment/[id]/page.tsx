@@ -17,10 +17,10 @@ import { encryptUtils, dateUtils, numberUtils, localStorageUtils } from '@/utils
 
 // import interfaces
 import { ICartPhotos } from '@/libs/interfaces/cart';
-import { IResponseDetailPhoto } from '@/libs/interfaces/common';
 
 // import context
 import { StoreContext } from '@/contexts/context';
+import { IPhotoData } from '@/libs/interfaces/user';
 
 interface MomentPageProps {
   params: {
@@ -40,7 +40,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const [planType, setPlanType] = React.useState<string>('');
-  const [photo, setPhoto] = React.useState<IResponseDetailPhoto>();
+  const [photo, setPhoto] = React.useState<IPhotoData>();
   const detail: IDetail = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
   const isPurchasedFree = photo?.is_purchased && !photo.is_paid_premium ? true : false;
 

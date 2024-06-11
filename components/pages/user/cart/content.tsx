@@ -39,12 +39,6 @@ interface CartContentProps {
   cart?: IResponseCart;
 }
 
-interface Errors {
-  [index: number]: {
-    [field: string]: string;
-  };
-}
-
 const CartContent: React.FC<CartContentProps> = props => {
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
@@ -255,6 +249,9 @@ const CartContent: React.FC<CartContentProps> = props => {
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
               {cartPhoto?.photos.map(item => {
                 const photo = selectedPhoto.find(o => o.photo_id === item.photo_id);
+                const plan_type = item.status == 1 ? 'free' : 'premium';
+                item.plan_type = plan_type;
+
                 return (
                   <Stack
                     position={'relative'}
@@ -285,8 +282,9 @@ const CartContent: React.FC<CartContentProps> = props => {
                         <Select
                           error={photo && errors && !photo?.plan_type ? true : false}
                           displayEmpty
-                          value={photo?.plan_type || ''}
+                          value={photo?.plan_type || plan_type || ''}
                           onChange={e => handleSelectPlan(e, item)}
+                          defaultValue={plan_type}
                         >
                           <MenuItem value="">Select Package</MenuItem>
                           <MenuItem value={'free'}>Free Photos</MenuItem>

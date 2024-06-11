@@ -32,6 +32,9 @@ export interface IPhotoData {
   filename: string;
   url: string;
   uploaded_date: string;
+  is_at_cart: boolean;
+  is_purchased: boolean;
+  is_paid_premium: boolean;
 }
 
 interface IPhotographer {
