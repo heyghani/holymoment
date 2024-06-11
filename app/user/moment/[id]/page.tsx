@@ -16,8 +16,8 @@ import { cartService, downloadService } from '@/libs/services';
 import { encryptUtils, dateUtils, numberUtils, localStorageUtils } from '@/utils';
 
 // import interfaces
-import { IPhotoData } from '@/libs/interfaces/user';
 import { ICartPhotos } from '@/libs/interfaces/cart';
+import { IResponseDetailPhoto } from '@/libs/interfaces/common';
 
 // import context
 import { StoreContext } from '@/contexts/context';
@@ -40,8 +40,9 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const [planType, setPlanType] = React.useState<string>('free');
-  const [photo, setPhoto] = React.useState<IPhotoData>();
+  const [photo, setPhoto] = React.useState<IResponseDetailPhoto>();
   const detail: IDetail = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
+  const isPurchasedFree = photo?.is_purchased && !photo.is_paid_premium ? true : false;
 
   React.useEffect(() => {
     fetchData();
@@ -171,29 +172,31 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                 </Stack>
               </ButtonBase>
               <Divider sx={{ my: 4 }} />
-              <Stack
-                className="btnContent withBg"
-                flexDirection={'row'}
-                justifyContent={'space-between'}
-                alignItems={'center'}
-                sx={{ borderBottomLeftRadius: '0 !important', borderBottomRightRadius: '0 !important' }}
-              >
-                <Stack flexDirection={'row'} alignItems={'center'}>
-                  <Radio
-                    icon={<Circle size={24} color="#ffffff" weight="light" />}
-                    checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-                    checked={planType === 'free'}
-                    onChange={handleChange}
-                    value="free"
-                    name="radio_plan_type"
-                    inputProps={{ 'aria-label': 'Free' }}
-                  />
-                  <Stack ml={2} flexDirection={'column'}>
-                    <h4>Free Photos</h4>
-                    <p>Download low-resolution with watermark</p>
+              {isPurchasedFree ? null : (
+                <Stack
+                  className="btnContent withBg"
+                  flexDirection={'row'}
+                  justifyContent={'space-between'}
+                  alignItems={'center'}
+                  sx={{ borderBottomLeftRadius: '0 !important', borderBottomRightRadius: '0 !important' }}
+                >
+                  <Stack flexDirection={'row'} alignItems={'center'}>
+                    <Radio
+                      icon={<Circle size={24} color="#ffffff" weight="light" />}
+                      checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                      checked={planType === 'free'}
+                      onChange={handleChange}
+                      value="free"
+                      name="radio_plan_type"
+                      inputProps={{ 'aria-label': 'Free' }}
+                    />
+                    <Stack ml={2} flexDirection={'column'}>
+                      <h4>Free Photos</h4>
+                      <p>Download low-resolution with watermark</p>
+                    </Stack>
                   </Stack>
                 </Stack>
-              </Stack>
+              )}
               <Stack
                 className="btnContent withBg"
                 flexDirection={'row'}
