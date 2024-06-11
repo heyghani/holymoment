@@ -128,7 +128,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         <IconButton aria-label="back" onClick={() => router.back()}>
           <CaretLeft size={24} />
         </IconButton>
-        <h2>Details</h2>
+        <h2>Detail</h2>
         <Box width={32}></Box>
       </Stack>
       <Box className="contentWrapper">
