@@ -4,26 +4,21 @@ import React from 'react';
 import {
   Box,
   Button,
-  CircularProgress,
   Divider,
   IconButton,
   ImageList,
   ImageListItem,
   ImageListItemBar,
-  Link,
   Stack,
-  Toolbar,
   Typography
 } from '@mui/material';
 import { CaretLeft, DownloadSimple } from '@phosphor-icons/react';
-import { ArrowForwardIos } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
-import { useInView } from 'react-intersection-observer';
 
 import Image from 'next/image';
 
 // import interfaces
-import { IDownloadPhoto, IPhoto, IPhotoDownload } from '@/libs/interfaces/download';
+import { IPhotoDownload } from '@/libs/interfaces/download';
 
 // import context
 import { StoreContext } from '@/contexts/context';
@@ -31,12 +26,8 @@ import { StoreContext } from '@/contexts/context';
 // import services
 import { downloadService } from '@/libs/services';
 
-// import components
-// import FindContentComponent from '@/components/pages/user/main/findContent';
-import NoContentComponent from '@/components/pages/user/main/noContent';
-
 // import utils
-import { dateUtils, encryptUtils } from '@/utils';
+import { encryptUtils } from '@/utils';
 import { IResponseViewTransaction } from '@/libs/interfaces/common';
 
 interface OrderPlacedListProps {
@@ -70,7 +61,6 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
       link.click();
       link.remove();
     } catch (error: any) {
-      console.error(error);
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: 'Something Went Wrong',
@@ -116,104 +106,104 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
       </Typography>
       <Stack mt={3} flexDirection={'column'} gap={4} divider={<Divider />}>
         <Box mt={4}>
-          <h2>PAID PHOTOS</h2>
-          <ImageList
-            variant="masonry"
-            className="imgGrid"
-            cols={1}
-            gap={20}
-            sx={{ columnWidth: '100px', marginTop: 3 }}
-          >
-            {purchasedPhoto ? (
-              purchasedPhoto?.paid.map(item => (
-                <ImageListItem key={item.photo.filename}>
-                  <Box position={'relative'} width={'100%'}>
-                    <img src={item.photo.url} loading="lazy" />
-                    <div className="imgOverlay" />
-                  </Box>
-                  <ImageListItemBar
-                    title={
-                      <>
-                        <Typography noWrap fontWeight={800} component={'h3'}>
-                          {item.photo.filename}
-                        </Typography>{' '}
-                        <Typography component={'h3'} color={'#8D8D8D'}>
-                          {item.photo.location}
-                        </Typography>
-                      </>
-                    }
-                    position={'below'}
-                    actionIcon={
-                      <Button
-                        color="primary"
-                        // endIcon={<DownloadSimple size={32} />}
-                        endIcon={<DownloadSimple weight="bold" />}
-                        variant="contained"
-                        className="btn btnPrimary"
-                        disabled={clickDownload}
-                        onClick={() => {
-                          downloadImage(item);
-                        }}
-                      >
-                        Download
-                      </Button>
-                    }
-                  />
-                </ImageListItem>
-              ))
-            ) : (
-              <></>
-            )}
-          </ImageList>
-          <h2>FREE PHOTOS</h2>
-          <ImageList
-            variant="masonry"
-            className="imgGrid"
-            cols={1}
-            gap={20}
-            sx={{ columnWidth: '100px', marginTop: 3 }}
-          >
-            {purchasedPhoto ? (
-              purchasedPhoto?.free.map(item => (
-                <ImageListItem key={item.photo.filename}>
-                  <Box position={'relative'} width={'100%'}>
-                    <img src={item.photo.url} loading="lazy" />
-                    <div className="imgOverlay" />
-                  </Box>
-                  <ImageListItemBar
-                    title={
-                      <>
-                        <Typography noWrap fontWeight={800} component={'h3'}>
-                          {item.photo.filename}
-                        </Typography>{' '}
-                        <Typography component={'h3'} color={'#8D8D8D'}>
-                          {item.photo.location}
-                        </Typography>
-                      </>
-                    }
-                    position={'below'}
-                    actionIcon={
-                      <Button
-                        color="primary"
-                        // endIcon={<DownloadSimple size={32} />}
-                        endIcon={<DownloadSimple weight="bold" />}
-                        variant="contained"
-                        className="btn btnPrimary"
-                        disabled={clickDownload}
-                        onClick={() => {
-                          downloadImage(item);
-                        }}
-                      >
-                        Download
-                      </Button>
-                    }
-                  />
-                </ImageListItem>
-              ))
-            ) : (
-              <></>
-            )}
-          </ImageList>
+          {purchasedPhoto && purchasedPhoto.paid.length > 0 && (
+            <>
+              <h2>PAID PHOTOS</h2>
+              <ImageList
+                variant="masonry"
+                className="imgGrid"
+                cols={1}
+                gap={20}
+                sx={{ columnWidth: '100px', marginTop: 3 }}
+              >
+                {purchasedPhoto?.paid.map(item => (
+                  <ImageListItem key={item.photo.filename}>
+                    <Box position={'relative'} width={'100%'}>
+                      <img src={item.photo.url} loading="lazy" />
+                      <div className="imgOverlay" />
+                    </Box>
+                    <ImageListItemBar
+                      title={
+                        <>
+                          <Typography noWrap fontWeight={800} component={'h3'}>
+                            {item.photo.filename}
+                          </Typography>{' '}
+                          <Typography component={'h3'} color={'#8D8D8D'}>
+                            {item.photo.location}
+                          </Typography>
+                        </>
+                      }
+                      position={'below'}
+                      actionIcon={
+                        <Button
+                          color="primary"
+                          // endIcon={<DownloadSimple size={32} />}
+                          endIcon={<DownloadSimple weight="bold" />}
+                          variant="contained"
+                          className="btn btnPrimary"
+                          disabled={clickDownload}
+                          onClick={() => {
+                            downloadImage(item);
+                          }}
+                        >
+                          Download
+                        </Button>
+                      }
+                    />
+                  </ImageListItem>
+                ))}
+              </ImageList>
+            </>
+          )}
+          {purchasedPhoto && purchasedPhoto.free.length > 0 && (
+            <>
+              <h2>FREE PHOTOS</h2>
+              <ImageList
+                variant="masonry"
+                className="imgGrid"
+                cols={1}
+                gap={20}
+                sx={{ columnWidth: '100px', marginTop: 3 }}
+              >
+                {purchasedPhoto?.free.map(item => (
+                  <ImageListItem key={item.photo.filename}>
+                    <Box position={'relative'} width={'100%'}>
+                      <img src={item.photo.url} loading="lazy" />
+                      <div className="imgOverlay" />
+                    </Box>
+                    <ImageListItemBar
+                      title={
+                        <>
+                          <Typography noWrap fontWeight={800} component={'h3'}>
+                            {item.photo.filename}
+                          </Typography>{' '}
+                          <Typography component={'h3'} color={'#8D8D8D'}>
+                            {item.photo.location}
+                          </Typography>
+                        </>
+                      }
+                      position={'below'}
+                      actionIcon={
+                        <Button
+                          color="primary"
+                          // endIcon={<DownloadSimple size={32} />}
+                          endIcon={<DownloadSimple weight="bold" />}
+                          variant="contained"
+                          className="btn btnPrimary"
+                          disabled={clickDownload}
+                          onClick={() => {
+                            downloadImage(item);
+                          }}
+                        >
+                          Download
+                        </Button>
+                      }
+                    />
+                  </ImageListItem>
+                ))}
+              </ImageList>
+            </>
+          )}
         </Box>
       </Stack>
       <Stack flexDirection={'row'} gap={2} className="rowFixed">
