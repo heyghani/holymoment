@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { AppBar, Box, Container, Drawer, ListItemIcon, Toolbar } from '@mui/material';
+import { AppBar, Box, Container, Drawer, Link, ListItemIcon, Toolbar } from '@mui/material';
 
 // import components
 import SidebarComponent from '@/components/layouts/Photographer/Sidebar';
@@ -55,7 +55,13 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
         <AppBar position="fixed" sx={{ display: { xs: 'none', sm: 'block' } }}>
           <Toolbar>
             <ListItemIcon>
-              <Image width={295} height={28} alt="icon" src={'/assets/logo-photographer.png'} />
+              <Link
+                onClick={() => {
+                  router.push(`/photographer`);
+                }}
+              >
+                <Image width={295} height={28} alt="icon" src={'/assets/logo-photographer.png'} />
+              </Link>
             </ListItemIcon>
           </Toolbar>
         </AppBar>

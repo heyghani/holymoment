@@ -3,8 +3,9 @@
 import React from 'react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { AppBar, Box, Container, Drawer, IconButton, ListItemIcon, Toolbar } from '@mui/material';
+import { AppBar, Box, Container, Drawer, IconButton, Link, ListItemIcon, Toolbar } from '@mui/material';
 import { Menu } from '@mui/icons-material';
+import { useRouter } from 'next/navigation';
 
 // import components
 import SidebarComponent from '@/components/layouts/User/Sidebar';
@@ -23,6 +24,8 @@ interface DashboardLayoutPageProps {
 
 const drawerWidth = 320;
 const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
+  const router = useRouter();
+
   const path = usePathname();
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -82,7 +85,13 @@ const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
             <AppBar position="fixed">
               <Toolbar>
                 <ListItemIcon>
-                  <Image width={176.23} height={28} alt="icon" src={'/assets/logo.png'} />
+                  <Link
+                    onClick={() => {
+                      router.push(`/`);
+                    }}
+                  >
+                    <Image width={176.23} height={28} alt="icon" src={'/assets/logo.png'} />
+                  </Link>
                 </ListItemIcon>
                 <IconButton
                   color="inherit"
