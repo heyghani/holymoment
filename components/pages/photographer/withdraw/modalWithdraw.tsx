@@ -282,6 +282,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
                           name="payout_target_value"
                           placeholder="Bank Account"
                           value={formik.values.payout_target_value}
+                          inputMode="numeric"
                         />
                       </Stack>
                     </Grid>

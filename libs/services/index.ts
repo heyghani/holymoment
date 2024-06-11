@@ -35,3 +35,4 @@ export { postReportBug as reportBugService } from './common';
 export { getNotification as notificationService } from './common';
 export { getNotificationById as notificationIdService } from './common';
 export { postNotificationById as readNotificationService } from './common';
+export { getCommission as commissionService } from './common';

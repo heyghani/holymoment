@@ -80,7 +80,7 @@ const UploadSuccessPage: React.FC<SuccessPageProps> = props => {
               <Grid item xs={12}>
                 <Divider />
               </Grid>
-              <Grid item xs={12}>
+              {/* <Grid item xs={12}>
                 <Grid container>
                   <Grid xs={6}>
                     <Box>
@@ -125,7 +125,7 @@ const UploadSuccessPage: React.FC<SuccessPageProps> = props => {
                     </Box>
                   </Grid>
                 </Grid>
-              </Grid>
+              </Grid> */}
               <Grid item xs={12}>
                 <Button variant="contained" className="btn btnPrimary" onClick={() => router.push('/')}>
                   View Dashboard

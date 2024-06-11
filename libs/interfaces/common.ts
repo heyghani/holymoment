@@ -52,6 +52,7 @@ interface IResponseData {
   promo?: IPromos;
   direct_checkout?: IResponseDirectCheckout;
   detail_photo?: IResponseDetailPhoto;
+  commission?: string | number;
 }
 
 export interface IResponseDetailPhoto extends IPhotoData {

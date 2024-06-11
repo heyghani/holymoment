@@ -50,7 +50,7 @@ const SelectComponent: React.FC<FieldProps & TextFieldProps & SelectComponentPro
         sx: { mt: 1, ml: 0, fontSize: '12px' } // Adjust as needed
       }}
     >
-      <FormikSelectMenu value={'0'}>-- Select Bank --</FormikSelectMenu>
+      <FormikSelectMenu value={'0'}>-- Please Select --</FormikSelectMenu>
       {options?.map((data, index) => (
         <FormikSelectMenu key={index} value={data.name}>
           <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>

@@ -65,7 +65,7 @@ const WithdrawHistoryPage: React.FC = () => {
     fetchData();
     setTimeout(() => {
       setIsLoading(false);
-    }, 1000);
+    }, 1500);
   }, [state.pagination, state.filter]);
 
   return (

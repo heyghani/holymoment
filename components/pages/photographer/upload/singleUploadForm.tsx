@@ -25,7 +25,7 @@ import useCustomFormik from '@/hooks/useCustomFormik';
 import { IResponseSelect } from '@/libs/interfaces/common';
 
 // import services
-import { photoEventService, photoLocationService, singleUploadService } from '@/libs/services';
+import { commissionService, photoEventService, photoLocationService, singleUploadService } from '@/libs/services';
 
 // import validation
 import { singleUploadSchema } from '@/libs/validations';
@@ -48,6 +48,7 @@ const SingleUploadForm = () => {
   const [location, setLocation] = React.useState<IResponseSelect[]>([{ id: 1, name: 'Select Location' }]);
   const [event, setEvent] = React.useState<IResponseSelect[]>([{ id: 1, name: 'Select Event' }]);
   const [openPreview, setOpenPreview] = React.useState<boolean>(false);
+  const [percentage, setPercentage] = React.useState<number>(0);
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
     open: false,
     type: 'failed'
@@ -156,15 +157,23 @@ const SingleUploadForm = () => {
     if (price === '') return '0';
 
     const priceInt = parseInt(price.replace(/,/g, ''));
-    const earning = priceInt - 20000;
-
+    const earning = Math.round((percentage * priceInt) / 100);
     return formatPrice(earning.toString(), ',');
   };
 
   React.useEffect(() => {
     async function fetchData() {
+      const dataCommission = await commissionService();
       const dataLocation = await photoLocationService();
       const dataEvent = await photoEventService();
+
+      if (dataCommission.data?.commission) {
+        setPercentage(
+          typeof dataCommission.data?.commission === 'string'
+            ? parseInt(dataCommission.data.commission)
+            : dataCommission.data.commission
+        );
+      }
 
       if (dataLocation.data?.location!) {
         setLocation(dataLocation.data.location);
@@ -279,7 +288,7 @@ const SingleUploadForm = () => {
               <Box className="cardComponent" sx={{ gap: '0px !important' }}>
                 <Stack flexDirection={'column'} gap={2} p={1.5}>
                   <Box>
-                    <h2>PHOTO DETAILS</h2>
+                    <h2>PHOTO DETAIL</h2>
                   </Box>
                   <Box>
                     <Grid container spacing={1}>

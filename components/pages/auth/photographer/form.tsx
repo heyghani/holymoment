@@ -3,7 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { Form, FormikProvider } from 'formik';
-import { Box, Button, Grid, Link, Stack, Checkbox } from '@mui/material';
+import { Box, Button, Grid, Link, Stack, Checkbox, IconButton } from '@mui/material';
 
 // import context
 import { StoreContext } from '@/contexts/context';
@@ -19,10 +19,13 @@ import { signInPhotographerService } from '@/libs/services';
 
 // import validations
 import { signInPhotgrapherSchema } from '@/libs/validations';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
 
 const FormLoginPhotographer = () => {
   const { actions } = React.useContext(StoreContext);
   const router = useRouter();
+
+  const [showPassword, setShowPassword] = React.useState<boolean>(false);
 
   const formik = useCustomFormik({
     initialValues: {
@@ -66,7 +69,18 @@ const FormLoginPhotographer = () => {
             fieldType={FormikFieldType.TextField}
             placeholder="Enter Password"
             helperText="Password"
-            type="password"
+            type={showPassword ? 'text' : 'password'}
+            adornmentEndLabel={
+              showPassword ? (
+                <IconButton onClick={() => setShowPassword(false)}>
+                  <Visibility />
+                </IconButton>
+              ) : (
+                <IconButton onClick={() => setShowPassword(true)}>
+                  <VisibilityOff />
+                </IconButton>
+              )
+            }
           />
           <Box>
             <Grid container>
@@ -83,9 +97,9 @@ const FormLoginPhotographer = () => {
                 <p className="label">Remember me</p>
               </Grid>
               <Grid item xs={6} sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'end' }}>
-                <p className="label">
+                {/* <p className="label">
                   <Link color="secondary">Forgot Password ?</Link>
-                </p>
+                </p> */}
               </Grid>
             </Grid>
           </Box>

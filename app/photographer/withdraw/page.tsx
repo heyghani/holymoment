@@ -1,7 +1,8 @@
 'use client';
 // import modules
 import React from 'react';
-import { Button, Container, Grid, Stack, Tab, Tabs } from '@mui/material';
+import dayjs from 'dayjs';
+import { Box, Button, Container, Grid, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { ClockCounterClockwise, Money } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
@@ -16,7 +17,10 @@ import { StoreContext } from '@/contexts/context';
 import { IWithdrawList } from '@/libs/interfaces/common';
 
 // import services
-import { withdrawListService } from '@/libs/services';
+import { balanceInfoService, withdrawListService } from '@/libs/services';
+
+// import utils
+import { formatPrice } from '@/utils/convertNumber';
 
 const WithdrawPage: React.FC = () => {
   const router = useRouter();
@@ -25,6 +29,7 @@ const WithdrawPage: React.FC = () => {
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [openModal, setOpenModal] = React.useState<boolean>(false);
   const [value, setValue] = React.useState(0);
+  const [balanceInfo, setBalanceInfo] = React.useState<number>(0);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     router.push('/photographer/withdraw/history');
   };
@@ -60,12 +65,16 @@ const WithdrawPage: React.FC = () => {
       if (res.data?.withdrawList) {
         setWithdrawList(res.data.withdrawList);
       }
+      const data = await balanceInfoService();
+      if (data.data?.total_earning) {
+        setBalanceInfo(parseInt(data.data?.total_earning as string));
+      }
     };
 
     fetchData();
     setTimeout(() => {
       setIsLoading(false);
-    }, 1000);
+    }, 1500);
   }, [state.pagination, state.filter]);
 
   return (
@@ -96,6 +105,31 @@ const WithdrawPage: React.FC = () => {
         </Grid>
       </Grid>
       <Container className="contentWrapper" maxWidth={false} sx={{ p: '0 !important' }}>
+        <Stack
+          sx={{
+            borderRadius: '15px',
+            border: '1px solid #ffffff10',
+            padding: '20px',
+            backgroundColor: '#1A1A1A',
+            mt: 2
+          }}
+          flexDirection={'row'}
+          justifyContent={'space-between'}
+        >
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <Typography sx={{ fontSize: '14px' }}>Withdrawable Balance</Typography>
+            <h2
+              style={{
+                fontSize: '24px',
+                fontWeight: '800',
+                color: '#FFFFFF'
+              }}
+            >
+              IDR{formatPrice(balanceInfo.toString(), ',')}
+            </h2>
+          </Box>
+          <Typography sx={{ fontSize: '14px' }}>{dayjs().format('DD MMM YYYY')}</Typography>
+        </Stack>
         <TableRequest
           isLoading={isLoading}
           data={withdrawList.data}

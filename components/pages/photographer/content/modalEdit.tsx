@@ -24,7 +24,7 @@ import { IResponseSelect } from '@/libs/interfaces/common';
 import { IPhotoData } from '@/libs/interfaces/user';
 
 // import services
-import { photoLocationService, photoEventService, updatePhotoDetailService } from '@/libs/services';
+import { photoLocationService, photoEventService, updatePhotoDetailService, commissionService } from '@/libs/services';
 
 // import validation
 import { bulkFormSchema } from '@/libs/validations';
@@ -44,6 +44,7 @@ const ModalEdit = (props: ModalBulkProps) => {
 
   const [location, setLocation] = React.useState<IResponseSelect[]>([{ id: 1, name: 'Select Location' }]);
   const [event, setEvent] = React.useState<IResponseSelect[]>([{ id: 1, name: 'Select Event' }]);
+  const [percentage, setPercentage] = React.useState<number>(0);
   const [updated, setUpdated] = React.useState<boolean>(true);
 
   const formatInitialValue = {
@@ -127,8 +128,7 @@ const ModalEdit = (props: ModalBulkProps) => {
     if (price === '') return '0';
 
     const priceInt = parseInt(price.replace(/,/g, ''));
-    const earning = priceInt - 20000;
-
+    const earning = Math.round((percentage * priceInt) / 100);
     return formatPrice(earning.toString(), ',');
   };
 
@@ -147,6 +147,21 @@ const ModalEdit = (props: ModalBulkProps) => {
     const isEqual = _.isEqual(formValue, initialValue);
     setUpdated(isEqual);
   }, [data, formik.values]);
+
+  React.useEffect(() => {
+    async function fetchData() {
+      const dataCommission = await commissionService();
+
+      if (dataCommission.data?.commission) {
+        setPercentage(
+          typeof dataCommission.data?.commission === 'string'
+            ? parseInt(dataCommission.data.commission)
+            : dataCommission.data.commission
+        );
+      }
+    }
+    fetchData();
+  }, []);
 
   return (
     <React.Fragment>

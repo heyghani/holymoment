@@ -643,7 +643,7 @@ export const getTotalUploaded = async (): Promise<IResponseHttp> => {
 export const getPhotoList = async (page: number) => {
   try {
     const session = await getLoginSession();
-    const response = await axiosClient.get(`/api/photographer/photos${page > 1 ? `?page=${page}` : ''}`, {
+    const response = await axiosClient.get(`/api/photographer/photos/downloaded${page > 1 ? `?page=${page}` : ''}`, {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',

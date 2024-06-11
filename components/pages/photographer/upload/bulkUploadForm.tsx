@@ -41,6 +41,7 @@ import { IResponseSelect } from '@/libs/interfaces/common';
 // import validation
 import { bulkFormSchema } from '@/libs/validations';
 import { formatPrice } from '@/utils/convertNumber';
+import { commissionService } from '@/libs/services';
 
 // custom parse format dayjs
 const customParseFormat = require('dayjs/plugin/customParseFormat');
@@ -77,6 +78,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
   const [imagesList, setImagesList] = React.useState<IPhotosList[]>([]);
   const [showUpload, setShowUpload] = React.useState<boolean>(false);
   const [imagePreview, setImagePreview] = React.useState<IPhotosList | null>(null);
+  const [percentage, setPercentage] = React.useState<number>(0);
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
     open: false,
     type: 'failed'
@@ -221,8 +223,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
     if (price === '') return '0';
 
     const priceInt = parseInt(price.replace(/,/g, ''));
-    const earning = priceInt - 20000;
-
+    const earning = Math.round((percentage * priceInt) / 100);
     return formatPrice(earning.toString(), ',');
   };
 
@@ -268,6 +269,21 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
     setImagePreview(updatedImagesList.filter(item => imagePreview?.url === item.url)[0]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formik.values]);
+
+  React.useEffect(() => {
+    async function fetchData() {
+      const dataCommission = await commissionService();
+
+      if (dataCommission.data?.commission) {
+        setPercentage(
+          typeof dataCommission.data?.commission === 'string'
+            ? parseInt(dataCommission.data.commission)
+            : dataCommission.data.commission
+        );
+      }
+    }
+    fetchData();
+  }, []);
 
   return (
     <>
@@ -379,7 +395,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
               <Box className="cardComponent" sx={{ gap: '0px !important' }}>
                 <Stack flexDirection={'column'} gap={2} p={1.5}>
                   <Box>
-                    <h2>PHOTO DETAILS</h2>
+                    <h2>PHOTO DETAIL</h2>
                   </Box>
                   <Box>
                     <Grid container spacing={1}>
