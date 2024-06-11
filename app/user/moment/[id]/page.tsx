@@ -39,7 +39,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   const { searchParams, params } = props;
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
-  const [planType, setPlanType] = React.useState<string>('');
+  const [planType, setPlanType] = React.useState<string>('free');
   const [photo, setPhoto] = React.useState<IPhotoData>();
   const detail: IDetail = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
 
