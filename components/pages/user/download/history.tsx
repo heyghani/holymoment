@@ -6,7 +6,7 @@ import { Box, Button, Divider, IconButton, Stack, Typography } from '@mui/materi
 import Grid from '@mui/material/Grid';
 
 // import modules
-import { CaretRight, CaretLeft, ShoppingCart } from '@phosphor-icons/react';
+import { CaretLeft } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 // import interface
@@ -181,11 +181,11 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
                     IDR{numberUtils(totalPayment || 0, ',')}
                   </Typography>
                 </Stack>
-                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                {/* <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
                   <Button color="primary" variant="contained" className="btn btnPrimary ">
                     Download All
                   </Button>
-                </Stack>
+                </Stack> */}
               </Stack>
             </Box>
           </Grid>
@@ -200,14 +200,13 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
             IDR{numberUtils(totalPayment || 0, ',')}
           </Typography>
         </Box>
-        <Button
+        {/* <Button
           color="primary"
           variant="contained"
           className="btn btnPrimary "
-          onClick={() => router.push(`/user/payment`)}
         >
           Download All
-        </Button>
+        </Button> */}
       </Stack>
     </>
   );
