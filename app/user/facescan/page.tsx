@@ -8,9 +8,18 @@ import dynamic from 'next/dynamic';
 const FaceCameraComponent = dynamic(() => import('@/components/pages/user/facescan/faceCamera'), { ssr: false });
 import FacePromptComponent from '@/components/pages/user/facescan/facePrompt';
 import FaceDeniedComponent from '@/components/pages/user/facescan/faceDenied';
+import NotSupportComponent from '@/components/pages/user/facescan/notSupport';
 
 const FaceScanPage = () => {
   const [accessCamera, setAccessCamera] = React.useState<'granted' | 'prompt' | 'denied'>('prompt');
+  const [isWebGL2Available, setIsWebGL2Available] = React.useState(true);
+  const [isRender, setIsRender] = React.useState(false);
+
+  const checkWebGL2Availability = (): boolean => {
+    // Simulasi fungsi WebGL.isWebGL2Available()
+    const canvas = document.createElement('canvas');
+    return !!(window.WebGL2RenderingContext && canvas.getContext('webgl2'));
+  };
 
   const checkCameraPermission = async () => {
     try {
@@ -29,14 +38,22 @@ const FaceScanPage = () => {
   };
 
   React.useEffect(() => {
-    checkCameraPermission();
+    const checkWebGL = checkWebGL2Availability();
+    if (!checkWebGL) {
+      setIsWebGL2Available(false);
+    } else {
+      setIsRender(true);
+      checkCameraPermission();
+    }
   }, []);
 
-  if (accessCamera === 'granted') {
+  if (!isWebGL2Available) {
+    return <NotSupportComponent />;
+  } else if (isWebGL2Available && isRender && accessCamera === 'granted') {
     return <FaceCameraComponent />;
-  } else if (accessCamera === 'prompt') {
+  } else if (isWebGL2Available && isRender && accessCamera === 'prompt') {
     return <FacePromptComponent />;
-  } else if (accessCamera === 'denied') {
+  } else if (isWebGL2Available && isRender && accessCamera === 'denied') {
     return <FaceDeniedComponent />;
   }
 
