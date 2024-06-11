@@ -70,9 +70,7 @@ const UploadSuccessPage: React.FC<SuccessPageProps> = props => {
                   <Grid xs={6}>
                     <Box>
                       <h3>File Information</h3>
-                      <Typography>
-                        {resolution} | {detailData.filename}
-                      </Typography>
+                      <Typography>{resolution}</Typography>
                     </Box>
                   </Grid>
                 </Grid>

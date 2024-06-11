@@ -191,7 +191,7 @@ const ModalEdit = (props: ModalBulkProps) => {
         />
         <DialogContent sx={{ p: 2, mb: 2 }}>
           <Box sx={{ mb: 2 }}>
-            <h2>EDIT {data?.filename} DETAILS</h2>
+            <h2>EDIT {data?.filename} DETAIL</h2>
           </Box>
           <FormikProvider value={formik}>
             <Form>

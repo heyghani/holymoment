@@ -29,7 +29,12 @@ import { StoreContext } from '@/contexts/context';
 import useCustomFormik from '@/hooks/useCustomFormik';
 
 // import services
-import { allBankDataService, balanceInfoService, withdrawRequestService } from '@/libs/services';
+import {
+  allBankDataService,
+  balanceInfoService,
+  minimumWithdrawService,
+  withdrawRequestService
+} from '@/libs/services';
 
 // import utils
 import { formatPrice } from '@/utils/convertNumber';
@@ -91,6 +96,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
   const [balanceInfo, setBalanceInfo] = React.useState<number>(0);
   const [bankList, setBankList] = React.useState<IResponseSelect[] | []>([]);
   const [withdrawAll, setWithdrawAll] = React.useState<boolean>(false);
+  const [minimumWithdraw, setMinimumWithdraw] = React.useState<number>(10000);
 
   const formik = useCustomFormik({
     initialValues: {
@@ -108,8 +114,8 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
         )
         .test(
           'minimum-amount',
-          'Minimum amount Rp10,000',
-          value => value !== undefined && parseInt(value.replace(/,/g, '')) >= 10000
+          `Minimum amount Rp${formatPrice(minimumWithdraw, ',')}`,
+          value => value !== undefined && parseInt(value.replace(/,/g, '')) >= minimumWithdraw
         )
         .required('Payout Nominal is required')
     }),
@@ -144,12 +150,18 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
     async function fetchData() {
       const data = await balanceInfoService();
       const bankList = await allBankDataService();
+      const withdraw = await minimumWithdrawService();
 
       if (data.data?.total_earning) {
         setBalanceInfo(parseInt(data.data?.total_earning as string));
       }
       if (bankList.data?.bankList) {
         setBankList(bankList.data?.bankList);
+      }
+      if (withdraw.data?.withdraw) {
+        setMinimumWithdraw(
+          typeof withdraw.data?.withdraw === 'string' ? parseInt(withdraw.data.withdraw) : withdraw.data.withdraw
+        );
       }
     }
     fetchData();
@@ -247,7 +259,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
                           size="small"
                           name="payout_request"
                           inputMode="numeric"
-                          placeholder="Minimum Rp10,000"
+                          placeholder={`Minimum Rp${formatPrice(minimumWithdraw, ',')}`}
                           InputProps={{
                             startAdornment: <InputAdornment position="start">Rp</InputAdornment>
                           }}

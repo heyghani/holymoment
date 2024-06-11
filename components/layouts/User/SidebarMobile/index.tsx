@@ -82,9 +82,9 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
       </Box>
 
       <Button
-        color="secondary"
-        variant="outlined"
-        className="btn btnOutline"
+        color="primary"
+        variant="contained"
+        className="btn btnPrimary"
         onClick={async () => {
           localStorageUtils.remove('cartPhotos');
           localStorageUtils.remove('promo_code');

@@ -53,6 +53,7 @@ interface IResponseData {
   direct_checkout?: IResponseDirectCheckout;
   detail_photo?: IPhotoData;
   commission?: string | number;
+  withdraw?: string | number;
 }
 
 export interface IResponseReportContent {
