@@ -249,7 +249,7 @@ const CartContent: React.FC<CartContentProps> = props => {
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
               {cartPhoto?.photos.map(item => {
                 const photo = selectedPhoto.find(o => o.photo_id === item.photo_id);
-                const plan_type = item.status == 1 ? 'free' : 'premium';
+                const plan_type = item.photo.is_purchased && !item.photo.is_paid_premium ? 'premium' : 'free';
                 item.plan_type = plan_type;
 
                 return (
@@ -287,7 +287,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                           defaultValue={plan_type}
                         >
                           <MenuItem value="">Select Package</MenuItem>
-                          <MenuItem value={'free'}>Free Photos</MenuItem>
+                          {plan_type == 'premium' ? null : <MenuItem value={'free'}>Free Photos</MenuItem>}
                           <MenuItem value={'premium'}>Premium - IDR{numberUtils(item.photo.price, ',')}</MenuItem>
                         </Select>
                       </FormControl>
