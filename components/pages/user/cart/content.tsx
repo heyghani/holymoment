@@ -286,7 +286,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                           onChange={e => handleSelectPlan(e, item)}
                           defaultValue={plan_type}
                         >
-                          <MenuItem value="">Select Package</MenuItem>
+                          {/* <MenuItem value="">Select Package</MenuItem> */}
                           {plan_type == 'premium' ? null : <MenuItem value={'free'}>Free Photos</MenuItem>}
                           <MenuItem value={'premium'}>Premium - IDR{numberUtils(item.photo.price, ',')}</MenuItem>
                         </Select>
