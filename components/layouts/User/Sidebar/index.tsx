@@ -94,18 +94,13 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) =>
           <Stack width={'100%'} flexDirection={'row'} alignItems={'center'} gap={2}>
             <Avatar alt={user.fullname} src={user.imageUrl} />
             <Typography
-              noWrap
               component="h4"
               fontWeight={500}
               style={{
                 fontSize: 14,
                 fontWeight: 400,
                 width: '100%',
-                // maxWidth: '120px',
                 textAlign: 'left',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
                 textTransform: 'capitalize'
               }}
             >
