@@ -30,12 +30,15 @@ const ContentLandingComponent = () => {
             >
               Get Started
             </Button>
-            <p className="label" style={{ textAlign: 'center' }}>
-              Already have Holywings apps account?{' '}
-              <Link onClick={() => router.push(`/auth/user/signin`)} color="primary">
-                Sign In
-              </Link>
-            </p>
+
+            <Link
+              onClick={() => router.push(`/auth/user/signin`)}
+              sx={{
+                textAlign: 'center'
+              }}
+            >
+              Already have Holywings apps account? Sign In
+            </Link>
           </Box>
         </Stack>
       </Container>
