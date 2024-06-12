@@ -30,8 +30,13 @@ const set = (key: string, value: object | string): void => {
 
 const remove = (key: string): void => localStorage.removeItem(key);
 
+const clear = (): void => {
+  localStorage.clear();
+};
+
 export default {
   get,
   set,
-  remove
+  remove,
+  clear
 };
