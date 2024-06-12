@@ -273,7 +273,12 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
               <ButtonBase
                 focusRipple
                 onClick={() => {
-                  const params = JSON.stringify(encryptUtils.encrypt(JSON.stringify({ is_at_cart: item.is_at_cart })));
+                  const cart = currentCart?.photos.find(o => o.photo.id === item.photo.id);
+                  const params = JSON.stringify(
+                    encryptUtils.encrypt(
+                      JSON.stringify({ is_at_cart: item.is_at_cart, photo_id: cart?.photo_id || null })
+                    )
+                  );
                   router.push(`/user/moment/${item.photo.id}?detail=${params}`);
                 }}
               >

@@ -33,6 +33,7 @@ interface MomentPageProps {
 
 interface IDetail {
   is_at_cart: boolean;
+  photo_id: number | null;
 }
 
 const MomentPage: React.FC<MomentPageProps> = props => {
@@ -90,6 +91,15 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
+        return;
+      }
+
+      if (detail.is_at_cart && detail.photo_id) {
+        const response = await cartService.removePhoto({ photoId: detail.photo_id });
+        if (!response.isSuccess) {
+          throw new Error(response.message || 'Oops! Something went wrong');
+        }
+        return;
       }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
@@ -102,15 +112,17 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         }
       });
     } finally {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: '1 moment has been added to your cart',
-        type: 'info',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      if (!detail.is_at_cart) {
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: '1 moment has been added to your cart',
+          type: 'info',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
+      }
       router.push(`/user`);
     }
   };
@@ -232,7 +244,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                   disabled={planType ? false : true}
                   onClick={handleCart}
                 >
-                  Add to Cart
+                  {detail.is_at_cart ? 'Remove from Cart' : 'Add to Cart'}
                 </Button>
               </Box>
             </Box>
