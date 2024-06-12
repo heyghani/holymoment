@@ -84,7 +84,10 @@ const FormSignUp = () => {
           />
         </Stack>
         <p className="label">
-          By registering, I agree to HW Group <Link color="primary">Terms & Conditions</Link>
+          By registering, I agree to HW Group{' '}
+          <Link color="primary" onClick={() => router.push('/tnc')}>
+            Terms & Conditions
+          </Link>
         </p>
         <Button
           type="submit"

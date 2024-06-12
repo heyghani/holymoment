@@ -120,7 +120,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
             </Stack>
           </ButtonBase>
         </Box>
-        <ButtonBase className="btnHelp" href="https://hwgroup.id">
+        <ButtonBase className="btnHelp" href="https://hwgroup.id" target="_blank">
           <Stack
             className="btnContent withBg"
             flexDirection={'row'}
