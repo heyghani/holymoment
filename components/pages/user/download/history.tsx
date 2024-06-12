@@ -124,7 +124,7 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
                   }
 
                   if (tax.discount_type == 'FixPrice') totalPaid = tax.raw_value;
-                  totalPayment = totalPayment - totalPaid;
+                  totalPayment = totalPayment + totalPaid;
                   return (
                     <Stack key={tax.id} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
                       <Box>
