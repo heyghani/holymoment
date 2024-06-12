@@ -123,18 +123,20 @@ const CartContent: React.FC<CartContentProps> = props => {
   const getTotals = () => {
     let totalPrice = 0;
     let paidCount = 0;
+    let freeCount = 0;
 
     selectedPhoto.forEach(item => {
       if (item.plan_type === 'premium') {
         totalPrice += item.photo.price;
         paidCount += 1;
       }
+      if (item.plan_type === 'free') freeCount += 1;
     });
 
-    return { totalPrice, paidCount };
+    return { totalPrice, paidCount, freeCount };
   };
 
-  const { totalPrice, paidCount } = getTotals();
+  const { totalPrice, paidCount, freeCount } = getTotals();
 
   const handleCheckout = async () => {
     try {
@@ -309,6 +311,9 @@ const CartContent: React.FC<CartContentProps> = props => {
                     Total
                   </Typography>
                   <Typography noWrap component="p">
+                    {freeCount} Free Photos
+                  </Typography>
+                  <Typography noWrap component="p">
                     {paidCount} Paid Photos
                   </Typography>
                 </Box>
@@ -332,6 +337,9 @@ const CartContent: React.FC<CartContentProps> = props => {
       </Box>
       <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
         <Box>
+          <Typography noWrap component="p">
+            {freeCount} Free Photos
+          </Typography>
           <Typography noWrap component="p">
             {paidCount} Paid Photos
           </Typography>

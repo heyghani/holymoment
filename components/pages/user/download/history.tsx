@@ -45,25 +45,36 @@ const DownloadHistoryContent: React.FC<DownloadHistoryContentProps> = props => {
         <Grid container spacing={5}>
           <Grid item md={12} lg={7} maxWidth={'100vw'}>
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
-              {transaction?.photos.map(item => (
-                <Stack key={item.download_url} className="cartList" flexDirection={'row'} alignItems={'center'} gap={4}>
-                  <img src={item.photo.url} alt="" />
-                  <Box maxWidth={'50%'} className="cartListDetail">
-                    <Typography noWrap component="h4" fontWeight={700}>
-                      {item.photo.filename}
-                    </Typography>
-                    <Typography noWrap component="p" gutterBottom>
-                      {item.photo.location}
-                    </Typography>
-                    <Typography noWrap component="p" gutterBottom>
-                      By @{item.photo.photographer.username}
-                    </Typography>
-                    <Typography noWrap mt={2}>
-                      {item.status == 1 ? 'Free Photos' : `Premium - IDR${numberUtils(item.photo.price, ',')}`}
-                    </Typography>
-                  </Box>
-                </Stack>
-              ))}
+              {transaction?.photos.map(item => {
+                if (item.status > 0) {
+                  return (
+                    <Stack
+                      key={item.download_url}
+                      className="cartList"
+                      flexDirection={'row'}
+                      alignItems={'center'}
+                      gap={4}
+                    >
+                      <img src={item.photo.url} alt="" />
+                      <Box maxWidth={'50%'} className="cartListDetail">
+                        <Typography noWrap component="h4" fontWeight={700}>
+                          {item.photo.filename}
+                        </Typography>
+                        <Typography noWrap component="p" gutterBottom>
+                          {item.photo.location}
+                        </Typography>
+                        <Typography noWrap component="p" gutterBottom>
+                          By @{item.photo.photographer.username}
+                        </Typography>
+                        <Typography noWrap mt={2}>
+                          {item.status == 1 ? 'Free Photos' : `Premium - IDR${numberUtils(item.photo.price, ',')}`}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  );
+                }
+                return null;
+              })}
             </Stack>
           </Grid>
           <Grid item md={12} lg={5} width={'100vw'} className="summaryCard">
