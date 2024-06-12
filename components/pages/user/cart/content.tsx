@@ -252,7 +252,7 @@ const CartContent: React.FC<CartContentProps> = props => {
               {cartPhoto?.photos.map(item => {
                 const photo = selectedPhoto.find(o => o.photo_id === item.photo_id);
                 const plan_type = item.photo.is_purchased && !item.photo.is_paid_premium ? 'premium' : 'free';
-                item.plan_type = plan_type;
+                if (!item.plan_type) item.plan_type = plan_type;
 
                 return (
                   <Stack
