@@ -223,7 +223,7 @@ const CartContent: React.FC<CartContentProps> = props => {
       <Box mt={8} className="contentWrapper cartComponent">
         <Grid container spacing={5}>
           <Grid item md={12} lg={7} maxWidth={'100vw'}>
-            <Typography ml={1} noWrap component="h3" color={'#8D8D8D'}>
+            <Typography ml={1} component="h3" color={'#8D8D8D'}>
               Your image will start downloading after payment process done
             </Typography>
             <Stack mt={4} mb={3} flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'}>
