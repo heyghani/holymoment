@@ -1,7 +1,7 @@
 'use client';
 // import comoponents
 import Image from 'next/image';
-import { Box, Container, Stack, Button, Link, ButtonBase } from '@mui/material';
+import { Box, Container, Stack, Button, Link, ButtonBase, Typography } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
 
@@ -34,10 +34,16 @@ const ContentLandingComponent = () => {
             <Link
               onClick={() => router.push(`/auth/user/signin`)}
               sx={{
-                textAlign: 'center'
+                textAlign: 'center',
+                textDecoration: 'none',
+                color: '#8d8d8d',
+                fontSize: '14px'
               }}
             >
-              Already have Holywings apps account? Sign In
+              Already have Holywings apps account?{' '}
+              <Typography component={'span'} sx={{ textDecoration: 'underline', color: '#FFC90D', fontSize: '14px' }}>
+                Sign In
+              </Typography>
             </Link>
           </Box>
         </Stack>
