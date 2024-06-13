@@ -211,9 +211,9 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
       >
         <Box
           component="img"
-          src={'/assets/RequestWithdraw.png'}
+          src={'/assets/waiting.png'}
           alt=""
-          sx={{ width: '180px', position: 'absolute', top: '-100px', left: '30px', zIndex: '9999' }}
+          sx={{ width: 275, position: 'absolute', top: '-120px', left: '0px', zIndex: '9999' }}
         />
         <DialogContent sx={{ p: 2, mb: 2 }}>
           <Box sx={{ mb: 2 }}>
