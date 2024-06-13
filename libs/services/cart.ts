@@ -309,3 +309,45 @@ export const directCheckoutPhoto = async (body: IDirectCheckoutPhoto): Promise<I
     } as IResponseHttp;
   }
 };
+
+export const preCheckPayment = async (body: { promo_code?: string }): Promise<IResponseHttp> => {
+  try {
+    const session = await getLoginSession();
+    const response = await axiosClient.post('/api/cart/payment/precheck', body, {
+      headers: {
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        preCheckPayment: data.data
+      }
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`cart, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};

@@ -54,6 +54,12 @@ interface IResponseData {
   detail_photo?: IPhotoData;
   commission?: string | number;
   withdraw?: string | number;
+  preCheckPayment?: IPreCheckPayment;
+}
+
+export interface IPreCheckPayment {
+  bypass_payment: boolean;
+  session_id: string;
 }
 
 export interface IResponseReportContent {
