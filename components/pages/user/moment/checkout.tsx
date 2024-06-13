@@ -116,9 +116,6 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                       Sub Total
                     </Typography>
                     <Typography noWrap component="p">
-                      {cart?.free_photos.length || 0} Free Photos
-                    </Typography>
-                    <Typography noWrap component="p">
                       {cart?.paid_photos.length || 0} Paid Photos
                     </Typography>
                   </Box>
