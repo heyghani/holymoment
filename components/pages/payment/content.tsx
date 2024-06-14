@@ -52,11 +52,21 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
           body.promo_code = promo.code;
         }
         response = await cartService.directCheckoutPhoto(body);
+        const { data } = response;
+        if (data?.direct_checkout?.payment_pending_url) {
+          router.push(
+            `/user/payment/status/${data?.direct_checkout.session_id}?payment_status=waiting&type=cart&id=${props.id}`
+          );
+        }
         setCart(response.data?.direct_checkout);
       }
 
       if (props.type == 'cart') {
         response = await cartService.getCurrentCart({ promo_code: promo?.code || '' });
+        const { data } = response;
+        if (data?.cart?.payment_pending_url) {
+          router.push(`/user/payment/status/${data?.cart.session_id}?payment_status=waiting&type=cart&id=${props.id}`);
+        }
         setCart(response.data?.cart);
       }
     } catch (error: any) {

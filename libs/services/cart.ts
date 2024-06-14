@@ -121,7 +121,10 @@ export const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseH
           paid_photos: data.data.paid_photos,
           taxes: data.data.taxes,
           promos: data.data.promos,
-          total: data.data.total
+          total: data.data.total,
+          expired_at: data.data.expired_at,
+          is_payment_pending: data.data.is_payment_pending,
+          payment_pending_url: data.data.payment_pending_url
         }
       }
     } as IResponseHttp;

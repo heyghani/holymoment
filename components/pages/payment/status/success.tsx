@@ -9,7 +9,7 @@ import { useRouter } from 'next/navigation';
 interface PaymentSuccessPageProps {
   param: {
     session_id: string;
-    payment_status: 'success' | 'failed' | '';
+    payment_status: 'success' | 'failed' | 'waiting' | '';
   };
 }
 

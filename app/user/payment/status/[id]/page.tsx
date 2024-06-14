@@ -6,14 +6,16 @@ import React from 'react';
 // import modules
 import PaymentFailedComponent from '@/components/pages/payment/status/failed';
 import PaymentSuccessComponent from '@/components/pages/payment/status/success';
-// import PaymentWaitingComponent from '@/components/pages/payment/status/waiting';
+import PaymentWaitingComponent from '@/components/pages/payment/status/waiting';
 
 interface PaymentStatusPageProps {
   params: {
     id: string;
   };
   searchParams: {
-    payment_status: 'success' | 'failed' | '';
+    payment_status: 'success' | 'failed' | 'waiting' | '';
+    type: 'direct_checkout' | 'cart' | '';
+    id: number;
   };
 }
 
@@ -28,9 +30,9 @@ const PaymentStatusPage: React.FC<PaymentStatusPageProps> = props => {
     return <PaymentSuccessComponent param={{ session_id: params.id, ...searchParams }} />;
   }
 
-  // if (searchParams.is_payment_pending) {
-  //   return <PaymentWaitingComponent payment={payment} />;
-  // }
+  if (searchParams.payment_status == 'waiting') {
+    return <PaymentWaitingComponent type={searchParams.type} id={searchParams.id} />;
+  }
 };
 
 export default PaymentStatusPage;

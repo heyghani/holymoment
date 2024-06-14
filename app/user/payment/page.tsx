@@ -6,6 +6,7 @@ import PaymentContent from '@/components/pages/payment/content';
 
 // import services
 import { cartService } from '@/libs/services';
+import { redirect } from 'next/navigation';
 
 const fetchCurrentCart = async (promo_code: string = '') => {
   const res = await cartService.getCurrentCart({ promo_code });
@@ -31,10 +32,20 @@ const PaymentPage: React.FC<PaymentPageProps> = async props => {
     const res = await directCheckout(props.searchParams.id);
     type = 'direct_checkout';
     currentCart = res.data?.direct_checkout;
+    if (res.data?.cart?.payment_pending_url) {
+      redirect(
+        `/user/payment/status/${res.data?.cart.session_id}?payment_status=waiting&type=direct_checkout&id=${props.searchParams.id}`
+      );
+    }
   } else {
     type = 'cart';
     const res = await fetchCurrentCart();
     currentCart = res.data?.cart;
+    if (res.data?.cart?.payment_pending_url) {
+      redirect(
+        `/user/payment/status/${res.data?.cart.session_id}?payment_status=waiting&type=cart&id=${props.searchParams.id}`
+      );
+    }
   }
 
   return <PaymentContent cart={currentCart} type={type} id={props.searchParams.id} />;

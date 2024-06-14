@@ -95,6 +95,9 @@ export interface IResponseCart {
   taxes: ITaxes[];
   promos: IPromos[];
   total_price: number;
+  expired_at: string | null;
+  is_payment_pending: boolean;
+  payment_pending_url: string | null;
 }
 
 export interface IResponseDirectCheckout {
@@ -110,6 +113,9 @@ export interface IResponseDirectCheckout {
   paid_photos: IPhotos[];
   taxes: ITaxes[];
   promos: IPromos[];
+  expired_at: string | null;
+  is_payment_pending: boolean;
+  payment_pending_url: string | null;
 }
 
 export interface IResponsePayment {
