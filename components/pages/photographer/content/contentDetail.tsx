@@ -154,7 +154,7 @@ const ContentDetail = (props: ContentDetailProps) => {
                     {contentDetail?.location}
                   </Typography>
                   <Typography sx={{ color: 'white', fontWeight: '600', fontSize: '16px' }}>
-                    {dayjs(contentDetail?.session_uploaded_at).format('ddd, DD MMMM YYYY')}
+                    {dayjs(contentDetail?.photo_date).format('ddd, DD MMMM YYYY')}
                   </Typography>
                 </Stack>
               </Grid>
@@ -175,7 +175,7 @@ const ContentDetail = (props: ContentDetailProps) => {
                   <Stack flexDirection={'column'} alignItems={'start'}>
                     <Typography sx={{ fontSize: '16px' }}>Upload Date</Typography>
                     <Typography sx={{ color: 'white', fontWeight: '600', fontSize: '16px' }}>
-                      {dayjs(contentDetail?.photo_date).format('ddd, DD MMMM YYYY')}
+                      {dayjs(contentDetail?.session_uploaded_at).format('ddd, DD MMMM YYYY')}
                     </Typography>
                   </Stack>
                   <Stack flexDirection={'column'} alignItems={'start'}>

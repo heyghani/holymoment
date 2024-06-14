@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { Button, Dialog, DialogContent, DialogTitle, Grid, Typography } from '@mui/material';
+import { Box, Button, CircularProgress, Dialog, DialogContent, DialogTitle, Grid, Typography } from '@mui/material';
 import BulkUploadProgress from './bulkUploadProgress';
 import { BulkImage } from '@/libs/interfaces/photographer';
 import { bulkUploadService } from '@/libs/services';
@@ -36,6 +36,7 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
   const { show, handleClose, uploadList, setUploadList, handleOpenResponse, handleReset } = props;
   const [dataUpload, setDataUpload] = React.useState<BulkImage[] | []>([]);
   const [retryUpload, setRetryUpload] = React.useState<boolean>(false);
+  const [isLoading, setIsLoading] = React.useState<boolean>(true);
 
   React.useEffect(() => {
     let canUpload: boolean = false;
@@ -53,6 +54,7 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
         event_tags: item.data.event_tags || []
       }));
       setDataUpload(data);
+      setIsLoading(true);
       uploadData(data);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -62,9 +64,11 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
     const res = await bulkUploadService({ photos: dataUpload });
 
     if (res.isSuccess) {
+      setIsLoading(false);
       handleOpenResponse(true, 'success');
       handleReset();
     } else {
+      setIsLoading(false);
       setRetryUpload(true);
       handleOpenResponse(true, 'failed');
     }
@@ -98,7 +102,24 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
         </DialogContent>
         <DialogContent sx={{ p: 2, mb: 2 }}>
           <Grid container spacing={2}>
-            {uploadList && uploadList.length > 0 ? (
+            {isLoading ? (
+              <Grid
+                item
+                xs={12}
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '20px',
+                  height: '150px',
+                  width: '530px'
+                }}
+              >
+                <CircularProgress />
+                <Typography sx={{ fontSize: '16px' }}>File has been uploaded, please wait ...</Typography>
+              </Grid>
+            ) : uploadList && uploadList.length > 0 ? (
               uploadList.map((item, index) => (
                 <Grid item xs={12} key={index}>
                   <BulkUploadProgress image={item} index={index} setSessionId={setUploadList} upload={show} />
@@ -107,16 +128,20 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
             ) : (
               <></>
             )}
-            <Grid item xs={12}>
-              <Button
-                disabled={!retryUpload}
-                onClick={() => handleRetry()}
-                variant="contained"
-                className="btn btnPrimary"
-              >
-                Retry Upload
-              </Button>
-            </Grid>
+            {isLoading ? (
+              <></>
+            ) : (
+              <Grid item xs={12}>
+                <Button
+                  disabled={!retryUpload}
+                  onClick={() => handleRetry()}
+                  variant="contained"
+                  className="btn btnPrimary"
+                >
+                  Retry Upload
+                </Button>
+              </Grid>
+            )}
           </Grid>
         </DialogContent>
       </Dialog>

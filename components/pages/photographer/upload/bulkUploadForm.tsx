@@ -76,7 +76,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
 
   const [openPreview, setOpenPreview] = React.useState<boolean>(false);
   const [imagesList, setImagesList] = React.useState<IPhotosList[]>([]);
-  const [showUpload, setShowUpload] = React.useState<boolean>(false);
+  const [showUpload, setShowUpload] = React.useState<boolean>(true);
   const [imagePreview, setImagePreview] = React.useState<IPhotosList | null>(null);
   const [percentage, setPercentage] = React.useState<number>(0);
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
@@ -247,9 +247,51 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
     },
     validationSchema: bulkFormSchema,
     onSubmit: async payload => {
-      setShowUpload(true);
+      const checkData = validationData(imagesList);
+
+      if (checkData) {
+        setShowUpload(true);
+      }
+
+      if (!checkData) {
+        actions.UPDATE_NOTIFICATION({
+          message: 'Some of photo(s) missing required information',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          },
+          show: true,
+          type: 'error'
+        });
+      }
     }
   });
+
+  const validationData = (data: IPhotosList[]): boolean => {
+    const isValidImageData = (imageData: ImageData): boolean => {
+      return (
+        typeof imageData.location === 'string' &&
+        imageData.location.trim() !== '' &&
+        typeof imageData.date_taken === 'string' &&
+        imageData.date_taken.trim() !== '' &&
+        typeof imageData.price === 'string' &&
+        imageData.price.trim() !== ''
+      );
+    };
+
+    const isValidPhoto = (photo: IPhotosList): boolean => {
+      return (
+        typeof photo.session_id === 'string' &&
+        typeof photo.name === 'string' &&
+        typeof photo.resolution === 'string' &&
+        photo.photo instanceof File &&
+        typeof photo.url === 'string' &&
+        isValidImageData(photo.data)
+      );
+    };
+
+    return data.every(isValidPhoto);
+  };
 
   React.useEffect(() => {
     const updatedImagesList = imagesList.map(image => {

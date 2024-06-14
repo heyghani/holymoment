@@ -267,7 +267,7 @@ const DownloadContentComponent = () => {
                     </Box>
                   </ImageListItem>
                 ))
-              ) : (
+              ) : isLoading ? (
                 <Box
                   sx={{
                     display: 'flex',
@@ -279,6 +279,27 @@ const DownloadContentComponent = () => {
                 >
                   <CircularProgress />
                 </Box>
+              ) : (
+                <ImageListItem sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                  <Stack alignItems="center" justifyContent="center" height={640}>
+                    <Image
+                      src={'/assets/gif/photos-frame.gif'}
+                      alt="Image"
+                      width={240}
+                      height={240}
+                      style={{ maxWidth: '240px' }}
+                    />
+
+                    <Typography fontSize="20px" fontWeight={600} mt={2} sx={{ color: 'white' }}>
+                      No content available
+                    </Typography>
+                    <Typography fontSize="16px" fontWeight={400} sx={{ textAlign: 'center' }}>
+                      Once recorded, your data will paint the picture.
+                      <br />
+                      Start uploading some content now
+                    </Typography>
+                  </Stack>
+                </ImageListItem>
               )}
             </ImageList>
             {isLoading && downloadData.list.content && downloadData.list.content.length > 0 ? (

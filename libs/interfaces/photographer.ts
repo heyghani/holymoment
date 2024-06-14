@@ -23,7 +23,7 @@ export interface IContentData {
 }
 
 export interface IPhotoList {
-  content: IPhotoData[];
+  content: IPhotoData[] | [];
   page: number;
   lastPage: number;
   total: number;
