@@ -272,7 +272,9 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
               </Stack>
               <p className="label">
                 By clicking Pay with Credit/Debit Card, i agree to the THIRDPAYMENTGTWY{' '}
-                <Link color="primary">Terms & Conditions</Link>
+                <Link color="primary" onClick={() => router.push('/user/tnc')}>
+                  Terms & Conditions
+                </Link>
               </p>
             </Stack>
           </Grid>
