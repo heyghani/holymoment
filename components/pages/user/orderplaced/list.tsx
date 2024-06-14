@@ -12,7 +12,7 @@ import {
   Stack,
   Typography
 } from '@mui/material';
-import { CaretLeft, DownloadSimple } from '@phosphor-icons/react';
+import { DownloadSimple } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 import Image from 'next/image';
@@ -85,9 +85,7 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
         alignItems={'center'}
         justifyContent={'space-between'}
       >
-        <IconButton aria-label="back" onClick={() => router.back()}>
-          <CaretLeft size={24} />
-        </IconButton>
+        <IconButton aria-label="back"></IconButton>
         <h2>Order Placed</h2>
         <Box width={32}></Box>
       </Stack>
