@@ -54,8 +54,6 @@ const MomentPage: React.FC<MomentPageProps> = props => {
       const response = await downloadService.detailPhoto(params.id);
       const { data } = response;
       setPhoto(data?.detail_photo);
-      const isPurchasedFree = data?.detail_photo?.is_purchased && !data?.detail_photo?.is_paid_premium ? true : false;
-      setPlanType(isPurchasedFree ? 'premium' : 'free');
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,
