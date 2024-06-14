@@ -69,6 +69,9 @@ const CartContent: React.FC<CartContentProps> = props => {
           });
         }
       });
+
+      const selectedStorage = localStorageUtils.get('selected_cart') || [];
+      if (selectedStorage.length > 0) setSelectedPhoto(selectedStorage);
     }
   }, []);
 
@@ -153,6 +156,7 @@ const CartContent: React.FC<CartContentProps> = props => {
         });
         const response = await cartService.checkoutPhoto(body);
         if (response.isSuccess) {
+          localStorageUtils.set('selected_cart', selectedPhoto);
           router.push(nextRouter);
         }
       }

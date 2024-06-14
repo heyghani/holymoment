@@ -44,6 +44,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   const [photo, setPhoto] = React.useState<IPhotoData>();
   const detail: IDetail = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
   const isPurchasedFree = photo?.is_purchased && !photo.is_paid_premium ? true : false;
+  const [isAtCart, setIsAtCart] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     fetchData();
@@ -52,6 +53,9 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   const fetchData = async () => {
     try {
       const response = await downloadService.detailPhoto(params.id);
+      const res = await cartService.getCurrentCart({ promo_code: '' });
+      const findCart = res.data?.cart?.photos.find(o => o.photo_id == detail.photo_id);
+      if (findCart) setIsAtCart(true);
       const { data } = response;
       setPhoto(data?.detail_photo);
     } catch (error: any) {
@@ -84,7 +88,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         localStorageUtils.set('cartPhotos', [...cartStorage, { plan_type: planType || null, photoId: photo?.id }]);
       }
 
-      if (!detail.is_at_cart && photo) {
+      if (!isAtCart && photo) {
         const response = await cartService.addPhoto({ photo_ids: [photo.id] });
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
@@ -92,7 +96,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         return;
       }
 
-      if (detail.is_at_cart && detail.photo_id) {
+      if (isAtCart && detail.photo_id) {
         const response = await cartService.removePhoto({ photoId: detail.photo_id });
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
@@ -110,7 +114,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         }
       });
     } finally {
-      if (!detail.is_at_cart) {
+      if (!isAtCart) {
         actions.UPDATE_NOTIFICATION({
           show: true,
           message: '1 moment has been added to your cart',
@@ -239,10 +243,10 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                   endIcon={<ShoppingCart weight="bold" />}
                   variant="contained"
                   className="btn btnPrimary"
-                  disabled={planType ? false : true}
+                  disabled={planType || isAtCart ? false : true}
                   onClick={handleCart}
                 >
-                  {detail.is_at_cart ? 'Remove from Cart' : 'Add to Cart'}
+                  {isAtCart ? 'Remove from Cart' : 'Add to Cart'}
                 </Button>
               </Box>
             </Box>

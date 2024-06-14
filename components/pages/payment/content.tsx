@@ -84,6 +84,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
 
   const handlePayment = async () => {
     try {
+      localStorageUtils.remove('selected_photo');
       const body: IPaymentBody = {
         success_redirect_url: `${process.env.NEXT_PUBLIC_BASE_URL}/user/payment/status/${cart?.session_id}?payment_status=success`,
         failed_redirect_url: `${process.env.NEXT_PUBLIC_BASE_URL}/user/payment/status/${cart?.session_id}?payment_status=failed`
