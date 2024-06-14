@@ -467,7 +467,7 @@ export const postUpdatePhotoDetail = async (id: string, body: FormData): Promise
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`temp photo, ${error}`);
+    loggerUtils.error(`update photo, ${error}`);
     return {
       isSuccess: false,
       status,

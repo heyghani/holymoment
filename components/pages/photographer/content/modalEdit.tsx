@@ -68,7 +68,7 @@ const ModalEdit = (props: ModalBulkProps) => {
       const formData = new FormData();
       formData.append('location', payload.location);
       formData.append('date_taken', payload.date_taken);
-      formData.append('price', payload.price);
+      formData.append('price', payload.price.replace(/,/g, ''));
       formData.append('time_taken', payload.time_taken ? payload.time_taken : '00:00:00');
 
       if (payload.event_tags.length > 0) {
