@@ -30,6 +30,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const [cart, setCart] = React.useState(props.cart);
+  const [promoCode, setPromoCode] = React.useState<string>('');
   const paid = props.cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
 
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
@@ -49,9 +50,42 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
   const fetchData = async (promo_code?: string) => {
     try {
       const discount_code = promo_code || '';
+      setPromoCode(discount_code);
       const response = await cartService.getCurrentCart({ promo_code: discount_code });
       const { data } = response;
       setCart(data?.cart);
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
+
+  const handlePreCheckPayment = async () => {
+    try {
+      const body: { promo_code?: string } = {};
+      if (promoCode) body.promo_code = promoCode;
+      const response = await cartService.preCheckPayment(body);
+      const { data, isSuccess } = response;
+
+      if (!response.isSuccess) {
+        throw new Error(response.message || 'Oops! Something went wrong');
+      }
+
+      if (isSuccess) {
+        if (data?.preCheckPayment?.bypass_payment) {
+          router.push(`/user/orderplaced?session_id=${data.preCheckPayment.session_id}`);
+          return;
+        }
+
+        router.push(`/user/payment`);
+      }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,
@@ -218,7 +252,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
                 className="btn btnPrimary mobileHidden"
-                onClick={() => router.push(`/user/payment`)}
+                onClick={handlePreCheckPayment}
               >
                 Place Order
               </Button>

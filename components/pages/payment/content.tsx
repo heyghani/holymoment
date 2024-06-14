@@ -275,9 +275,11 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
                     <Typography noWrap component="h3" fontWeight={700} gutterBottom>
                       Sub Total
                     </Typography>
-                    <Typography noWrap component="p">
-                      {cart?.free_photos.length || 0} Free Photos
-                    </Typography>
+                    {props.type == 'direct_checkout' ? null : (
+                      <Typography noWrap component="p">
+                        {cart?.free_photos.length || 0} Free Photos
+                      </Typography>
+                    )}
                     <Typography noWrap component="p">
                       {cart?.paid_photos.length || 0} Paid Photos
                     </Typography>
