@@ -6,10 +6,14 @@ import { Box, Stack, Typography, Link, Button, ButtonBase } from '@mui/material'
 import Image from 'next/image';
 import { ListBullets, File, LockSimple, CaretRight, WhatsappLogo, Bug } from '@phosphor-icons/react';
 import { usePathname, useRouter } from 'next/navigation';
+import { IResponseDirectChat } from '@/libs/interfaces/common';
 
-interface HelpContentProps {}
+interface HelpContentProps {
+  directChat?: IResponseDirectChat;
+}
 
 const HelpContent: React.FC<HelpContentProps> = props => {
+  const { directChat } = props;
   const router = useRouter();
   const pathname = usePathname();
 
@@ -79,7 +83,12 @@ const HelpContent: React.FC<HelpContentProps> = props => {
               <CaretRight size={18} color={'#FFC90D'} />
             </Stack>
           </ButtonBase>
-          <ButtonBase className="btnHelp" onClick={() => router.push(`/${masterPath}/help`)}>
+          <ButtonBase
+            className="btnHelp"
+            onClick={() => {
+              if (directChat) window.location.href = directChat.direct_chat_link;
+            }}
+          >
             <Stack
               className="btnContent withBg"
               flexDirection={'row'}

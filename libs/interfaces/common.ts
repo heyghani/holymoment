@@ -56,6 +56,12 @@ interface IResponseData {
   withdraw?: string | number;
   preCheckPayment?: IPreCheckPayment;
   faq?: IResponseFAQ[];
+  direct_chat?: IResponseDirectChat;
+}
+
+export interface IResponseDirectChat {
+  direct_chat_link: string;
+  status: number;
 }
 
 export interface IPreCheckPayment {

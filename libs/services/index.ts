@@ -38,3 +38,4 @@ export { postNotificationById as readNotificationService } from './common';
 export { getCommission as commissionService } from './common';
 export { getMinimumWithdraw as minimumWithdrawService } from './common';
 export { getFAQ as FAQService } from './common';
+export { getDirectChat as directChatService } from './common';
