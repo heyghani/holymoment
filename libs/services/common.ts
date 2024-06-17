@@ -274,3 +274,45 @@ export const getMinimumWithdraw = async (): Promise<IResponseHttp> => {
     } as IResponseHttp;
   }
 };
+
+export const getFAQ = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
+  try {
+    const response = await axiosClient.get('/api/faq', {
+      headers: {
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        faq: data.data
+      }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.data?.data?.status || status;
+    }
+
+    loggerUtils.error(`faq, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};

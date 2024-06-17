@@ -55,6 +55,7 @@ interface IResponseData {
   commission?: string | number;
   withdraw?: string | number;
   preCheckPayment?: IPreCheckPayment;
+  faq?: IResponseFAQ[];
 }
 
 export interface IPreCheckPayment {
@@ -193,4 +194,16 @@ export interface IResponseViewTransaction {
   promos: IPromos[];
   free: IPhotoDownload[];
   paid: IPhotoDownload[];
+}
+
+export interface IResponseFAQ {
+  id: number;
+  name: string;
+  items: FAQItems[];
+}
+
+interface FAQItems {
+  id: number;
+  title: string;
+  content: string;
 }
