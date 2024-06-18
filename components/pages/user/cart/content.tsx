@@ -344,11 +344,8 @@ const CartContent: React.FC<CartContentProps> = props => {
       </Box>
       <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
         <Box>
-          <Typography noWrap component="p">
-            {freeCount} Free Photos
-          </Typography>
-          <Typography noWrap component="p">
-            {paidCount} Paid Photos
+          <Typography noWrap component="p" fontSize={'12px !important'}>
+            {freeCount} Free, {paidCount} Paid Photos
           </Typography>
           <Typography noWrap component="h3">
             IDR{numberUtils(totalPrice, ',')}

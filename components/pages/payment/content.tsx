@@ -138,6 +138,21 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
     });
   };
 
+  const TotalPayment = () => {
+    return (
+      <React.Fragment>
+        <Box className={'totalComponent'}>
+          <Typography noWrap component="p">
+            Total Payment
+          </Typography>
+          <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+            IDR{numberUtils(cart?.total || 0, ',')}
+          </Typography>
+        </Box>
+      </React.Fragment>
+    );
+  };
+
   return (
     <Box className="withPadding paymentPage">
       <Stack
@@ -355,20 +370,12 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
                   );
                 })}
               </Stack>
-              <Stack mt={4} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
-                <Box>
-                  <Typography noWrap component="h3" gutterBottom>
-                    Total Payment
-                  </Typography>
-                  <Typography noWrap component="h3" fontWeight={700}>
-                    IDR{numberUtils(cart?.total || 0, ',')}
-                  </Typography>
-                </Box>
-              </Stack>
-
+              <Box className="mobileHidden" mt={4}>
+                <TotalPayment />
+              </Box>
               <Button
                 color="primary"
-                sx={{ mt: 5, mb: 0.5 }}
+                sx={{ mt: 2, mb: 0.5 }}
                 variant="contained"
                 className="btn btnPrimary"
                 disabled={selectedMethod ? false : true}
@@ -381,8 +388,9 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
         </Grid>
       </Box>
       <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
+        <TotalPayment />
+
         <Button
-          sx={{ width: '100% !important' }}
           color="primary"
           variant="contained"
           className="btn btnPrimary"

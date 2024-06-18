@@ -302,7 +302,8 @@
   }
 
   .cartComponent .MuiGrid-root>.MuiGrid-item{
-    padding-left: 32px;
+    /* padding-left: 32px; */
+    max-width: 100%;
   }
 
   .btnCheckoutMobile{
@@ -508,9 +509,6 @@
 
   }
 
-  .totalComponent h3{
-    font-size: 18px !important;
-  }
 
  
 }
