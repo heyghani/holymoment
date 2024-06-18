@@ -71,7 +71,10 @@ const CartContent: React.FC<CartContentProps> = props => {
       });
 
       const selectedStorage = localStorageUtils.get('selected_cart') || [];
-      if (selectedStorage.length > 0) setSelectedPhoto(selectedStorage);
+      if (selectedStorage.length > 0) {
+        setSelectedPhoto(selectedStorage);
+        localStorageUtils.remove('selected_cart');
+      }
     }
   }, []);
 
