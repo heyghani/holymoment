@@ -64,8 +64,8 @@ export const postFaceScan = async (body: FormData): Promise<IResponseHttp> => {
 };
 
 export const getUserMe = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get('/api/auth/me', {
       headers: {
         'Content-Type': 'application/json',

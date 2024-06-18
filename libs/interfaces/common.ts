@@ -57,6 +57,12 @@ interface IResponseData {
   preCheckPayment?: IPreCheckPayment;
   faq?: IResponseFAQ[];
   direct_chat?: IResponseDirectChat;
+  account_setting?: IResponseAccountSetting;
+}
+
+export interface IResponseAccountSetting {
+  account_setting_link: string;
+  status: number;
 }
 
 export interface IResponseDirectChat {

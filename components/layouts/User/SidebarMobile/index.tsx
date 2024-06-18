@@ -15,15 +15,16 @@ import {
   Stack
 } from '@mui/material';
 import { House, ShoppingCart, SignOut, Bell, CaretRight, Question, Download, Lightbulb } from '@phosphor-icons/react';
-import { IResponseUser } from '@/libs/interfaces/common';
+import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common';
 import { localStorageUtils } from '@/utils';
 
 interface SidebarMobileComponentProps {
   user: IResponseUser;
+  accSetting: IResponseAccountSetting;
   signOut: () => Promise<void>;
 }
 
-const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut }) => {
+const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut, accSetting }) => {
   const pathname = usePathname();
 
   const menuItems = [
@@ -50,7 +51,12 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
   return (
     <Stack pb={4} px={3} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>
       <Box sx={{ mb: 1, mt: 4, position: 'relative' }}>
-        <Stack className="btnProfile" flexDirection={'row'} px={2}>
+        <Stack
+          className="btnProfile"
+          flexDirection={'row'}
+          px={2}
+          onClick={() => (window.location.href = accSetting.account_setting_link)}
+        >
           <Avatar alt={user.fullname} src={user.imageUrl} />
           <Stack ml={2} flexDirection={'column'} justifyContent={'center'}>
             <h4>{user.fullname}</h4>

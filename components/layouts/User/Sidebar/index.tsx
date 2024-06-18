@@ -18,15 +18,16 @@ import {
   Typography
 } from '@mui/material';
 import { House, Bell, Question, SignOut, Lightbulb, Download, Control, CaretDown, Gear } from '@phosphor-icons/react';
-import { IResponseUser } from '@/libs/interfaces/common';
+import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common';
 import { localStorageUtils } from '@/utils';
 
 interface SidebarComponentProps {
   user: IResponseUser;
   signOut: () => Promise<void>;
+  accSetting: IResponseAccountSetting;
 }
 
-const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) => {
+const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accSetting }) => {
   const pathname = usePathname();
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -35,6 +36,7 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut }) =>
     setAnchorEl(event.currentTarget);
   };
   const handleClose = () => {
+    window.location.href = accSetting.account_setting_link;
     setAnchorEl(null);
   };
 
