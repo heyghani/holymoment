@@ -99,6 +99,31 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
     }
   };
 
+  const ButtonSubmit = () => {
+    return (
+      <React.Fragment>
+        <Button color="primary" variant="contained" className="btn btnPrimary" onClick={handlePreCheckPayment}>
+          Place Order
+        </Button>
+      </React.Fragment>
+    );
+  };
+
+  const TotalPayment = () => {
+    return (
+      <React.Fragment>
+        <Box className={'totalComponent'}>
+          <Typography noWrap component="p">
+            Total Payment
+          </Typography>
+          <Typography noWrap component="h3" fontWeight={700} gutterBottom>
+            IDR{numberUtils(cart?.total || 0, ',')}
+          </Typography>
+        </Box>
+      </React.Fragment>
+    );
+  };
+
   return (
     <>
       <Stack
@@ -226,7 +251,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
               </Stack>
               <Stack
                 mt={4}
-                className="btnContent withBg"
+                className="btnContent withBg btnDiscount"
                 flexDirection={'row'}
                 justifyContent={'space-between'}
                 alignItems={'center'}
@@ -246,40 +271,21 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                 </ButtonBase>
                 <CaretRight size={20} color="#FFC90D" />
               </Stack>
-              <Stack mt={4} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
-                <Box>
-                  <Typography noWrap component="h3" gutterBottom>
-                    Total Payment
-                  </Typography>
-                  <Typography noWrap component="h3" fontWeight={700}>
-                    IDR{numberUtils(cart?.total || 0, ',')}
-                  </Typography>
-                </Box>
-              </Stack>
-              <Button
-                color="primary"
-                sx={{ mt: 5, mb: 0.5 }}
-                variant="contained"
-                className="btn btnPrimary mobileHidden"
-                onClick={handlePreCheckPayment}
-              >
-                Place Order
-              </Button>
+              <Box className="mobileHidden" mt={4}>
+                <TotalPayment />
+              </Box>
+              <Box className="mobileHidden" mt={4}>
+                <ButtonSubmit />
+              </Box>
             </Box>
           </Grid>
         </Grid>
       </Box>
       <Stack className="btnCheckoutMobile" flexDirection={'row'} justifyContent={'space-between'}>
-        <Button
-          color="primary"
-          variant="contained"
-          className="btn btnPrimary "
-          onClick={() => router.push(`/user/payment`)}
-        >
-          Place Order
-        </Button>
+        <TotalPayment />
+        <ButtonSubmit />
       </Stack>
-      <ModalDiscount open={openModal.open} handleClose={handleCloseModal} fetchCurrentCart={fetchData} />
+      <ModalDiscount open={openModal.open} handleClose={handleCloseModal} cart={cart} fetchCurrentCart={fetchData} />
     </>
   );
 };
