@@ -45,6 +45,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   const detail: IDetail = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
   const isPurchasedFree = photo?.is_purchased && !photo.is_paid_premium ? true : false;
   const [isAtCart, setIsAtCart] = React.useState<boolean>(false);
+  const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     fetchData();
@@ -77,6 +78,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
 
   const handleCart = async () => {
     try {
+      setIsLoading(true);
       const cartStorage = localStorageUtils.get('cartPhotos') || [];
       const isSelected = cartStorage.some((cart: ICartPhotos) => cart.photoId === photo?.id);
       if (isSelected) {
@@ -243,8 +245,8 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                   endIcon={<ShoppingCart weight="bold" />}
                   variant="contained"
                   className="btn btnPrimary"
-                  disabled={planType || isAtCart ? false : true}
-                  onClick={handleCart}
+                  disabled={!planType || isLoading ? true : false}
+                  onClick={() => handleCart()}
                 >
                   {isAtCart ? 'Remove from Cart' : 'Add to Cart'}
                 </Button>
