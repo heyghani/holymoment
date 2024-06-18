@@ -975,3 +975,34 @@ h4.photoSubtitle,
     background: linear-gradient(270deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 50%);
 
 }
+
+.modalDiscount .btnDelete.MuiButtonBase-root.MuiChip-root{
+  position: relative;
+}
+
+.modalDiscount .MuiDialog-paper .btnRemoveDiscount{
+ background-color: #002C14;
+ border-radius: 20px;
+
+}
+
+.modalDiscount .MuiDialog-paper .btnRemoveDiscount .btnDiscount.btnContent.withBg{
+  background: rgb(0,177,79);
+  background: linear-gradient(0deg, rgba(0,177,79,0.2) 0%, rgba(0,177,79,0) 100%);
+  border: 2px solid #002C14;
+  box-shadow: none;
+  position: relative;
+  border-radius: 20px;
+}
+
+.stickyParent{
+  height: 100vh;
+  overflow: auto;
+}
+
+.stickyParent .card, .cardComponent{
+  position: sticky;
+  top: 60px;
+  height: fit-content;
+}
+

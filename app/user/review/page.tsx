@@ -19,7 +19,7 @@ const ReviewPage: React.FC<ReviewPageProps> = async props => {
   const currentCart = await fetchCurrentCart();
 
   return (
-    <Box className="withPadding">
+    <Box className="withPadding stickyParent">
       <ReviewContent cart={currentCart.data?.cart} />
     </Box>
   );

@@ -19,7 +19,7 @@ const CartPage: React.FC<CartPageProps> = async props => {
   const currentCart = await fetchCurrentCart();
 
   return (
-    <Box className="withPadding">
+    <Box className="withPadding stickyParent">
       <CartContent cart={currentCart.data?.cart} />
     </Box>
   );

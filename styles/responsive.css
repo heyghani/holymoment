@@ -322,13 +322,16 @@
   }
 
   .summaryCard.MuiGrid-root.MuiGrid-item{
-    padding-left: 0;
-    margin-left: 15px;
+    /* padding-left: 0;
+    margin-left: 15px; */
     margin-bottom: 90px;
   }
 
   .summaryCard .cardComponent{
     border-radius: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
   }
 
   .paymentGrid .MuiGrid-root{
@@ -484,8 +487,32 @@
     width: 100%;
   }
 
+  .btnDiscount p,
+    .btnDiscount h4{
+    font-size: 12px !important;
+  }
 
+  .modalDiscount .MuiDialog-paper .imgDiscount{
+    display: none;
+  }
 
+  .modalDiscount .MuiDialog-paper{
+    padding-top: 30px;
+    padding-bottom: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .totalComponent p {
+    font-size: 12px !important;
+
+  }
+
+  .totalComponent h3{
+    font-size: 18px !important;
+  }
+
+ 
 }
 
 /* Tablet and Smaller Desktop */
