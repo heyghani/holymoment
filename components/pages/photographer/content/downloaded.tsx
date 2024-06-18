@@ -25,12 +25,13 @@ import {
 // import utils
 import { formatPrice } from '@/utils/convertNumber';
 import { IPhotoData } from '@/libs/interfaces/user';
+import { IMetricData } from '@/libs/interfaces/common';
 
 interface DownloadInfoState {
-  earningsTotal: number;
-  uploadedTotal: number;
-  downloadedTotal: number;
-  soldTotal: number;
+  earningsTotal: IMetricData;
+  uploadedTotal: IMetricData;
+  downloadedTotal: IMetricData;
+  soldTotal: IMetricData;
   list: IPhotoList;
 }
 
@@ -40,10 +41,34 @@ const DownloadContentComponent = () => {
   const [bottomList, setBottomList] = React.useState<boolean>(false);
   const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
   const [downloadData, setDownloadData] = React.useState<DownloadInfoState>({
-    earningsTotal: 0,
-    uploadedTotal: 0,
-    downloadedTotal: 0,
-    soldTotal: 0,
+    earningsTotal: {
+      total_earning: 0,
+      this_month: 0,
+      last_month: 0,
+      percentage: 0,
+      level: ''
+    },
+    uploadedTotal: {
+      total_uploaded_photo: 0,
+      this_month: 0,
+      last_month: 0,
+      percentage: 0,
+      level: ''
+    },
+    downloadedTotal: {
+      total_downloaded: 0,
+      this_month: 0,
+      last_month: 0,
+      percentage: 0,
+      level: ''
+    },
+    soldTotal: {
+      sold: 0,
+      this_month: 0,
+      last_month: 0,
+      percentage: 0,
+      level: ''
+    },
     list: {
       content: [],
       page: 0,
@@ -66,17 +91,92 @@ const DownloadContentComponent = () => {
 
       setDownloadData(prevData => ({
         ...prevData,
-        earningsTotal:
-          resEarning.data?.total_earning !== undefined ? Number(resEarning.data.total_earning) : prevData.earningsTotal,
-        uploadedTotal:
-          resUploaded.data?.total_uploaded_photo !== undefined
-            ? Number(resUploaded.data.total_uploaded_photo)
-            : prevData.uploadedTotal,
-        downloadedTotal:
-          resDownloaded.data?.total_downloaded !== undefined
-            ? Number(resDownloaded.data.total_downloaded)
-            : prevData.downloadedTotal,
-        soldTotal: resSold.data?.sold !== undefined ? Number(resSold.data.sold) : prevData.soldTotal,
+        earningsTotal: {
+          ...prevData.earningsTotal,
+          total_earning:
+            resEarning.data?.total_earning?.total_earning !== undefined
+              ? Number(resEarning.data.total_earning.total_earning)
+              : prevData.earningsTotal.total_earning,
+          this_month:
+            resEarning.data?.total_earning?.this_month !== undefined
+              ? Number(resEarning.data?.total_earning?.this_month)
+              : prevData.earningsTotal.this_month,
+          last_month:
+            resEarning.data?.total_earning?.last_month !== undefined
+              ? Number(resEarning.data?.total_earning?.last_month)
+              : prevData.earningsTotal.last_month,
+          percentage:
+            resEarning.data?.total_earning?.percentage !== undefined
+              ? Number(resEarning.data?.total_earning?.percentage)
+              : prevData.earningsTotal.percentage,
+          level:
+            resEarning.data?.total_earning?.level !== undefined
+              ? resEarning.data?.total_earning?.level
+              : prevData.earningsTotal.level
+        },
+        uploadedTotal: {
+          ...prevData.uploadedTotal,
+          total_uploaded_photo:
+            resUploaded.data?.total_uploaded_photo?.total_uploaded_photo !== undefined
+              ? Number(resUploaded.data.total_uploaded_photo.total_uploaded_photo)
+              : prevData.uploadedTotal.total_uploaded_photo,
+          this_month:
+            resUploaded.data?.total_uploaded_photo?.this_month !== undefined
+              ? Number(resUploaded.data?.total_uploaded_photo?.this_month)
+              : prevData.uploadedTotal.this_month,
+          last_month:
+            resUploaded.data?.total_uploaded_photo?.last_month !== undefined
+              ? Number(resUploaded.data?.total_uploaded_photo?.last_month)
+              : prevData.uploadedTotal.last_month,
+          percentage:
+            resUploaded.data?.total_uploaded_photo?.percentage !== undefined
+              ? Number(resUploaded.data?.total_uploaded_photo?.percentage)
+              : prevData.uploadedTotal.percentage,
+          level:
+            resUploaded.data?.total_uploaded_photo?.level !== undefined
+              ? resUploaded.data?.total_uploaded_photo?.level
+              : prevData.uploadedTotal.level
+        },
+        downloadedTotal: {
+          ...prevData.downloadedTotal,
+          total_downloaded:
+            resDownloaded.data?.total_downloaded?.total_downloaded !== undefined
+              ? Number(resDownloaded.data?.total_downloaded?.total_downloaded)
+              : prevData.downloadedTotal.total_downloaded,
+          this_month:
+            resDownloaded.data?.total_downloaded?.this_month !== undefined
+              ? Number(resDownloaded.data?.total_downloaded?.this_month)
+              : prevData.downloadedTotal.this_month,
+          last_month:
+            resDownloaded.data?.total_downloaded?.last_month !== undefined
+              ? Number(resDownloaded.data?.total_downloaded?.last_month)
+              : prevData.downloadedTotal.last_month,
+          percentage:
+            resDownloaded.data?.total_downloaded?.percentage !== undefined
+              ? Number(resDownloaded.data?.total_downloaded?.percentage)
+              : prevData.downloadedTotal.percentage,
+          level:
+            resDownloaded.data?.total_downloaded?.level !== undefined
+              ? resDownloaded.data?.total_downloaded?.level
+              : prevData.downloadedTotal.level
+        },
+        soldTotal: {
+          ...prevData.soldTotal,
+          sold: resSold.data?.sold?.sold !== undefined ? Number(resSold.data?.sold.sold) : prevData.soldTotal.sold,
+          this_month:
+            resSold.data?.sold?.this_month !== undefined
+              ? Number(resSold.data?.sold.this_month)
+              : prevData.soldTotal.this_month,
+          last_month:
+            resSold.data?.sold?.last_month !== undefined
+              ? Number(resSold.data?.sold.last_month)
+              : prevData.soldTotal.last_month,
+          percentage:
+            resSold.data?.sold?.percentage !== undefined
+              ? Number(resSold.data?.sold.percentage)
+              : prevData.soldTotal.percentage,
+          level: resSold.data?.sold?.level !== undefined ? resSold.data?.sold.level : prevData.soldTotal.level
+        },
         list: resList.data?.photoList
           ? {
               content: [...prevData.list.content, ...resList.data.photoList.content],
@@ -165,11 +265,28 @@ const DownloadContentComponent = () => {
                   <Box>
                     <Typography sx={{ fontSize: '16px', color: '#8D8D8D' }}>Total Download</Typography>
                     <Typography sx={{ fontSize: '24px', color: '#FFFFFF', fontWeight: '600' }}>
-                      {downloadData.downloadedTotal} Photos
+                      {downloadData.downloadedTotal.total_downloaded} Photos
                     </Typography>
                     <Typography sx={{ fontSize: '16px', color: '#8D8D8D', mt: 2 }}>
-                      <Typography component="span" sx={{ fontSize: '16px', color: '#7CFC00', fontWeight: '600' }}>
-                        +8.5%
+                      <Typography
+                        component="span"
+                        sx={{
+                          fontSize: '16px',
+                          color:
+                            downloadData.downloadedTotal.level === 'UP'
+                              ? '#7CFC00'
+                              : downloadData.downloadedTotal.level === 'DOWN'
+                                ? '#FF4500'
+                                : '#8D8D8D',
+                          fontWeight: '600'
+                        }}
+                      >
+                        {downloadData.downloadedTotal.level === 'UP'
+                          ? '+'
+                          : downloadData.downloadedTotal.level === 'DOWN'
+                            ? '-'
+                            : ''}
+                        {downloadData.downloadedTotal.percentage}%
                       </Typography>{' '}
                       from last month
                     </Typography>
@@ -196,11 +313,28 @@ const DownloadContentComponent = () => {
                   <Box>
                     <Typography sx={{ fontSize: '16px', color: '#8D8D8D' }}>Photo Sold</Typography>
                     <Typography sx={{ fontSize: '24px', color: '#FFFFFF', fontWeight: '800' }}>
-                      {downloadData.soldTotal} Photos
+                      {downloadData.soldTotal.sold} Photos
                     </Typography>
                     <Typography sx={{ fontSize: '16px', color: '#8D8D8D', mt: 2 }}>
-                      <Typography component="span" sx={{ fontSize: '16px', color: '#FF4500', fontWeight: '800' }}>
-                        -3%
+                      <Typography
+                        component="span"
+                        sx={{
+                          fontSize: '16px',
+                          color:
+                            downloadData.soldTotal.level === 'UP'
+                              ? '#7CFC00'
+                              : downloadData.soldTotal.level === 'DOWN'
+                                ? '#FF4500'
+                                : '#8D8D8D',
+                          fontWeight: '600'
+                        }}
+                      >
+                        {downloadData.soldTotal.level === 'UP'
+                          ? '+'
+                          : downloadData.soldTotal.level === 'DOWN'
+                            ? '-'
+                            : ''}
+                        {downloadData.soldTotal.percentage}%
                       </Typography>{' '}
                       from last month
                     </Typography>
@@ -227,11 +361,28 @@ const DownloadContentComponent = () => {
                   <Box>
                     <Typography sx={{ fontSize: '16px', color: '#8D8D8D' }}>Total Revenue</Typography>
                     <Typography sx={{ fontSize: '24px', color: '#FFFFFF', fontWeight: '800' }}>
-                      Rp{formatPrice(downloadData.earningsTotal.toString(), ',')}
+                      Rp{formatPrice(downloadData.earningsTotal.total_earning!.toString(), ',')}
                     </Typography>
                     <Typography sx={{ fontSize: '16px', color: '#8D8D8D', mt: 2 }}>
-                      <Typography component="span" sx={{ fontSize: '16px', color: '#FF4500', fontWeight: '800' }}>
-                        -6%
+                      <Typography
+                        component="span"
+                        sx={{
+                          fontSize: '16px',
+                          color:
+                            downloadData.earningsTotal.level === 'UP'
+                              ? '#7CFC00'
+                              : downloadData.earningsTotal.level === 'DOWN'
+                                ? '#FF4500'
+                                : '#8D8D8D',
+                          fontWeight: '600'
+                        }}
+                      >
+                        {downloadData.earningsTotal.level === 'UP'
+                          ? '+'
+                          : downloadData.earningsTotal.level === 'DOWN'
+                            ? '-'
+                            : ''}
+                        {downloadData.earningsTotal.percentage}%
                       </Typography>{' '}
                       from last month
                     </Typography>

@@ -497,7 +497,7 @@ export const getTotalEarnings = async (): Promise<IResponseHttp> => {
       isSuccess: true,
       status: status,
       message: data.data.message || 'ok',
-      data: { total_earning: data.data.total_earning }
+      data: { total_earning: data.data }
     } as IResponseHttp;
   } catch (error) {
     let status = 500;
@@ -538,7 +538,7 @@ export const getTotalDownload = async (): Promise<IResponseHttp> => {
       isSuccess: true,
       status: status,
       message: data.data.message || 'ok',
-      data: { total_downloaded: data.data.total_downloaded }
+      data: { total_downloaded: data.data }
     } as IResponseHttp;
   } catch (error) {
     let status = 500;
@@ -579,7 +579,7 @@ export const getTotalSold = async (): Promise<IResponseHttp> => {
       isSuccess: true,
       status: status,
       message: data.data.message || 'ok',
-      data: { sold: data.data.sold }
+      data: { sold: data.data }
     } as IResponseHttp;
   } catch (error) {
     let status = 500;
@@ -620,7 +620,7 @@ export const getTotalUploaded = async (): Promise<IResponseHttp> => {
       isSuccess: true,
       status: status,
       message: data.data.message || 'ok',
-      data: { total_uploaded_photo: data.data.total_uploaded_photo }
+      data: { total_uploaded_photo: data.data }
     } as IResponseHttp;
   } catch (error) {
     let status = 500;
@@ -631,7 +631,7 @@ export const getTotalUploaded = async (): Promise<IResponseHttp> => {
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`earnings, ${error}`);
+    loggerUtils.error(`metric photo, ${error}`);
     return {
       isSuccess: false,
       status,

@@ -13,7 +13,7 @@ import TableRow from '@mui/material/TableRow';
 import { CaretRight, PlusCircle } from '@phosphor-icons/react';
 
 // import interfaces
-import { IContentList } from '@/libs/interfaces/common';
+import { IContentList, IMetricData } from '@/libs/interfaces/common';
 
 // import services
 import {
@@ -29,10 +29,10 @@ import { formatPrice } from '@/utils/convertNumber';
 import dayjs from 'dayjs';
 
 interface DashboardDataState {
-  earningsTotal: number;
-  uploadedTotal: number;
-  downloadedTotal: number;
-  soldTotal: number;
+  earningsTotal: IMetricData;
+  uploadedTotal: IMetricData;
+  downloadedTotal: IMetricData;
+  soldTotal: IMetricData;
   contentList: IContentList;
 }
 
@@ -41,10 +41,34 @@ const PhotographerDashboardPage = () => {
   const items = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   const [dashboardData, setDashboardData] = React.useState<DashboardDataState>({
-    earningsTotal: 0,
-    uploadedTotal: 0,
-    downloadedTotal: 0,
-    soldTotal: 0,
+    earningsTotal: {
+      total_earning: 0,
+      this_month: 0,
+      last_month: 0,
+      percentage: 0,
+      level: ''
+    },
+    uploadedTotal: {
+      total_uploaded_photo: 0,
+      this_month: 0,
+      last_month: 0,
+      percentage: 0,
+      level: ''
+    },
+    downloadedTotal: {
+      total_downloaded: 0,
+      this_month: 0,
+      last_month: 0,
+      percentage: 0,
+      level: ''
+    },
+    soldTotal: {
+      sold: 0,
+      this_month: 0,
+      last_month: 0,
+      percentage: 0,
+      level: ''
+    },
     contentList: {
       content: [],
       page: 1,
@@ -66,19 +90,92 @@ const PhotographerDashboardPage = () => {
 
         setDashboardData(prevData => ({
           ...prevData,
-          earningsTotal:
-            resEarning.data?.total_earning !== undefined
-              ? Number(resEarning.data.total_earning)
-              : prevData.earningsTotal,
-          uploadedTotal:
-            resUploaded.data?.total_uploaded_photo !== undefined
-              ? Number(resUploaded.data.total_uploaded_photo)
-              : prevData.uploadedTotal,
-          downloadedTotal:
-            resDownloaded.data?.total_downloaded !== undefined
-              ? Number(resDownloaded.data.total_downloaded)
-              : prevData.downloadedTotal,
-          soldTotal: resSold.data?.sold !== undefined ? Number(resSold.data.sold) : prevData.soldTotal,
+          earningsTotal: {
+            ...prevData.earningsTotal,
+            total_earning:
+              resEarning.data?.total_earning?.total_earning !== undefined
+                ? Number(resEarning.data.total_earning.total_earning)
+                : prevData.earningsTotal.total_earning,
+            this_month:
+              resEarning.data?.total_earning?.this_month !== undefined
+                ? Number(resEarning.data?.total_earning?.this_month)
+                : prevData.earningsTotal.this_month,
+            last_month:
+              resEarning.data?.total_earning?.last_month !== undefined
+                ? Number(resEarning.data?.total_earning?.last_month)
+                : prevData.earningsTotal.last_month,
+            percentage:
+              resEarning.data?.total_earning?.percentage !== undefined
+                ? Number(resEarning.data?.total_earning?.percentage)
+                : prevData.earningsTotal.percentage,
+            level:
+              resEarning.data?.total_earning?.level !== undefined
+                ? resEarning.data?.total_earning?.level
+                : prevData.earningsTotal.level
+          },
+          uploadedTotal: {
+            ...prevData.uploadedTotal,
+            total_uploaded_photo:
+              resUploaded.data?.total_uploaded_photo?.total_uploaded_photo !== undefined
+                ? Number(resUploaded.data.total_uploaded_photo.total_uploaded_photo)
+                : prevData.uploadedTotal.total_uploaded_photo,
+            this_month:
+              resUploaded.data?.total_uploaded_photo?.this_month !== undefined
+                ? Number(resUploaded.data?.total_uploaded_photo?.this_month)
+                : prevData.uploadedTotal.this_month,
+            last_month:
+              resUploaded.data?.total_uploaded_photo?.last_month !== undefined
+                ? Number(resUploaded.data?.total_uploaded_photo?.last_month)
+                : prevData.uploadedTotal.last_month,
+            percentage:
+              resUploaded.data?.total_uploaded_photo?.percentage !== undefined
+                ? Number(resUploaded.data?.total_uploaded_photo?.percentage)
+                : prevData.uploadedTotal.percentage,
+            level:
+              resUploaded.data?.total_uploaded_photo?.level !== undefined
+                ? resUploaded.data?.total_uploaded_photo?.level
+                : prevData.uploadedTotal.level
+          },
+          downloadedTotal: {
+            ...prevData.downloadedTotal,
+            total_downloaded:
+              resDownloaded.data?.total_downloaded?.total_downloaded !== undefined
+                ? Number(resDownloaded.data?.total_downloaded?.total_downloaded)
+                : prevData.downloadedTotal.total_downloaded,
+            this_month:
+              resDownloaded.data?.total_downloaded?.this_month !== undefined
+                ? Number(resDownloaded.data?.total_downloaded?.this_month)
+                : prevData.downloadedTotal.this_month,
+            last_month:
+              resDownloaded.data?.total_downloaded?.last_month !== undefined
+                ? Number(resDownloaded.data?.total_downloaded?.last_month)
+                : prevData.downloadedTotal.last_month,
+            percentage:
+              resDownloaded.data?.total_downloaded?.percentage !== undefined
+                ? Number(resDownloaded.data?.total_downloaded?.percentage)
+                : prevData.downloadedTotal.percentage,
+            level:
+              resDownloaded.data?.total_downloaded?.level !== undefined
+                ? resDownloaded.data?.total_downloaded?.level
+                : prevData.downloadedTotal.level
+          },
+          soldTotal: {
+            ...prevData.soldTotal,
+            sold: resSold.data?.sold?.sold !== undefined ? Number(resSold.data?.sold.sold) : prevData.soldTotal.sold,
+            this_month:
+              resSold.data?.sold?.this_month !== undefined
+                ? Number(resSold.data?.sold.this_month)
+                : prevData.soldTotal.this_month,
+            last_month:
+              resSold.data?.sold?.last_month !== undefined
+                ? Number(resSold.data?.sold.last_month)
+                : prevData.soldTotal.last_month,
+            percentage:
+              resSold.data?.sold?.percentage !== undefined
+                ? Number(resSold.data?.sold.percentage)
+                : prevData.soldTotal.percentage,
+            level: resSold.data?.sold?.level !== undefined ? resSold.data?.sold.level : prevData.soldTotal.level
+          },
           contentList: resContent.data?.content ?? prevData.contentList
         }));
       } catch (error) {
@@ -121,7 +218,7 @@ const PhotographerDashboardPage = () => {
                 <Grid item xs={5}>
                   <p>Total Earnings</p>
                   <Suspense fallback={<h2>IDR0</h2>}>
-                    <h2>IDR{formatPrice(dashboardData.earningsTotal.toString(), ',')}</h2>
+                    <h2>IDR{formatPrice(dashboardData.earningsTotal.total_earning!.toString(), ',')}</h2>
                   </Suspense>
                   <Link
                     mt={4}
@@ -139,7 +236,7 @@ const PhotographerDashboardPage = () => {
                   <Stack className="btnContent withBg" height={'100%'} justifyContent={'flex-start !important'}>
                     <p>Uploaded Photos</p>
                     <Suspense fallback={<h1>0</h1>}>
-                      <h1>{dashboardData.uploadedTotal.toString()}</h1>
+                      <h1>{dashboardData.uploadedTotal.total_uploaded_photo!.toString()}</h1>
                     </Suspense>
                   </Stack>
                 </Grid>
@@ -147,7 +244,7 @@ const PhotographerDashboardPage = () => {
                   <Stack className="btnContent withBg" height={'100%'} justifyContent={'flex-start !important'}>
                     <p>Downloaded</p>
                     <Suspense fallback={<h1>0</h1>}>
-                      <h1>{dashboardData.downloadedTotal.toString()}</h1>
+                      <h1>{dashboardData.downloadedTotal.total_downloaded!.toString()}</h1>
                     </Suspense>
                   </Stack>
                 </Grid>
@@ -155,7 +252,7 @@ const PhotographerDashboardPage = () => {
                   <Stack className="btnContent withBg" height={'100%'} justifyContent={'flex-start !important'}>
                     <p>Sold</p>
                     <Suspense fallback={<h1>0</h1>}>
-                      <h1>{dashboardData.soldTotal.toString()}</h1>
+                      <h1>{dashboardData.soldTotal.sold!.toString()}</h1>
                     </Suspense>
                   </Stack>
                 </Grid>

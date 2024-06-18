@@ -38,10 +38,10 @@ interface IResponseData {
   notificationDetail?: INotification;
   content?: IContentList;
   contentDetail?: IContentDetail;
-  total_earning?: string | number;
-  total_uploaded_photo?: string | number;
-  total_downloaded?: string | number;
-  sold?: string | number;
+  total_earning?: IMetricData;
+  total_uploaded_photo?: IMetricData;
+  total_downloaded?: IMetricData;
+  sold?: IMetricData;
   photo: IPhotoData;
   photoList?: IPhotoList;
   download?: IDownloadPhoto;
@@ -218,4 +218,15 @@ interface FAQItems {
   id: number;
   title: string;
   content: string;
+}
+
+export interface IMetricData {
+  total_uploaded_photo?: number;
+  total_downloaded?: number;
+  sold?: number;
+  total_earning?: number;
+  this_month: number;
+  last_month: number;
+  percentage: number;
+  level: 'UP' | 'DOWN' | string;
 }
