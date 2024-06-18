@@ -355,6 +355,16 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
                   );
                 })}
               </Stack>
+              <Stack mt={4} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                <Box>
+                  <Typography noWrap component="h3" gutterBottom>
+                    Total Payment
+                  </Typography>
+                  <Typography noWrap component="h3" fontWeight={700}>
+                    IDR{numberUtils(cart?.total || 0, ',')}
+                  </Typography>
+                </Box>
+              </Stack>
 
               <Button
                 color="primary"

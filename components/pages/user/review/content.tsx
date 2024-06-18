@@ -246,7 +246,16 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                 </ButtonBase>
                 <CaretRight size={20} color="#FFC90D" />
               </Stack>
-
+              <Stack mt={4} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
+                <Box>
+                  <Typography noWrap component="h3" gutterBottom>
+                    Total Payment
+                  </Typography>
+                  <Typography noWrap component="h3" fontWeight={700}>
+                    IDR{numberUtils(cart?.total || 0, ',')}
+                  </Typography>
+                </Box>
+              </Stack>
               <Button
                 color="primary"
                 sx={{ mt: 5, mb: 0.5 }}
