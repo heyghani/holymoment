@@ -22,7 +22,7 @@ const ModalDiscount = (props: ModalDiscountProps) => {
   const paid = props.cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
 
   const removeDiscount = async () => {
-    // localStorageUtils.remove('promo_code');
+    localStorageUtils.remove('promo_code');
     await props.fetchCurrentCart('');
   };
   return (
