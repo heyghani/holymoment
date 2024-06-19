@@ -36,7 +36,11 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accS
     setAnchorEl(event.currentTarget);
   };
   const handleClose = () => {
-    window.location.href = accSetting.account_setting_link;
+    setAnchorEl(null);
+  };
+
+  const handleLink = () => {
+    window.open(accSetting.account_setting_link, '_blank');
     setAnchorEl(null);
   };
 
@@ -147,7 +151,7 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accS
               Logout
             </Button>
           </MenuItem>
-          <MenuItem onClick={handleClose} sx={{ paddingY: '10px' }}>
+          <MenuItem onClick={handleLink} sx={{ paddingY: '10px' }}>
             <Button className="btnMenu" startIcon={<Gear size={24} />}>
               Account Settings
             </Button>

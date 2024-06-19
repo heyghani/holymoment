@@ -6,6 +6,7 @@ import {
   Avatar,
   Box,
   Button,
+  ButtonBase,
   Divider,
   List,
   ListItem,
@@ -26,6 +27,10 @@ interface SidebarMobileComponentProps {
 
 const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut, accSetting }) => {
   const pathname = usePathname();
+
+  const handleLink = () => {
+    window.open(accSetting.account_setting_link, '_blank');
+  };
 
   const menuItems = [
     { text: 'Dashboard', icon: <House size={24} />, path: '/user' },
@@ -51,16 +56,11 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
   return (
     <Stack pb={4} px={3} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>
       <Box sx={{ mb: 1, mt: 4, position: 'relative' }}>
-        <Stack
-          className="btnProfile"
-          flexDirection={'row'}
-          px={2}
-          onClick={() => (window.location.href = accSetting.account_setting_link)}
-        >
+        <Stack className="btnProfile" flexDirection={'row'} px={2}>
           <Avatar alt={user.fullname} src={user.imageUrl} />
           <Stack ml={2} flexDirection={'column'} justifyContent={'center'}>
             <h4>{user.fullname}</h4>
-            <Stack flexDirection={'row'} alignItems={'center'}>
+            <Stack onClick={handleLink} flexDirection={'row'} alignItems={'center'}>
               <p> Account Settings </p>
               <CaretRight />
             </Stack>

@@ -86,7 +86,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
           <ButtonBase
             className="btnHelp"
             onClick={() => {
-              if (directChat) window.location.href = directChat.direct_chat_link;
+              if (directChat) window.open(directChat.direct_chat_link, '_blank');
             }}
           >
             <Stack

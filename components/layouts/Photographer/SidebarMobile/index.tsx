@@ -28,16 +28,22 @@ import {
   CaretRight,
   ShoppingCart
 } from '@phosphor-icons/react';
-import { IResponseUser } from '@/libs/interfaces/common';
+import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common';
 import { localStorageUtils } from '@/utils';
 
 interface SidebarMobileComponentProps {
   user: IResponseUser;
+  accSetting: IResponseAccountSetting;
+
   signOut: () => Promise<void>;
 }
 
-const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut }) => {
+const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut, accSetting }) => {
   const pathname = usePathname();
+
+  const handleLink = () => {
+    window.open(accSetting.account_setting_link, '_blank');
+  };
 
   const menuItems = [
     { text: 'Dashboard', icon: <House size={24} />, path: '/photographer/' },
