@@ -53,6 +53,8 @@ const CartContent: React.FC<CartContentProps> = props => {
 
   React.useEffect(() => {
     if (cartPhoto) {
+      setSelectedPhoto(cartPhoto.photos);
+
       const cartStorage = localStorageUtils.get('cartPhotos') || [];
       const photo = cartPhoto;
       cartStorage.map((cart: ICartPhotos) => {
