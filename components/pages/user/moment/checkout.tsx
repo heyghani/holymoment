@@ -205,7 +205,14 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
                 className="btn btnPrimary"
-                onClick={() => router.push(`/user/payment?id=${cart?.paid_photos[0].photo.id}&is_direct_checkout=true`)}
+                onClick={() => {
+                  if (cart?.total == 0) {
+                    router.push(`/user/payment/status/${cart?.session_id}?payment_status=success`);
+                    return;
+                  }
+
+                  router.push(`/user/payment?id=${cart?.paid_photos[0].photo.id}&is_direct_checkout=true`);
+                }}
               >
                 Place Orders
               </Button>
