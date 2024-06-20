@@ -79,6 +79,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
       }
 
       if (isSuccess) {
+        localStorageUtils.remove('selected_cart');
         if (data?.preCheckPayment?.bypass_payment) {
           router.push(`/user/orderplaced?session_id=${data.preCheckPayment.session_id}`);
           return;
