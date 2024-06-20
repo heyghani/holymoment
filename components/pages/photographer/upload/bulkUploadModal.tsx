@@ -36,7 +36,7 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
   const { show, handleClose, uploadList, setUploadList, handleOpenResponse, handleReset } = props;
   const [dataUpload, setDataUpload] = React.useState<BulkImage[] | []>([]);
   const [retryUpload, setRetryUpload] = React.useState<boolean>(false);
-  const [isLoading, setIsLoading] = React.useState<boolean>(true);
+  const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     let canUpload: boolean = false;
@@ -54,8 +54,10 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
         event_tags: item.data.event_tags || []
       }));
       setDataUpload(data);
-      setIsLoading(true);
-      uploadData(data);
+      setTimeout(() => {
+        setIsLoading(true);
+        uploadData(data);
+      }, 1000);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uploadList]);
@@ -67,6 +69,7 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
       setIsLoading(false);
       handleOpenResponse(true, 'success');
       handleReset();
+      handleClose();
     } else {
       setIsLoading(false);
       setRetryUpload(true);

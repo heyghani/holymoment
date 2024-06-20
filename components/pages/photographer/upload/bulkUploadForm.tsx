@@ -76,7 +76,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
 
   const [openPreview, setOpenPreview] = React.useState<boolean>(false);
   const [imagesList, setImagesList] = React.useState<IPhotosList[]>([]);
-  const [showUpload, setShowUpload] = React.useState<boolean>(true);
+  const [showUpload, setShowUpload] = React.useState<boolean>(false);
   const [imagePreview, setImagePreview] = React.useState<IPhotosList | null>(null);
   const [percentage, setPercentage] = React.useState<number>(0);
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({

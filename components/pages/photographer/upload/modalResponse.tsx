@@ -19,7 +19,9 @@ const ModalResponse = (props: ModalResponseProps) => {
     <React.Fragment>
       <Dialog
         open={open}
-        onClose={handleClose}
+        onClose={() => {
+          type === 'success' ? router.push('/') : handleClose();
+        }}
         PaperProps={{
           sx: {
             position: 'relative',
