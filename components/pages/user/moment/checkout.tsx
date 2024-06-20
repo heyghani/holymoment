@@ -20,7 +20,7 @@ import { IResponseDirectCheckout } from '@/libs/interfaces/common';
 
 // import context
 import { StoreContext } from '@/contexts/context';
-import { IDirectCheckoutPhoto } from '@/libs/interfaces/cart';
+import { IDirectCheckoutPhoto, IPrecheckBodyPayment } from '@/libs/interfaces/cart';
 
 import ModalDiscount from '@/components/pages/user/discount/modalDiscount';
 
@@ -74,7 +74,9 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
 
   const handlePreCheckPayment = async () => {
     try {
-      const body: { promo_code?: string } = {};
+      const body: IPrecheckBodyPayment = {
+        session_id: cart?.session_id
+      };
       if (promoCode) body.promo_code = promoCode;
       const response = await cartService.preCheckPayment(body);
       const { data, isSuccess } = response;

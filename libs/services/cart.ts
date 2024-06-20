@@ -7,7 +7,14 @@ import { getLoginSession } from '@/libs/auth/session';
 
 // import interfaces
 import { IResponseHttp } from '@/libs/interfaces/common';
-import { IAddPhoto, ICheckoutPhoto, IDirectCheckoutPhoto, IGetCurrentCart, IPaymentBody } from '../interfaces/cart';
+import {
+  IAddPhoto,
+  ICheckoutPhoto,
+  IDirectCheckoutPhoto,
+  IGetCurrentCart,
+  IPaymentBody,
+  IPrecheckBodyPayment
+} from '../interfaces/cart';
 
 // import utils
 import { axiosClient, loggerUtils } from '@/utils';
@@ -313,7 +320,7 @@ export const directCheckoutPhoto = async (body: IDirectCheckoutPhoto): Promise<I
   }
 };
 
-export const preCheckPayment = async (body: { promo_code?: string }): Promise<IResponseHttp> => {
+export const preCheckPayment = async (body: IPrecheckBodyPayment): Promise<IResponseHttp> => {
   try {
     const session = await getLoginSession();
     const response = await axiosClient.post('/api/cart/payment/precheck', body, {

@@ -39,3 +39,8 @@ export interface IPaymentBody {
   promo_code?: string;
   session_id?: string;
 }
+
+export interface IPrecheckBodyPayment {
+  promo_code?: string;
+  session_id?: string;
+}
