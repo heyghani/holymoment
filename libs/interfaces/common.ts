@@ -58,6 +58,7 @@ interface IResponseData {
   faq?: IResponseFAQ[];
   direct_chat?: IResponseDirectChat;
   account_setting?: IResponseAccountSetting;
+  total_balance: string | number;
 }
 
 export interface IResponseAccountSetting {

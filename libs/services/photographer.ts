@@ -765,7 +765,7 @@ export const getBalanceInfo = async (): Promise<IResponseHttp> => {
       isSuccess: true,
       status: status,
       message: data.data.message || 'ok',
-      data: { total_earning: data.data.balance }
+      data: { total_balance: data.data.balance }
     } as IResponseHttp;
   } catch (error) {
     let status = 500;
@@ -807,9 +807,10 @@ export const postWithdrawRequest = async (body: IWithdrawRequest) => {
       status: status,
       message: data.data.message || 'Request Withdraw has been submitted'
     } as IResponseHttp;
-  } catch (error) {
+  } catch (error: any) {
     let status = 500;
     let message = 'Oops! Something went wrong';
+    console.log(error.response);
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;

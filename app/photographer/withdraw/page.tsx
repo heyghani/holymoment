@@ -66,8 +66,8 @@ const WithdrawPage: React.FC = () => {
         setWithdrawList(res.data.withdrawList);
       }
       const data = await balanceInfoService();
-      if (data.data?.total_earning) {
-        setBalanceInfo(parseInt(data.data?.total_earning as string));
+      if (data.data?.total_balance) {
+        setBalanceInfo(data.data?.total_balance as number);
       }
     };
 

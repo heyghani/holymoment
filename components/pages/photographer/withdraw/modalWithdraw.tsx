@@ -109,7 +109,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
         .string()
         .test(
           'max-amount',
-          `Amount cannot exceed Rp${formatPrice(balanceInfo.toString(), ',')}`,
+          `Amount cannot exceed Rp${formatPrice(balanceInfo, ',')}`,
           value => value !== undefined && parseInt(value.replace(/,/g, '')) <= balanceInfo
         )
         .test(
@@ -152,8 +152,8 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
       const bankList = await allBankDataService();
       const withdraw = await minimumWithdrawService();
 
-      if (data.data?.total_earning) {
-        setBalanceInfo(parseInt(data.data?.total_earning as string));
+      if (data.data?.total_balance) {
+        setBalanceInfo(data.data.total_balance as number);
       }
       if (bankList.data?.bankList) {
         setBankList(bankList.data?.bankList);
@@ -177,7 +177,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
 
   React.useEffect(() => {
     if (withdrawAll) {
-      formik.setFieldValue('payout_request', formatPrice(balanceInfo.toString(), ','));
+      formik.setFieldValue('payout_request', formatPrice(balanceInfo, ','));
     }
 
     if (!withdrawAll) {
@@ -244,7 +244,7 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
                               color: '#FFFFFF'
                             }}
                           >
-                            IDR{formatPrice(balanceInfo.toString(), ',')}
+                            IDR{formatPrice(balanceInfo, ',')}
                           </h2>
                         </Box>
                         <Typography sx={{ fontSize: '14px' }}>{dayjs().format('DD MMM YYYY')}</Typography>
