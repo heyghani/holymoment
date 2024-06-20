@@ -245,7 +245,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                   endIcon={<ShoppingCart weight="bold" />}
                   variant="contained"
                   className="btn btnPrimary"
-                  disabled={!planType || isLoading ? true : false}
+                  disabled={(!isAtCart && !planType) || isLoading ? true : false}
                   onClick={() => handleCart()}
                 >
                   {isAtCart ? 'Remove from Cart' : 'Add to Cart'}
