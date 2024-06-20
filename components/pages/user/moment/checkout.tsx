@@ -33,6 +33,7 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
   const { state, actions } = React.useContext(StoreContext);
   const paid = props.cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
   const [cart, setCart] = React.useState(props.cart);
+  const [promoCode, setPromoCode] = React.useState<string>('');
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
     open: false,
     type: 'failed'
@@ -53,10 +54,43 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
       const body: IDirectCheckoutPhoto = {
         photo: cart?.paid_photos[0].photo.id || 0
       };
+      setPromoCode(discount_code);
       if (discount_code) body.promo_code = discount_code;
       const response = await cartService.directCheckoutPhoto(body);
       const { data } = response;
       setCart(data?.direct_checkout);
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
+
+  const handlePreCheckPayment = async () => {
+    try {
+      const body: { promo_code?: string } = {};
+      if (promoCode) body.promo_code = promoCode;
+      const response = await cartService.preCheckPayment(body);
+      const { data, isSuccess } = response;
+
+      if (!response.isSuccess) {
+        throw new Error(response.message || 'Oops! Something went wrong');
+      }
+
+      if (isSuccess) {
+        if (data?.preCheckPayment?.bypass_payment) {
+          router.push(`/user/orderplaced?session_id=${data.preCheckPayment.session_id}`);
+          return;
+        }
+
+        router.push(`/user/payment?id=${cart?.paid_photos[0].photo.id}&is_direct_checkout=true`);
+      }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,
@@ -205,14 +239,7 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                 sx={{ mt: 5, mb: 0.5 }}
                 variant="contained"
                 className="btn btnPrimary"
-                onClick={() => {
-                  if (cart?.total == 0) {
-                    router.push(`/user/payment/status/${cart?.session_id}?payment_status=success`);
-                    return;
-                  }
-
-                  router.push(`/user/payment?id=${cart?.paid_photos[0].photo.id}&is_direct_checkout=true`);
-                }}
+                onClick={handlePreCheckPayment}
               >
                 Place Orders
               </Button>
@@ -227,12 +254,7 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
             </h4>
             <p className="label" style={{ marginTop: 30 }}>
               Something wrong on this photo?{' '}
-              <Link
-                color="primary"
-                // onClick={() => {
-                //   router.push(`/user/moment/report/${cart?.paid_photos[0]photo.id}?detail=${searchParams}`);
-                // }}
-              >
+              <Link color="primary" onClick={() => router.push(`/user/moment/report/${cart?.paid_photos[0].photo.id}`)}>
                 Report Here
               </Link>
             </p>
