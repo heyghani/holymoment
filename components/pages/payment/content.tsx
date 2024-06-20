@@ -105,6 +105,7 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
       }
 
       if (isSuccess) {
+        localStorageUtils.remove('selected_cart');
         if (data?.payment?.amount == 0) {
           router.push(`/user/payment/status/${cart?.session_id}?payment_status=success`);
           return;
