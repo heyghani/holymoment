@@ -3,7 +3,7 @@
 import { isAxiosError } from 'axios';
 
 // import auth
-import { getLoginSession } from '@/libs/auth/session';
+import { deleteLoginSession, getLoginSession } from '@/libs/auth/session';
 
 // import interfaces
 import { IResponseHttp } from '@/libs/interfaces/common';
@@ -11,11 +11,12 @@ import { BodyReportContent } from '../interfaces/reportContent';
 
 // import utils
 import { axiosClient, loggerUtils } from '@/utils';
+import { getSignOut } from './auth';
+import { redirect } from 'next/navigation';
 
 export const reportContent = async (body: BodyReportContent): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
-
     const response = await axiosClient.post('/api/report-content', body, {
       headers: {
         Accept: 'application/json',
@@ -40,7 +41,16 @@ export const reportContent = async (body: BodyReportContent): Promise<IResponseH
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`report-content, ${error}`);
@@ -82,7 +92,16 @@ export const getReportContent = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`report-content, ${error}`);

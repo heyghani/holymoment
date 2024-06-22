@@ -3,7 +3,7 @@
 import axios, { isAxiosError } from 'axios';
 
 // import auth
-import { getLoginSession } from '@/libs/auth/session';
+import { deleteLoginSession, getLoginSession } from '@/libs/auth/session';
 
 // import constant
 import { API_URL } from '@/libs/common/constant';
@@ -13,6 +13,8 @@ import { IResponseHttp } from '@/libs/interfaces/common';
 
 // import utils
 import { axiosClient, encryptUtils, loggerUtils } from '@/utils';
+import { getSignOut } from './auth';
+import { redirect } from 'next/navigation';
 
 export const getPurchasedPhoto = async (page: number): Promise<IResponseHttp> => {
   const session = await getLoginSession();
@@ -49,7 +51,16 @@ export const getPurchasedPhoto = async (page: number): Promise<IResponseHttp> =>
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`download, ${error}`);
@@ -91,7 +102,16 @@ export const viewTransaction = async (session_id: string): Promise<IResponseHttp
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`cart, ${error}`);
@@ -105,9 +125,9 @@ export const viewTransaction = async (session_id: string): Promise<IResponseHttp
 
 export const downloadPhoto = async (url: string): Promise<any> => {
   const id = url.split(API_URL as string)?.[1];
+  const session = await getLoginSession();
 
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`${id}`, {
       method: 'GET',
       headers: {
@@ -129,7 +149,16 @@ export const downloadPhoto = async (url: string): Promise<any> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`download, ${error}`);
@@ -142,8 +171,8 @@ export const downloadPhoto = async (url: string): Promise<any> => {
 };
 
 export const detailPhoto = async (photoId: number): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photo/${photoId}`, {
       headers: {
         Accept: 'application/json',
@@ -172,6 +201,15 @@ export const detailPhoto = async (photoId: number): Promise<IResponseHttp> => {
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
       status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`user, ${error}`);

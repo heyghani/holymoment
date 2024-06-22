@@ -11,11 +11,11 @@ import {} from '@/libs/interfaces/auth';
 
 // import utils
 import { axiosClient, loggerUtils } from '@/utils';
+import { getSignOut } from './auth';
 
 export const postFaceScan = async (body: FormData): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
-
     const response = await axiosClient.post('/api/selfie', body, {
       headers: {
         'Content-Type': 'multipart/form-data',
@@ -51,7 +51,16 @@ export const postFaceScan = async (body: FormData): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`faceScan, ${error}`);
@@ -97,21 +106,36 @@ export const getUserMe = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`user, ${error}`);
     return {
       isSuccess: false,
       status,
-      message
+      message,
+      data: {
+        user: {
+          fullname: '',
+          imageUrl: 'https://i.pravatar.cc/150?img=12'
+        }
+      }
     } as IResponseHttp;
   }
 };
 
 export const getResultPhoto = async (page: number): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photos${page > 1 ? `?page=${page}` : ''}`, {
       headers: {
         'Content-Type': 'application/json',
@@ -157,6 +181,15 @@ export const getResultPhoto = async (page: number): Promise<IResponseHttp> => {
       status = error.response.status || status;
     }
 
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
+    }
+
     loggerUtils.error(`user, ${error}`);
     return {
       isSuccess: false,
@@ -170,8 +203,8 @@ export const getResultPhoto = async (page: number): Promise<IResponseHttp> => {
 };
 
 export const postReportBug = async (body: FormData): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post('/api/report-bug', body, {
       headers: {
         'Content-Type': 'multipart/form-data',
@@ -196,7 +229,16 @@ export const postReportBug = async (body: FormData): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`reportBug, ${error}`);

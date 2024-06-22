@@ -1,6 +1,6 @@
+'use client';
 // import modules
-import React from 'react';
-import { Box } from '@mui/material';
+import React, { Suspense } from 'react';
 import DashboardLayoutContent from '@/components/layouts/Photographer/LayoutContent';
 
 // import service
@@ -16,15 +16,22 @@ interface DashboardLayoutPageProps {
   children: React.ReactNode;
 }
 
-const DashboardLayout: React.FC<DashboardLayoutPageProps> = async props => {
-  const accSetting = await fetchAccountSetting();
+const DashboardLayout: React.FC<DashboardLayoutPageProps> = props => {
+  const [userSetting, setUserSetting] = React.useState<IResponseAccountSetting | null>(null);
+
+  React.useEffect(() => {
+    const fetchData = async () => {
+      const [settingProfile] = await Promise.all([fetchAccountSetting()]);
+      setUserSetting(settingProfile.data?.account_setting ? settingProfile.data?.account_setting : null);
+    };
+
+    fetchData();
+  }, []);
 
   return (
-    <>
-      <DashboardLayoutContent accSetting={accSetting.data?.account_setting as IResponseAccountSetting}>
-        {props.children}
-      </DashboardLayoutContent>
-    </>
+    <Suspense fallback={<div></div>}>
+      {userSetting ? <DashboardLayoutContent accSetting={userSetting}>{props.children}</DashboardLayoutContent> : <></>}
+    </Suspense>
   );
 };
 

@@ -42,12 +42,12 @@ interface IResponseData {
   total_uploaded_photo?: IMetricData;
   total_downloaded?: IMetricData;
   sold?: IMetricData;
-  photo: IPhotoData;
+  photo?: IPhotoData;
   photoList?: IPhotoList;
   download?: IDownloadPhoto;
   view_transaction?: IResponseViewTransaction;
   url_download?: string;
-  withdrawList: IWithdrawList;
+  withdrawList?: IWithdrawList;
   report_content?: IResponseReportContent;
   promo?: IPromos;
   direct_checkout?: IResponseDirectCheckout;
@@ -58,7 +58,7 @@ interface IResponseData {
   faq?: IResponseFAQ[];
   direct_chat?: IResponseDirectChat;
   account_setting?: IResponseAccountSetting;
-  total_balance: string | number;
+  total_balance?: string | number;
 }
 
 export interface IResponseAccountSetting {

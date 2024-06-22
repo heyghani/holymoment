@@ -18,11 +18,12 @@ import {
 
 // import utils
 import { axiosClient, loggerUtils } from '@/utils';
+import { getSignOut } from './auth';
 
 export const addPhoto = async (body: IAddPhoto): Promise<IResponseHttp> => {
-  try {
-    const session = await getLoginSession();
+  const session = await getLoginSession();
 
+  try {
     const response = await axiosClient.post('/api/cart/add/photo', body, {
       headers: {
         Accept: 'application/json',
@@ -47,7 +48,16 @@ export const addPhoto = async (body: IAddPhoto): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`cart, ${error}`);
@@ -60,9 +70,8 @@ export const addPhoto = async (body: IAddPhoto): Promise<IResponseHttp> => {
 };
 
 export const removePhoto = async (param: { photoId: number }): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
-
     const response = await axiosClient.delete('/api/cart/remove/photo/' + param.photoId, {
       headers: {
         Authorization: `Bearer ${session?.session}`
@@ -86,7 +95,16 @@ export const removePhoto = async (param: { photoId: number }): Promise<IResponse
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`cart, ${error}`);
@@ -141,7 +159,16 @@ export const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseH
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`cart, ${error}`);
@@ -154,9 +181,8 @@ export const getCurrentCart = async (param: IGetCurrentCart): Promise<IResponseH
 };
 
 export const checkoutPhoto = async (body: ICheckoutPhoto): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
-
     const response = await axiosClient.post('/api/cart/checkout/photo', body, {
       headers: {
         Accept: 'application/json',
@@ -181,7 +207,16 @@ export const checkoutPhoto = async (body: ICheckoutPhoto): Promise<IResponseHttp
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`cart, ${error}`);
@@ -194,8 +229,8 @@ export const checkoutPhoto = async (body: ICheckoutPhoto): Promise<IResponseHttp
 };
 
 export const payment = async (body: IPaymentBody): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post('/api/cart/payment', body, {
       headers: {
         Accept: 'application/json',
@@ -223,7 +258,16 @@ export const payment = async (body: IPaymentBody): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`cart, ${error}`);
@@ -264,8 +308,17 @@ export const checkPromo = async (body: { promo_code: string }): Promise<IRespons
     let message = 'Oops! Something went wrong';
 
     if (isAxiosError(error) && error.response) {
-      message = error.response.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`cart, ${error}`);
@@ -278,9 +331,8 @@ export const checkPromo = async (body: { promo_code: string }): Promise<IRespons
 };
 
 export const directCheckoutPhoto = async (body: IDirectCheckoutPhoto): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
-
     const response = await axiosClient.post('/api/cart/direct-checkout', body, {
       headers: {
         Accept: 'application/json',
@@ -308,7 +360,16 @@ export const directCheckoutPhoto = async (body: IDirectCheckoutPhoto): Promise<I
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`cart, ${error}`);
@@ -321,8 +382,8 @@ export const directCheckoutPhoto = async (body: IDirectCheckoutPhoto): Promise<I
 };
 
 export const preCheckPayment = async (body: IPrecheckBodyPayment): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post('/api/cart/payment/precheck', body, {
       headers: {
         Accept: 'application/json',
@@ -350,7 +411,16 @@ export const preCheckPayment = async (body: IPrecheckBodyPayment): Promise<IResp
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`cart, ${error}`);

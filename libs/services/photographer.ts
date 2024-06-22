@@ -3,7 +3,7 @@
 import { isAxiosError } from 'axios';
 
 // import auth
-import { getLoginSession, setLoginSession } from '@/libs/auth/session';
+import { deleteLoginSession, getLoginSession, setLoginSession } from '@/libs/auth/session';
 
 // import interfaces
 import { IReqQuery, IResponseHttp, IResponseType } from '@/libs/interfaces/common';
@@ -12,6 +12,8 @@ import { IBulkUpload, IWithdrawRequest } from '@/libs/interfaces/photographer';
 
 // import utils
 import { axiosClient, loggerUtils } from '@/utils';
+import { getSignOut } from './auth';
+import { redirect } from 'next/navigation';
 
 export const postSignInPhotographer = async (body: ISignInPhotographer): Promise<IResponseHttp> => {
   try {
@@ -69,8 +71,8 @@ export const postSignInPhotographer = async (body: ISignInPhotographer): Promise
 };
 
 export const postSingleUpload = async (body: FormData): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post('/api/photographer/photo', body, {
       headers: {
         'Content-Type': 'multipart/form-data',
@@ -97,6 +99,15 @@ export const postSingleUpload = async (body: FormData): Promise<IResponseHttp> =
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
       status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`single upload, ${error}`);
@@ -145,7 +156,7 @@ export const getPhotoLocation = async (): Promise<IResponseHttp> => {
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`photographer, ${error}`);
+    loggerUtils.error(`photo location, ${error}`);
     return {
       isSuccess: false,
       status,
@@ -191,7 +202,7 @@ export const getPhotoEvent = async (): Promise<IResponseHttp> => {
       status = error.response.data?.data?.status || status;
     }
 
-    loggerUtils.error(`photographer, ${error}`);
+    loggerUtils.error(`event location, ${error}`);
     return {
       isSuccess: false,
       status,
@@ -201,8 +212,8 @@ export const getPhotoEvent = async (): Promise<IResponseHttp> => {
 };
 
 export const postTemporaryPhoto = async (body: FormData): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post('/api/photographer/temporary/photo', body, {
       headers: {
         'Content-Type': 'multipart/form-data',
@@ -230,7 +241,16 @@ export const postTemporaryPhoto = async (body: FormData): Promise<IResponseHttp>
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`temp photo, ${error}`);
@@ -243,8 +263,8 @@ export const postTemporaryPhoto = async (body: FormData): Promise<IResponseHttp>
 };
 
 export const postBulkUpload = async (body: IBulkUpload): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post('api/photographer/bulk/photo', body, {
       headers: {
         'Content-Type': 'application/json',
@@ -273,7 +293,16 @@ export const postBulkUpload = async (body: IBulkUpload): Promise<IResponseHttp> 
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`bulk upload, ${error}`);
@@ -286,8 +315,8 @@ export const postBulkUpload = async (body: IBulkUpload): Promise<IResponseHttp> 
 };
 
 export const getNotificationPhotographer = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get('/api/photographer/notifications', {
       headers: {
         'Content-Type': 'application/json',
@@ -321,7 +350,16 @@ export const getNotificationPhotographer = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`notification, ${error}`);
@@ -334,8 +372,8 @@ export const getNotificationPhotographer = async (): Promise<IResponseHttp> => {
 };
 
 export const getContentPhotoList = async (body: IReqQuery): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const queryString = Object.keys(body)
       .filter(key => body[key as keyof IReqQuery] !== undefined && body[key as keyof IReqQuery] !== '')
       .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(body[key as keyof IReqQuery] as string)}`)
@@ -374,7 +412,16 @@ export const getContentPhotoList = async (body: IReqQuery): Promise<IResponseHtt
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`content, ${error}`);
@@ -387,8 +434,8 @@ export const getContentPhotoList = async (body: IReqQuery): Promise<IResponseHtt
 };
 
 export const getContentPhotoDetail = async (id: string): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/photosBySession/${id}`, {
       headers: {
         'Content-Type': 'application/json',
@@ -425,7 +472,16 @@ export const getContentPhotoDetail = async (id: string): Promise<IResponseHttp> 
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`content, ${error}`);
@@ -438,8 +494,8 @@ export const getContentPhotoDetail = async (id: string): Promise<IResponseHttp> 
 };
 
 export const postUpdatePhotoDetail = async (id: string, body: FormData): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post(`/api/photographer/photo/edit/${id}`, body, {
       headers: {
         'Content-Type': 'multipart/form-data',
@@ -464,7 +520,16 @@ export const postUpdatePhotoDetail = async (id: string, body: FormData): Promise
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`update photo, ${error}`);
@@ -477,8 +542,8 @@ export const postUpdatePhotoDetail = async (id: string, body: FormData): Promise
 };
 
 export const getTotalEarnings = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/metric/earning`, {
       headers: {
         'Content-Type': 'application/json',
@@ -505,7 +570,16 @@ export const getTotalEarnings = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`earnings, ${error}`);
@@ -518,8 +592,8 @@ export const getTotalEarnings = async (): Promise<IResponseHttp> => {
 };
 
 export const getTotalDownload = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/metric/downloaded`, {
       headers: {
         'Content-Type': 'application/json',
@@ -546,7 +620,16 @@ export const getTotalDownload = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`total downloaded, ${error}`);
@@ -559,8 +642,8 @@ export const getTotalDownload = async (): Promise<IResponseHttp> => {
 };
 
 export const getTotalSold = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/metric/sold`, {
       headers: {
         'Content-Type': 'application/json',
@@ -587,7 +670,16 @@ export const getTotalSold = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`total sold, ${error}`);
@@ -600,8 +692,8 @@ export const getTotalSold = async (): Promise<IResponseHttp> => {
 };
 
 export const getTotalUploaded = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/metric/uploaded_photo`, {
       headers: {
         'Content-Type': 'application/json',
@@ -628,9 +720,17 @@ export const getTotalUploaded = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
     }
 
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
+    }
     loggerUtils.error(`metric photo, ${error}`);
     return {
       isSuccess: false,
@@ -641,8 +741,8 @@ export const getTotalUploaded = async (): Promise<IResponseHttp> => {
 };
 
 export const getPhotoList = async (page: number) => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/photos/downloaded${page > 1 ? `?page=${page}` : ''}`, {
       headers: {
         'Content-Type': 'application/json',
@@ -679,6 +779,15 @@ export const getPhotoList = async (page: number) => {
       status = error.response.status || status;
     }
 
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
+    }
+
     loggerUtils.error(`user, ${error}`);
     return {
       isSuccess: false,
@@ -689,8 +798,8 @@ export const getPhotoList = async (page: number) => {
 };
 
 export const getWithdrawList = async (body: IReqQuery, isPending: boolean): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const queryString = Object.keys(body)
       .filter(key => body[key as keyof IReqQuery] !== undefined && body[key as keyof IReqQuery] !== '')
       .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(body[key as keyof IReqQuery] as string)}`)
@@ -732,7 +841,25 @@ export const getWithdrawList = async (body: IReqQuery, isPending: boolean): Prom
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      };
     }
 
     loggerUtils.error(`content, ${error}`);
@@ -745,8 +872,8 @@ export const getWithdrawList = async (body: IReqQuery, isPending: boolean): Prom
 };
 
 export const getBalanceInfo = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/withdraw/balance`, {
       headers: {
         'Content-Type': 'application/json',
@@ -773,7 +900,16 @@ export const getBalanceInfo = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`earnings, ${error}`);
@@ -786,8 +922,8 @@ export const getBalanceInfo = async (): Promise<IResponseHttp> => {
 };
 
 export const postWithdrawRequest = async (body: IWithdrawRequest) => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post(`/api/photographer/withdraw/process`, body, {
       headers: {
         'Content-Type': 'application/json',
@@ -814,7 +950,16 @@ export const postWithdrawRequest = async (body: IWithdrawRequest) => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`earnings, ${error}`);
@@ -827,8 +972,8 @@ export const postWithdrawRequest = async (body: IWithdrawRequest) => {
 };
 
 export const getAllBankData = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/withdraw/banks`, {
       headers: {
         'Content-Type': 'application/json',
@@ -855,7 +1000,16 @@ export const getAllBankData = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`total downloaded, ${error}`);

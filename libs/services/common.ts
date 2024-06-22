@@ -1,8 +1,10 @@
 'use server';
 import { axiosClient, loggerUtils } from '@/utils';
 import { isAxiosError } from 'axios';
-import { getLoginSession } from '../auth/session';
+import { deleteLoginSession, getLoginSession } from '../auth/session';
 import { IResponseHttp } from '../interfaces/common';
+import { getSignOut } from './auth';
+import { redirect } from 'next/navigation';
 
 export const getSessionToken = async () => {
   const session = await getLoginSession();
@@ -10,8 +12,8 @@ export const getSessionToken = async () => {
 };
 
 export const postReportBug = async (body: FormData): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post(
       `/api${session?.type.type === 'photographer' ? '/photographer' : ''}/report-bug`,
       body,
@@ -40,7 +42,16 @@ export const postReportBug = async (body: FormData): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`reportBug, ${error}`);
@@ -53,8 +64,8 @@ export const postReportBug = async (body: FormData): Promise<IResponseHttp> => {
 };
 
 export const getNotification = async (page: number): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(
       `/api${session?.type.type === 'photographer' ? '/photographer' : ''}/notifications${page > 1 ? `?page=${page}` : ''}`,
       {
@@ -91,7 +102,16 @@ export const getNotification = async (page: number): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`notification, ${error}`);
@@ -104,8 +124,8 @@ export const getNotification = async (page: number): Promise<IResponseHttp> => {
 };
 
 export const getNotificationById = async (id: string): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(
       `/api${session?.type.type === 'photographer' ? '/photographer' : ''}/notification/${id}`,
       {
@@ -137,7 +157,16 @@ export const getNotificationById = async (id: string): Promise<IResponseHttp> =>
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`notification, ${error}`);
@@ -150,8 +179,8 @@ export const getNotificationById = async (id: string): Promise<IResponseHttp> =>
 };
 
 export const postNotificationById = async (id: string): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.post(
       `/api${session?.type.type === 'photographer' ? '/photographer' : ''}/notification/${id}`,
       null,
@@ -181,7 +210,16 @@ export const postNotificationById = async (id: string): Promise<IResponseHttp> =
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`notification, ${error}`);
@@ -194,8 +232,8 @@ export const postNotificationById = async (id: string): Promise<IResponseHttp> =
 };
 
 export const getCommission = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/withdraw/commission`, {
       headers: {
         'Content-Type': 'application/json',
@@ -222,7 +260,16 @@ export const getCommission = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`notification, ${error}`);
@@ -235,8 +282,8 @@ export const getCommission = async (): Promise<IResponseHttp> => {
 };
 
 export const getMinimumWithdraw = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
   try {
-    const session = await getLoginSession();
     const response = await axiosClient.get(`/api/photographer/withdraw/minimum`, {
       headers: {
         'Content-Type': 'application/json',
@@ -263,7 +310,16 @@ export const getMinimumWithdraw = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`notification, ${error}`);
@@ -305,7 +361,16 @@ export const getFAQ = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`faq, ${error}`);
@@ -347,7 +412,16 @@ export const getDirectChat = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`direct_chat, ${error}`);
@@ -389,7 +463,16 @@ export const getAccountSetting = async (): Promise<IResponseHttp> => {
 
     if (isAxiosError(error) && error.response) {
       message = error.response.data?.data?.message || message;
-      status = error.response.data?.data?.status || status;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
     }
 
     loggerUtils.error(`direct_chat, ${error}`);
