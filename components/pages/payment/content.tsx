@@ -36,6 +36,8 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
   const paid = cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
   const [selectedMethod, setSelectedMethod] = React.useState('');
 
+  const hideHollyDollar = true;
+
   React.useEffect(() => {
     fetchData();
   }, []);
@@ -255,37 +257,39 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
                 </Stack>
               </Stack>
               <Stack flexDirection={'column'} gap={3}>
-                <Stack
-                  className="btnContent withBg disabled"
-                  flexDirection={'row'}
-                  justifyContent={'flex-start !important'}
-                  alignItems={'center'}
-                  gap={2}
-                  py={'30px !important'}
-                >
-                  <Checkbox
-                    icon={<Circle size={32} color="#ffffff" weight="light" />}
-                    checkedIcon={<CheckCircle size={32} color="#FFC90D" weight="light" />}
-                    checked={selectedMethod == 'holy_dollar'}
-                    onChange={() => handleSelectMethod('holy_dollar')}
-                  />
-                  <Stack gap={1}>
-                    <Stack flexDirection={'row'} gap={1} alignItems={'center'}>
-                      <Image
-                        src={'/assets/icon/payment/holy.png'}
-                        alt="payment"
-                        height={14}
-                        width={21.58}
-                        unoptimized
-                      />
-                      <Typography noWrap component="h4" fontWeight={500}>
-                        Holy Dollar
-                      </Typography>
-                    </Stack>
+                {!hideHollyDollar && (
+                  <Stack
+                    className="btnContent withBg disabled"
+                    flexDirection={'row'}
+                    justifyContent={'flex-start !important'}
+                    alignItems={'center'}
+                    gap={2}
+                    py={'30px !important'}
+                  >
+                    <Checkbox
+                      icon={<Circle size={32} color="#ffffff" weight="light" />}
+                      checkedIcon={<CheckCircle size={32} color="#FFC90D" weight="light" />}
+                      checked={selectedMethod == 'holy_dollar'}
+                      onChange={() => handleSelectMethod('holy_dollar')}
+                    />
+                    <Stack gap={1}>
+                      <Stack flexDirection={'row'} gap={1} alignItems={'center'}>
+                        <Image
+                          src={'/assets/icon/payment/holy.png'}
+                          alt="payment"
+                          height={14}
+                          width={21.58}
+                          unoptimized
+                        />
+                        <Typography noWrap component="h4" fontWeight={500}>
+                          Holy Dollar
+                        </Typography>
+                      </Stack>
 
-                    <p>Accept QRIS, e-Wallet, Bank Transfer, Virtual Account, and other various method.</p>
+                      <p>Accept QRIS, e-Wallet, Bank Transfer, Virtual Account, and other various method.</p>
+                    </Stack>
                   </Stack>
-                </Stack>
+                )}
               </Stack>
               <p className="label">
                 By clicking Pay with Credit/Debit Card, i agree to the THIRDPAYMENTGTWY{' '}

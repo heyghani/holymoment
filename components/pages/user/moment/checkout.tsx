@@ -285,7 +285,7 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
           </Grid>
         </Grid>
       </Box>
-      <ModalDiscount fetchCurrentCart={fetchData} open={openModal.open} handleClose={handleCloseModal} />
+      <ModalDiscount fetchCurrentCart={fetchData} open={openModal.open} handleClose={handleCloseModal} cart={cart} />
     </Box>
   );
 };

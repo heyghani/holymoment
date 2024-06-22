@@ -5,11 +5,11 @@ import { Box, ButtonBase, Chip, Dialog, DialogContent, IconButton, Stack, Typogr
 import FormDiscount from '@/components/form/Discount/form';
 import { CaretRight, X } from '@phosphor-icons/react';
 import { localStorageUtils, numberUtils } from '@/utils';
-import { IResponseCart } from '@/libs/interfaces/common';
+import { IResponseCart, IResponseDirectCheckout } from '@/libs/interfaces/common';
 
 interface ModalDiscountProps {
   open: boolean;
-  cart?: IResponseCart;
+  cart?: IResponseCart | IResponseDirectCheckout;
 
   // totalPaid: number;
   // promoCode: string;
