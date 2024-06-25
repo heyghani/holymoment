@@ -8,7 +8,7 @@ import { deleteLoginSession, getLoginSession, setLoginSession } from '@/libs/aut
 
 // import interfaces
 import { IResponseHttp, IResponseType, ISession } from '@/libs/interfaces/common';
-import { ISignIn, ISignUp, IVerificationOTP } from '@/libs/interfaces/auth';
+import { ISignIn, ISignInToken, ISignUp, IVerificationOTP } from '@/libs/interfaces/auth';
 
 // import utils
 import { axiosClient, loggerUtils, phoneNumberUtils } from '@/utils';
@@ -146,6 +146,66 @@ export const postSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
       status,
       message,
       code: error.response.data.data.code
+    } as IResponseHttp;
+  }
+};
+
+export const postSignInByToken = async (token: string): Promise<IResponseHttp> => {
+  try {
+    const response = await axiosClient.post(
+      '/api/auth/token',
+      { token: token },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        }
+      }
+    );
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    if (!data.data.token) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    const type: IResponseType = {
+      type: 'user',
+      isSelfie: data.data.user.is_selfie_uploaded
+    };
+
+    await setLoginSession({
+      session: data.data.token,
+      type: type
+    });
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: type.isSelfie ? 'Welcome Back!' : 'Now scan your face to find your moment!',
+      data: {
+        type
+      }
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    loggerUtils.error(`signin, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message,
+      code: error.response.data.code
     } as IResponseHttp;
   }
 };

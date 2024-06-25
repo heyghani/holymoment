@@ -59,6 +59,7 @@ interface IResponseData {
   direct_chat?: IResponseDirectChat;
   account_setting?: IResponseAccountSetting;
   total_balance?: string | number;
+  isSelfie?: boolean;
 }
 
 export interface IResponseAccountSetting {
