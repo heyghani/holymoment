@@ -14,6 +14,7 @@ import { photoEventService, photoLocationService, tempUploadService } from '@/li
 
 // import utils
 import { encryptUtils } from '@/utils';
+import { useSearchParams } from 'next/navigation';
 
 interface BulkUploadProps {
   searchParams: {
@@ -22,7 +23,8 @@ interface BulkUploadProps {
 }
 
 const BulkUploadPage: React.FC<BulkUploadProps> = props => {
-  const { searchParams } = props;
+  // const { searchParams } = props;
+  const searchParams = useSearchParams();
 
   const [locationList, setLocationList] = React.useState<IResponseSelect[] | null>(null);
   const [eventList, setEventList] = React.useState<IResponseSelect[] | null>(null);
@@ -47,7 +49,7 @@ const BulkUploadPage: React.FC<BulkUploadProps> = props => {
   }, []);
 
   // decrypt
-  const decodeData = JSON.parse(encryptUtils.decodeBase64(searchParams.detail));
+  const decodeData = JSON.parse(encryptUtils.decodeBase64(searchParams.get('detail')!));
   const dataProps = JSON.parse(encryptUtils.decrypt({ iv: decodeData.iv, content: decodeData.content }));
   return (
     <Box className="withPadding">
