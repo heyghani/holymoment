@@ -431,3 +431,54 @@ export const preCheckPayment = async (body: IPrecheckBodyPayment): Promise<IResp
     } as IResponseHttp;
   }
 };
+
+export const preDefinedPromo = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
+  try {
+    const response = await axiosClient.get('/api/cart/_special_code', {
+      headers: {
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        code: data.data.code
+      }
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
+    }
+
+    loggerUtils.error(`cart, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};

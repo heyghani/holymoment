@@ -60,6 +60,7 @@ interface IResponseData {
   account_setting?: IResponseAccountSetting;
   total_balance?: string | number;
   isSelfie?: boolean;
+  code?: string;
 }
 
 export interface IResponseAccountSetting {
