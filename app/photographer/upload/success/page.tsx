@@ -1,7 +1,7 @@
 'use client';
 // import modules
 import React, { Suspense } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Avatar, Box, Button, Divider, Grid, Stack, Typography } from '@mui/material';
 import { encryptUtils } from '@/utils';
 import { IPhotoData } from '@/libs/interfaces/user';
@@ -16,7 +16,8 @@ interface SuccessPageProps {
 
 const UploadSuccessPage: React.FC<SuccessPageProps> = props => {
   const router = useRouter();
-  const detailDecode = encryptUtils.decodeBase64(props.searchParams.detail);
+  const searchParams = useSearchParams();
+  const detailDecode = encryptUtils.decodeBase64(searchParams.get('detail')!);
   const detailData: IPhotoData = JSON.parse(encryptUtils.decrypt(JSON.parse(detailDecode)));
 
   const [resolution, setResoulution] = React.useState<string>('');
