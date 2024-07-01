@@ -368,7 +368,7 @@ hr.MuiDivider-root {
 }
 
 .bgFace .stack {
-  height: 100vh;
+  height: 100dvh;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
