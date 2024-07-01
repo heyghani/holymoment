@@ -189,7 +189,7 @@ hr.MuiDivider-root {
   flex-direction: row;
   align-items: center;
   justify-content: space-around;
-  height: 100vh;
+  height: 100dvh;
   width: 100%;
 }
 
@@ -259,7 +259,7 @@ hr.MuiDivider-root {
 .bgCarousel .contentWrapper {
   position: absolute;
   width: 100vw;
-  height: 100vh;
+  height: 50vh;
   top: 0;
 }
 
@@ -354,7 +354,7 @@ hr.MuiDivider-root {
 
 .bgFace {
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   position: relative;
 }
 
