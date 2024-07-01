@@ -4,7 +4,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Box, Button, Stack } from '@mui/material';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 interface PaymentSuccessPageProps {
   param: {
@@ -14,12 +14,13 @@ interface PaymentSuccessPageProps {
 }
 
 const PaymentSuccessComponent: React.FC<PaymentSuccessPageProps> = props => {
-  const { param } = props;
   const router = useRouter();
+
+  console.log(props.param.session_id);
 
   React.useEffect(() => {
     const timer = setTimeout(() => {
-      router.push(`/user/orderplaced?session_id=${param.session_id}`);
+      router.push(`/user/orderplaced?session_id=${props.param.session_id}`);
     }, 3000); // 3 seconds
 
     return () => clearTimeout(timer);
