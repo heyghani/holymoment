@@ -3,7 +3,7 @@
 import React from 'react';
 import dayjs from 'dayjs';
 import { Box, Button, Container, Grid, Stack, Tab, Tabs, Typography } from '@mui/material';
-import { ClockCounterClockwise, Money } from '@phosphor-icons/react';
+import { ClockCounterClockwise, Money, Info } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 // import components
@@ -53,7 +53,7 @@ const WithdrawPage: React.FC = () => {
       setIsLoading(true);
 
       const request = {
-        isPending: true,
+        isPending: false,
         page: state.pagination.currentPage.toString() || '1',
         query: state.filter.query || '',
         start_date: state.filter.start_date || '',
@@ -83,7 +83,7 @@ const WithdrawPage: React.FC = () => {
         <Grid item xs={12} mt={6} mb={3}>
           <Stack flexDirection={'row'} alignItems={'center'} justifyContent={'space-between'}>
             <h1>WITHDRAW HISTORY</h1>
-            <Button
+            {/* <Button
               variant="contained"
               sx={{
                 borderRadius: '12px',
@@ -94,15 +94,15 @@ const WithdrawPage: React.FC = () => {
               onClick={handleOpenModal}
             >
               Request Withdraw
-            </Button>
+            </Button> */}
           </Stack>
         </Grid>
-        <Grid item xs={12} sx={{ borderBottom: '1px solid #FFFFFF33' }}>
+        {/* <Grid item xs={12} sx={{ borderBottom: '1px solid #FFFFFF33' }}>
           <Tabs value={value} onChange={handleChange}>
             <Tab icon={<Money size={24} />} iconPosition="start" label="ONGOING REQUEST" />
             <Tab icon={<ClockCounterClockwise size={24} />} iconPosition="start" label="HISTORY" />
           </Tabs>
-        </Grid>
+        </Grid> */}
       </Grid>
       <Container className="contentWrapper" maxWidth={false} sx={{ p: '0 !important' }}>
         <Stack
@@ -127,8 +127,26 @@ const WithdrawPage: React.FC = () => {
             >
               IDR{formatPrice(balanceInfo.toString(), ',')}
             </h2>
+            <Typography sx={{ fontSize: '14px', marginTop: '14px' }}>
+              Last Update {dayjs().format('DD MMM YYYY')}
+            </Typography>
           </Box>
-          <Typography sx={{ fontSize: '14px' }}>{dayjs().format('DD MMM YYYY')}</Typography>
+          <div>
+            <div
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                color: 'white',
+                display: 'flex',
+                justifyItems: 'center',
+                justifyContent: 'center',
+                padding: '10px',
+                borderRadius: '20px'
+              }}
+            >
+              <Info style={{ marginRight: '6px' }} />
+              <small>Your balance will be transferred to your Payroll account</small>
+            </div>
+          </div>
         </Stack>
         <TableRequest
           isLoading={isLoading}
