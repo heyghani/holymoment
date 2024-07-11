@@ -31,6 +31,7 @@ interface DirectCheckoutContentProps {
 const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
+  const [isPredefinePromo, setIsPredefinePromo] = React.useState(false);
   const paid = props.cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
   const [cart, setCart] = React.useState(props.cart);
   const [promoCode, setPromoCode] = React.useState<string>('');
@@ -48,9 +49,28 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
     setOpenModal({ open: false, type: 'success' });
   };
 
-  const fetchData = async (promo_code?: string) => {
+  const fetchPrePromoCode = async () => {
     try {
-      const discount_code = promo_code || '';
+      const response = await cartService.preDefinedPromo();
+
+      if (response.data?.code! != null) {
+        return response.data?.code!;
+      }
+    } catch (error: any) {}
+
+    return null;
+  };
+
+  const fetchData = async (promo_code?: string) => {
+    const predefinePromo = await fetchPrePromoCode();
+
+    try {
+      const discount_code = promo_code || predefinePromo || '';
+
+      if (predefinePromo == discount_code) {
+        setIsPredefinePromo(true);
+      }
+
       const body: IDirectCheckoutPhoto = {
         photo: cart?.paid_photos[0].photo.id || 0
       };
@@ -203,7 +223,7 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
                           Discount
                         </Typography>
                         <Typography noWrap component="p">
-                          CODE: {promo.code}
+                          CODE: {isPredefinePromo ? promo.name : promo.code}
                         </Typography>
                       </Box>
                       <Typography noWrap component="h3">
