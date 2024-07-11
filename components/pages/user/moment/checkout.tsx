@@ -54,7 +54,10 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
       const response = await cartService.preDefinedPromo();
 
       if (response.data?.code! != null) {
-        return response.data?.code!;
+        const res = await cartService.checkPromo({ promo_code: response.data?.code! });
+        if (res.isSuccess) {
+          return res.data?.promo;
+        }
       }
     } catch (error: any) {}
 
@@ -65,10 +68,11 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
     const predefinePromo = await fetchPrePromoCode();
 
     try {
-      const discount_code = promo_code || predefinePromo || '';
+      const discount_code = promo_code || predefinePromo?.code || '';
 
-      if (predefinePromo == discount_code) {
+      if (predefinePromo?.code == discount_code) {
         setIsPredefinePromo(true);
+        localStorageUtils.set('promo_code', JSON.stringify(predefinePromo));
       }
 
       const body: IDirectCheckoutPhoto = {
