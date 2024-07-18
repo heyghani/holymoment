@@ -74,10 +74,10 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
           <Avatar alt={user.fullname} src="https://i.pravatar.cc/150?img=12" />
           <Stack ml={2} flexDirection={'column'} justifyContent={'center'}>
             <h4>{user.fullname}</h4>
-            <Stack flexDirection={'row'} alignItems={'center'}>
+            {/* <Stack flexDirection={'row'} alignItems={'center'}>
               <p> Account Settings </p>
               <CaretRight />
-            </Stack>
+            </Stack> */}
           </Stack>
         </Stack>
         <Stack
