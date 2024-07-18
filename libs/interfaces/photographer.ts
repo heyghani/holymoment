@@ -20,6 +20,7 @@ export interface IContentData {
   photo_date: string;
   session_id: string;
   session_uploaded_at: string;
+  in_progress: number;
 }
 
 export interface IPhotoList {
