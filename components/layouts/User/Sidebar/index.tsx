@@ -151,11 +151,11 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accS
               Logout
             </Button>
           </MenuItem>
-          <MenuItem onClick={handleLink} sx={{ paddingY: '10px' }}>
+          {/* <MenuItem onClick={handleLink} sx={{ paddingY: '10px' }}>
             <Button className="btnMenu" startIcon={<Gear size={24} />}>
               Account Settings
             </Button>
-          </MenuItem>
+          </MenuItem> */}
         </Popover>
       </Stack>
     </Stack>

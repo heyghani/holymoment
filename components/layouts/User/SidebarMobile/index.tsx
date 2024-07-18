@@ -60,10 +60,10 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
           <Avatar alt={user.fullname} src={user.imageUrl} />
           <Stack ml={2} flexDirection={'column'} justifyContent={'center'}>
             <h4>{user.fullname}</h4>
-            <Stack onClick={handleLink} flexDirection={'row'} alignItems={'center'}>
+            {/* <Stack onClick={handleLink} flexDirection={'row'} alignItems={'center'}>
               <p> Account Settings </p>
               <CaretRight />
-            </Stack>
+            </Stack> */}
           </Stack>
         </Stack>
         <Stack
