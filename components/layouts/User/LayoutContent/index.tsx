@@ -113,7 +113,9 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   }, [path]);
 
   React.useEffect(() => {
-    fetchCheckSelfie();
+    if (path == '/user') {
+      fetchCheckSelfie();
+    }
   }, [path]);
 
   return (
