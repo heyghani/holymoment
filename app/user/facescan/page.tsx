@@ -9,8 +9,12 @@ const FaceCameraComponent = dynamic(() => import('@/components/pages/user/facesc
 import FacePromptComponent from '@/components/pages/user/facescan/facePrompt';
 import FaceDeniedComponent from '@/components/pages/user/facescan/faceDenied';
 import NotSupportComponent from '@/components/pages/user/facescan/notSupport';
+import { useSearchParams } from 'next/navigation';
 
 const FaceScanPage = () => {
+  const searchParams = useSearchParams();
+  const isRetake = Boolean(searchParams.get('is_retake')) || null;
+
   const [accessCamera, setAccessCamera] = React.useState<'granted' | 'prompt' | 'denied'>('prompt');
   const [isWebGL2Available, setIsWebGL2Available] = React.useState(true);
   const [isRender, setIsRender] = React.useState(false);
@@ -50,10 +54,10 @@ const FaceScanPage = () => {
   if (!isWebGL2Available) {
     return <NotSupportComponent />;
   } else if (isWebGL2Available && isRender && accessCamera === 'granted') {
-    return <FaceCameraComponent />;
-  } else if (isWebGL2Available && isRender && accessCamera === 'prompt') {
+    return <FaceCameraComponent isRetake={isRetake} />;
+  } else if (isWebGL2Available && isRender && accessCamera === 'prompt' && !isRetake) {
     return <FacePromptComponent />;
-  } else if (isWebGL2Available && isRender && accessCamera === 'denied') {
+  } else if (isWebGL2Available && isRender && accessCamera === 'denied' && !isRetake) {
     return <FaceDeniedComponent />;
   }
 
