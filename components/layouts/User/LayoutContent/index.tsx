@@ -113,7 +113,7 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   }, [path]);
 
   React.useEffect(() => {
-    if (path == '/user') {
+    if (path !== '/user/facescan') {
       fetchCheckSelfie();
     }
   }, [path]);
