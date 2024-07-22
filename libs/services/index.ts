@@ -7,6 +7,7 @@ export { postSignInByToken as signInTokenService } from './auth';
 export { postFaceScan as faceScanService } from './user';
 export { getUserMe as userProfileService } from './user';
 export { getResultPhoto as resultPhotoService } from './user';
+export { checkSelfie as userCheckSelfieService } from './user';
 export * as cartService from './cart';
 export * as downloadService from './download';
 export * as reportContentService from './reportContent';
