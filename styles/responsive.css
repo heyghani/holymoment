@@ -521,6 +521,11 @@
 
   }
 
+  .modalRetake .MuiBackdrop-root {
+    background-color: black;
+    opacity: 0.8 !important;
+  }
+
   .modalRetake .MuiDialog-paper .imgSuccess {
     left: 30%;
   }
