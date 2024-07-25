@@ -19,6 +19,7 @@ const ModalRetakeSelfie = (props: ModalRetakeSelfieProps) => {
         open={open}
         maxWidth={'sm'}
         fullWidth
+        className={'modalRetake'}
         onClose={handleClose}
         PaperProps={{
           sx: {
