@@ -55,9 +55,9 @@ const FaceScanPage = () => {
     return <NotSupportComponent />;
   } else if (isWebGL2Available && isRender && accessCamera === 'granted') {
     return <FaceCameraComponent isRetake={isRetake} />;
-  } else if (isWebGL2Available && isRender && accessCamera === 'prompt' && !isRetake) {
+  } else if (isWebGL2Available && isRender && accessCamera === 'prompt') {
     return <FacePromptComponent />;
-  } else if (isWebGL2Available && isRender && accessCamera === 'denied' && !isRetake) {
+  } else if (isWebGL2Available && isRender && accessCamera === 'denied') {
     return <FaceDeniedComponent />;
   }
 
