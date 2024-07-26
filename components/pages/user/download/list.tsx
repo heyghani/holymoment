@@ -104,19 +104,12 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
         throw new Error('to much click');
       }
       setClickDownload(true);
-      const data = await downloadService.downloadPhoto(photo.download_url);
-      const arrayBuffer = encryptUtils.base64ToArrayBuffer(data);
+      const response = await downloadService.downloadPhoto(photo.download_url);
 
-      const blob = new Blob([arrayBuffer], { type: 'image/png' });
-      const downloadUrl = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = downloadUrl;
-      link.download = photo.photo.filename;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      if (response.status == 200) {
+        window.location.href = response.data;
+      }
     } catch (error: any) {
-      console.error(error);
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: 'Something Went Wrong',
