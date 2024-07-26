@@ -521,10 +521,24 @@
 
   }
 
+  .modalRetake .MuiBackdrop-root {
+    background-color: black;
+    opacity: 0.8 !important;
+  }
 
- 
+  .modalRetake .MuiDialog-paper .imgSuccess {
+    left: 30%;
+  }
+
+
 }
 
 /* Tablet and Smaller Desktop */
 @media (min-width: 701px) and (max-width: 1120px) {
+}
+
+@media (min-width: 768px) {
+  .modalRetake .MuiDialog-paper .imgSuccess {
+    left: 40%;
+  }
 }

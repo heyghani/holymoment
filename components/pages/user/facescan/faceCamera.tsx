@@ -24,8 +24,13 @@ import { faceScanService } from '@/libs/services';
 import { faceScanSchema } from '@/libs/validations';
 
 import React, { useEffect, useRef, useState } from 'react';
+import ModalSuccessRetakeSelfie from './modalSuccessRetakeSelfie';
 
-const FaceCameraComponent = () => {
+interface FaceCameraProps {
+  isRetake: boolean | null;
+}
+
+const FaceCameraComponent: React.FC<FaceCameraProps> = ({ isRetake }) => {
   const { actions } = React.useContext(StoreContext);
   const router = useRouter();
 
@@ -35,6 +40,13 @@ const FaceCameraComponent = () => {
 
   const [screenshot, setScreenshot] = React.useState<string | null>(null);
   const streamRef = React.useRef<MediaStream | null>(null);
+
+  const [showSuccessRetake, setShowSuccessRetake] = React.useState<boolean>(false);
+
+  const onSuccessRetake = () => {
+    setShowSuccessRetake(false);
+    router.push('/user');
+  };
 
   const captureScreenshot = () => {
     if (screenshot) {
@@ -153,18 +165,24 @@ const FaceCameraComponent = () => {
 
         const res = await faceScanService(formData);
         if (res.isSuccess) {
-          router.push(nextRoute);
+          if (isRetake) {
+            setShowSuccessRetake(true);
+          } else {
+            router.push(nextRoute);
+          }
         }
 
-        actions.UPDATE_NOTIFICATION({
-          show: true,
-          message: res.message || 'Welcome',
-          type: res.isSuccess ? 'success' : 'error',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        });
+        if (!isRetake) {
+          actions.UPDATE_NOTIFICATION({
+            show: true,
+            message: res.message || 'Welcome',
+            type: res.isSuccess ? 'success' : 'error',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          });
+        }
       }
     }
   });
@@ -191,6 +209,7 @@ const FaceCameraComponent = () => {
 
   return (
     <Container className="bgFace" maxWidth={false} sx={{ p: '0 !important' }}>
+      <ModalSuccessRetakeSelfie open={showSuccessRetake} onSubmit={onSuccessRetake} />
       {screenshot ? (
         <Image
           src={screenshot || ''}
@@ -220,6 +239,7 @@ const FaceCameraComponent = () => {
       <Box className={faceDetected ? 'statusOverlay bold detected' : 'statusOverlay bold notDetected'}></Box>
 
       <FaceScanComponent
+        isRetake={isRetake}
         screenshot={screenshot || ''}
         faceDetected={faceDetected}
         retakeVideo={retakeVideo}

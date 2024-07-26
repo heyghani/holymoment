@@ -12,6 +12,7 @@ import {} from '@/libs/interfaces/auth';
 // import utils
 import { axiosClient, loggerUtils } from '@/utils';
 import { getSignOut } from './auth';
+import { data } from '@tensorflow/tfjs';
 
 export const postFaceScan = async (body: FormData): Promise<IResponseHttp> => {
   const session = await getLoginSession();
@@ -242,6 +243,58 @@ export const postReportBug = async (body: FormData): Promise<IResponseHttp> => {
     }
 
     loggerUtils.error(`reportBug, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const checkSelfie = async (): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
+  try {
+    const response = await axiosClient.get('/api/selfie/check', {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      message: data.data.message || 'ok',
+      data: {
+        allowed: data.data.allowed
+      }
+    } as IResponseHttp;
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
+    }
+
+    loggerUtils.error(`user, ${error}`);
     return {
       isSuccess: false,
       status,
