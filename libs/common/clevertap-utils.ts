@@ -4,7 +4,7 @@ import { CLEVERTAP_ACCOUNT_ID, CLEVERTAP_REGION, PUBLIC_BASE_URL } from './const
 export async function initializeClevertap(): Promise<CleverTap> {
   const clevertap = await import('clevertap-web-sdk');
 
-  clevertap.default.init(CLEVERTAP_ACCOUNT_ID!, 'sg1', PUBLIC_BASE_URL!);
+  clevertap.default.init(`9WR-667-WR7Z`, 'sg1');
   clevertap.privacy.push({ optOut: false });
   clevertap.privacy.push({ useIP: false });
   clevertap.default.setLogLevel(3);
