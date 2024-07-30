@@ -53,6 +53,15 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
 
       if (response.status == 200) {
         window.location.href = response.data;
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: 'Your download has been started',
+          type: 'success',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
       }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
