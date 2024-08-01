@@ -178,75 +178,77 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
           })}
       </Stack>
       <Stack mt={3} flexDirection={'column'} gap={4} divider={<Divider />}>
-        {pageData?.image.map((item: IPhoto) => (
-          <Box mt={4} key={item.session_id}>
-            <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'} mb={4}>
-              <Box>
-                <Typography component={'h4'} color={'#8D8D8D'}>
-                  Purchased on
-                </Typography>
-                <h3>{dateUtils(item.purchased_at, 'MMMM DD, YYYY')}</h3>
-              </Box>
-              <Link
-                className="linkBack"
-                onClick={() => {
-                  router.push(`/user/download/${item.session_id}`);
-                }}
-                mb={0.5}
-              >
-                <span>VIEW TRANSACTION</span>
-                <ArrowForwardIos sx={{ fontSize: '12px' }} />
-              </Link>
-            </Stack>
-            <ImageList variant="masonry" className="imgGrid" cols={1} gap={20} sx={{ columnWidth: '100px' }}>
-              {item.photos.map((child, index: number) => {
-                if (child.status > 0) {
-                  return (
-                    <ImageListItem key={child.photo.filename}>
-                      <Box position={'relative'} width={'100%'}>
-                        <img src={child.photo.url} loading="lazy" />
-                        <div className="imgOverlay" />
-                      </Box>
-                      <ImageListItemBar
-                        title={
-                          <>
-                            <Typography noWrap fontWeight={800} component={'h3'}>
-                              {child.photo.filename}
-                            </Typography>{' '}
-                            <Typography component={'h3'} color={'#8D8D8D'}>
-                              {child.photo.location}
-                            </Typography>
-                            <Typography component={'h3'} color={'#8D8D8D'}>
-                              {dateUtils(child.photo.date_taken, 'MMMM DD, YYYY')}
-                            </Typography>
-                          </>
-                        }
-                        subtitle={<p>By {child.photo.photographer.username}</p>}
-                        position={'below'}
-                        actionIcon={
-                          <Button
-                            color="primary"
-                            // endIcon={<DownloadSimple size={32} />}
-                            endIcon={clickDownload ? undefined : <DownloadSimple weight="bold" />}
-                            variant="contained"
-                            className="btn btnPrimary"
-                            disabled={clickDownload}
-                            onClick={() => {
-                              downloadImage(child);
-                            }}
-                          >
-                            {clickDownload ? <CircularProgress size={20} /> : `Download`}
-                          </Button>
-                        }
-                      />
-                    </ImageListItem>
-                  );
-                }
-                return null;
-              })}
-            </ImageList>
-          </Box>
-        ))}
+        {pageData?.image
+          .filter((item: IPhoto) => !item.is_pending)
+          .map((item: IPhoto) => (
+            <Box mt={4} key={item.session_id}>
+              <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'} mb={4}>
+                <Box>
+                  <Typography component={'h4'} color={'#8D8D8D'}>
+                    Purchased on
+                  </Typography>
+                  <h3>{dateUtils(item.purchased_at, 'MMMM DD, YYYY')}</h3>
+                </Box>
+                <Link
+                  className="linkBack"
+                  onClick={() => {
+                    router.push(`/user/download/${item.session_id}`);
+                  }}
+                  mb={0.5}
+                >
+                  <span>VIEW TRANSACTION</span>
+                  <ArrowForwardIos sx={{ fontSize: '12px' }} />
+                </Link>
+              </Stack>
+              <ImageList variant="masonry" className="imgGrid" cols={1} gap={20} sx={{ columnWidth: '100px' }}>
+                {item.photos.map((child, index: number) => {
+                  if (child.status > 0) {
+                    return (
+                      <ImageListItem key={child.photo.filename}>
+                        <Box position={'relative'} width={'100%'}>
+                          <img src={child.photo.url} loading="lazy" />
+                          <div className="imgOverlay" />
+                        </Box>
+                        <ImageListItemBar
+                          title={
+                            <>
+                              <Typography noWrap fontWeight={800} component={'h3'}>
+                                {child.photo.filename}
+                              </Typography>{' '}
+                              <Typography component={'h3'} color={'#8D8D8D'}>
+                                {child.photo.location}
+                              </Typography>
+                              <Typography component={'h3'} color={'#8D8D8D'}>
+                                {dateUtils(child.photo.date_taken, 'MMMM DD, YYYY')}
+                              </Typography>
+                            </>
+                          }
+                          subtitle={<p>By {child.photo.photographer.username}</p>}
+                          position={'below'}
+                          actionIcon={
+                            <Button
+                              color="primary"
+                              // endIcon={<DownloadSimple size={32} />}
+                              endIcon={clickDownload ? undefined : <DownloadSimple weight="bold" />}
+                              variant="contained"
+                              className="btn btnPrimary"
+                              disabled={clickDownload}
+                              onClick={() => {
+                                downloadImage(child);
+                              }}
+                            >
+                              {clickDownload ? <CircularProgress size={20} /> : `Download`}
+                            </Button>
+                          }
+                        />
+                      </ImageListItem>
+                    );
+                  }
+                  return null;
+                })}
+              </ImageList>
+            </Box>
+          ))}
       </Stack>
       {loading && pageData && pageData.image.length > 0 ? (
         <Box
