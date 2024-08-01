@@ -12,6 +12,7 @@ export interface IPhoto {
   photos: IPhotoDownload[];
   payment_gateway: number;
   purchased_at: string;
+  is_pending: boolean;
 }
 
 export interface IPhotoDownload {
