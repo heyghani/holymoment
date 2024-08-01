@@ -14,7 +14,7 @@ import {
   Toolbar,
   Typography
 } from '@mui/material';
-import { DownloadSimple } from '@phosphor-icons/react';
+import { DownloadSimple, Info } from '@phosphor-icons/react';
 import { ArrowForwardIos } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
 import { useInView } from 'react-intersection-observer';
@@ -141,6 +141,42 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
     <Box className="withPadding downloadPage">
       <Toolbar />
       <h1>Download</h1>
+      <Box mt={2} p={2} border={1} borderColor={'#8D8D8D'} borderRadius={'6px'}>
+        <Stack flexDirection={'row'} gap={2} justifyContent={'flex-start'}>
+          <h3>
+            <Info size={24} weight="bold" />
+          </h3>
+          <Typography component={'h4'} color={'#8D8D8D'}>
+            <h3>Photos will be saved to Files</h3>
+            Due to iOS permissions, photos you download are saved in the &quot;Files&quot; app instead of the Gallery.
+            To save your photos to your Gallery go to the &quot;Files&quot; app, search Holywings folder, locate your
+            photos, and move them to your Gallery.
+          </Typography>
+        </Stack>
+      </Box>
+      <Stack>
+        {pageData?.image
+          .filter((item: IPhoto) => item.is_pending)
+          .map((item: IPhoto) => {
+            return (
+              <Box mt={4} key={item.session_id}>
+                <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'} mb={4}>
+                  <Box>
+                    <Typography component={'h4'} color={'#8D8D8D'}>
+                      Transaction on
+                    </Typography>
+                    <h3>{dateUtils(item.purchased_at, 'MMMM DD, YYYY • HH:mm A')}</h3>
+                  </Box>
+                  <Box padding={1} bgcolor={'#E5C14433'} borderRadius={'4px'}>
+                    <Typography component={'h4'} color={'#FFC90D'}>
+                      Pending Payment
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+            );
+          })}
+      </Stack>
       <Stack mt={3} flexDirection={'column'} gap={4} divider={<Divider />}>
         {pageData?.image.map((item: IPhoto) => (
           <Box mt={4} key={item.session_id}>
