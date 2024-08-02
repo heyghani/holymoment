@@ -98,6 +98,14 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
     }
   }, [bottomList]);
 
+  const ableToShare = () => {
+    try {
+      return navigator.canShare;
+    } catch (e) {}
+
+    return false;
+  };
+
   const downloadImage = async (photo: IPhotoDownload) => {
     try {
       if (clickDownload) {
@@ -145,7 +153,15 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
     };
     try {
       if (!navigator.canShare(data)) {
-        // throw new Error("Can't share data.", data);
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: 'We doesnt have permission to share',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
       }
       await navigator.share(data);
     } catch (err) {
@@ -162,7 +178,6 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
       const response = await downloadService.downloadPhoto(photo.download_url);
 
       if (response.status == 200) {
-        alert(response.data);
         const data = await fetch(response.data);
         const blob = await data.blob();
 
@@ -179,7 +194,6 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
         });
       }
     } catch (error: any) {
-      console.log(error);
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: 'Something Went Wrong test' + error.message,
@@ -301,20 +315,22 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                               >
                                 {clickDownload ? <CircularProgress size={20} /> : `Download`}
                               </Button>
-                              <Button
-                                color="secondary"
-                                // endIcon={<DownloadSimple size={32} />}
-                                endIcon={clickDownload ? undefined : <Share weight="bold" />}
-                                variant="contained"
-                                className="btn mt-5"
-                                disabled={clickDownload}
-                                onClick={() => {
-                                  shareImage(child);
-                                  // downloadImage(child);
-                                }}
-                              >
-                                {clickDownload ? <CircularProgress size={20} /> : `Share`}
-                              </Button>
+                              {ableToShare() && (
+                                <Button
+                                  color="secondary"
+                                  // endIcon={<DownloadSimple size={32} />}
+                                  endIcon={clickDownload ? undefined : <Share weight="bold" />}
+                                  variant="contained"
+                                  className="btn mt-5"
+                                  disabled={clickDownload}
+                                  onClick={() => {
+                                    shareImage(child);
+                                    // downloadImage(child);
+                                  }}
+                                >
+                                  {clickDownload ? <CircularProgress size={20} /> : `Share`}
+                                </Button>
+                              )}
                             </>
                           }
                         />
