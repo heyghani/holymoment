@@ -394,7 +394,8 @@
 
   }
 
-  .downloadPage .btn.MuiButton-contained{
+  .downloadPage .btn.MuiButton-contained, 
+  .downloadPage .btn.MuiButton-outlined {
     font-size: 12px;
     padding: 0px 10px;
     height: 35px;
