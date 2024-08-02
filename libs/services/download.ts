@@ -172,6 +172,47 @@ export const downloadPhoto = async (url: string): Promise<any> => {
   }
 };
 
+export const downloadPhotoBlob = async (url: string): Promise<any> => {
+  try {
+    const response = await axios.get(`${url}`, {
+      method: 'GET',
+      responseType: 'arraybuffer'
+    });
+
+    if (response.status >= 400) {
+      throw new Error('Network response was not ok');
+    }
+
+    const arrayBuffer = response.data;
+
+    return encryptUtils.arrayBufferToBase64(arrayBuffer);
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
+    }
+
+    loggerUtils.error(`download, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
 export const detailPhoto = async (photoId: number): Promise<IResponseHttp> => {
   const session = await getLoginSession();
   try {
