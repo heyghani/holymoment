@@ -14,7 +14,7 @@ import {
   Toolbar,
   Typography
 } from '@mui/material';
-import { DownloadSimple, Info, Share } from '@phosphor-icons/react';
+import { DownloadSimple, Info, ShareNetwork } from '@phosphor-icons/react';
 import { ArrowForwardIos } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
 import { useInView } from 'react-intersection-observer';
@@ -164,6 +164,15 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
         });
       }
       await navigator.share(data);
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Successfully share your image',
+        type: 'success',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     } catch (err) {
       console.error(err);
     }
@@ -171,40 +180,23 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
 
   const shareImage = async (photo: IPhotoDownload) => {
     try {
-      if (clickDownload) {
-        throw new Error('to much click');
-      }
-      setClickDownload(true);
       const response = await downloadService.downloadPhoto(photo.download_url);
-
       if (response.status == 200) {
         const data = await fetch(response.data);
         const blob = await data.blob();
 
         share('Test', 'Text', blob);
-
-        actions.UPDATE_NOTIFICATION({
-          show: true,
-          message: 'Your download has been started',
-          type: 'success',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        });
       }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,
-        message: 'Something Went Wrong test' + error.message,
+        message: 'Something Went Wrong' + error.message,
         type: 'warning',
         position: {
           vertical: 'top',
           horizontal: 'center'
         }
       });
-    } finally {
-      setClickDownload(false);
     }
   };
 
@@ -301,10 +293,24 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                           subtitle={<p>By {child.photo.photographer.username}</p>}
                           position={'below'}
                           actionIcon={
-                            <>
+                            <Stack flexDirection={'row'} gap={2}>
+                              {ableToShare() && (
+                                <Button
+                                  color="secondary"
+                                  endIcon={clickDownload ? undefined : <ShareNetwork weight="bold" />}
+                                  variant="outlined"
+                                  className="btn"
+                                  sx={{ color: '#FFFFFF' }}
+                                  disabled={clickDownload}
+                                  onClick={() => {
+                                    shareImage(child);
+                                  }}
+                                >
+                                  Share
+                                </Button>
+                              )}
                               <Button
                                 color="primary"
-                                // endIcon={<DownloadSimple size={32} />}
                                 endIcon={clickDownload ? undefined : <DownloadSimple weight="bold" />}
                                 variant="contained"
                                 className="btn btnPrimary"
@@ -315,23 +321,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                               >
                                 {clickDownload ? <CircularProgress size={20} /> : `Download`}
                               </Button>
-                              {ableToShare() && (
-                                <Button
-                                  color="secondary"
-                                  // endIcon={<DownloadSimple size={32} />}
-                                  endIcon={clickDownload ? undefined : <Share weight="bold" />}
-                                  variant="contained"
-                                  className="btn mt-5"
-                                  disabled={clickDownload}
-                                  onClick={() => {
-                                    shareImage(child);
-                                    // downloadImage(child);
-                                  }}
-                                >
-                                  {clickDownload ? <CircularProgress size={20} /> : `Share`}
-                                </Button>
-                              )}
-                            </>
+                            </Stack>
                           }
                         />
                       </ImageListItem>
