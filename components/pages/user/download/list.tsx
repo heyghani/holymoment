@@ -142,10 +142,11 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
   };
 
   const share = async (title: string, text: string, blob: Blob) => {
+    const filename = `${title}.png`;
     const data = {
       files: [
-        new File([blob], 'file.png', {
-          type: blob.type
+        new File([blob], filename, {
+          type: 'image/png'
         })
       ],
       title: title,
@@ -181,11 +182,12 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
   const shareImage = async (photo: IPhotoDownload) => {
     try {
       const response = await downloadService.downloadPhoto(photo.download_url);
+
       if (response.status == 200) {
         const data = await fetch(response.data);
         const blob = await data.blob();
 
-        share('Test', 'Text', blob);
+        share(photo.photo.filename, photo.photo.date_taken, blob);
       }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
