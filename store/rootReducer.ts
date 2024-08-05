@@ -1,8 +1,8 @@
 import { combineReducers } from '@reduxjs/toolkit';
-// Import your slices here
+import cartReducer from './slices/cartSlice';
 
 const rootReducer = combineReducers({
-  // Add your reducers here
+  cart: cartReducer
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

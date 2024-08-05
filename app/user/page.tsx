@@ -37,6 +37,10 @@ import { resultPhotoService, cartService } from '@/libs/services';
 
 // import utils
 import { dateUtils, encryptUtils } from '@/utils';
+import { useAppDispatch } from '@/store';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
+import { fetchCurrentCart } from '@/store/slices/cartSlice';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -44,6 +48,9 @@ interface DashboardPageProps {
 
 const DashboardPage: React.FC<DashboardPageProps> = () => {
   const router = useRouter();
+  const dispatch = useAppDispatch();
+  const cart = useSelector((state: RootState) => state.cart);
+  console.log(cart);
   const { state, actions } = React.useContext(StoreContext);
 
   const [value, setValue] = React.useState(0);
@@ -132,6 +139,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   }, [inView]);
 
   React.useEffect(() => {
+    dispatch(fetchCurrentCart());
     getCurrentCart();
   }, []);
 
