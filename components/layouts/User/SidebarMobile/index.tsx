@@ -23,9 +23,10 @@ interface SidebarMobileComponentProps {
   user: IResponseUser;
   accSetting: IResponseAccountSetting;
   signOut: () => Promise<void>;
+  showRetake: () => void;
 }
 
-const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut, accSetting }) => {
+const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut, accSetting, showRetake }) => {
   const pathname = usePathname();
 
   const handleLink = () => {
@@ -60,10 +61,14 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
           <Avatar alt={user.fullname} src={user.imageUrl} />
           <Stack ml={2} flexDirection={'column'} justifyContent={'center'}>
             <h4>{user.fullname}</h4>
-            <Stack onClick={handleLink} flexDirection={'row'} alignItems={'center'}>
-              <p> Account Settings </p>
+            <Stack onClick={showRetake} flexDirection={'row'} alignItems={'center'}>
+              <p> Retake Selfie </p>
               <CaretRight />
             </Stack>
+            {/* <Stack onClick={handleLink} flexDirection={'row'} alignItems={'center'}>
+              <p> Account Settings </p>
+              <CaretRight />
+            </Stack> */}
           </Stack>
         </Stack>
         <Stack

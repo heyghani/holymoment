@@ -34,6 +34,7 @@ const TableCustomCell = (props: TableCustomCellProps) => {
     <React.Fragment>
       {props.headCell?.map((column, idx) => {
         if (column.label.toLowerCase() === 'action' && props.action) {
+          if (props.item.in_progress) return;
           return (
             <TableCell align={column.align} key={column.label + props.item.id + idx} sx={{ paddingY: '8px' }}>
               {props.action(props.item.id || props.item.session_id)}
@@ -51,10 +52,14 @@ const TableCustomCell = (props: TableCustomCellProps) => {
                 paddingY: '8px'
               }}
             >
-              <Chip
-                label={props.item[column.id] > 1 ? 'Bulk Upload' : 'Single Upload'}
-                sx={{ background: props.item[column.id] > 1 ? '#631370' : '#1F2C9B' }}
-              />
+              {props.item.in_progress ? (
+                <Chip label={'Uploading'} sx={{ background: '#6666' }} />
+              ) : (
+                <Chip
+                  label={props.item[column.id] > 1 ? 'Bulk Upload' : 'Single Upload'}
+                  sx={{ background: props.item[column.id] > 1 ? '#631370' : '#1F2C9B' }}
+                />
+              )}
             </TableCell>
           );
         }

@@ -4,6 +4,7 @@ import React from 'react';
 import {
   Box,
   Button,
+  CircularProgress,
   Divider,
   IconButton,
   ImageList,
@@ -12,7 +13,7 @@ import {
   Stack,
   Typography
 } from '@mui/material';
-import { DownloadSimple } from '@phosphor-icons/react';
+import { DownloadSimple, ShareNetwork } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 import Image from 'next/image';
@@ -43,23 +44,94 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
     props?.purchasedPhoto
   );
 
+  const ableToShare = () => {
+    try {
+      return navigator.canShare;
+    } catch (e) {}
+
+    return false;
+  };
+
+  const share = async (title: string, text: string, blob: Blob) => {
+    const data = {
+      files: [
+        new File([blob], 'file.png', {
+          type: blob.type
+        })
+      ],
+      title: title,
+      text: text
+    };
+    try {
+      if (!navigator.canShare(data)) {
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: 'We doesnt have permission to share',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
+      }
+      await navigator.share(data);
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Successfully share your image',
+        type: 'success',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const shareImage = async (photo: IPhotoDownload) => {
+    try {
+      const response = await downloadService.downloadPhoto(photo.download_url);
+
+      if (response.status == 200) {
+        const data = await fetch(response.data);
+        const blob = await data.blob();
+
+        share('Test', 'Text', blob);
+      }
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Something Went Wrong' + error.message,
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
+
   const downloadImage = async (photo: IPhotoDownload) => {
     try {
       if (clickDownload) {
         throw new Error('to much click');
       }
       setClickDownload(true);
-      const data = await downloadService.downloadPhoto(photo.download_url);
-      const arrayBuffer = encryptUtils.base64ToArrayBuffer(data);
+      const response = await downloadService.downloadPhoto(photo.download_url);
 
-      const blob = new Blob([arrayBuffer], { type: 'image/png' });
-      const downloadUrl = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = downloadUrl;
-      link.download = photo.photo.filename;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      if (response.status == 200) {
+        window.location.href = response.data;
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: 'Your download has been started',
+          type: 'success',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
+      }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
         show: true,
@@ -133,19 +205,35 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
                       }
                       position={'below'}
                       actionIcon={
-                        <Button
-                          color="primary"
-                          // endIcon={<DownloadSimple size={32} />}
-                          endIcon={<DownloadSimple weight="bold" />}
-                          variant="contained"
-                          className="btn btnPrimary"
-                          disabled={clickDownload}
-                          onClick={() => {
-                            downloadImage(item);
-                          }}
-                        >
-                          Download
-                        </Button>
+                        <Stack flexDirection={'row'} gap={2}>
+                          {ableToShare() && (
+                            <Button
+                              color="secondary"
+                              endIcon={clickDownload ? undefined : <ShareNetwork weight="bold" />}
+                              variant="outlined"
+                              className="btn"
+                              sx={{ color: '#FFFFFF' }}
+                              disabled={clickDownload}
+                              onClick={() => {
+                                shareImage(item);
+                              }}
+                            >
+                              Share
+                            </Button>
+                          )}
+                          <Button
+                            color="primary"
+                            endIcon={clickDownload ? undefined : <DownloadSimple weight="bold" />}
+                            variant="contained"
+                            className="btn btnPrimary"
+                            disabled={clickDownload}
+                            onClick={() => {
+                              downloadImage(item);
+                            }}
+                          >
+                            {clickDownload ? <CircularProgress size={20} /> : `Download`}
+                          </Button>
+                        </Stack>
                       }
                     />
                   </ImageListItem>
@@ -182,19 +270,35 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
                       }
                       position={'below'}
                       actionIcon={
-                        <Button
-                          color="primary"
-                          // endIcon={<DownloadSimple size={32} />}
-                          endIcon={<DownloadSimple weight="bold" />}
-                          variant="contained"
-                          className="btn btnPrimary"
-                          disabled={clickDownload}
-                          onClick={() => {
-                            downloadImage(item);
-                          }}
-                        >
-                          Download
-                        </Button>
+                        <Stack flexDirection={'row'} gap={2}>
+                          {ableToShare() && (
+                            <Button
+                              color="secondary"
+                              endIcon={clickDownload ? undefined : <ShareNetwork weight="bold" />}
+                              variant="outlined"
+                              className="btn"
+                              sx={{ color: '#FFFFFF' }}
+                              disabled={clickDownload}
+                              onClick={() => {
+                                shareImage(item);
+                              }}
+                            >
+                              Share
+                            </Button>
+                          )}
+                          <Button
+                            color="primary"
+                            endIcon={clickDownload ? undefined : <DownloadSimple weight="bold" />}
+                            variant="contained"
+                            className="btn btnPrimary"
+                            disabled={clickDownload}
+                            onClick={() => {
+                              downloadImage(item);
+                            }}
+                          >
+                            {clickDownload ? <CircularProgress size={20} /> : `Download`}
+                          </Button>
+                        </Stack>
                       }
                     />
                   </ImageListItem>

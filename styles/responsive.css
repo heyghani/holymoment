@@ -394,7 +394,8 @@
 
   }
 
-  .downloadPage .btn.MuiButton-contained{
+  .downloadPage .btn.MuiButton-contained, 
+  .downloadPage .btn.MuiButton-outlined {
     font-size: 12px;
     padding: 0px 10px;
     height: 35px;
@@ -521,10 +522,24 @@
 
   }
 
+  .modalRetake .MuiBackdrop-root {
+    background-color: black;
+    opacity: 0.8 !important;
+  }
 
- 
+  .modalRetake .MuiDialog-paper .imgSuccess {
+    left: 30%;
+  }
+
+
 }
 
 /* Tablet and Smaller Desktop */
 @media (min-width: 701px) and (max-width: 1120px) {
+}
+
+@media (min-width: 768px) {
+  .modalRetake .MuiDialog-paper .imgSuccess {
+    left: 40%;
+  }
 }

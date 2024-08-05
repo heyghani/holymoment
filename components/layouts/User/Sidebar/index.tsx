@@ -17,7 +17,18 @@ import {
   Toolbar,
   Typography
 } from '@mui/material';
-import { House, Bell, Question, SignOut, Lightbulb, Download, Control, CaretDown, Gear } from '@phosphor-icons/react';
+import {
+  House,
+  Bell,
+  Question,
+  SignOut,
+  Lightbulb,
+  Download,
+  Control,
+  CaretDown,
+  Gear,
+  UserFocus
+} from '@phosphor-icons/react';
 import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common';
 import { localStorageUtils } from '@/utils';
 
@@ -25,9 +36,10 @@ interface SidebarComponentProps {
   user: IResponseUser;
   signOut: () => Promise<void>;
   accSetting: IResponseAccountSetting;
+  showRetake: () => void;
 }
 
-const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accSetting }) => {
+const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accSetting, showRetake }) => {
   const pathname = usePathname();
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -151,11 +163,16 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accS
               Logout
             </Button>
           </MenuItem>
-          <MenuItem onClick={handleLink} sx={{ paddingY: '10px' }}>
+          <MenuItem onClick={showRetake} sx={{ paddingY: '10px' }}>
+            <Button className="btnMenu" startIcon={<UserFocus size={24} />}>
+              Retake Selfie
+            </Button>
+          </MenuItem>
+          {/* <MenuItem onClick={handleLink} sx={{ paddingY: '10px' }}>
             <Button className="btnMenu" startIcon={<Gear size={24} />}>
               Account Settings
             </Button>
-          </MenuItem>
+          </MenuItem> */}
         </Popover>
       </Stack>
     </Stack>

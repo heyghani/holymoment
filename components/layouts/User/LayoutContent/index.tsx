@@ -15,7 +15,10 @@ import SidebarMobileComponent from '@/components/layouts/User/SidebarMobile';
 import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common';
 
 // import services
-import { signOutService } from '@/libs/services';
+import { signOutService, userCheckSelfieService } from '@/libs/services';
+import ModalRetakeSelfie from '@/components/pages/user/facescan/modalRetakeSelfie';
+import ModalCooldown from '@/components/pages/user/facescan/modalCooldown';
+import { StoreContext } from '@/contexts/context';
 
 interface DashboardLayoutPageProps {
   children: React.ReactNode;
@@ -28,11 +31,35 @@ const drawerWidth = 320;
 const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   const { userProfile, accSetting } = props;
   const router = useRouter();
+  const { state, actions } = React.useContext(StoreContext);
 
   const path = usePathname();
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isClosing, setIsClosing] = React.useState(false);
+  const [showModalRetake, setShowModalRetake] = React.useState(false);
+  const [isRetake, setIsRetake] = React.useState(false);
+  const [showModalCooldown, setShowModalCooldown] = React.useState(false);
+  const [isCooldown, setIsCooldown] = React.useState<boolean | undefined>(false);
+
+  const fetchCheckSelfie = async () => {
+    setIsCooldown(false);
+    try {
+      const response = await userCheckSelfieService();
+      const { data } = response;
+      setIsCooldown(data?.allowed);
+    } catch (error: any) {
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
+    }
+  };
 
   const handleDrawerClose = () => {
     setIsClosing(true);
@@ -49,13 +76,45 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
     }
   };
 
+  const handleOpenModalRetake = () => {
+    if (!isCooldown) {
+      setShowModalCooldown(true);
+    } else {
+      setShowModalRetake(true);
+    }
+  };
+
+  const handleCloseModalRetake = () => {
+    setShowModalRetake(false);
+  };
+
+  const onSubmitRetake = () => {
+    const params = {
+      is_retake: 'true'
+    };
+    const queryString = new URLSearchParams(params).toString();
+    setFacescan(true);
+    setShowModalRetake(false);
+    setMobileOpen(false);
+    router.push(`/user/facescan?${queryString}`);
+  };
+
   const container = window !== undefined ? () => window().document.body : undefined;
 
   const [facescan, setFacescan] = React.useState(() => path === '/user/facescan');
 
   React.useEffect(() => {
+    setIsRetake(false);
     if (path !== '/user/facescan') {
       setFacescan(false);
+    } else if (path == '/user/facescan') {
+      setIsRetake(true);
+    }
+  }, [path]);
+
+  React.useEffect(() => {
+    if (path !== '/user/facescan') {
+      fetchCheckSelfie();
     }
   }, [path]);
 
@@ -63,6 +122,8 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
     <>
       {!facescan ? (
         <Container className="bgDashboard" maxWidth={false} sx={{ p: '0 !important' }}>
+          <ModalRetakeSelfie open={showModalRetake} handleClose={handleCloseModalRetake} onSubmit={onSubmitRetake} />
+          <ModalCooldown open={showModalCooldown} onSubmit={() => setShowModalCooldown(false)} />
           <Box sx={{ display: 'flex' }}>
             <AppBar position="fixed">
               <Toolbar>
@@ -109,7 +170,12 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
                   '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth }
                 }}
               >
-                <SidebarMobileComponent user={userProfile} accSetting={accSetting} signOut={signOutService} />
+                <SidebarMobileComponent
+                  user={userProfile}
+                  accSetting={accSetting}
+                  signOut={signOutService}
+                  showRetake={handleOpenModalRetake}
+                />
               </Drawer>
               <Drawer
                 variant="permanent"
@@ -119,7 +185,12 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
                 }}
                 open
               >
-                <SidebarComponent user={userProfile} accSetting={accSetting} signOut={signOutService} />
+                <SidebarComponent
+                  user={userProfile}
+                  accSetting={accSetting}
+                  signOut={signOutService}
+                  showRetake={handleOpenModalRetake}
+                />
               </Drawer>
             </Box>
             <Box
@@ -132,7 +203,7 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
           </Box>
         </Container>
       ) : (
-        <>{props.children}</>
+        <>{isRetake && props.children}</>
       )}
     </>
   );

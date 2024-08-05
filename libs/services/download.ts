@@ -124,15 +124,58 @@ export const viewTransaction = async (session_id: string): Promise<IResponseHttp
 };
 
 export const downloadPhoto = async (url: string): Promise<any> => {
-  const id = url.split(API_URL as string)?.[1];
   const session = await getLoginSession();
 
   try {
-    const response = await axiosClient.get(`${id}`, {
+    const response = await axiosClient.get(`${url}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${session?.session}`
-      },
+      }
+    });
+
+    const { status, data } = response;
+
+    if (response.status >= 400) {
+      throw new Error('Network response was not ok');
+    }
+
+    return {
+      isSuccess: true,
+      status,
+      data
+    };
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
+    }
+
+    loggerUtils.error(`download, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message
+    } as IResponseHttp;
+  }
+};
+
+export const downloadPhotoBlob = async (url: string): Promise<any> => {
+  try {
+    const response = await axios.get(`${url}`, {
+      method: 'GET',
       responseType: 'arraybuffer'
     });
 

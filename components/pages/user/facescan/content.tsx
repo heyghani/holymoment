@@ -9,16 +9,17 @@ interface FaceScanProps {
   faceDetected: boolean;
   retakeVideo: () => void;
   captureScreenshot: () => void;
+  isRetake: boolean | null;
 }
 
 const FaceScanComponent = (props: FaceScanProps) => {
-  const { screenshot, faceDetected, retakeVideo, captureScreenshot } = props;
+  const { screenshot, faceDetected, retakeVideo, captureScreenshot, isRetake } = props;
 
   return (
     <Container maxWidth="lg">
       <Stack spacing={2} className="stack">
         <Box className="top overlay">
-          <h2>Face Scan</h2>
+          <h2>{isRetake ? 'Retake Selfie' : 'Face Scan'}</h2>
         </Box>
         <Box className="center">
           <Image

@@ -4,9 +4,21 @@ import Image from 'next/image';
 import { Box, Container, Stack, Button, Link, ButtonBase, Typography } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { initializeClevertap } from '@/libs/common/clevertap-utils';
+import clevertap from 'clevertap-web-sdk';
 
 const ContentLandingComponent = () => {
   const router = useRouter();
+
+  useEffect(() => {
+    clevertapInit();
+  }, []);
+
+  const clevertapInit = async () => {
+    const clevertap = await initializeClevertap();
+    clevertap.event.push('Landing Page');
+  };
 
   return (
     <Box className="contentWrapper">
