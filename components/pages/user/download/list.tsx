@@ -284,7 +284,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                               <Typography noWrap fontWeight={800} component={'h3'}>
                                 {child.photo.filename}
                               </Typography>{' '}
-                              <Typography component={'h3'} color={'#8D8D8D'}>
+                              <Typography noWrap component={'h3'} color={'#8D8D8D'}>
                                 {child.photo.location}
                               </Typography>
                               <Typography component={'h3'} color={'#8D8D8D'}>
@@ -292,14 +292,18 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                               </Typography>
                             </>
                           }
-                          subtitle={<p>By {child.photo.photographer.username}</p>}
+                          subtitle={
+                            <Typography component={'h3'} color={'#8D8D8D'}>
+                              By {child.photo.photographer.username}
+                            </Typography>
+                          }
                           position={'below'}
                           actionIcon={
-                            <Stack flexDirection={'row'} gap={2}>
+                            <Stack flexDirection={'row'} marginLeft={1} gap={1}>
                               {ableToShare() && (
                                 <Button
                                   color="secondary"
-                                  endIcon={clickDownload ? undefined : <ShareNetwork weight="bold" />}
+                                  endIcon={clickDownload ? undefined : <ShareNetwork size={14} weight="bold" />}
                                   variant="outlined"
                                   className="btn"
                                   sx={{ color: '#FFFFFF' }}
@@ -313,7 +317,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                               )}
                               <Button
                                 color="primary"
-                                endIcon={clickDownload ? undefined : <DownloadSimple weight="bold" />}
+                                endIcon={clickDownload ? undefined : <DownloadSimple size={14} weight="bold" />}
                                 variant="contained"
                                 className="btn btnPrimary"
                                 disabled={clickDownload}
