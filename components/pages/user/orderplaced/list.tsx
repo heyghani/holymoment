@@ -264,14 +264,14 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
                           <Typography noWrap fontWeight={800} component={'h3'}>
                             {item.photo.filename}
                           </Typography>{' '}
-                          <Typography component={'h3'} color={'#8D8D8D'}>
+                          <Typography noWrap component={'h3'} color={'#8D8D8D'}>
                             {item.photo.location}
                           </Typography>
                         </>
                       }
                       position={'below'}
                       actionIcon={
-                        <Stack flexDirection={'row'} gap={2}>
+                        <Stack flexDirection={'row'} marginLeft={1} gap={1}>
                           {ableToShare() && (
                             <Button
                               color="secondary"
