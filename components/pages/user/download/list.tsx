@@ -99,7 +99,6 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
   }, [bottomList]);
 
   const ableToShare = () => {
-    return true;
     try {
       return navigator.canShare;
     } catch (e) {}
