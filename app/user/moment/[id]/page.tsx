@@ -17,10 +17,9 @@ import { encryptUtils, dateUtils, numberUtils, localStorageUtils } from '@/utils
 
 // import interfaces
 import { ICartPhotos } from '@/libs/interfaces/cart';
-
-// import context
-import { StoreContext } from '@/contexts/context';
 import { IPhotoData } from '@/libs/interfaces/user';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface MomentPageProps {
   params: {
@@ -39,7 +38,7 @@ interface IDetail {
 const MomentPage: React.FC<MomentPageProps> = props => {
   const { searchParams, params } = props;
   const router = useRouter();
-  const { state, actions } = React.useContext(StoreContext);
+  const dispatch = useAppDispatch();
   const [planType, setPlanType] = React.useState<string>('');
   const [photo, setPhoto] = React.useState<IPhotoData>();
   const detail: IDetail = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
@@ -60,15 +59,17 @@ const MomentPage: React.FC<MomentPageProps> = props => {
       const { data } = response;
       setPhoto(data?.detail_photo);
     } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: error.message || '',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   };
 
@@ -106,26 +107,30 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         return;
       }
     } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: error.message || '',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
-    } finally {
-      if (!isAtCart) {
-        actions.UPDATE_NOTIFICATION({
+      dispatch(
+        updateNotification({
           show: true,
-          message: '1 moment has been added to your cart',
-          type: 'info',
+          message: error.message || '',
+          type: 'warning',
           position: {
             vertical: 'top',
             horizontal: 'center'
           }
-        });
+        })
+      );
+    } finally {
+      if (!isAtCart) {
+        dispatch(
+          updateNotification({
+            show: true,
+            message: '1 moment has been added to your cart',
+            type: 'info',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          })
+        );
       }
       router.push(`/user`);
     }

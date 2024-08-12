@@ -1,31 +1,37 @@
 'use client';
 // import modules
-import React, { useContext } from 'react';
+import React from 'react';
 import { Alert, Snackbar } from '@mui/material';
 
 // import context
-import { StoreContext } from '@/contexts/context';
+import { useAppDispatch } from '@/store';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 const SnackbarNotification = () => {
-  const { state, actions } = useContext(StoreContext);
+  const dispatch = useAppDispatch();
+  const notification = useSelector((state: RootState) => state.notification);
 
   const handleClose = () => {
-    actions.UPDATE_NOTIFICATION({
-      ...state.notification,
-      show: false
-    });
+    dispatch(
+      updateNotification({
+        ...notification,
+        show: false
+      })
+    );
   };
 
   return (
     <Snackbar
-      anchorOrigin={state.notification.position}
-      open={state.notification.show}
+      anchorOrigin={notification.position}
+      open={notification.show}
       autoHideDuration={2000}
       onClose={handleClose}
-      message={state.notification.message}
+      message={notification.message}
     >
-      <Alert onClose={handleClose} variant="filled" severity={state.notification.type}>
-        {state.notification.message}
+      <Alert onClose={handleClose} variant="filled" severity={notification.type}>
+        {notification.message}
       </Alert>
     </Snackbar>
   );

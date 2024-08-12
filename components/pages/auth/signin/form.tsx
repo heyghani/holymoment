@@ -20,8 +20,11 @@ import { verificationService } from '@/libs/services';
 
 // import validation
 import { verificationSchema } from '@/libs/validations';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 const FormSignIn = () => {
+  const dispatch = useAppDispatch();
   const { actions } = React.useContext(StoreContext);
   const router = useRouter();
 
@@ -40,15 +43,17 @@ const FormSignIn = () => {
         router.push(nextRoute);
       }
 
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: res.message || '',
-        type: res.isSuccess ? 'success' : 'error',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: res.message || '',
+          type: res.isSuccess ? 'success' : 'error',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   });
 

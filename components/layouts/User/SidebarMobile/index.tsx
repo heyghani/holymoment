@@ -18,6 +18,8 @@ import {
 import { House, ShoppingCart, SignOut, Bell, CaretRight, Question, Download, Lightbulb } from '@phosphor-icons/react';
 import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common';
 import { localStorageUtils } from '@/utils';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
 
 interface SidebarMobileComponentProps {
   user: IResponseUser;
@@ -27,6 +29,7 @@ interface SidebarMobileComponentProps {
 }
 
 const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut, accSetting, showRetake }) => {
+  const { totalCart } = useSelector((state: RootState) => state.cart);
   const pathname = usePathname();
 
   const handleLink = () => {
@@ -83,7 +86,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
           <Stack flexDirection={'row'} alignItems={'center'}>
             <ShoppingCart size={34} weight="fill" />
             <Stack ml={2} flexDirection={'column'}>
-              <h4>0 PHOTOS ON LIST</h4>
+              <h4> {totalCart} PHOTOS ON LIST</h4>
               <p>Checkout photos to download</p>
             </Stack>
           </Stack>

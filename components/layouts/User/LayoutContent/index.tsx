@@ -18,7 +18,8 @@ import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common
 import { signOutService, userCheckSelfieService } from '@/libs/services';
 import ModalRetakeSelfie from '@/components/pages/user/facescan/modalRetakeSelfie';
 import ModalCooldown from '@/components/pages/user/facescan/modalCooldown';
-import { StoreContext } from '@/contexts/context';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface DashboardLayoutPageProps {
   children: React.ReactNode;
@@ -31,7 +32,7 @@ const drawerWidth = 320;
 const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   const { userProfile, accSetting } = props;
   const router = useRouter();
-  const { state, actions } = React.useContext(StoreContext);
+  const dispatch = useAppDispatch();
 
   const path = usePathname();
   const { window } = props;
@@ -49,15 +50,17 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
       const { data } = response;
       setIsCooldown(data?.allowed);
     } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: error.message || '',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   };
 

@@ -49,11 +49,8 @@ const cartSlice = createSlice({
   name: 'cart',
   initialState,
   reducers: {
-    addCart: (
-      state,
-      { payload }: PayloadAction<{ is_at_cart: boolean; photoId: number; is_paid_premium: boolean }>
-    ) => {
-      state.totalCart = payload.is_at_cart ? state.totalCart - 1 : state.totalCart + 1;
+    setTotalCart: (state, { payload }: PayloadAction<boolean>) => {
+      state.totalCart = payload ? state.totalCart - 1 : state.totalCart + 1;
     }
   },
   extraReducers: builder => {
@@ -63,7 +60,8 @@ const cartSlice = createSlice({
         state.isError = false;
       })
       .addCase(fetchCurrentCart.fulfilled, (state, { payload }: PayloadAction<any>) => {
-        state.currentCart = payload;
+        state.currentCart = payload.cart;
+        state.totalCart = payload.cart.photos.length;
         state.isLoading = false;
       })
       .addCase(fetchCurrentCart.rejected, (state, action) => {
@@ -100,5 +98,5 @@ const cartSlice = createSlice({
   }
 });
 
-export const { addCart } = cartSlice.actions;
+export const { setTotalCart } = cartSlice.actions;
 export default cartSlice.reducer;

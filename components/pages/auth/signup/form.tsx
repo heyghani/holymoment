@@ -20,9 +20,12 @@ import { signUpService } from '@/libs/services';
 
 // import validations
 import { signUpSchema } from '@/libs/validations';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 const FormSignUp = () => {
   const { actions } = React.useContext(StoreContext);
+  const dispatch = useAppDispatch();
   const router = useRouter();
 
   const formik = useCustomFormik({
@@ -42,15 +45,17 @@ const FormSignUp = () => {
         router.push(nextRoute);
       }
 
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: res.message || '',
-        type: res.isSuccess ? 'success' : 'error',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: res.message || '',
+          type: res.isSuccess ? 'success' : 'error',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   });
 
