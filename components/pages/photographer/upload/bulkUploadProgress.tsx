@@ -27,20 +27,16 @@ interface BulkUploadProgressProps {
   image: IPhotosList;
   upload: boolean;
   setSessionId: (index: number, sessionId: string) => void;
+  setUploadIndex: (index: number) => void;
 }
 
 const BulkUploadProgress: React.FC<BulkUploadProgressProps> = props => {
-  const { image, index, setSessionId, upload } = props;
+  const { image, index, setSessionId, setUploadIndex, upload } = props;
   const [progress, setProgress] = React.useState(0);
   const [error, setError] = React.useState(false);
-  const [retry, setRetry] = React.useState<boolean>(true);
+  const [isRetrying, setIsRetrying] = React.useState(false);
 
-  const uploadFile = async (
-    file: File,
-    setRetry: (retry: boolean) => void,
-    setError: (error: boolean) => void,
-    setProgress: (percentage: number) => void
-  ): Promise<string> => {
+  const uploadFile = async (file: File, setProgress: (percentage: number) => void): Promise<string | null> => {
     try {
       const token = await tokenService();
       return new Promise<string>((resolve, reject) => {
@@ -50,27 +46,19 @@ const BulkUploadProgress: React.FC<BulkUploadProgressProps> = props => {
 
         xhr.onload = function () {
           if (xhr.status >= 200 && xhr.status < 300) {
-            setRetry(false);
-            setError(false);
             try {
               const response = JSON.parse(xhr.responseText);
               const sessionId = response.data.session_id;
               resolve(sessionId);
             } catch (error) {
-              setRetry(true);
-              setError(true);
               reject(new Error('Response parsing error'));
             }
           } else {
-            setRetry(true);
-            setError(true);
             reject(new Error('Upload failed'));
           }
         };
 
         xhr.onerror = function (evt) {
-          setRetry(true);
-          setError(true);
           reject(new Error('XHR request error'));
         };
 
@@ -87,27 +75,48 @@ const BulkUploadProgress: React.FC<BulkUploadProgressProps> = props => {
         xhr.send(formData);
       });
     } catch (error) {
-      setRetry(true);
-      setError(true);
       throw new Error('Token fetch error');
     }
   };
 
   React.useEffect(() => {
     const uploadImage = async () => {
-      if (upload) {
-        const res = await uploadFile(image.photo, setRetry, setError, setProgress);
-        setSessionId(index, res);
+      if (upload && !isRetrying) {
+        try {
+          setError(false);
+          const sessionId = await uploadFile(image.photo, setProgress);
+          if (sessionId) {
+            setSessionId(index, sessionId);
+            setUploadIndex(index + 1);
+          } else {
+            setError(true);
+          }
+        } catch (error) {
+          setError(true);
+        }
       }
     };
 
     uploadImage();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [upload, isRetrying]);
 
   const handleRetry = async () => {
-    setRetry(true);
-    await uploadFile(image.photo, setRetry, setError, setProgress);
+    setIsRetrying(true);
+    setError(false);
+    setProgress(0);
+    try {
+      const sessionId = await uploadFile(image.photo, setProgress);
+      if (sessionId) {
+        setSessionId(index, sessionId);
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setIsRetrying(false);
+    }
   };
 
   return (
@@ -132,7 +141,7 @@ const BulkUploadProgress: React.FC<BulkUploadProgressProps> = props => {
             <Typography>|</Typography>
             <Typography>{progress > 99 ? 'Uploaded' : `Uploading ${progress}%`}</Typography>
           </Box>
-          {error && retry ? (
+          {error ? (
             <Typography sx={{ color: '#D42B2B' }}>Failed to Upload</Typography>
           ) : progress === 100 ? (
             <div style={{ height: '4px' }}></div>
@@ -140,7 +149,7 @@ const BulkUploadProgress: React.FC<BulkUploadProgressProps> = props => {
             <LinearProgress variant="determinate" value={progress} sx={{ width: '100%', mt: 2 }} />
           )}
         </Box>
-        {error && retry && (
+        {error && (
           <Button onClick={() => handleRetry()} sx={{ mb: 2 }}>
             Retry
           </Button>
