@@ -53,10 +53,11 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
   };
 
   const share = async (title: string, text: string, blob: Blob) => {
+    const filename = `${title}.png`;
     const data = {
       files: [
-        new File([blob], 'file.png', {
-          type: blob.type
+        new File([blob], filename, {
+          type: 'image/png'
         })
       ],
       title: title,
@@ -97,7 +98,7 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
         const data = await fetch(response.data);
         const blob = await data.blob();
 
-        share('Test', 'Text', blob);
+        share(photo.photo.filename, photo.photo.date_taken, blob);
       }
     } catch (error: any) {
       actions.UPDATE_NOTIFICATION({
@@ -263,14 +264,14 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
                           <Typography noWrap fontWeight={800} component={'h3'}>
                             {item.photo.filename}
                           </Typography>{' '}
-                          <Typography component={'h3'} color={'#8D8D8D'}>
+                          <Typography noWrap component={'h3'} color={'#8D8D8D'}>
                             {item.photo.location}
                           </Typography>
                         </>
                       }
                       position={'below'}
                       actionIcon={
-                        <Stack flexDirection={'row'} gap={2}>
+                        <Stack flexDirection={'row'} marginLeft={1} gap={1}>
                           {ableToShare() && (
                             <Button
                               color="secondary"

@@ -379,12 +379,11 @@
 
   .downloadPage h3{
     font-size: 14px;
-
   }
 
 
   .downloadPage .imgGrid .MuiImageListItemBar-title h3{
-    font-size: 14px;
+    font-size: 12px;
   font-family: var(--font-work-sans) !important;
   }
 
@@ -397,7 +396,7 @@
   .downloadPage .btn.MuiButton-contained, 
   .downloadPage .btn.MuiButton-outlined {
     font-size: 12px;
-    padding: 0px 10px;
+    padding: 6px 14px 6px 14px;
     height: 35px;
   font-family: var(--font-work-sans) !important;
 
