@@ -37,6 +37,7 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
   const [dataUpload, setDataUpload] = React.useState<BulkImage[] | []>([]);
   const [retryUpload, setRetryUpload] = React.useState<boolean>(false);
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
+  const [currentUploadIndex, setCurrentUploadIndex] = React.useState<number>(0);
 
   React.useEffect(() => {
     let canUpload: boolean = false;
@@ -125,7 +126,13 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
             ) : uploadList && uploadList.length > 0 ? (
               uploadList.map((item, index) => (
                 <Grid item xs={12} key={index}>
-                  <BulkUploadProgress image={item} index={index} setSessionId={setUploadList} upload={show} />
+                  <BulkUploadProgress
+                    image={item}
+                    index={index}
+                    setSessionId={setUploadList}
+                    setUploadIndex={setCurrentUploadIndex}
+                    upload={index === currentUploadIndex}
+                  />
                 </Grid>
               ))
             ) : (
