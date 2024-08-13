@@ -25,12 +25,14 @@ import { faceScanSchema } from '@/libs/validations';
 
 import React, { useEffect, useRef, useState } from 'react';
 import ModalSuccessRetakeSelfie from './modalSuccessRetakeSelfie';
+import { useCleverTap } from '@/hooks/useClevertap';
 
 interface FaceCameraProps {
   isRetake: boolean | null;
 }
 
 const FaceCameraComponent: React.FC<FaceCameraProps> = ({ isRetake }) => {
+  const { captureEvent } = useCleverTap();
   const { actions } = React.useContext(StoreContext);
   const router = useRouter();
 
@@ -45,6 +47,10 @@ const FaceCameraComponent: React.FC<FaceCameraProps> = ({ isRetake }) => {
 
   const onSuccessRetake = () => {
     setShowSuccessRetake(false);
+    captureEvent('Retake photo', {
+      Method: 'User Retake selfie',
+      Status: 'Retake selfie is success'
+    });
     router.push('/user');
   };
 
@@ -165,11 +171,20 @@ const FaceCameraComponent: React.FC<FaceCameraProps> = ({ isRetake }) => {
 
         const res = await faceScanService(formData);
         if (res.isSuccess) {
+          captureEvent('Face scanning', {
+            Method: 'User Registration',
+            Status: 'Face scanning success'
+          });
           if (isRetake) {
             setShowSuccessRetake(true);
           } else {
             router.push(nextRoute);
           }
+        } else {
+          captureEvent('Face scanning', {
+            Method: 'User Registration',
+            Status: 'Face scanning failed'
+          });
         }
 
         if (!isRetake) {

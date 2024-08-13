@@ -34,12 +34,14 @@ import NoContentComponent from '@/components/pages/user/main/noContent';
 
 // import utils
 import { dateUtils, encryptUtils } from '@/utils';
+import { useCleverTap } from '@/hooks/useClevertap';
 
 interface DownloadListContentProps {
   purchasedPhoto: IDownloadPhoto;
 }
 
 const DownloadListContent: React.FC<DownloadListContentProps> = props => {
+  const { captureEvent } = useCleverTap();
   const router = useRouter();
 
   const { state, actions } = React.useContext(StoreContext);
@@ -116,6 +118,10 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
 
       if (response.status == 200) {
         window.location.href = response.data;
+        captureEvent('Download Success', {
+          Method: 'User clicked download',
+          Status: 'Download success'
+        });
         actions.UPDATE_NOTIFICATION({
           show: true,
           message: 'Your download has been started',
@@ -127,6 +133,10 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
         });
       }
     } catch (error: any) {
+      captureEvent('Download Failed', {
+        Method: 'User clicked download',
+        Status: 'Download Failed'
+      });
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: 'Something Went Wrong',
@@ -186,6 +196,10 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
       if (response.status == 200) {
         const data = await fetch(response.data);
         const blob = await data.blob();
+        captureEvent('Share Image', {
+          Method: 'User clicked share',
+          Status: 'Share image success'
+        });
 
         share(photo.photo.filename, photo.photo.date_taken, blob);
       }

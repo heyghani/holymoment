@@ -20,8 +20,10 @@ import { verificationService } from '@/libs/services';
 
 // import validation
 import { verificationSchema } from '@/libs/validations';
+import { useCleverTap } from '@/hooks/useClevertap';
 
 const FormSignIn = () => {
+  const { captureEvent } = useCleverTap();
   const { actions } = React.useContext(StoreContext);
   const router = useRouter();
 
@@ -34,10 +36,21 @@ const FormSignIn = () => {
       const nextRoute = '/auth/user/verification';
       const res = await verificationService(payload);
       if (res.isSuccess) {
+        captureEvent('Login successfully', {
+          'Phone Number': payload.phone_number,
+          Status: 'Logged in success',
+          'Data Type': 'String'
+        });
         actions.LOGIN_OTP({
           phone_number: payload.phone_number
         });
         router.push(nextRoute);
+      } else {
+        captureEvent('Login failed', {
+          'Phone Number': payload.phone_number,
+          Status: 'Logged in failed',
+          'Data Type': 'String'
+        });
       }
 
       actions.UPDATE_NOTIFICATION({

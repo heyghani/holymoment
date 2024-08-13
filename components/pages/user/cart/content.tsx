@@ -34,12 +34,14 @@ import { numberUtils, localStorageUtils } from '@/utils';
 // import services
 import { cartService } from '@/libs/services';
 import { cartSchema } from '@/libs/validations';
+import { useCleverTap } from '@/hooks/useClevertap';
 
 interface CartContentProps {
   cart?: IResponseCart;
 }
 
 const CartContent: React.FC<CartContentProps> = props => {
+  const { captureEvent } = useCleverTap();
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const [cartPhoto, setCartPhoto] = React.useState(props.cart);
@@ -161,12 +163,20 @@ const CartContent: React.FC<CartContentProps> = props => {
         });
         const response = await cartService.checkoutPhoto(body);
         if (response.isSuccess) {
+          captureEvent('Cart checkout', {
+            Method: 'User clicked checkout',
+            Status: 'Checkout successfully'
+          });
           localStorageUtils.set('selected_cart', selectedPhoto);
           router.push(nextRouter);
         }
       }
     } catch (err: any) {
       setErrors(true);
+      captureEvent('Cart checkout', {
+        Method: 'User clicked checkout',
+        Status: 'Checkout failed'
+      });
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: err.inner[0].errors[0] || err.message || '',
