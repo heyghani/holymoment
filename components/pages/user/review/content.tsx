@@ -21,12 +21,14 @@ import { cartService } from '@/libs/services';
 
 // import context
 import { StoreContext } from '@/contexts/context';
+import { useCleverTap } from '@/hooks/useClevertap';
 
 interface ReviewContentProps {
   cart?: IResponseCart;
 }
 
 const ReviewContent: React.FC<ReviewContentProps> = props => {
+  const { captureEvent } = useCleverTap();
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const [isPredefinePromo, setIsPredefinePromo] = React.useState(false);
@@ -101,6 +103,10 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
 
       if (isSuccess) {
         localStorageUtils.remove('selected_cart');
+        captureEvent('Payment confirmed', {
+          Method: 'User placed order',
+          Status: 'Order confirmed'
+        });
         if (data?.preCheckPayment?.bypass_payment) {
           router.push(`/user/orderplaced?session_id=${data.preCheckPayment.session_id}`);
           return;
@@ -109,6 +115,10 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
         router.push(`/user/payment`);
       }
     } catch (error: any) {
+      captureEvent('Payment confirmed', {
+        Method: 'User placed order',
+        Status: 'Order failed to confirm'
+      });
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: error.message || '',

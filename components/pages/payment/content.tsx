@@ -22,6 +22,7 @@ import { cartService } from '@/libs/services';
 
 // import context
 import { StoreContext } from '@/contexts/context';
+import { useCleverTap } from '@/hooks/useClevertap';
 
 interface PaymentContentProps {
   cart?: IResponseCart | IResponseDirectCheckout;
@@ -30,6 +31,7 @@ interface PaymentContentProps {
 }
 
 const PaymentContent: React.FC<PaymentContentProps> = props => {
+  const { captureEvent } = useCleverTap();
   const router = useRouter();
   const { state, actions } = React.useContext(StoreContext);
   const [cart, setCart] = React.useState(props.cart);
@@ -107,6 +109,10 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
       }
 
       if (isSuccess) {
+        captureEvent('Payment Success', {
+          Method: 'User doing a payment',
+          Status: 'Payment success'
+        });
         localStorageUtils.remove('selected_cart');
         if (data?.payment?.amount == 0) {
           router.push(`/user/payment/status/${cart?.session_id}?payment_status=success`);
@@ -119,6 +125,10 @@ const PaymentContent: React.FC<PaymentContentProps> = props => {
         }
       }
     } catch (error: any) {
+      captureEvent('Payment Failed', {
+        Method: 'User doing a payment',
+        Status: 'Payment failed'
+      });
       actions.UPDATE_NOTIFICATION({
         show: true,
         message: error.message || '',
