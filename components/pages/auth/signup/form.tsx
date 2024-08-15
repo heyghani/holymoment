@@ -3,8 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Form, FormikProvider } from 'formik';
-import { Button, Link, Stack } from '@mui/material';
+import { Field, Form, FormikProvider } from 'formik';
+import { Box, Button, Link, Stack } from '@mui/material';
 
 // import context
 import { StoreContext } from '@/contexts/context';
@@ -21,6 +21,8 @@ import { signUpService } from '@/libs/services';
 // import validations
 import { signUpSchema } from '@/libs/validations';
 import { useCleverTap } from '@/hooks/useClevertap';
+import CountryFlag from '@/components/form/CountryFlag';
+import { phoneNumberUtils } from '@/utils';
 
 const FormSignUp = () => {
   const { captureEvent } = useCleverTap();
@@ -29,6 +31,7 @@ const FormSignUp = () => {
 
   const formik = useCustomFormik({
     initialValues: {
+      country_code: '62',
       phone_number: '',
       email: '',
       fullname: ''
@@ -36,20 +39,27 @@ const FormSignUp = () => {
     validationSchema: signUpSchema(),
     onSubmit: async payload => {
       const nextRoute = '/auth/user/verification';
-      const res = await signUpService(payload);
+      const validatePhone = phoneNumberUtils(payload.phone_number);
+      const phoneNumber = `+${payload.country_code}${validatePhone}`;
+      const data = {
+        email: payload.email,
+        fullname: payload.fullname,
+        phone_number: phoneNumber
+      };
+      const res = await signUpService(data);
       if (res.isSuccess) {
         captureEvent('Signup successfully', {
-          'Phone Number': payload.phone_number,
+          'Phone Number': phoneNumber,
           Status: 'Sign-up success',
           'Data Type': 'String'
         });
         actions.LOGIN_OTP({
-          phone_number: payload.phone_number
+          phone_number: phoneNumber
         });
         router.push(nextRoute);
       } else {
         captureEvent('Signup failed', {
-          'Phone Number': payload.phone_number,
+          'Phone Number': phoneNumber,
           Status: 'Sign-up failed',
           'Data Type': 'String'
         });
@@ -71,16 +81,25 @@ const FormSignUp = () => {
     <FormikProvider value={formik}>
       <Form>
         <Stack mt={4} mb={4} flexDirection="column" spacing={2}>
-          <FormikField
-            name="phone_number"
-            adornmentFrontLabel={<Image width={16} height={16} alt="id" src={'/assets/flag.png'} />}
-            fieldType={FormikFieldType.TextField}
-            placeholder="628xxx"
-            helperText="Mobile Number"
-            type="text"
-            inputMode="numeric"
-            htmlAttributes={{ min: 0 }}
-          />
+          <Box display="flex" alignItems={'center'}>
+            <Field
+              component={CountryFlag}
+              size="small"
+              type="text"
+              name="country_code"
+              value={formik.values.country_code}
+            />
+            <FormikField
+              name="phone_number"
+              fieldType={FormikFieldType.TextField}
+              placeholder="Enter Mobile Number"
+              helperText="Mobile Number"
+              type="text"
+              inputMode="numeric"
+              htmlAttributes={{ min: 0 }}
+              sx={{ ml: 2, flex: 1 }}
+            />
+          </Box>
           <FormikField
             name="fullname"
             fieldType={FormikFieldType.TextField}
