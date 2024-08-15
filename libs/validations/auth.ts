@@ -1,20 +1,18 @@
 import { object, string } from 'yup';
 
+const phoneRegExp =
+  /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
+
 export const verificationSchema = (): any => {
   return object().shape({
-    phone_number: string()
-      .trim()
-      .matches(/^(62|0)8[1-9][0-9]{6,10}$/, 'Invalid Phone Number')
-      .required('Required')
+    phone_number: string().trim().matches(phoneRegExp, 'Invalid Phone Number').required('Required')
   });
 };
 
 export const signUpSchema = (): any => {
   return object().shape({
-    phone_number: string()
-      .trim()
-      .matches(/^(62|0)8[1-9][0-9]{6,10}$/, 'Invalid Phone Number')
-      .required('Required'),
+    country_code: string().trim().max(2),
+    phone_number: string().trim().matches(phoneRegExp, 'Invalid Phone Number').required('Required'),
     email: string()
       .trim()
       .email('Invalid Format (ex. yourname@gmail.com)')
@@ -26,10 +24,7 @@ export const signUpSchema = (): any => {
 
 export const signInSchema = (): any => {
   return object().shape({
-    phone_number: string()
-      .trim()
-      .matches(/^(62|0)8[1-9][0-9]{6,10}$/, 'Invalid Phone Number')
-      .required('Required'),
+    phone_number: string().trim().required('Required'),
     confirmation_code: string().min(6).max(6).required('Required')
   });
 };
