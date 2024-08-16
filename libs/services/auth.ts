@@ -15,8 +15,6 @@ import { axiosClient, loggerUtils, phoneNumberUtils } from '@/utils';
 
 export const postVerification = async (body: IVerificationOTP): Promise<IResponseHttp> => {
   try {
-    body.phone_number = phoneNumberUtils(body.phone_number, '08');
-
     const response = await axiosClient.post('/api/auth/verification', body, {
       headers: {
         'Content-Type': 'application/json',
@@ -55,7 +53,6 @@ export const postVerification = async (body: IVerificationOTP): Promise<IRespons
 
 export const postSignUp = async (body: ISignUp): Promise<IResponseHttp> => {
   try {
-    body.phone_number = phoneNumberUtils(body.phone_number, '08');
     const response = await axiosClient.post('/api/auth/register', body, {
       headers: {
         'Content-Type': 'application/json',
@@ -94,8 +91,6 @@ export const postSignUp = async (body: ISignUp): Promise<IResponseHttp> => {
 
 export const postSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
   try {
-    body.phone_number = phoneNumberUtils(body.phone_number, '08');
-
     const response = await axiosClient.post('/api/auth/login', body, {
       headers: {
         'Content-Type': 'application/json',

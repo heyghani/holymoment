@@ -6,7 +6,7 @@ import styles from './TextField.module.css';
 import { TextField, InputAdornment } from '@mui/material';
 
 const TextFieldComponent: React.FC<TextFieldProps> = props => {
-  const { errMsg, type, placeholder, disabled, value, size } = props;
+  const { errMsg, type, placeholder, disabled, value, sx, size } = props;
   const { adornmentFrontLabel, adornmentEndLabel, onBlur, onChange, onClick, name, id } = props;
   let { htmlAttributes } = props;
   let inputType = '';
@@ -36,7 +36,7 @@ const TextFieldComponent: React.FC<TextFieldProps> = props => {
   };
 
   const styleTextProps = {
-    className: styles.textfield,
+    className: !sx ? styles.textfield : '',
     type: inputType, // set html input type
     placeholder,
     variant: 'standard' as const,
@@ -50,7 +50,8 @@ const TextFieldComponent: React.FC<TextFieldProps> = props => {
     inputProps: { ...htmlAttributes, inputMode: props.inputMode, onKeyPress: handleKeyPress }, // set html attributes
     InputProps, // set adornment and mask
     name,
-    id
+    id,
+    sx
   };
 
   return <TextField {...styleTextProps} />;

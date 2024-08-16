@@ -3,8 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Button } from '@mui/material';
-import { Form, FormikProvider } from 'formik';
+import { Box, Button } from '@mui/material';
+import { Field, Form, FormikProvider } from 'formik';
 
 // import component
 import FormikField, { FormikFieldType } from '@/components/fields/FormikField';
@@ -20,27 +20,45 @@ import { verificationService } from '@/libs/services';
 
 // import validation
 import { verificationSchema } from '@/libs/validations';
-import { useAppDispatch } from '@/store';
+import { useCleverTap } from '@/hooks/useClevertap';
+import CountryFlag from '@/components/form/CountryFlag';
+import { phoneNumberUtils } from '@/utils';
 import { updateNotification } from '@/store/slices/notificationSlice';
+import { useAppDispatch } from '@/store';
 
 const FormSignIn = () => {
   const dispatch = useAppDispatch();
+  const { captureEvent } = useCleverTap();
   const { actions } = React.useContext(StoreContext);
   const router = useRouter();
 
   const formik = useCustomFormik({
     initialValues: {
+      country_code: '62',
       phone_number: ''
     },
     validationSchema: verificationSchema,
     onSubmit: async payload => {
       const nextRoute = '/auth/user/verification';
-      const res = await verificationService(payload);
+      const validatePhone = phoneNumberUtils(payload.phone_number);
+      const phoneNumber = `+${payload.country_code}${validatePhone}`;
+      const res = await verificationService({ phone_number: phoneNumber });
       if (res.isSuccess) {
+        captureEvent('Login successfully', {
+          'Phone Number': phoneNumber,
+          Status: 'Logged in success',
+          'Data Type': 'String'
+        });
         actions.LOGIN_OTP({
-          phone_number: payload.phone_number
+          phone_number: phoneNumber
         });
         router.push(nextRoute);
+      } else {
+        captureEvent('Login failed', {
+          'Phone Number': phoneNumber,
+          Status: 'Logged in failed',
+          'Data Type': 'String'
+        });
       }
 
       dispatch(
@@ -60,16 +78,25 @@ const FormSignIn = () => {
   return (
     <FormikProvider value={formik}>
       <Form>
-        <FormikField
-          name="phone_number"
-          adornmentFrontLabel={<Image width={16} height={16} alt="id" src={'/assets/flag.png'} />}
-          fieldType={FormikFieldType.TextField}
-          placeholder="62xxx"
-          helperText="Mobile Number"
-          type="text"
-          inputMode="numeric"
-          htmlAttributes={{ min: 0 }}
-        />
+        <Box display="flex" alignItems={'center'}>
+          <Field
+            component={CountryFlag}
+            size="small"
+            type="text"
+            name="country_code"
+            value={formik.values.country_code}
+          />
+          <FormikField
+            name="phone_number"
+            fieldType={FormikFieldType.TextField}
+            placeholder="Enter Mobile Number"
+            helperText="Mobile Number"
+            type="text"
+            inputMode="numeric"
+            htmlAttributes={{ min: 0 }}
+            sx={{ ml: 2, flex: 1 }}
+          />
+        </Box>
         <Button
           type="submit"
           color="primary"

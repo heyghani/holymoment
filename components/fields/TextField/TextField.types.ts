@@ -1,7 +1,9 @@
+import { SxProps } from '@mui/material';
 import React, { InputHTMLAttributes } from 'react';
 
 export interface TextFieldProps {
   // type: TypeOptions;
+  sx?: SxProps;
   label?: string;
   placeholder?: string;
   disabled?: boolean;
