@@ -7,9 +7,6 @@ import { Box, Button, Chip, Grid, IconButton, InputAdornment, Stack, Typography 
 import { ArrowsInSimple, ArrowsOutSimple, PlusCircle, TrashSimple } from '@phosphor-icons/react';
 import { FormikProvider, Form, Field } from 'formik';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
 // import component
 import Date from '@/components/form/Date';
 import Time from '@/components/form/Time';
@@ -32,6 +29,8 @@ import { singleUploadSchema } from '@/libs/validations';
 import ModalPreview from './modalPreview';
 import { encryptUtils } from '@/utils';
 import { formatPrice } from '@/utils/convertNumber';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface IPhotosList {
   file: Blob | null;
@@ -40,8 +39,8 @@ interface IPhotosList {
 }
 
 const SingleUploadForm = () => {
+  const dispatch = useAppDispatch();
   const router = useRouter();
-  const { actions } = React.useContext(StoreContext);
 
   const [image, setImage] = React.useState<IPhotosList | null>(null);
   const [imagePreview, setImagePreview] = React.useState<string>('');
@@ -106,15 +105,17 @@ const SingleUploadForm = () => {
     if (selectedFile) {
       const maxSizeInBytes = 3 * 1024 * 1024; // 3 MB as an example, adjust as needed
       if (selectedFile.size > maxSizeInBytes) {
-        actions.UPDATE_NOTIFICATION({
-          message: 'Over maximum size allowed (3Mb)',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          },
-          show: true,
-          type: 'error'
-        });
+        dispatch(
+          updateNotification({
+            message: 'Over maximum size allowed (3Mb)',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            },
+            show: true,
+            type: 'error'
+          })
+        );
         return;
       }
 

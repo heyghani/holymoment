@@ -33,9 +33,9 @@ import { reportSchema } from '@/libs/validations';
 // import services
 import { reportContentService } from '@/libs/services';
 
-// import context
-import { StoreContext } from '@/contexts/context';
 import TextFieldComponent from '@/components/form/TextField';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface MomentReportContentProps {
   reportContent?: IResponseReportContent;
@@ -43,9 +43,9 @@ interface MomentReportContentProps {
 }
 
 const MomentReportContent: React.FC<MomentReportContentProps> = props => {
+  const dispatch = useAppDispatch();
   const { reportContent, photo } = props;
   const router = useRouter();
-  const { state, actions } = React.useContext(StoreContext);
 
   const formik = useCustomFormik({
     initialValues: {
@@ -68,15 +68,17 @@ const MomentReportContent: React.FC<MomentReportContentProps> = props => {
         //   }
         // });
       } catch (error: any) {
-        actions.UPDATE_NOTIFICATION({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        });
+        dispatch(
+          updateNotification({
+            show: true,
+            message: error.message || '',
+            type: 'warning',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          })
+        );
       }
     }
   });

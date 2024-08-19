@@ -5,18 +5,17 @@ import React from 'react';
 // import components
 import TableContent from '@/components/pages/photographer/content/table';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
 // import interfaces
 import { IContentList } from '@/libs/interfaces/common';
 
 // import services
 import { contentListService } from '@/libs/services';
 import ContentDetail from './contentDetail';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
 
 const UploadedContentComponent = () => {
-  const { state, actions } = React.useContext(StoreContext);
+  const { filter, pagination } = useSelector((state: RootState) => state);
 
   const [isLoading, setIsLoading] = React.useState(true);
   const [contentList, setContentList] = React.useState<IContentList>({
@@ -31,10 +30,10 @@ const UploadedContentComponent = () => {
       setIsLoading(true);
 
       const request = {
-        page: state.pagination.currentPage.toString() || '1',
-        query: state.filter.query || '',
-        start_date: state.filter.start_date || '',
-        end_date: state.filter.end_date || ''
+        page: pagination.currentPage.toString() || '1',
+        query: filter.query || '',
+        start_date: filter.start_date || '',
+        end_date: filter.end_date || ''
       };
 
       const dataContent = await contentListService(request);
@@ -47,7 +46,7 @@ const UploadedContentComponent = () => {
       }, 1000);
     }
     fetchData();
-  }, [state.pagination, state.filter]);
+  }, [pagination, filter]);
 
   return (
     <TableContent

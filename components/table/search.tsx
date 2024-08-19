@@ -13,6 +13,11 @@ import { StoreContext } from '@/contexts/context';
 
 // import interfaces
 import { TableFilterProps } from './Table.types';
+import { useAppDispatch } from '@/store';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
+import { updateFilter } from '@/store/slices/filterSlice';
+import { updatePagination } from '@/store/slices/paginationSlice';
 
 const inputStyles = {
   fontSize: '1rem',
@@ -59,7 +64,8 @@ const inputPropsStyles = {
 };
 
 const TableSearch: React.FC<TableFilterProps> = ({ placeholder }) => {
-  const { state, actions } = React.useContext(StoreContext);
+  const dispatch = useAppDispatch();
+  const { pagination, filter } = useSelector((state: RootState) => state);
   const [search, setSearch] = React.useState<boolean>(false);
   const [query, setQuery] = React.useState<string>('');
   const [date, setDate] = React.useState<{ start_date: string | null; end_date: string | null }>({
@@ -72,30 +78,38 @@ const TableSearch: React.FC<TableFilterProps> = ({ placeholder }) => {
   };
 
   const handleSearch = React.useCallback(() => {
-    actions.UPDATE_FILTER({
-      ...state.filter,
-      query: query.trim(),
-      start_date: date.start_date || '',
-      end_date: date.end_date || ''
-    });
-    actions.UPDATE_PAGINATION({
-      ...state.pagination,
-      currentPage: 1
-    });
-  }, [query, date, actions, state.filter, state.pagination]);
-
-  React.useEffect(() => {
-    if (search) {
-      actions.UPDATE_FILTER({
-        ...state.filter,
+    dispatch(
+      updateFilter({
+        ...filter,
         query: query.trim(),
         start_date: date.start_date || '',
         end_date: date.end_date || ''
-      });
-      actions.UPDATE_PAGINATION({
-        ...state.pagination,
+      })
+    );
+    dispatch(
+      updatePagination({
+        ...pagination,
         currentPage: 1
-      });
+      })
+    );
+  }, [query, date, dispatch, filter, pagination]);
+
+  React.useEffect(() => {
+    if (search) {
+      dispatch(
+        updateFilter({
+          ...filter,
+          query: query.trim(),
+          start_date: date.start_date || '',
+          end_date: date.end_date || ''
+        })
+      );
+      dispatch(
+        updatePagination({
+          ...pagination,
+          currentPage: 1
+        })
+      );
 
       setSearch(false);
     }

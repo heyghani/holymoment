@@ -5,9 +5,6 @@ import { useRouter } from 'next/navigation';
 import { Form, FormikProvider } from 'formik';
 import { Box, Button, Grid, Link, Stack, Checkbox, IconButton } from '@mui/material';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
 // import components
 import FormikField, { FormikFieldType } from '@/components/fields/FormikField';
 
@@ -20,9 +17,11 @@ import { signInPhotographerService } from '@/libs/services';
 // import validations
 import { signInPhotgrapherSchema } from '@/libs/validations';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 const FormLoginPhotographer = () => {
-  const { actions } = React.useContext(StoreContext);
+  const dispatch = useAppDispatch();
   const router = useRouter();
 
   const [showPassword, setShowPassword] = React.useState<boolean>(false);
@@ -40,15 +39,17 @@ const FormLoginPhotographer = () => {
         router.push(nextRoute);
       }
 
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: res.message || '',
-        type: res.isSuccess ? 'success' : 'error',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: res.message || '',
+          type: res.isSuccess ? 'success' : 'error',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   });
 

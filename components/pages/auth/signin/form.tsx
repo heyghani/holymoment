@@ -25,11 +25,11 @@ import CountryFlag from '@/components/form/CountryFlag';
 import { phoneNumberUtils } from '@/utils';
 import { updateNotification } from '@/store/slices/notificationSlice';
 import { useAppDispatch } from '@/store';
+import { updateLoginOTP } from '@/store/slices/loginOtpSlice';
 
 const FormSignIn = () => {
   const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
-  const { actions } = React.useContext(StoreContext);
   const router = useRouter();
 
   const formik = useCustomFormik({
@@ -49,9 +49,11 @@ const FormSignIn = () => {
           Status: 'Logged in success',
           'Data Type': 'String'
         });
-        actions.LOGIN_OTP({
-          phone_number: phoneNumber
-        });
+        dispatch(
+          updateLoginOTP({
+            phone_number: phoneNumber
+          })
+        );
         router.push(nextRoute);
       } else {
         captureEvent('Login failed', {
