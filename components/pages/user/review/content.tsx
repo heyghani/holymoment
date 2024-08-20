@@ -153,7 +153,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
             Total Payment
           </Typography>
           <Typography noWrap component="h3" fontWeight={700} gutterBottom>
-            IDR{numberUtils(cart?.total || 0, ',')}
+            {cart?.total !== undefined && cart.total <= 0 ? 'Free' : `IDR${numberUtils(cart?.total || 0, ',')}`}
           </Typography>
         </Box>
       </React.Fragment>
@@ -228,7 +228,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
                     </Typography>
                   </Box>
                   <Typography noWrap component="h3">
-                    IDR{numberUtils(paid || 0, ',')}
+                    {paid <= 0 ? 'Free' : `IDR${numberUtils(paid || 0, ',')}`}
                   </Typography>
                 </Stack>
                 {cart?.taxes.map(tax => {
