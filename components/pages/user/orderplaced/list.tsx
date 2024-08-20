@@ -21,24 +21,23 @@ import Image from 'next/image';
 // import interfaces
 import { IPhotoDownload } from '@/libs/interfaces/download';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
 // import services
 import { downloadService } from '@/libs/services';
 
 // import utils
 import { encryptUtils } from '@/utils';
 import { IResponseViewTransaction } from '@/libs/interfaces/common';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface OrderPlacedListProps {
   purchasedPhoto?: IResponseViewTransaction;
 }
 
 const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
+  const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const { state, actions } = React.useContext(StoreContext);
   const [clickDownload, setClickDownload] = React.useState<boolean>(false);
   const [purchasedPhoto, setPurchasedPhoto] = React.useState<IResponseViewTransaction | undefined>(
     props?.purchasedPhoto
@@ -65,26 +64,30 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
     };
     try {
       if (!navigator.canShare(data)) {
-        actions.UPDATE_NOTIFICATION({
+        dispatch(
+          updateNotification({
+            show: true,
+            message: 'We doesnt have permission to share',
+            type: 'warning',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          })
+        );
+      }
+      await navigator.share(data);
+      dispatch(
+        updateNotification({
           show: true,
-          message: 'We doesnt have permission to share',
-          type: 'warning',
+          message: 'Successfully share your image',
+          type: 'success',
           position: {
             vertical: 'top',
             horizontal: 'center'
           }
-        });
-      }
-      await navigator.share(data);
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: 'Successfully share your image',
-        type: 'success',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+        })
+      );
     } catch (err) {
       console.error(err);
     }
@@ -101,15 +104,17 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
         share(photo.photo.filename, photo.photo.date_taken, blob);
       }
     } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: 'Something Went Wrong' + error.message,
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: 'Something Went Wrong' + error.message,
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   };
 
@@ -123,26 +128,30 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
 
       if (response.status == 200) {
         window.location.href = response.data;
-        actions.UPDATE_NOTIFICATION({
+        dispatch(
+          updateNotification({
+            show: true,
+            message: 'Your download has been started',
+            type: 'success',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          })
+        );
+      }
+    } catch (error: any) {
+      dispatch(
+        updateNotification({
           show: true,
-          message: 'Your download has been started',
-          type: 'success',
+          message: 'Something Went Wrong',
+          type: 'warning',
           position: {
             vertical: 'top',
             horizontal: 'center'
           }
-        });
-      }
-    } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: 'Something Went Wrong',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+        })
+      );
     } finally {
       setClickDownload(false);
     }

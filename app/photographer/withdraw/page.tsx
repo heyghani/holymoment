@@ -10,9 +10,6 @@ import { useRouter } from 'next/navigation';
 import TableRequest from '@/components/pages/photographer/withdraw/tableRequest';
 import ModalWithdraw from '@/components/pages/photographer/withdraw/modalWithdraw';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
 // import interfaces
 import { IWithdrawList } from '@/libs/interfaces/common';
 
@@ -21,10 +18,12 @@ import { balanceInfoService, withdrawListService } from '@/libs/services';
 
 // import utils
 import { formatPrice } from '@/utils/convertNumber';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
 
 const WithdrawPage: React.FC = () => {
   const router = useRouter();
-  const { state, actions } = React.useContext(StoreContext);
+  const { filter, pagination } = useSelector((state: RootState) => state);
 
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [openModal, setOpenModal] = React.useState<boolean>(false);
@@ -54,10 +53,10 @@ const WithdrawPage: React.FC = () => {
 
       const request = {
         isPending: false,
-        page: state.pagination.currentPage.toString() || '1',
-        query: state.filter.query || '',
-        start_date: state.filter.start_date || '',
-        end_date: state.filter.end_date || ''
+        page: pagination.currentPage.toString() || '1',
+        query: filter.query || '',
+        start_date: filter.start_date || '',
+        end_date: filter.end_date || ''
       };
 
       const res = await withdrawListService(request, true);
@@ -75,7 +74,7 @@ const WithdrawPage: React.FC = () => {
     setTimeout(() => {
       setIsLoading(false);
     }, 1500);
-  }, [state.pagination, state.filter]);
+  }, [pagination, filter]);
 
   return (
     <Container className="withPadding" maxWidth={false}>

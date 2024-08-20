@@ -7,9 +7,6 @@ import { Form, FormikProvider } from 'formik';
 // import component
 import FormikField, { FormikFieldType } from '@/components/fields/FormikField';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
 // import hooks
 import useCustomFormik from '@/hooks/useCustomFormik';
 
@@ -21,6 +18,8 @@ import { cartSchema } from '@/libs/validations';
 
 // import utils
 import { localStorageUtils } from '@/utils';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface FormDiscountPageProps {
   handleClose: () => void;
@@ -28,7 +27,7 @@ interface FormDiscountPageProps {
 }
 
 const FormDiscount: React.FC<FormDiscountPageProps> = props => {
-  const { actions } = React.useContext(StoreContext);
+  const dispatch = useAppDispatch();
 
   const formik = useCustomFormik({
     initialValues: {
@@ -42,29 +41,33 @@ const FormDiscount: React.FC<FormDiscountPageProps> = props => {
           localStorageUtils.set('promo_code', JSON.stringify(response.data?.promo));
           await props.fetchCurrentCart(response.data?.promo?.code);
           props.handleClose();
-          actions.UPDATE_NOTIFICATION({
-            message: response.message,
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            },
-            show: true,
-            type: 'success'
-          });
+          dispatch(
+            updateNotification({
+              message: response.message,
+              position: {
+                vertical: 'top',
+                horizontal: 'center'
+              },
+              show: true,
+              type: 'success'
+            })
+          );
         }
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
       } catch (error: any) {
-        actions.UPDATE_NOTIFICATION({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        });
+        dispatch(
+          updateNotification({
+            show: true,
+            message: error.message || '',
+            type: 'warning',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          })
+        );
       }
     }
   });

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Avatar,
   Button,
@@ -41,6 +41,7 @@ interface SidebarComponentProps {
 
 const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accSetting, showRetake }) => {
   const pathname = usePathname();
+  const router = useRouter();
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -69,7 +70,7 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accS
 
     return (
       <ListItem key={path} className={isActive ? 'active' : ''}>
-        <ListItemButton onClick={() => (window.location.pathname = path)}>
+        <ListItemButton onClick={() => router.push(path)}>
           <ListItemIcon>{icon}</ListItemIcon>
           <ListItemText primary={text} />
         </ListItemButton>

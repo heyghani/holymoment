@@ -17,10 +17,12 @@ import { IWithdrawList } from '@/libs/interfaces/common';
 
 // import services
 import { withdrawListService } from '@/libs/services';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
 
 const WithdrawHistoryPage: React.FC = () => {
   const router = useRouter();
-  const { state, actions } = React.useContext(StoreContext);
+  const { filter, pagination } = useSelector((state: RootState) => state);
 
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [openModal, setOpenModal] = React.useState<boolean>(false);
@@ -49,10 +51,10 @@ const WithdrawHistoryPage: React.FC = () => {
       setIsLoading(true);
 
       const request = {
-        page: state.pagination.currentPage.toString() || '1',
-        query: state.filter.query || '',
-        start_date: state.filter.start_date || '',
-        end_date: state.filter.end_date || ''
+        page: pagination.currentPage.toString() || '1',
+        query: filter.query || '',
+        start_date: filter.start_date || '',
+        end_date: filter.end_date || ''
       };
 
       const res = await withdrawListService(request, false);
@@ -66,7 +68,7 @@ const WithdrawHistoryPage: React.FC = () => {
     setTimeout(() => {
       setIsLoading(false);
     }, 1500);
-  }, [state.pagination, state.filter]);
+  }, [pagination, filter]);
 
   return (
     <Container className="withPadding" maxWidth={false}>

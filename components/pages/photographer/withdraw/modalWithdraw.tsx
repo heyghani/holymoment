@@ -22,9 +22,6 @@ import TextFieldComponent from '@/components/form/TextField';
 import CurrencyComponent from '@/components/form/Currency/currencyV2';
 import SelectComponent from '@/components/form/Select';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
 // import hooks
 import useCustomFormik from '@/hooks/useCustomFormik';
 
@@ -42,6 +39,8 @@ import { formatPrice } from '@/utils/convertNumber';
 // import validation
 import { withdrawSchema } from '@/libs/validations/photographer';
 import { IResponseSelect } from '@/libs/interfaces/common';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface ModalBulkProps {
   open: boolean;
@@ -90,7 +89,7 @@ const CustomSwitch = styled(Switch)(({ theme }) => ({
 }));
 
 const ModalBulkUpload = (props: ModalBulkProps) => {
-  const { actions } = React.useContext(StoreContext);
+  const dispatch = useAppDispatch();
   const { open, handleClose } = props;
 
   const [balanceInfo, setBalanceInfo] = React.useState<number>(0);
@@ -134,15 +133,17 @@ const ModalBulkUpload = (props: ModalBulkProps) => {
         setWithdrawAll(false);
       }
 
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: res.message || '',
-        type: res.isSuccess ? 'success' : 'error',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: res.message || '',
+          type: res.isSuccess ? 'success' : 'error',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   });
 

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Avatar,
   Box,
@@ -18,6 +18,8 @@ import {
 import { House, ShoppingCart, SignOut, Bell, CaretRight, Question, Download, Lightbulb } from '@phosphor-icons/react';
 import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common';
 import { localStorageUtils } from '@/utils';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
 
 interface SidebarMobileComponentProps {
   user: IResponseUser;
@@ -27,7 +29,9 @@ interface SidebarMobileComponentProps {
 }
 
 const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut, accSetting, showRetake }) => {
+  const { totalCart } = useSelector((state: RootState) => state.cart);
   const pathname = usePathname();
+  const router = useRouter();
 
   const handleLink = () => {
     window.open(accSetting.account_setting_link, '_blank');
@@ -46,7 +50,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
 
     return (
       <ListItem key={path} className={isActive ? 'active' : ''}>
-        <ListItemButton onClick={() => (window.location.pathname = path)}>
+        <ListItemButton onClick={() => router.push(path)}>
           <ListItemIcon>{icon}</ListItemIcon>
           <ListItemText primary={text} />
         </ListItemButton>
@@ -83,11 +87,11 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
           <Stack flexDirection={'row'} alignItems={'center'}>
             <ShoppingCart size={34} weight="fill" />
             <Stack ml={2} flexDirection={'column'}>
-              <h4>0 PHOTOS ON LIST</h4>
+              <h4> {totalCart} PHOTOS ON LIST</h4>
               <p>Checkout photos to download</p>
             </Stack>
           </Stack>
-          <CaretRight color="#FFC90D" size={24} />
+          <CaretRight color="#FFC90D" size={24} onClick={async () => router.push('/user/cart')} />
         </Stack>
         <List className="menuList">{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
       </Box>

@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import { ThemeProvider } from '@mui/material/styles';
 import { Work_Sans, Hanken_Grotesk } from 'next/font/google';
-
+import { StoreProvider } from '@/store/storeProvider';
 // import context
 import { StoreContextProvider } from '@/contexts/context';
 
@@ -46,10 +46,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${work_sans.variable} ${hanken_grotesk.variable}`}>
       <body>
-        <StoreContextProvider>
+        <StoreProvider>
           <ThemeProvider theme={theme}>{children}</ThemeProvider>
           <SnackbarNotification />
-        </StoreContextProvider>
+        </StoreProvider>
       </body>
     </html>
   );

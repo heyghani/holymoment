@@ -21,22 +21,23 @@ import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/r
 import { useInView } from 'react-intersection-observer';
 import { useRouter } from 'next/navigation';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
 // import components
 import FindContentComponent from '@/components/pages/user/main/findContent';
 import NoContentComponent from '@/components/pages/user/main/noContent';
 
 // import interfaces
 import { IPhoto, IUserPhoto } from '@/libs/interfaces/user';
-import { IResponseCart } from '@/libs/interfaces/common';
 
 // import services
 import { resultPhotoService, cartService } from '@/libs/services';
 
 // import utils
 import { dateUtils, encryptUtils } from '@/utils';
+import { useAppDispatch } from '@/store';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
+import { fetchCurrentCart, setTotalCart } from '@/store/slices/cartSlice';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -44,26 +45,24 @@ interface DashboardPageProps {
 
 const DashboardPage: React.FC<DashboardPageProps> = () => {
   const router = useRouter();
-  const { state, actions } = React.useContext(StoreContext);
+  const dispatch = useAppDispatch();
+  const { currentCart, totalCart, isLoading: isLoadingCart } = useSelector((state: RootState) => state.cart);
 
   const [value, setValue] = React.useState(0);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
 
-  const [totalCart, setTotalCart] = React.useState<number>(0);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [firstLoad, setFirstLoad] = React.useState<boolean>(false);
   const [bottomList, setBottomList] = React.useState<boolean>(false);
   const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
-  const [currentCart, setCurrentCart] = React.useState<IResponseCart>();
   const [pageData, setPageData] = React.useState<IUserPhoto>({
     image: [],
     page: 0,
     lastPage: 1,
     total: 0
   });
-  const [isLoadingCart, setIsLoadingCart] = React.useState<boolean>(false);
 
   const fetchData = async () => {
     setLoading(true);
@@ -94,15 +93,17 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         });
       }
     } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: error.message || '',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     } finally {
       setLoading(false);
       if (!firstLoad) {
@@ -117,46 +118,28 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     }
 
     if (inView && pageData.page + 1 > pageData.lastPage) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: 'Oops! That we have for now',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: 'Oops! That we have for now',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
       setBottomList(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
   React.useEffect(() => {
-    getCurrentCart();
+    dispatch(fetchCurrentCart());
   }, []);
-
-  const getCurrentCart = async () => {
-    try {
-      const response = await cartService.getCurrentCart({ promo_code: '' });
-      const { data } = response;
-      setCurrentCart(data?.cart);
-      setTotalCart(data?.cart?.photos.length || 0);
-    } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: error.message || '',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
-    }
-  };
 
   const handleCart = async (param: { is_at_cart: boolean; photoId: number; is_paid_premium: boolean }) => {
     try {
-      setIsLoadingCart(true);
       const { photoId, is_at_cart, is_paid_premium } = param;
       setPageData(prevState => {
         return {
@@ -166,15 +149,12 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           )
         };
       });
-      setTotalCart(prevState => {
-        const value = is_at_cart ? prevState - 1 : prevState + 1;
-        return value;
-      });
+      dispatch(setTotalCart(is_at_cart));
 
       const cart = currentCart?.photos.find(item => item.photo.id === photoId);
       if (cart) {
         const response = await cartService.removePhoto({ photoId: cart?.photo_id || 0 });
-        await getCurrentCart();
+        await dispatch(fetchCurrentCart());
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
         }
@@ -183,17 +163,19 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
 
       if (!is_at_cart || (is_at_cart && !is_paid_premium)) {
         const response = await cartService.addPhoto({ photo_ids: [photoId] });
-        await getCurrentCart();
+        await dispatch(fetchCurrentCart());
         if (response.isSuccess) {
-          actions.UPDATE_NOTIFICATION({
-            show: true,
-            message: `1 moment has been added to your cart`,
-            type: 'info',
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            }
-          });
+          dispatch(
+            updateNotification({
+              show: true,
+              message: `1 moment has been added to your cart`,
+              type: 'info',
+              position: {
+                vertical: 'top',
+                horizontal: 'center'
+              }
+            })
+          );
         }
         if (!response.isSuccess) {
           throw new Error(response.message || 'Oops! Something went wrong');
@@ -208,21 +190,17 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           )
         };
       });
-      setTotalCart(prevState => {
-        const value = param.is_at_cart ? prevState + 1 : prevState - 1;
-        return value;
-      });
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: error.message || '',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
-    } finally {
-      setIsLoadingCart(false);
+      dispatch(
+        updateNotification({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   };
 
@@ -302,7 +280,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                   ) : (
                     <Chip
                       className={`btnAddCart ${getLabel(item) ? '' : 'hide'}`}
-                      sx={{ marginRight: value === 0 ? 0 : 1 }}
+                      sx={{ marginRight: value === 0 ? 0 : 1, padding: '10px' }}
                       label={getLabel(item)}
                       icon={item.is_paid_premium && item.is_purchased ? undefined : <ShoppingCart size={18} />}
                       disabled={isLoadingCart ? true : false}
