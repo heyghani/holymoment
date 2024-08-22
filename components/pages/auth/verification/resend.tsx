@@ -4,13 +4,14 @@ import PropTypes from 'prop-types';
 import { Link, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import services
 import { verificationService } from '@/libs/services';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 const ResendCode = ({ resendTime, phoneNumber }: { resendTime: number; phoneNumber: string }) => {
-  const dispatch = useAppDispatch();
+  const { state, actions } = React.useContext(StoreContext);
   const router = useRouter();
   const [counter, setCounter] = React.useState(resendTime);
   const [canResend, setCanResend] = React.useState(false);
@@ -38,17 +39,15 @@ const ResendCode = ({ resendTime, phoneNumber }: { resendTime: number; phoneNumb
 
     await verificationService(body);
 
-    dispatch(
-      updateNotification({
-        show: true,
-        message: `We have resent you the OTP for verification.`,
-        type: 'success',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      })
-    );
+    actions.UPDATE_NOTIFICATION({
+      show: true,
+      message: `We have resent you the OTP for verification.`,
+      type: 'success',
+      position: {
+        vertical: 'top',
+        horizontal: 'center'
+      }
+    });
     setCounter(resendTime);
     setCanResend(false);
     return;

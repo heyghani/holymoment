@@ -13,6 +13,9 @@ import CurrencyComponent from '@/components/form/Currency';
 import Time from '@/components/form/Time';
 import Date from '@/components/form/Date';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import hooks
 import useCustomFormik from '@/hooks/useCustomFormik';
 
@@ -26,8 +29,6 @@ import { photoLocationService, photoEventService, updatePhotoDetailService, comm
 // import validation
 import { bulkFormSchema } from '@/libs/validations';
 import { formatPrice } from '@/utils/convertNumber';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface ModalBulkProps {
   open: boolean;
@@ -37,7 +38,8 @@ interface ModalBulkProps {
 }
 
 const ModalEdit = (props: ModalBulkProps) => {
-  const dispatch = useAppDispatch();
+  const router = useRouter();
+  const { actions } = React.useContext(StoreContext);
   const { open, handleClose, data } = props;
 
   const [location, setLocation] = React.useState<IResponseSelect[]>([{ id: 1, name: 'Select Location' }]);
@@ -78,33 +80,29 @@ const ModalEdit = (props: ModalBulkProps) => {
 
         if (res.isSuccess) {
           formik.resetForm();
-          dispatch(
-            updateNotification({
-              show: true,
-              message: res.message || 'Photo details updated successfully!',
-              type: 'success',
-              position: {
-                vertical: 'top',
-                horizontal: 'center'
-              }
-            })
-          );
+          actions.UPDATE_NOTIFICATION({
+            show: true,
+            message: 'Photo details updated successfully!' || res.message,
+            type: 'success',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          });
           window.location.href = `/photographer/content/${props.id}`;
           handleClose();
         }
 
         if (!res.isSuccess) {
-          dispatch(
-            updateNotification({
-              show: true,
-              message: res.message,
-              type: 'error',
-              position: {
-                vertical: 'top',
-                horizontal: 'center'
-              }
-            })
-          );
+          actions.UPDATE_NOTIFICATION({
+            show: true,
+            message: res.message,
+            type: 'error',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          });
         }
       }
     }

@@ -7,8 +7,8 @@ import { Box, Container, CircularProgress } from '@mui/material';
 import NoNotificationComponent from '@/components/pages/photographer/notification/noNotification';
 import { notificationIdService } from '@/libs/services';
 
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
+// import context
+import { StoreContext } from '@/contexts/context';
 
 interface NotificationDetailPageProps {
   params: {
@@ -17,7 +17,7 @@ interface NotificationDetailPageProps {
 }
 
 const NotificationDetailPage: React.FC<NotificationDetailPageProps> = props => {
-  const dispatch = useAppDispatch();
+  const { state, actions } = React.useContext(StoreContext);
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [notificationData, setNotificationData] = React.useState<INotification | null>(null);
 
@@ -36,17 +36,15 @@ const NotificationDetailPage: React.FC<NotificationDetailPageProps> = props => {
           setNotificationData(res.data.notificationDetail);
         }
       } catch (error: any) {
-        dispatch(
-          updateNotification({
-            show: true,
-            message: error.message || '',
-            type: 'warning',
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            }
-          })
-        );
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
       }
     };
 

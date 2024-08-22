@@ -107,12 +107,6 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   const [facescan, setFacescan] = React.useState(() => path === '/user/facescan');
 
   React.useEffect(() => {
-    if (mobileOpen) {
-      handleDrawerClose();
-    }
-  }, [path]);
-
-  React.useEffect(() => {
     setIsRetake(false);
     if (path !== '/user/facescan') {
       setFacescan(false);

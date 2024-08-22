@@ -21,6 +21,9 @@ import {
 import { useRouter } from 'next/navigation';
 import { Circle, CheckCircle, CaretLeft } from '@phosphor-icons/react';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import interfaces
 import { IResponseCart } from '@/libs/interfaces/common';
 import { ICartPhotos, ICheckoutPhoto, IPhotos, PlanType } from '@/libs/interfaces/cart';
@@ -32,17 +35,15 @@ import { numberUtils, localStorageUtils } from '@/utils';
 import { cartService } from '@/libs/services';
 import { cartSchema } from '@/libs/validations';
 import { useCleverTap } from '@/hooks/useClevertap';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface CartContentProps {
   cart?: IResponseCart;
 }
 
 const CartContent: React.FC<CartContentProps> = props => {
-  const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
   const router = useRouter();
+  const { state, actions } = React.useContext(StoreContext);
   const [cartPhoto, setCartPhoto] = React.useState(props.cart);
   const [edit, setEdit] = React.useState(false);
   const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
@@ -88,17 +89,15 @@ const CartContent: React.FC<CartContentProps> = props => {
       const { data } = response;
       setCartPhoto(data?.cart);
     } catch (error: any) {
-      dispatch(
-        updateNotification({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     }
   };
 
@@ -178,17 +177,15 @@ const CartContent: React.FC<CartContentProps> = props => {
         Method: 'User clicked checkout',
         Status: 'Checkout failed'
       });
-      dispatch(
-        updateNotification({
-          show: true,
-          message: err.inner[0].errors[0] || err.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: err.inner[0].errors[0] || err.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     }
   };
 
@@ -209,17 +206,15 @@ const CartContent: React.FC<CartContentProps> = props => {
         throw new Error(response.message || 'Oops! Something went wrong');
       }
     } catch (error: any) {
-      dispatch(
-        updateNotification({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     }
   };
 

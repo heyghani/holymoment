@@ -5,6 +5,9 @@ import * as faceapi from 'face-api.js';
 import { useRouter } from 'next/navigation';
 import { Box, Container } from '@mui/material';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import components
 import FaceScanComponent from '@/components/pages/user/facescan/content';
 
@@ -23,16 +26,14 @@ import { faceScanSchema } from '@/libs/validations';
 import React, { useEffect, useRef, useState } from 'react';
 import ModalSuccessRetakeSelfie from './modalSuccessRetakeSelfie';
 import { useCleverTap } from '@/hooks/useClevertap';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface FaceCameraProps {
   isRetake: boolean | null;
 }
 
 const FaceCameraComponent: React.FC<FaceCameraProps> = ({ isRetake }) => {
-  const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
+  const { actions } = React.useContext(StoreContext);
   const router = useRouter();
 
   const [faceDetected, setFaceDetected] = React.useState<boolean>(false);
@@ -187,17 +188,15 @@ const FaceCameraComponent: React.FC<FaceCameraProps> = ({ isRetake }) => {
         }
 
         if (!isRetake) {
-          dispatch(
-            updateNotification({
-              show: true,
-              message: res.message || 'Welcome',
-              type: res.isSuccess ? 'success' : 'error',
-              position: {
-                vertical: 'top',
-                horizontal: 'center'
-              }
-            })
-          );
+          actions.UPDATE_NOTIFICATION({
+            show: true,
+            message: res.message || 'Welcome',
+            type: res.isSuccess ? 'success' : 'error',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          });
         }
       }
     }
