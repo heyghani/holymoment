@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 module.exports = {
   apps: [
     {
@@ -5,7 +7,8 @@ module.exports = {
       script: 'node_modules/next/dist/bin/next',
       args: 'start',
       env: {
-        NODE_ENV: 'production'
+        NODE_ENV: 'production',
+        PORT: process.env.PORT
       }
     }
   ]
