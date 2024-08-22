@@ -6,6 +6,9 @@ import { useRouter } from 'next/navigation';
 import { Field, Form, FormikProvider } from 'formik';
 import { Box, Button, Link, Stack } from '@mui/material';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import components
 import FormikField, { FormikFieldType } from '@/components/fields/FormikField';
 
@@ -22,10 +25,10 @@ import CountryFlag from '@/components/form/CountryFlag';
 import { phoneNumberUtils } from '@/utils';
 import { useAppDispatch } from '@/store';
 import { updateNotification } from '@/store/slices/notificationSlice';
-import { updateLoginOTP } from '@/store/slices/loginOtpSlice';
 
 const FormSignUp = () => {
   const { captureEvent } = useCleverTap();
+  const { actions } = React.useContext(StoreContext);
   const dispatch = useAppDispatch();
   const router = useRouter();
 
@@ -53,11 +56,9 @@ const FormSignUp = () => {
           Status: 'Sign-up success',
           'Data Type': 'String'
         });
-        dispatch(
-          updateLoginOTP({
-            phone_number: phoneNumber
-          })
-        );
+        actions.LOGIN_OTP({
+          phone_number: phoneNumber
+        });
         router.push(nextRoute);
       } else {
         captureEvent('Signup failed', {

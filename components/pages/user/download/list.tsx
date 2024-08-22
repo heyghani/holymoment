@@ -22,6 +22,9 @@ import { useInView } from 'react-intersection-observer';
 // import interfaces
 import { IDownloadPhoto, IPhoto, IPhotoDownload } from '@/libs/interfaces/download';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import services
 import { downloadService } from '@/libs/services';
 
@@ -32,18 +35,16 @@ import NoContentComponent from '@/components/pages/user/main/noContent';
 // import utils
 import { dateUtils, encryptUtils } from '@/utils';
 import { useCleverTap } from '@/hooks/useClevertap';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface DownloadListContentProps {
   purchasedPhoto: IDownloadPhoto;
 }
 
 const DownloadListContent: React.FC<DownloadListContentProps> = props => {
-  const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
   const router = useRouter();
 
+  const { state, actions } = React.useContext(StoreContext);
   const [clickDownload, setClickDownload] = React.useState<boolean>(false);
   const [pageData, setPageData] = React.useState<IDownloadPhoto>(props.purchasedPhoto);
   const [loading, setLoading] = React.useState<boolean>(true);
@@ -68,17 +69,15 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
         });
       }
     } catch (error: any) {
-      dispatch(
-        updateNotification({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     } finally {
       setLoading(false);
     }
@@ -123,34 +122,30 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
           Method: 'User clicked download',
           Status: 'Download success'
         });
-        dispatch(
-          updateNotification({
-            show: true,
-            message: 'Your download has been started',
-            type: 'success',
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            }
-          })
-        );
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: 'Your download has been started',
+          type: 'success',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
       }
     } catch (error: any) {
       captureEvent('Download Failed', {
         Method: 'User clicked download',
         Status: 'Download Failed'
       });
-      dispatch(
-        updateNotification({
-          show: true,
-          message: 'Something Went Wrong',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Something Went Wrong',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     } finally {
       setClickDownload(false);
     }
@@ -169,30 +164,26 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
     };
     try {
       if (!navigator.canShare(data)) {
-        dispatch(
-          updateNotification({
-            show: true,
-            message: 'We doesnt have permission to share',
-            type: 'warning',
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            }
-          })
-        );
-      }
-      await navigator.share(data);
-      dispatch(
-        updateNotification({
+        actions.UPDATE_NOTIFICATION({
           show: true,
-          message: 'Successfully share your image',
-          type: 'success',
+          message: 'We doesnt have permission to share',
+          type: 'warning',
           position: {
             vertical: 'top',
             horizontal: 'center'
           }
-        })
-      );
+        });
+      }
+      await navigator.share(data);
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Successfully share your image',
+        type: 'success',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     } catch (err) {
       console.error(err);
     }
@@ -213,17 +204,15 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
         share(photo.photo.filename, photo.photo.date_taken, blob);
       }
     } catch (error: any) {
-      dispatch(
-        updateNotification({
-          show: true,
-          message: 'Something Went Wrong' + error.message,
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Something Went Wrong' + error.message,
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     }
   };
 

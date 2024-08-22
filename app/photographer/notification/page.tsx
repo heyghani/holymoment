@@ -8,16 +8,17 @@ import { useInView } from 'react-intersection-observer';
 import NoNotificationComponent from '@/components/pages/photographer/notification/noNotification';
 import NotificationContent from '@/components/pages/notification/content';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import interfaces
 import { INotificationList } from '@/libs/interfaces/common';
 
 // import services
 import { notificationService, photographerNotifService } from '@/libs/services';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 const NotificationPage = () => {
-  const dispatch = useAppDispatch();
+  const { state, actions } = React.useContext(StoreContext);
 
   const [isLoading, setIsLoading] = React.useState(true);
   const [bottomList, setBottomList] = React.useState<boolean>(false);
@@ -50,17 +51,15 @@ const NotificationPage = () => {
         });
       }
     } catch (error: any) {
-      dispatch(
-        updateNotification({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     } finally {
       setTimeout(() => {
         setIsLoading(false);
@@ -77,17 +76,15 @@ const NotificationPage = () => {
     }
 
     if (inView && pageData.page + 1 > pageData.lastPage) {
-      dispatch(
-        updateNotification({
-          show: true,
-          message: 'Oops! That we have for now',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Oops! That we have for now',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
       setBottomList(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

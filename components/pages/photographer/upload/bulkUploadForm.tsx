@@ -18,6 +18,9 @@ import { ArrowsInSimple, ArrowsOutSimple, PlusCircle, TrashSimple } from '@phosp
 import { FormikProvider, Form, Field } from 'formik';
 import dayjs from 'dayjs';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import component
 import Date from '@/components/form/Date';
 import Time from '@/components/form/Time';
@@ -39,8 +42,6 @@ import { IResponseSelect } from '@/libs/interfaces/common';
 import { bulkFormSchema } from '@/libs/validations';
 import { formatPrice } from '@/utils/convertNumber';
 import { commissionService } from '@/libs/services';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 // custom parse format dayjs
 const customParseFormat = require('dayjs/plugin/customParseFormat');
@@ -70,8 +71,8 @@ interface BulkUploadFormProps {
 }
 
 const BulkUploadForm = (props: BulkUploadFormProps) => {
-  const dispatch = useAppDispatch();
   const { data, locationList, eventList } = props;
+  const { actions } = React.useContext(StoreContext);
 
   const [openPreview, setOpenPreview] = React.useState<boolean>(false);
   const [imagesList, setImagesList] = React.useState<IPhotosList[]>([]);
@@ -91,17 +92,15 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
 
       Array.from(selectedFiles).forEach(async file => {
         if (file.size > maxSizeInBytes) {
-          dispatch(
-            updateNotification({
-              message: 'Over maximum size allowed (3Mb)',
-              position: {
-                vertical: 'top',
-                horizontal: 'center'
-              },
-              show: true,
-              type: 'error'
-            })
-          );
+          actions.UPDATE_NOTIFICATION({
+            message: 'Over maximum size allowed (3Mb)',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            },
+            show: true,
+            type: 'error'
+          });
           return; // Stop further execution if the file size exceeds the limit
         }
 
@@ -151,17 +150,15 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
         };
 
         img.onerror = () => {
-          dispatch(
-            updateNotification({
-              message: 'Failed to load image',
-              position: {
-                vertical: 'top',
-                horizontal: 'center'
-              },
-              show: true,
-              type: 'error'
-            })
-          );
+          actions.UPDATE_NOTIFICATION({
+            message: 'Failed to load image',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            },
+            show: true,
+            type: 'error'
+          });
         };
 
         img.src = URL.createObjectURL(file); // Set the src property to trigger the onload event
@@ -257,17 +254,15 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
       }
 
       if (!checkData) {
-        dispatch(
-          updateNotification({
-            message: 'Some of photo(s) missing required information',
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            },
-            show: true,
-            type: 'error'
-          })
-        );
+        actions.UPDATE_NOTIFICATION({
+          message: 'Some of photo(s) missing required information',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          },
+          show: true,
+          type: 'error'
+        });
       }
     }
   });

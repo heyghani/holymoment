@@ -6,14 +6,13 @@ import React from 'react';
 import { Box, Button, Checkbox, Divider, IconButton, Stack, Typography } from '@mui/material';
 import { CaretLeft, CheckCircle, Circle, Plus } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
+import { StoreContext } from '@/contexts/context';
 import useCustomFormik from '@/hooks/useCustomFormik';
 import { Field, Form, FormikProvider } from 'formik';
 import { reportBugSchema } from '@/libs/validations';
 import TextFieldComponent from '@/components/form/TextField';
 import TextAreaComponent from '@/components/form/TextField/textArea';
 import { reportBugService } from '@/libs/services';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface ReportContentProps {}
 interface IPhotosList {
@@ -23,7 +22,7 @@ interface IPhotosList {
 }
 
 const ReportContent: React.FC<ReportContentProps> = props => {
-  const dispatch = useAppDispatch();
+  const { actions } = React.useContext(StoreContext);
   const [image, setImage] = React.useState<IPhotosList | null>(null);
   const [imagePreview, setImagePreview] = React.useState<string>('');
   const [checked, setChecked] = React.useState<{ bug: boolean; idea: boolean }>({ bug: false, idea: false });
@@ -35,17 +34,15 @@ const ReportContent: React.FC<ReportContentProps> = props => {
     if (selectedFile) {
       const maxSizeInBytes = 3 * 1024 * 1024; // 3 MB as an example, adjust as needed
       if (selectedFile.size > maxSizeInBytes) {
-        dispatch(
-          updateNotification({
-            message: 'Over maximum size allowed (3Mb)',
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            },
-            show: true,
-            type: 'error'
-          })
-        );
+        actions.UPDATE_NOTIFICATION({
+          message: 'Over maximum size allowed (3Mb)',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          },
+          show: true,
+          type: 'error'
+        });
         return;
       }
 
@@ -98,17 +95,15 @@ const ReportContent: React.FC<ReportContentProps> = props => {
           router.push('/');
         }
 
-        dispatch(
-          updateNotification({
-            message: res.message,
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            },
-            show: true,
-            type: res.isSuccess ? 'success' : 'error'
-          })
-        );
+        actions.UPDATE_NOTIFICATION({
+          message: res.message,
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          },
+          show: true,
+          type: res.isSuccess ? 'success' : 'error'
+        });
       }
     }
   });

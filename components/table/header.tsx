@@ -5,12 +5,17 @@ import React from 'react';
 import TableCell, { SortDirection } from '@mui/material/TableCell';
 import TableSortLabel from '@mui/material/TableSortLabel';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import components
 import { TableHeaderProps } from './Table.types';
 
 // define table header
 const TableHeader: React.FC<TableHeaderProps> = (props: TableHeaderProps) => {
   const { headCell } = props;
+
+  const { state, actions } = React.useContext(StoreContext);
 
   return (
     <TableCell

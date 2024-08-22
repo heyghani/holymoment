@@ -7,6 +7,9 @@ import { Box, CircularProgress, Grid, IconButton, ImageList, ImageListItem, Stac
 import { CurrencyDollarSimple, DownloadSimple, ShoppingCart } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
 
+// import context
+import { StoreContext } from '@/contexts/context';
+
 // import interfaces
 import { IPhotoList } from '@/libs/interfaces/photographer';
 
@@ -23,8 +26,6 @@ import {
 import { formatPrice } from '@/utils/convertNumber';
 import { IPhotoData } from '@/libs/interfaces/user';
 import { IMetricData } from '@/libs/interfaces/common';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface DownloadInfoState {
   earningsTotal: IMetricData;
@@ -35,7 +36,7 @@ interface DownloadInfoState {
 }
 
 const DownloadContentComponent = () => {
-  const dispatch = useAppDispatch();
+  const { state, actions } = React.useContext(StoreContext);
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [bottomList, setBottomList] = React.useState<boolean>(false);
   const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
@@ -186,17 +187,15 @@ const DownloadContentComponent = () => {
           : prevData.list
       }));
     } catch (error) {
-      dispatch(
-        updateNotification({
-          show: true,
-          message: 'Something Went Wrong',
-          type: 'error',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: 'Something Went Wrong',
+        type: 'error',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     } finally {
       setIsLoading(false);
     }
@@ -224,17 +223,15 @@ const DownloadContentComponent = () => {
           setIsLoading(false);
         }, 3000);
       } else {
-        dispatch(
-          updateNotification({
-            show: true,
-            message: 'Oops! That we have for now',
-            type: 'warning',
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            }
-          })
-        );
+        actions.UPDATE_NOTIFICATION({
+          show: true,
+          message: 'Oops! That we have for now',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        });
         setBottomList(true);
         setIsLoading(false);
       }

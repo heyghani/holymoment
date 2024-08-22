@@ -19,18 +19,18 @@ import ModalDiscount from '../discount/modalDiscount';
 // import services
 import { cartService } from '@/libs/services';
 
+// import context
+import { StoreContext } from '@/contexts/context';
 import { useCleverTap } from '@/hooks/useClevertap';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface ReviewContentProps {
   cart?: IResponseCart;
 }
 
 const ReviewContent: React.FC<ReviewContentProps> = props => {
-  const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
   const router = useRouter();
+  const { state, actions } = React.useContext(StoreContext);
   const [isPredefinePromo, setIsPredefinePromo] = React.useState(false);
   const [cart, setCart] = React.useState(props.cart);
   const [promoCode, setPromoCode] = React.useState<string>('');
@@ -65,17 +65,15 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
       const { data } = response;
       setCart(data?.cart);
     } catch (error: any) {
-      dispatch(
-        updateNotification({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     }
   };
 
@@ -121,17 +119,15 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
         Method: 'User placed order',
         Status: 'Order failed to confirm'
       });
-      dispatch(
-        updateNotification({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     }
   };
 

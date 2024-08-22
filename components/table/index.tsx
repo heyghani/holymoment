@@ -25,10 +25,8 @@ import { TableCustomCellProps, TableProps } from './Table.types';
 import TableHeader from './header';
 import TableSearch from './search';
 
-import { useAppDispatch } from '@/store';
-import { useSelector } from 'react-redux';
-import { RootState } from '@/store/rootReducer';
-import { updatePagination } from '@/store/slices/paginationSlice';
+// import contexts
+import { StoreContext } from '@/contexts/context';
 
 // define table custom cell
 const TableCustomCell = (props: TableCustomCellProps) => {
@@ -170,16 +168,13 @@ const TableCustomCell = (props: TableCustomCellProps) => {
 
 // define table component
 const TableComponent: React.FC<TableProps> = (props: TableProps) => {
-  const dispatch = useAppDispatch();
-  const { pagination, filter } = useSelector((state: RootState) => state);
+  const { state, actions } = React.useContext(StoreContext);
 
   const handlePageChange = (event: React.ChangeEvent<unknown>, newPage: number) => {
-    dispatch(
-      updatePagination({
-        ...pagination,
-        currentPage: newPage
-      })
-    );
+    actions.UPDATE_PAGINATION({
+      ...state.pagination,
+      currentPage: newPage
+    });
   };
 
   return (
@@ -236,7 +231,8 @@ const TableComponent: React.FC<TableProps> = (props: TableProps) => {
                     </TableRow>
                   ) : (
                     <>
-                      {(filter.query || filter.start_date || filter.end_date) && props.totalData === 0 ? (
+                      {(state.filter.query || state.filter.start_date || state.filter.end_date) &&
+                      props.totalData === 0 ? (
                         <TableRow>
                           <TableCell colSpan={props.headCell.length}>
                             <Stack alignItems="center" justifyContent="center" height={640}>

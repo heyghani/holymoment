@@ -13,9 +13,9 @@ import { localStorageUtils, dateUtils } from '@/utils';
 // import service
 import { cartService } from '@/libs/services';
 
+// import context
+import { StoreContext } from '@/contexts/context';
 import { IDirectCheckoutPhoto } from '@/libs/interfaces/cart';
-import { useAppDispatch } from '@/store';
-import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface PaymentWaitingComponentPageProps {
   type: 'direct_checkout' | 'cart' | '';
@@ -23,7 +23,7 @@ interface PaymentWaitingComponentPageProps {
 }
 
 const PaymentWaitingComponent: React.FC<PaymentWaitingComponentPageProps> = props => {
-  const dispatch = useAppDispatch();
+  const { state, actions } = React.useContext(StoreContext);
   const [cart, setCart] = React.useState<IResponseCart | IResponseDirectCheckout>();
 
   React.useEffect(() => {
@@ -50,17 +50,15 @@ const PaymentWaitingComponent: React.FC<PaymentWaitingComponentPageProps> = prop
         setCart(response.data?.cart);
       }
     } catch (error: any) {
-      dispatch(
-        updateNotification({
-          show: true,
-          message: error.message || '',
-          type: 'warning',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
+      actions.UPDATE_NOTIFICATION({
+        show: true,
+        message: error.message || '',
+        type: 'warning',
+        position: {
+          vertical: 'top',
+          horizontal: 'center'
+        }
+      });
     }
   };
 
