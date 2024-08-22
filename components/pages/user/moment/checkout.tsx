@@ -18,19 +18,19 @@ import { dateUtils, numberUtils, localStorageUtils } from '@/utils';
 // import interfaces
 import { IResponseDirectCheckout } from '@/libs/interfaces/common';
 
-// import context
-import { StoreContext } from '@/contexts/context';
 import { IDirectCheckoutPhoto, IPrecheckBodyPayment } from '@/libs/interfaces/cart';
 
 import ModalDiscount from '@/components/pages/user/discount/modalDiscount';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
 
 interface DirectCheckoutContentProps {
   cart?: IResponseDirectCheckout;
 }
 
 const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
+  const dispatch = useAppDispatch();
   const router = useRouter();
-  const { state, actions } = React.useContext(StoreContext);
   const [isPredefinePromo, setIsPredefinePromo] = React.useState(false);
   const paid = props.cart?.paid_photos.reduce((sum, item) => sum + item.photo.price, 0) || 0;
   const [cart, setCart] = React.useState(props.cart);
@@ -84,15 +84,17 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
       const { data } = response;
       setCart(data?.direct_checkout);
     } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: error.message || '',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   };
 
@@ -118,15 +120,17 @@ const DirectCheckoutContent: React.FC<DirectCheckoutContentProps> = props => {
         router.push(`/user/payment?id=${cart?.paid_photos[0].photo.id}&is_direct_checkout=true`);
       }
     } catch (error: any) {
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: error.message || '',
-        type: 'warning',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   };
 

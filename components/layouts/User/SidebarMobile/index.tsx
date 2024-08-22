@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Avatar,
   Box,
@@ -31,6 +31,7 @@ interface SidebarMobileComponentProps {
 const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut, accSetting, showRetake }) => {
   const { totalCart } = useSelector((state: RootState) => state.cart);
   const pathname = usePathname();
+  const router = useRouter();
 
   const handleLink = () => {
     window.open(accSetting.account_setting_link, '_blank');
@@ -49,7 +50,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
 
     return (
       <ListItem key={path} className={isActive ? 'active' : ''}>
-        <ListItemButton onClick={() => (window.location.pathname = path)}>
+        <ListItemButton onClick={() => router.push(path)}>
           <ListItemIcon>{icon}</ListItemIcon>
           <ListItemText primary={text} />
         </ListItemButton>
@@ -90,7 +91,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
               <p>Checkout photos to download</p>
             </Stack>
           </Stack>
-          <CaretRight color="#FFC90D" size={24} />
+          <CaretRight color="#FFC90D" size={24} onClick={async () => router.push('/user/cart')} />
         </Stack>
         <List className="menuList">{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
       </Box>

@@ -7,9 +7,6 @@ import { Form, FormikProvider } from 'formik';
 import { Box, Button, Link, Stack } from '@mui/material';
 import { ArrowBackIosNewOutlined } from '@mui/icons-material';
 
-// import context
-import { StoreContext } from '@/contexts/context';
-
 // import components
 import ResendCode from '@/components/pages/auth/verification/resend';
 
@@ -24,10 +21,15 @@ import { signInSchema } from '@/libs/validations';
 
 // import utils
 import { localStorageUtils } from '@/utils';
+import { useAppDispatch } from '@/store';
+import { updateNotification } from '@/store/slices/notificationSlice';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store/rootReducer';
 
 const maxAttempt = 5;
 const FormOTP = () => {
-  const { state, actions } = React.useContext(StoreContext);
+  const dispatch = useAppDispatch();
+  const { loginOtp } = useSelector((state: RootState) => state);
   const router = useRouter();
 
   const [limit, setLimit] = React.useState<number>(0);
@@ -38,7 +40,7 @@ const FormOTP = () => {
 
   const formik = useCustomFormik({
     initialValues: {
-      phone_number: state.loginOTP.phone_number || '',
+      phone_number: loginOtp.phone_number || '',
       confirmation_code: ''
     },
     validationSchema: signInSchema,
@@ -65,24 +67,26 @@ const FormOTP = () => {
         router.push(res.data?.type?.isSelfie ? '/user' : '/user/facescan');
       }
 
-      actions.UPDATE_NOTIFICATION({
-        show: true,
-        message: message || '',
-        type: res.isSuccess ? 'success' : 'error',
-        position: {
-          vertical: 'top',
-          horizontal: 'center'
-        }
-      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: message || '',
+          type: res.isSuccess ? 'success' : 'error',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
     }
   });
 
   React.useEffect(() => {
-    if (!state.loginOTP.phone_number || state.loginOTP.phone_number === '' || maxAttempt === limit) {
+    if (!loginOtp.phone_number || loginOtp.phone_number === '' || maxAttempt === limit) {
       router.push('/auth/user/signin');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.loginOTP.phone_number, limit]);
+  }, [loginOtp.phone_number, limit]);
 
   return (
     <FormikProvider value={formik}>
@@ -94,7 +98,7 @@ const FormOTP = () => {
           </Link>
           <h2>OTP Verification</h2>
         </Stack>
-        <p>Please enter the 6 digit OTP we sent to your Whatsapp {state.loginOTP.phone_number}</p>
+        <p>Please enter the 6 digit OTP we sent to your Whatsapp {loginOtp.phone_number}</p>
       </Box>
       <Form>
         <Box className="otpWrapper">
@@ -117,7 +121,7 @@ const FormOTP = () => {
         >
           Continue
         </Button>
-        <ResendCode resendTime={30} phoneNumber={state.loginOTP.phone_number} />
+        <ResendCode resendTime={30} phoneNumber={loginOtp.phone_number} />
       </Form>
     </FormikProvider>
   );
