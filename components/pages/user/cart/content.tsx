@@ -43,7 +43,7 @@ const CartContent: React.FC<CartContentProps> = props => {
   const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
   const router = useRouter();
-  const [cartPhoto, setCartPhoto] = React.useState<IResponseCart>();
+  const [cartPhoto, setCartPhoto] = React.useState(props.cart);
   const [edit, setEdit] = React.useState(false);
   const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
   const [errors, setErrors] = React.useState<boolean>(false);
