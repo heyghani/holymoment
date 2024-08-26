@@ -198,6 +198,10 @@
     padding: 0;
   }
 
+  .bgDashboard header.MuiAppBar-root h6 {
+    font-size: 14px;
+  }
+
   .bgDashboard .contentDashboard {
     padding: 25px;
     width: 100%;

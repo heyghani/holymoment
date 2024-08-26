@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { AppBar, Box, Container, Drawer, IconButton, Link, ListItemIcon, Toolbar } from '@mui/material';
+import { AppBar, Box, Container, Drawer, IconButton, Link, ListItemIcon, Toolbar, Typography } from '@mui/material';
 import { Menu } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
 
@@ -20,6 +20,7 @@ import ModalRetakeSelfie from '@/components/pages/user/facescan/modalRetakeSelfi
 import ModalCooldown from '@/components/pages/user/facescan/modalCooldown';
 import { useAppDispatch } from '@/store';
 import { updateNotification } from '@/store/slices/notificationSlice';
+import { ENVIRONTMENT } from '@/libs/common/constant';
 
 interface DashboardLayoutPageProps {
   children: React.ReactNode;
@@ -33,6 +34,7 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   const { userProfile, accSetting } = props;
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const isStaging = ENVIRONTMENT === 'staging';
 
   const path = usePathname();
   const { window } = props;
@@ -134,9 +136,9 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
           <ModalRetakeSelfie open={showModalRetake} handleClose={handleCloseModalRetake} onSubmit={onSubmitRetake} />
           <ModalCooldown open={showModalCooldown} onSubmit={() => setShowModalCooldown(false)} />
           <Box sx={{ display: 'flex' }}>
-            <AppBar position="fixed">
-              <Toolbar>
-                <ListItemIcon>
+            <AppBar position="fixed" sx={{ backgroundColor: isStaging ? 'rgb(255 0 0)' : '#000000' }}>
+              <Toolbar sx={{ position: 'relative' }}>
+                <ListItemIcon sx={{ zIndex: 1 }}>
                   <Link
                     onClick={() => {
                       router.push(`/`);
@@ -145,12 +147,13 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
                     <Image width={176.23} height={28} alt="icon" src={'/assets/logo.png'} />
                   </Link>
                 </ListItemIcon>
+
                 <IconButton
                   color="inherit"
                   aria-label="open drawer"
                   edge="start"
                   onClick={handleDrawerToggle}
-                  sx={{ mr: 2, display: { sm: 'none' } }}
+                  sx={{ mr: 2, display: { sm: 'none' }, zIndex: 1 }}
                 >
                   <Menu />
                 </IconButton>

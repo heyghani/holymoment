@@ -14,6 +14,7 @@ import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common
 
 // import services
 import { signOutService } from '@/libs/services';
+import { ENVIRONTMENT } from '@/libs/common/constant';
 
 interface DashboardLayoutPageProps {
   children: React.ReactNode;
@@ -24,6 +25,7 @@ interface DashboardLayoutPageProps {
 const drawerWidth = 320;
 const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   const router = useRouter();
+  const isStaging = ENVIRONTMENT == 'staging';
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isClosing, setIsClosing] = React.useState(false);
@@ -53,7 +55,10 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   return (
     <Container className="bgDashboard" maxWidth={false} sx={{ p: '0 !important' }}>
       <Box sx={{ display: 'flex' }}>
-        <AppBar position="fixed" sx={{ display: { xs: 'none', sm: 'block' } }}>
+        <AppBar
+          position="fixed"
+          sx={{ display: { xs: 'none', sm: 'block' }, backgroundColor: isStaging ? 'rgb(255 0 0)' : '#000000' }}
+        >
           <Toolbar>
             <ListItemIcon>
               <Link
