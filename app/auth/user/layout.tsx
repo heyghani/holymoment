@@ -20,7 +20,6 @@ const AuthLayout: React.FC<AuthLayoutPageProps> = props => {
             alignItems: 'center',
             justifyContent: 'center',
             overflow: 'hidden',
-            pointerEvents: 'none', // Prevents interaction with the running text
             backgroundColor: 'rgb(255 0 0)',
             zIndex: 99,
             padding: '4px'
@@ -43,8 +42,12 @@ const AuthLayout: React.FC<AuthLayoutPageProps> = props => {
           >
             <Typography variant="h6" sx={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
               Attention: You are in the HolyMoment development staging environment. For live use, please visit: Customer
-              Portal: https://new.holymoment.hwgroup.id Photographer Portal:
-              https://new.holymoment.hwgroup.id/auth/photographer Thank you.
+              Portal: <a href="https://new.holymoment.hwgroup.id">https://new.holymoment.hwgroup.id</a> Photographer
+              Portal:
+              <a href="https://new.holymoment.hwgroup.id/auth/photographer">
+                https://new.holymoment.hwgroup.id/auth/photographer
+              </a>{' '}
+              Thank you.
             </Typography>
           </Box>
         </Box>
