@@ -400,7 +400,7 @@
   .downloadPage .btn.MuiButton-contained, 
   .downloadPage .btn.MuiButton-outlined {
     font-size: 12px;
-    padding: 6px 14px 6px 14px;
+    padding: 24px 16px 24px 16px;
     height: 35px;
   font-family: var(--font-work-sans) !important;
 
@@ -539,6 +539,11 @@
 
 /* Tablet and Smaller Desktop */
 @media (min-width: 701px) and (max-width: 1120px) {
+  .downloadPage .btn.MuiButton-contained, 
+  .downloadPage .btn.MuiButton-outlined {
+    padding: 25px 30px;
+
+  }
 }
 
 @media (min-width: 768px) {
