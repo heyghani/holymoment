@@ -241,7 +241,7 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
                               downloadImage(item);
                             }}
                           >
-                            {clickDownload ? <CircularProgress size={20} /> : `Download`}
+                            {clickDownload ? <CircularProgress size={20} /> : `Share & Download`}
                           </Button>
                         </Stack>
                       }
