@@ -42,6 +42,7 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
   const [purchasedPhoto, setPurchasedPhoto] = React.useState<IResponseViewTransaction | undefined>(
     props?.purchasedPhoto
   );
+  const isHolywingsApp = window.navigator.userAgent.includes('holywings');
 
   const ableToShare = () => {
     try {
@@ -241,7 +242,13 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
                               downloadImage(item);
                             }}
                           >
-                            {clickDownload ? <CircularProgress size={20} /> : `Share & Download`}
+                            {clickDownload ? (
+                              <CircularProgress size={20} />
+                            ) : isHolywingsApp ? (
+                              `Share & Download`
+                            ) : (
+                              'Download'
+                            )}
                           </Button>
                         </Stack>
                       }
@@ -306,7 +313,13 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
                               downloadImage(item);
                             }}
                           >
-                            {clickDownload ? <CircularProgress size={20} /> : `Download`}
+                            {clickDownload ? (
+                              <CircularProgress size={20} />
+                            ) : isHolywingsApp ? (
+                              `Share & Download`
+                            ) : (
+                              'Download'
+                            )}
                           </Button>
                         </Stack>
                       }
