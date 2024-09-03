@@ -49,6 +49,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
   const [loading, setLoading] = React.useState<boolean>(true);
   const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
   const [bottomList, setBottomList] = React.useState<boolean>(false);
+  const isHolywingsApp = window.navigator.userAgent.includes('holywings');
 
   const fetchData = async () => {
     setLoading(true);
@@ -350,7 +351,13 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                                   downloadImage(child);
                                 }}
                               >
-                                {clickDownload ? <CircularProgress size={20} /> : `Share & Download`}
+                                {clickDownload ? (
+                                  <CircularProgress size={20} />
+                                ) : isHolywingsApp ? (
+                                  `Share & Download`
+                                ) : (
+                                  `Download`
+                                )}
                               </Button>
                             </Stack>
                           }
