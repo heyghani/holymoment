@@ -42,7 +42,7 @@ const OrderPlacedList: React.FC<OrderPlacedListProps> = props => {
   const [purchasedPhoto, setPurchasedPhoto] = React.useState<IResponseViewTransaction | undefined>(
     props?.purchasedPhoto
   );
-  const isHolywingsApp = window.navigator.userAgent.includes('holywings');
+  const isHolywingsApp = window.navigator.userAgent.includes('Holywings');
 
   const ableToShare = () => {
     try {
