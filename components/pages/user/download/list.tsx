@@ -49,7 +49,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
   const [loading, setLoading] = React.useState<boolean>(true);
   const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
   const [bottomList, setBottomList] = React.useState<boolean>(false);
-  const isHolywingsApp = window.navigator.userAgent.includes('holywings');
+  const isHolywingsApp = window.navigator.userAgent.includes('Holywings');
 
   const fetchData = async () => {
     setLoading(true);
