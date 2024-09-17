@@ -6,16 +6,19 @@ import {
   Button,
   CircularProgress,
   Divider,
+  IconButton,
   ImageList,
   ImageListItem,
   ImageListItemBar,
   Link,
+  Menu,
+  MenuItem,
   Stack,
   Toolbar,
   Typography
 } from '@mui/material';
 import { DownloadSimple, Info, ShareNetwork } from '@phosphor-icons/react';
-import { ArrowForwardIos } from '@mui/icons-material';
+import { ArrowForwardIos, MoreVert } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
 import { useInView } from 'react-intersection-observer';
 
@@ -49,7 +52,17 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
   const [loading, setLoading] = React.useState<boolean>(true);
   const [ref, inView] = useInView({ threshold: 1, rootMargin: '100px' });
   const [bottomList, setBottomList] = React.useState<boolean>(false);
+  const [anchorEl, setAnchorEl] = React.useState<{ [key: string]: HTMLElement | null }>({});
+
   const isHolywingsApp = window.navigator.userAgent.includes('Holywings');
+
+  const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>, photoId: string) => {
+    setAnchorEl(prev => ({ ...prev, [photoId]: event.currentTarget }));
+  };
+
+  const handleMenuClose = (photoId: string) => {
+    setAnchorEl(prev => ({ ...prev, [photoId]: null }));
+  };
 
   const fetchData = async () => {
     setLoading(true);
@@ -295,9 +308,10 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                   <ArrowForwardIos sx={{ fontSize: '12px' }} />
                 </Link>
               </Stack>
-              <ImageList variant="masonry" className="imgGrid" cols={1} gap={20} sx={{ columnWidth: '100px' }}>
-                {item.photos.map((child, index: number) => {
+              <ImageList variant="masonry" className="imgGrid" cols={2} gap={20} sx={{ columnWidth: '100px' }}>
+                {item.photos.map(child => {
                   if (child.status > 0) {
+                    const photoId = child.photo.filename;
                     return (
                       <ImageListItem key={child.photo.filename}>
                         <Box position={'relative'} width={'100%'}>
@@ -325,41 +339,53 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
                           }
                           position={'below'}
                           actionIcon={
-                            <Stack flexDirection={'row'} marginLeft={1} gap={1}>
-                              {ableToShare() && (
-                                <Button
-                                  color="secondary"
-                                  endIcon={clickDownload ? undefined : <ShareNetwork size={14} weight="bold" />}
-                                  variant="outlined"
-                                  className="btn"
-                                  sx={{ color: '#FFFFFF' }}
-                                  disabled={clickDownload}
-                                  onClick={() => {
-                                    shareImage(child);
-                                  }}
-                                >
-                                  Share
-                                </Button>
-                              )}
-                              <Button
-                                color="primary"
-                                endIcon={clickDownload ? undefined : <DownloadSimple size={14} weight="bold" />}
-                                variant="contained"
-                                className="btn btnPrimary"
-                                disabled={clickDownload}
-                                onClick={() => {
-                                  downloadImage(child);
-                                }}
+                            <>
+                              <IconButton
+                                aria-label="more"
+                                aria-controls="ellipsis-menu"
+                                aria-haspopup="true"
+                                onClick={event => handleMenuClick(event, photoId)}
                               >
-                                {clickDownload ? (
-                                  <CircularProgress size={20} />
-                                ) : isHolywingsApp ? (
-                                  `Share & Download`
-                                ) : (
-                                  `Download`
+                                <MoreVert sx={{ fontSize: '18px' }} />
+                              </IconButton>
+                              <Menu
+                                id={`ellipsis-menu-${photoId}`}
+                                anchorEl={anchorEl[photoId]}
+                                open={Boolean(anchorEl[photoId])}
+                                onClose={() => handleMenuClose(photoId)}
+                              >
+                                {ableToShare() && (
+                                  <MenuItem>
+                                    <Link
+                                      className="linkBack"
+                                      onClick={() => {
+                                        shareImage(child);
+                                        handleMenuClose(photoId);
+                                      }}
+                                      mb={0.5}
+                                    >
+                                      <ShareNetwork color="#FFFFFF" size={14} weight="bold" />
+                                      <Typography component={'h4'}>Share</Typography>
+                                    </Link>
+                                  </MenuItem>
                                 )}
-                              </Button>
-                            </Stack>
+                                <MenuItem>
+                                  <Link
+                                    className="linkBack"
+                                    onClick={() => {
+                                      downloadImage(child);
+                                      handleMenuClose(photoId);
+                                    }}
+                                    mb={0.5}
+                                  >
+                                    <DownloadSimple color="#FFFFFF" size={14} weight="bold" />
+                                    <Typography component={'h4'}>
+                                      {isHolywingsApp ? `Share & Download` : `Download`}
+                                    </Typography>
+                                  </Link>
+                                </MenuItem>
+                              </Menu>
+                            </>
                           }
                         />
                       </ImageListItem>
