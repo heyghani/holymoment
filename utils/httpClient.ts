@@ -29,7 +29,7 @@ class Http {
       baseURL: API_URL,
       headers: {
         ...headers,
-        ...(API_AUTH_BASE64 ? { Authorization: `Basic ${API_AUTH_BASE64}` } : {})
+        ...(API_AUTH_BASE64 ? { Authorization: `Basic ${API_AUTH_BASE64}`, 'User-Agent': navigator.userAgent } : {})
       },
       proxy: false
     });
