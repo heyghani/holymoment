@@ -96,12 +96,17 @@ export const postSignUp = async (body: ISignUp): Promise<IResponseHttp> => {
   }
 };
 
-export const postSignIn = async (body: ISignIn): Promise<IResponseHttp> => {
+export const postSignIn = async (body: ISignIn, userAgent: string): Promise<IResponseHttp> => {
   try {
+    const deviceDetector = new DeviceDetector();
+    const device = deviceDetector.parse(userAgent);
+
     const response = await axiosClient.post('/api/auth/login', body, {
       headers: {
         'Content-Type': 'application/json',
-        Accept: 'application/json'
+        Accept: 'application/json',
+        'User-Agent': userAgent,
+        Platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
       }
     });
 
