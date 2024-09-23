@@ -52,7 +52,7 @@ const FormOTP = () => {
     },
     validationSchema: signInSchema,
     onSubmit: async payload => {
-      const res = await signInService(payload);
+      const res = await signInService(payload, navigator.userAgent);
       let message: string = '';
 
       if (!res.isSuccess) {

@@ -48,7 +48,7 @@ const FormSignIn = () => {
       const nextRoute = '/auth/user/verification';
       const validatePhone = phoneNumberUtils(payload.phone_number);
       const phoneNumber = `+${payload.country_code}${validatePhone}`;
-      const res = await verificationService({ phone_number: phoneNumber }, userAgent);
+      const res = await verificationService({ phone_number: phoneNumber }, navigator.userAgent);
       if (res.isSuccess) {
         captureEvent('Login successfully', {
           'Phone Number': phoneNumber,

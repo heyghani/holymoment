@@ -24,10 +24,12 @@ export const postVerification = async (body: IVerificationOTP, userAgent: string
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
-        'User-Agent': userAgent,
+        'user-agent': userAgent,
         Platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
       }
     });
+
+    console.log(userAgent, 'test');
 
     const { status, data } = response;
 
@@ -105,8 +107,8 @@ export const postSignIn = async (body: ISignIn, userAgent: string): Promise<IRes
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
-        'User-Agent': userAgent,
-        Platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
+        'user-agent': userAgent,
+        platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
       }
     });
 
