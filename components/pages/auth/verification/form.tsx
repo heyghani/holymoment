@@ -32,6 +32,8 @@ const FormOTP = () => {
   const { loginOtp } = useSelector((state: RootState) => state);
   const router = useRouter();
 
+  const userAgent = navigator.userAgent;
+
   const [limit, setLimit] = React.useState<number>(0);
 
   const addLimit = () => {
@@ -121,7 +123,7 @@ const FormOTP = () => {
         >
           Continue
         </Button>
-        <ResendCode resendTime={30} phoneNumber={loginOtp.phone_number} />
+        <ResendCode resendTime={30} phoneNumber={loginOtp.phone_number} userAgent={userAgent} />
       </Form>
     </FormikProvider>
   );

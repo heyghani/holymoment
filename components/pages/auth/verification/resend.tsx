@@ -9,11 +9,21 @@ import { verificationService } from '@/libs/services';
 import { useAppDispatch } from '@/store';
 import { updateNotification } from '@/store/slices/notificationSlice';
 
-const ResendCode = ({ resendTime, phoneNumber }: { resendTime: number; phoneNumber: string }) => {
+const ResendCode = ({
+  resendTime,
+  phoneNumber,
+  userAgent
+}: {
+  resendTime: number;
+  phoneNumber: string;
+  userAgent: string;
+}) => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const [counter, setCounter] = React.useState(resendTime);
   const [canResend, setCanResend] = React.useState(false);
+
+  console.log(userAgent, 'User Agent');
 
   React.useEffect(() => {
     if (counter > 0) {
@@ -36,7 +46,7 @@ const ResendCode = ({ resendTime, phoneNumber }: { resendTime: number; phoneNumb
       phone_number: phoneNumber
     };
 
-    await verificationService(body);
+    await verificationService(body, userAgent);
 
     dispatch(
       updateNotification({

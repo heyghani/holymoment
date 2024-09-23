@@ -32,6 +32,8 @@ const FormSignIn = () => {
   const { captureEvent } = useCleverTap();
   const router = useRouter();
 
+  const userAgent = navigator.userAgent;
+
   const formik = useCustomFormik({
     initialValues: {
       country_code: '62',
@@ -42,7 +44,7 @@ const FormSignIn = () => {
       const nextRoute = '/auth/user/verification';
       const validatePhone = phoneNumberUtils(payload.phone_number);
       const phoneNumber = `+${payload.country_code}${validatePhone}`;
-      const res = await verificationService({ phone_number: phoneNumber });
+      const res = await verificationService({ phone_number: phoneNumber }, userAgent);
       if (res.isSuccess) {
         captureEvent('Login successfully', {
           'Phone Number': phoneNumber,

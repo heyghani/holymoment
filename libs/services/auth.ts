@@ -1,4 +1,6 @@
 'use server';
+
+import DeviceDetector from 'device-detector-js';
 // import modules
 import { isAxiosError } from 'axios';
 import { redirect } from 'next/navigation';
@@ -13,12 +15,17 @@ import { ISignIn, ISignInToken, ISignUp, IVerificationOTP } from '@/libs/interfa
 // import utils
 import { axiosClient, loggerUtils, phoneNumberUtils } from '@/utils';
 
-export const postVerification = async (body: IVerificationOTP): Promise<IResponseHttp> => {
+export const postVerification = async (body: IVerificationOTP, userAgent: string): Promise<IResponseHttp> => {
   try {
+    const deviceDetector = new DeviceDetector();
+    const device = deviceDetector.parse(userAgent);
+
     const response = await axiosClient.post('/api/auth/verification', body, {
       headers: {
         'Content-Type': 'application/json',
-        Accept: 'application/json'
+        Accept: 'application/json',
+        'User-Agent': userAgent,
+        Platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
       }
     });
 

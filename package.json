@@ -28,6 +28,7 @@
     "clevertap-web-sdk": "^1.8.3",
     "colors": "^1.4.0",
     "dayjs": "^1.11.11",
+    "device-detector-js": "^3.0.3",
     "dotenv": "^16.4.5",
     "face-api.js": "^0.22.2",
     "formik": "^2.4.6",
