@@ -1,6 +1,6 @@
 'use client';
 // import modules
-import React from 'react';
+import React, { useEffect } from 'react';
 import OtpInput from 'react-otp-input';
 import { useRouter } from 'next/navigation';
 import { Form, FormikProvider } from 'formik';
@@ -25,6 +25,7 @@ import { useAppDispatch } from '@/store';
 import { updateNotification } from '@/store/slices/notificationSlice';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store/rootReducer';
+import { platform } from 'os';
 
 const maxAttempt = 5;
 const FormOTP = () => {
@@ -32,7 +33,11 @@ const FormOTP = () => {
   const { loginOtp } = useSelector((state: RootState) => state);
   const router = useRouter();
 
-  const userAgent = navigator.userAgent;
+  let userAgent = '';
+
+  React.useEffect(() => {
+    userAgent = navigator.userAgent;
+  }, []);
 
   const [limit, setLimit] = React.useState<number>(0);
 

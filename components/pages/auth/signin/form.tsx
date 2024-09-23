@@ -32,7 +32,11 @@ const FormSignIn = () => {
   const { captureEvent } = useCleverTap();
   const router = useRouter();
 
-  const userAgent = navigator.userAgent;
+  let userAgent = '';
+
+  React.useEffect(() => {
+    userAgent = navigator.userAgent;
+  }, []);
 
   const formik = useCustomFormik({
     initialValues: {
