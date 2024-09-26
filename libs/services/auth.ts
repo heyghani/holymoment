@@ -25,11 +25,9 @@ export const postVerification = async (body: IVerificationOTP, userAgent: string
         'Content-Type': 'application/json',
         Accept: 'application/json',
         'user-agent': userAgent,
-        Platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
+        platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
       }
     });
-
-    console.log(userAgent, 'test');
 
     const { status, data } = response;
 
