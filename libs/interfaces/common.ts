@@ -5,6 +5,7 @@ import { IDownloadPhoto, IPhotoDownload } from './download';
 
 export interface ISession {
   session: string;
+  sessionCustomer: string;
   type: IResponseType;
 }
 export interface IResponseHttp {

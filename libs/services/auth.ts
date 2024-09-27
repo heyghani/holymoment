@@ -127,6 +127,7 @@ export const postSignIn = async (body: ISignIn, userAgent: string): Promise<IRes
 
     await setLoginSession({
       session: data.data.token,
+      sessionCustomer: data.data.customer_token,
       type: type
     });
 
@@ -187,6 +188,7 @@ export const postSignInByToken = async (token: string): Promise<IResponseHttp> =
 
     await setLoginSession({
       session: data.data.token,
+      sessionCustomer: data.data.customer_token,
       type: type
     });
 
@@ -217,9 +219,41 @@ export const postSignInByToken = async (token: string): Promise<IResponseHttp> =
   }
 };
 
+export const postSignout = async (token: string, customerToken: string): Promise<boolean> => {
+  try {
+    const response = await axiosClient.post(
+      '/api/_sso-customer/logout',
+      {},
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Authorization: `Bearer ${token}`,
+          'customer-token': `${customerToken}`
+        }
+      }
+    );
+
+    return true;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    loggerUtils.error(`signin, ${error}`);
+    return false;
+  }
+};
+
 export const getSignOut = async () => {
   const session = await getLoginSession();
-  const { type } = session as ISession;
+  const { type, session: token, sessionCustomer } = session as ISession;
+
+  await postSignout(token, sessionCustomer);
 
   deleteLoginSession();
   if (type.type === 'photographer') {
