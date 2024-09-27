@@ -158,15 +158,20 @@ export const postSignIn = async (body: ISignIn, userAgent: string): Promise<IRes
   }
 };
 
-export const postSignInByToken = async (token: string): Promise<IResponseHttp> => {
+export const postSignInByToken = async (token: string, userAgent: string): Promise<IResponseHttp> => {
   try {
+    const deviceDetector = new DeviceDetector();
+    const device = deviceDetector.parse(userAgent);
+
     const response = await axiosClient.post(
       '/api/auth/token',
       { token: token },
       {
         headers: {
           'Content-Type': 'application/json',
-          Accept: 'application/json'
+          Accept: 'application/json',
+          'user-agent': userAgent,
+          platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
         }
       }
     );

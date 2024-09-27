@@ -18,7 +18,7 @@ const ContentTokenComponent = () => {
 
   useEffect(() => {
     async function detectToken() {
-      const response = await signInTokenService(token!);
+      const response = await signInTokenService(token!, navigator.userAgent);
 
       if (response.isSuccess) {
         if (response.data?.type?.isSelfie) {
