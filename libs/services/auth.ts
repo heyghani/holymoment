@@ -226,7 +226,7 @@ export const postSignInByToken = async (token: string, userAgent: string): Promi
 
 export const postSignout = async (token: string, customerToken: string): Promise<boolean> => {
   try {
-    const response = await axiosClient.post(
+    const _ = await axiosClient.post(
       '/api/_sso-customer/logout',
       {},
       {
@@ -249,7 +249,9 @@ export const postSignout = async (token: string, customerToken: string): Promise
       status = error.response.status || status;
     }
 
-    loggerUtils.error(`signin, ${error}`);
+    console.log(error);
+
+    loggerUtils.error(`signout, ${error}`);
     return false;
   }
 };

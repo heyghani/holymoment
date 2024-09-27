@@ -17,8 +17,9 @@ export const setLoginSession = async (payload: ISession) => {
   const expiredAt = new Date(Date.now() + sessionAge * 1000);
   const token = payload.session;
   const type = payload.type;
+  const customerToken = payload.sessionCustomer;
 
-  const session = await encrypt({ expiredAt, token, type });
+  const session = await encrypt({ expiredAt, token, customerToken, type });
 
   cookies().set(sessionName, session, {
     httpOnly: true,
@@ -39,7 +40,11 @@ export const getLoginSession = async (): Promise<ISession | undefined> => {
     return;
   }
 
-  return { session: session?.token as string, type: session?.type as IResponseType };
+  return {
+    session: session?.token as string,
+    sessionCustomer: session?.customerToken as string,
+    type: session?.type as IResponseType
+  };
 };
 
 export const deleteLoginSession = () => {
