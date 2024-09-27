@@ -25,7 +25,7 @@ export const postVerification = async (body: IVerificationOTP, userAgent: string
         'Content-Type': 'application/json',
         Accept: 'application/json',
         'user-agent': userAgent,
-        platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
+        platform: `${device?.client?.name} ${device?.os?.name}, ${device?.client?.version} - ${device?.device?.type}`
       }
     });
 
@@ -106,7 +106,7 @@ export const postSignIn = async (body: ISignIn, userAgent: string): Promise<IRes
         'Content-Type': 'application/json',
         Accept: 'application/json',
         'user-agent': userAgent,
-        platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
+        platform: `${device?.client?.name} ${device?.os?.name}, ${device?.client?.version} - ${device?.device?.type}`
       }
     });
 
@@ -171,7 +171,7 @@ export const postSignInByToken = async (token: string, userAgent: string): Promi
           'Content-Type': 'application/json',
           Accept: 'application/json',
           'user-agent': userAgent,
-          platform: `${device?.client?.name} ${device?.client?.version} - ${device?.device?.type}`
+          platform: `${device?.client?.name} ${device?.os?.name}, ${device?.client?.version} - ${device?.device?.type}`
         }
       }
     );
