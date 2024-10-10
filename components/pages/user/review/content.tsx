@@ -106,8 +106,9 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
       if (isSuccess) {
         localStorageUtils.remove('selected_cart');
         captureEvent('Payment confirmed', {
-          Method: 'User placed order',
-          Status: 'Order confirmed'
+          Total_Price: paid,
+          Promo_Code: promoCode,
+          Status: true
         });
         if (data?.preCheckPayment?.bypass_payment) {
           router.push(`/user/orderplaced?session_id=${data.preCheckPayment.session_id}`);
@@ -118,8 +119,7 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
       }
     } catch (error: any) {
       captureEvent('Payment confirmed', {
-        Method: 'User placed order',
-        Status: 'Order failed to confirm'
+        Status: false
       });
       dispatch(
         updateNotification({

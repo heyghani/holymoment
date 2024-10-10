@@ -48,7 +48,7 @@ const FaceCameraComponent: React.FC<FaceCameraProps> = ({ isRetake }) => {
     setShowSuccessRetake(false);
     captureEvent('Retake photo', {
       Method: 'User Retake selfie',
-      Status: 'Retake selfie is success'
+      Status: true
     });
     router.push('/user');
   };
@@ -171,8 +171,7 @@ const FaceCameraComponent: React.FC<FaceCameraProps> = ({ isRetake }) => {
         const res = await faceScanService(formData);
         if (res.isSuccess) {
           captureEvent('Face scanning', {
-            Method: 'User Registration',
-            Status: 'Face scanning success'
+            Status: true
           });
           if (isRetake) {
             setShowSuccessRetake(true);
@@ -181,8 +180,7 @@ const FaceCameraComponent: React.FC<FaceCameraProps> = ({ isRetake }) => {
           }
         } else {
           captureEvent('Face scanning', {
-            Method: 'User Registration',
-            Status: 'Face scanning failed'
+            Status: false
           });
         }
 

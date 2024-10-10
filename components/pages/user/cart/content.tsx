@@ -165,8 +165,9 @@ const CartContent: React.FC<CartContentProps> = props => {
         const response = await cartService.checkoutPhoto(body);
         if (response.isSuccess) {
           captureEvent('Cart checkout', {
-            Method: 'User clicked checkout',
-            Status: 'Checkout successfully'
+            Total_Photos: selectedPhoto.length,
+            Total_Price: totalPrice,
+            Status: true
           });
           localStorageUtils.set('selected_cart', selectedPhoto);
           router.push(nextRouter);
@@ -175,8 +176,7 @@ const CartContent: React.FC<CartContentProps> = props => {
     } catch (err: any) {
       setErrors(true);
       captureEvent('Cart checkout', {
-        Method: 'User clicked checkout',
-        Status: 'Checkout failed'
+        Status: false
       });
       dispatch(
         updateNotification({
@@ -196,6 +196,9 @@ const CartContent: React.FC<CartContentProps> = props => {
     try {
       const response = await cartService.removePhoto({ photoId: item.photo_id });
       if (response.isSuccess) {
+        captureEvent('Remove Cart', {
+          Status: true
+        });
         fetchData();
         setSelectedPhoto(prevSelectedPhotos => {
           if (prevSelectedPhotos.some(o => o.photo_id === item.photo_id)) {
@@ -206,6 +209,9 @@ const CartContent: React.FC<CartContentProps> = props => {
         });
       }
       if (!response.isSuccess) {
+        captureEvent('Remove Cart', {
+          Status: false
+        });
         throw new Error(response.message || 'Oops! Something went wrong');
       }
     } catch (error: any) {
