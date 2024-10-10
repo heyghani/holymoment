@@ -134,8 +134,8 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
       if (response.status == 200) {
         window.location.href = response.data;
         captureEvent('Download Success', {
-          Method: 'User clicked download',
-          Status: 'Download success'
+          url: photo.download_url,
+          Status: true
         });
         dispatch(
           updateNotification({
@@ -151,8 +151,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
       }
     } catch (error: any) {
       captureEvent('Download Failed', {
-        Method: 'User clicked download',
-        Status: 'Download Failed'
+        Status: false
       });
       dispatch(
         updateNotification({
@@ -196,6 +195,9 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
         );
       }
       await navigator.share(data);
+      captureEvent('Share Photo', {
+        Status: true
+      });
       dispatch(
         updateNotification({
           show: true,

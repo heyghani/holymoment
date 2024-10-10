@@ -50,10 +50,14 @@ const FormSignIn = () => {
       const phoneNumber = `+${payload.country_code}${validatePhone}`;
       const res = await verificationService({ phone_number: phoneNumber }, navigator.userAgent);
       if (res.isSuccess) {
-        captureEvent('Login successfully', {
+        captureEvent('Phone Number', {
           'Phone Number': phoneNumber,
           Status: 'Logged in success',
           'Data Type': 'String'
+        });
+        captureEvent('Login Status', {
+          Status: true,
+          'Data Type': 'Boolean'
         });
         dispatch(
           updateLoginOTP({
@@ -62,10 +66,9 @@ const FormSignIn = () => {
         );
         router.push(nextRoute);
       } else {
-        captureEvent('Login failed', {
-          'Phone Number': phoneNumber,
-          Status: 'Logged in failed',
-          'Data Type': 'String'
+        captureEvent('Login Status', {
+          Status: false,
+          'Data Type': 'Boolean'
         });
       }
 

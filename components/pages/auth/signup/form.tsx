@@ -50,8 +50,8 @@ const FormSignUp = () => {
       if (res.isSuccess) {
         captureEvent('Signup successfully', {
           'Phone Number': phoneNumber,
-          Status: 'Sign-up success',
-          'Data Type': 'String'
+          Email: formik.values.email,
+          Status: true
         });
         dispatch(
           updateLoginOTP({
@@ -61,9 +61,7 @@ const FormSignUp = () => {
         router.push(nextRoute);
       } else {
         captureEvent('Signup failed', {
-          'Phone Number': phoneNumber,
-          Status: 'Sign-up failed',
-          'Data Type': 'String'
+          Status: false
         });
       }
 
