@@ -18,21 +18,33 @@ const Images = [
   '/assets/background/landing3.jpeg'
 ];
 
+const halloween = '/assets/gif/background-desktop.mp4';
+const halloweenMobile = '/assets/gif/background-mobile.mp4';
+
 const SwiperComponent: React.FC<SwiperComponentProps> = () => {
   return (
     <Swiper
       spaceBetween={30}
       effect={'fade'}
-      autoplay={{ delay: 5000 }}
+      autoplay={{ delay: 5000, disableOnInteraction: false }}
       loop={true}
       pagination={true}
       modules={[EffectFade, Autoplay, Pagination]}
     >
-      {Images.map(item => (
-        <SwiperSlide key={item}>
+      {/* 
+      <SwiperSlide key={item}>
           <Image src={item} alt="" fill style={{ opacity: 0.6 }} objectPosition="-20vw center" objectFit="cover" />
         </SwiperSlide>
       ))}
+      */}
+      <SwiperSlide>
+        <video loop autoPlay muted className="desktop">
+          <source src={halloween} type="video/mp4"></source>
+        </video>
+        <video loop autoPlay muted className="mobile">
+          <source src={halloweenMobile} type="video/mp4"></source>
+        </video>
+      </SwiperSlide>
     </Swiper>
   );
 };

@@ -131,15 +131,15 @@ h6 {
   width: 280px;
   height: 140px;
   background: rgb(230, 62, 62);
-  background: linear-gradient(300deg, rgba(230, 62, 62, 1) 10%, rgba(243, 248, 12, 1) 100%);
+  background: linear-gradient(300deg,  #FF7900 10%, #FF7900 100%);
   border-radius: 100px / 50px;
   content: '';
-  right: -100px;
-  bottom: -100px;
+  right: -140px;
+  bottom: -120px;
   position: absolute;
   filter: blur(60px);
-  transform: rotate(-40deg);
-  opacity: 0.25;
+  transform: rotate(40deg);
+  opacity: 0.50;
 }
 
 h1,
@@ -259,6 +259,16 @@ hr.MuiDivider-root {
   display: block;
   width: 100%;
 }
+
+.bgCarousel .swiper-slide .desktop {
+  display: block;
+  width: 100%;
+}
+
+.bgCarousel .swiper-slide .mobile {
+  display: none;
+}
+
 
 .bgCarousel .contentWrapper {
   position: absolute;
@@ -533,9 +543,11 @@ hr.MuiDivider-root {
 
 .bgDashboard .sidebar .MuiListItem-root.active .MuiButtonBase-root.MuiListItemButton-root {
   opacity: 1;
-  border-left: 4px solid #ffc90d;
-  background: rgb(255, 201, 13);
-  background: linear-gradient(90deg, rgba(255, 201, 13, 0.1) 0%, rgba(153, 153, 153, 0.1) 100%);
+  border-left: 4px solid #FF7900;
+  /* background: #FF7900; */
+  /* background: linear-gradient(90deg, #FF7900 0%, rgba(153, 153, 153, 0.1) 100%); */
+  /* background: rgb(255, 201, 13); */
+  /* background: linear-gradient(90deg, rgba(255, 201, 13, 0.1) 0%, rgba(153, 153, 153, 0.1) 100%); */
 }
 
 .bgDashboard .sidebar .MuiButtonBase-root.MuiListItemButton-root .MuiListItemIcon-root {
@@ -544,10 +556,15 @@ hr.MuiDivider-root {
 
 .contentDashboard {
   min-height: 100vh;
+  position: relative;
 }
 
 .withPadding {
   padding: 60px 60px;
+}
+
+.withPadding h1 {
+  font-size: 32px;
 }
 
 /* .contentDashboard p {
@@ -576,7 +593,7 @@ hr.MuiDivider-root {
 }
 
 .tabView button.MuiTab-root.Mui-selected {
-  border-color: #ffc90d;
+  border-color: #FF7900;
 }
 
 .imgGrid .MuiImageListItemBar-root {
@@ -668,11 +685,23 @@ h4.photoSubtitle,
   display: flex;
   justify-content: space-between;
   position: fixed;
-  bottom: 20px;
-  z-index: 1;
-  position: fixed;
+  bottom: 10px;
+  z-index: 3;
   width: calc(100% - 440px);
   right: 60px;
+}
+
+.btnOverlay {
+  display: block;
+  position: fixed;
+  bottom: 0;
+  z-index: 1;
+  width: calc(100% - 40px);
+  right: -150px;
+}
+.btnOverlayMobile {
+  display: none;
+  
 }
 
 .btnBlur{
@@ -762,6 +791,7 @@ h4.photoSubtitle,
 .imgGrid img,
 .imgGrid .MuiButtonBase-root img {
   width: 100%;
+  z-index: 3;
 }
 
 .contentNav .MuiBox-root {
@@ -772,7 +802,7 @@ h4.photoSubtitle,
 }
 
 .contentNav .MuiBox-root.active {
-  background-color: #ffc90d;
+  background-color: #FF7900
 }
 
 .cartList img {

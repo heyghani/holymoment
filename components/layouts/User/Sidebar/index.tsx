@@ -15,7 +15,8 @@ import {
   Popover,
   Stack,
   Toolbar,
-  Typography
+  Typography,
+  useTheme
 } from '@mui/material';
 import {
   House,
@@ -42,6 +43,7 @@ interface SidebarComponentProps {
 const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accSetting, showRetake }) => {
   const pathname = usePathname();
   const router = useRouter();
+  const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);

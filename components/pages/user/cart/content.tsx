@@ -16,7 +16,8 @@ import {
   Select,
   IconButton,
   SelectChangeEvent,
-  Chip
+  Chip,
+  useTheme
 } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { Circle, CheckCircle, CaretLeft } from '@phosphor-icons/react';
@@ -43,6 +44,7 @@ const CartContent: React.FC<CartContentProps> = props => {
   const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
   const router = useRouter();
+  const theme = useTheme();
   const [cartPhoto, setCartPhoto] = React.useState<IResponseCart>();
   const [edit, setEdit] = React.useState(false);
   const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
@@ -260,7 +262,7 @@ const CartContent: React.FC<CartContentProps> = props => {
               <Stack className="cartSelect" gap={4} flexDirection={'row'} alignItems={'center'}>
                 <Checkbox
                   icon={<Circle size={24} color="#ffffff" weight="light" />}
-                  checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                  checkedIcon={<CheckCircle size={24} color={theme.palette.primary.main} weight="light" />}
                   checked={selectedPhoto.length === cartPhoto?.photos.length}
                   onChange={selectAllPhoto}
                   indeterminate={selectedPhoto.length > 0 && selectedPhoto.length < (cartPhoto?.photos.length ?? 0)}
@@ -295,7 +297,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                   >
                     <Checkbox
                       icon={<Circle size={24} color="#ffffff" weight="light" />}
-                      checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                      checkedIcon={<CheckCircle size={24} color={theme.palette.primary.main} weight="light" />}
                       checked={selectedPhoto.some(o => o.photo_id === item.photo_id)}
                       onChange={() => handleSelectPhoto(item)}
                     />
@@ -333,7 +335,7 @@ const CartContent: React.FC<CartContentProps> = props => {
             </Stack>
           </Grid>
           <Grid item md={12} lg={5} width={'100vw'}>
-            <Box className="cardComponent mobileHidden" sx={{ gap: '0px !important' }}>
+            <Box className="cardComponent mobileHidden" sx={{ gap: '0px !important', zIndex: 3 }}>
               <h2>Checkout</h2>
               <Stack mt={4} flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-end'}>
                 <Box>
