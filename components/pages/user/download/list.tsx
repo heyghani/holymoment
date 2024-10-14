@@ -313,9 +313,9 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
               <ImageList variant="masonry" className="imgGrid" cols={2} gap={20} sx={{ columnWidth: '100px' }}>
                 {item.photos.map(child => {
                   if (child.status > 0) {
-                    const photoId = child.photo.filename;
+                    const photoId = child.download_url;
                     return (
-                      <ImageListItem key={child.photo.filename}>
+                      <ImageListItem key={photoId}>
                         <Box position={'relative'} width={'100%'}>
                           <img src={child.photo.url} loading="lazy" />
                           <div className="imgOverlay" />
