@@ -13,7 +13,8 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Stack
+  Stack,
+  useTheme
 } from '@mui/material';
 import { House, ShoppingCart, SignOut, Bell, CaretRight, Question, Download, Lightbulb } from '@phosphor-icons/react';
 import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common';
@@ -32,6 +33,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
   const { totalCart } = useSelector((state: RootState) => state.cart);
   const pathname = usePathname();
   const router = useRouter();
+  const theme = useTheme();
 
   const handleLink = () => {
     window.open(accSetting.account_setting_link, '_blank');
@@ -91,7 +93,7 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
               <p>Checkout photos to download</p>
             </Stack>
           </Stack>
-          <CaretRight color="#FFC90D" size={24} onClick={async () => router.push('/user/cart')} />
+          <CaretRight color={theme.palette.primary.main} size={24} onClick={async () => router.push('/user/cart')} />
         </Stack>
         <List className="menuList">{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
       </Box>

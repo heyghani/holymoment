@@ -15,7 +15,8 @@ import {
   Tabs,
   Tab,
   ButtonBase,
-  Typography
+  Typography,
+  useTheme
 } from '@mui/material';
 import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
@@ -45,6 +46,7 @@ interface DashboardPageProps {
 
 const DashboardPage: React.FC<DashboardPageProps> = () => {
   const router = useRouter();
+  const theme = useTheme();
   const dispatch = useAppDispatch();
   const { currentCart, totalCart, isLoading: isLoadingCart } = useSelector((state: RootState) => state.cart);
 
@@ -230,7 +232,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       <Toolbar />
       <Stack spacing={1}>
         <h1>Result</h1>
-        <Typography component={'p'} fontSize={20} fontWeight={300}>
+        <Typography component={'p'} fontSize={20} fontWeight={400}>
           Found {pageData?.total} moments that include you
         </Typography>
       </Stack>
@@ -317,28 +319,27 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           </Box>
         ) : null}
         <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
+        {pageData.image && (
+          <Button
+            color="primary"
+            variant="contained"
+            className="btn btnPrimary btnCart"
+            style={{ display: totalCart > 0 ? '' : 'none' }}
+            onClick={async () => {
+              const nextRoute = '/user/cart';
+              router.push(nextRoute);
+            }}
+          >
+            <span>{totalCart} Photos Selected</span>
+            <Stack flexDirection="row" alignItems="center" gap={'5px'}>
+              <span>
+                <strong>Checkout</strong>
+              </span>
+              <ArrowRight size={20} />
+            </Stack>
+          </Button>
+        )}
       </Box>
-
-      {pageData.image && (
-        <Button
-          color="primary"
-          variant="contained"
-          className="btn btnPrimary btnCart"
-          style={{ display: totalCart > 0 ? '' : 'none' }}
-          onClick={async () => {
-            const nextRoute = '/user/cart';
-            router.push(nextRoute);
-          }}
-        >
-          <span>{totalCart} Photos Selected</span>
-          <Stack flexDirection="row" alignItems="center" gap={'5px'}>
-            <span>
-              <strong>Checkout</strong>
-            </span>
-            <ArrowRight size={20} />
-          </Stack>
-        </Button>
-      )}
     </Box>
   );
 };

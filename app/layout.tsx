@@ -10,7 +10,7 @@ import { StoreContextProvider } from '@/contexts/context';
 import SnackbarNotification from '@/components/notification/snackbar';
 
 // import styles
-import theme from '@/styles/theme';
+import { defaultTheme, halloweenTheme } from '@/styles/theme';
 import '../styles/globals.css';
 import '../styles/responsive.css';
 import 'swiper/swiper-bundle.css';
@@ -47,7 +47,7 @@ export default function RootLayout({
     <html lang="en" className={`${work_sans.variable} ${hanken_grotesk.variable}`}>
       <body>
         <StoreProvider>
-          <ThemeProvider theme={theme}>{children}</ThemeProvider>
+          <ThemeProvider theme={halloweenTheme}>{children}</ThemeProvider>
           <SnackbarNotification />
         </StoreProvider>
       </body>

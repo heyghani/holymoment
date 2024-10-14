@@ -3,7 +3,18 @@
 import React from 'react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { AppBar, Box, Container, Drawer, IconButton, Link, ListItemIcon, Toolbar, Typography } from '@mui/material';
+import {
+  AppBar,
+  Box,
+  Container,
+  Drawer,
+  IconButton,
+  Link,
+  ListItemIcon,
+  Toolbar,
+  Typography,
+  useTheme
+} from '@mui/material';
 import { Menu } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
 
@@ -35,6 +46,7 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const isStaging = ENVIRONTMENT === 'staging';
+  const theme = useTheme();
 
   const path = usePathname();
   const { window } = props;
@@ -208,9 +220,26 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
             <Box
               component="main"
               className="contentDashboard"
-              sx={{ flexGrow: 1, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
+              sx={{
+                flexGrow: 1,
+                width: { sm: `calc(100% - ${drawerWidth}px)` },
+                backgroundImage: {
+                  xs: `url(${theme.assets.backgroundImageMobile})`,
+                  sm: `url(${theme.assets.backgroundImage})`
+                },
+                backgroundRepeat: 'no-repeat',
+                backgroundSize: 'contain'
+              }}
             >
               {props.children}
+              <Image alt="btnOverlay" width={100} height={28} src={theme.assets.btnOverlay!} className="btnOverlay" />
+              <Image
+                alt="btnOverlay"
+                width={100}
+                height={28}
+                src={theme.assets.btnOverlayMobile!}
+                className="btnOverlayMobile"
+              />
             </Box>
           </Box>
         </Container>
