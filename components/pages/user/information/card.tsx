@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { Card, CardContent, Typography, Box, Stack, CardHeader } from '@mui/material';
+import { Card, CardContent, Typography, Box, Stack, CardHeader, useTheme } from '@mui/material';
 import { BoxArrowDown, FileMagnifyingGlass, ListChecks, ScanSmiley, Sunglasses } from '@phosphor-icons/react';
 import { Visibility } from '@mui/icons-material';
 
@@ -26,74 +26,6 @@ const useIsMobile = (query: string) => {
   return isMobile;
 };
 
-const cardContents = [
-  {
-    id: 1,
-    icon: (
-      <ScanSmiley
-        size={36}
-        style={{
-          color: 'rgba(255, 201, 13, 1)'
-        }}
-      />
-    ),
-    title: 'Start Capturing Your Face',
-    content: 'Begin by capturing your face. This allows us to recognize you and tailor your moments to you'
-  },
-  {
-    id: 2,
-    icon: (
-      <FileMagnifyingGlass
-        size={36}
-        style={{
-          color: 'rgba(255, 201, 13, 1)'
-        }}
-      />
-    ),
-    title: 'Let us get to know you',
-    content: 'Once your face is scanned, let our algorithms begin analyzing your face'
-  },
-  {
-    id: 3,
-    icon: (
-      <ListChecks
-        size={36}
-        style={{
-          color: 'rgba(255, 201, 13, 1)'
-        }}
-      />
-    ),
-    title: 'Add your photo to download list',
-    content: 'Discovered your perfect moments? Let’s add the to your download list for start downloading ;)'
-  },
-  {
-    id: 4,
-    icon: (
-      <Sunglasses
-        size={36}
-        style={{
-          color: 'rgba(255, 201, 13, 1)'
-        }}
-      />
-    ),
-    title: 'Purchase or claim moments',
-    content: `It's time to decide how you want to see your moments: high-resolution or watermarked`
-  },
-  {
-    id: 5,
-    icon: (
-      <BoxArrowDown
-        size={36}
-        style={{
-          color: 'rgba(255, 201, 13, 1)'
-        }}
-      />
-    ),
-    title: 'Enjoy your moment',
-    content: `You can now download your photo. You can always go to download center to redownload`
-  }
-];
-
 const CardComponent = ({ icon, title, content }: { icon: any; title: string; content: string }) => (
   <Card
     className="btnContent withBg"
@@ -112,7 +44,76 @@ const CardComponent = ({ icon, title, content }: { icon: any; title: string; con
 );
 
 const ResponsiveCardCarousel = () => {
+  const theme = useTheme();
   const isMobile = useIsMobile('(max-width: 700px)');
+
+  const cardContents = [
+    {
+      id: 1,
+      icon: (
+        <ScanSmiley
+          size={36}
+          style={{
+            color: theme.palette.primary.main
+          }}
+        />
+      ),
+      title: 'Start Capturing Your Face',
+      content: 'Begin by capturing your face. This allows us to recognize you and tailor your moments to you'
+    },
+    {
+      id: 2,
+      icon: (
+        <FileMagnifyingGlass
+          size={36}
+          style={{
+            color: theme.palette.primary.main
+          }}
+        />
+      ),
+      title: 'Let us get to know you',
+      content: 'Once your face is scanned, let our algorithms begin analyzing your face'
+    },
+    {
+      id: 3,
+      icon: (
+        <ListChecks
+          size={36}
+          style={{
+            color: theme.palette.primary.main
+          }}
+        />
+      ),
+      title: 'Add your photo to download list',
+      content: 'Discovered your perfect moments? Let’s add the to your download list for start downloading ;)'
+    },
+    {
+      id: 4,
+      icon: (
+        <Sunglasses
+          size={36}
+          style={{
+            color: theme.palette.primary.main
+          }}
+        />
+      ),
+      title: 'Purchase or claim moments',
+      content: `It's time to decide how you want to see your moments: high-resolution or watermarked`
+    },
+    {
+      id: 5,
+      icon: (
+        <BoxArrowDown
+          size={36}
+          style={{
+            color: theme.palette.primary.main
+          }}
+        />
+      ),
+      title: 'Enjoy your moment',
+      content: `You can now download your photo. You can always go to download center to redownload`
+    }
+  ];
 
   return (
     <Stack flexDirection={'row'} gap={2} sx={{ mt: 2, pr: 4 }}>
