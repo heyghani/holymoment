@@ -1,7 +1,7 @@
 'use client';
 // import comoponents
 import Image from 'next/image';
-import { Box, Container, Stack, Button, CircularProgress } from '@mui/material';
+import { Box, Container, Stack, Button, CircularProgress, useTheme } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -10,6 +10,7 @@ import { useState, useEffect } from 'react';
 
 const ContentTokenComponent = () => {
   const router = useRouter();
+  const theme = useTheme();
   const [isLoading, setIsLoading] = useState(false);
   const [isSelfieReady, setIsSelfieReady] = useState(false);
 
@@ -38,15 +39,13 @@ const ContentTokenComponent = () => {
   return (
     <Box className="contentWrapper">
       <Container maxWidth="xl" className="container">
-        <Stack spacing={2} className="stack">
-          <Box className="logoContainer-wing">
+        <Stack spacing={2} alignItems={'center'} className="stack onboarding">
+          {/* <Box className="logoContainer-wing">
             <Image src={'/assets/wing.png'} style={{ marginTop: 120 }} width={393.03} height={120} alt="logo" />
-          </Box>
+          </Box> */}
           <Box className="cardComponent overlay">
-            <h2 style={{ fontSize: 24, lineHeight: 1.2 }}>Perfect moment at HWG, Captured.</h2>
-            <p>
-              Scan, smile, and find! Your photos are just a face recognition away to find your best moment at HW Group.
-            </p>
+            <h2 style={{ fontSize: 32, lineHeight: '38px' }}>{theme.text.title}</h2>
+            <p className="text-center">{theme.text.desc}</p>
             <Button
               color="primary"
               sx={{ mt: 2, mb: 0.5, py: 3 }}
