@@ -14,6 +14,9 @@ interface SwiperComponentProps {}
 
 const Images = ['/assets/background/landing1.jpeg'];
 
+const halloween = '/assets/gif/background-desktop.mp4';
+const halloweenMobile = '/assets/gif/background-mobile.mp4';
+
 const SwiperComponent: React.FC<SwiperComponentProps> = () => {
   return (
     <Swiper
@@ -24,7 +27,7 @@ const SwiperComponent: React.FC<SwiperComponentProps> = () => {
       pagination={true}
       modules={[EffectFade, Autoplay, Pagination]}
     >
-      {Images.map(item => (
+      {/* {Images.map(item => (
         <SwiperSlide key={item}>
           <Image
             src={item}
@@ -35,7 +38,15 @@ const SwiperComponent: React.FC<SwiperComponentProps> = () => {
             objectFit="cover"
           />
         </SwiperSlide>
-      ))}
+      ))} */}
+      <SwiperSlide>
+        <video loop autoPlay muted className="desktop">
+          <source src={halloween} type="video/mp4"></source>
+        </video>
+        <video loop autoPlay muted className="mobile">
+          <source src={halloweenMobile} type="video/mp4"></source>
+        </video>
+      </SwiperSlide>
     </Swiper>
   );
 };
