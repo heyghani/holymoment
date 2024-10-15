@@ -88,6 +88,7 @@
     display: block;
     width: 100%;
     height: 60vh;
+    object-fit: fill;
   }
 
   .bgCarousel .swiper-wrapper::after {
@@ -245,6 +246,7 @@
     width: 100%;
     right: -10px;
     object-fit: contain;
+    pointer-events: none;
   }
 
   .mobileDrawer .MuiDrawer-paper {
@@ -582,6 +584,8 @@
   .bgCarousel .swiper-slide .desktop {
     display: block;
     width: 100%;
+    height: 100vh;
+    object-fit: fill;
   }
 
   .bgCarousel .swiper-slide .mobile {
@@ -595,4 +599,10 @@
     left: 40%;
   }
 
+}
+
+@media (min-width: 1280px) {
+  .bgCarousel .stack {
+    justify-content: space-around;
+  }
 }

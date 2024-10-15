@@ -2,7 +2,7 @@
 
 // import modules
 import React from 'react';
-import { Box, Stack, Typography, Link, Button, ButtonBase } from '@mui/material';
+import { Box, Stack, Typography, Link, Button, ButtonBase, useTheme } from '@mui/material';
 import Image from 'next/image';
 import { ListBullets, File, LockSimple, CaretRight, WhatsappLogo, Bug } from '@phosphor-icons/react';
 import { usePathname, useRouter } from 'next/navigation';
@@ -16,6 +16,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
   const { directChat } = props;
   const router = useRouter();
   const pathname = usePathname();
+  const theme = useTheme();
 
   const masterPath = pathname === '/user/help' ? 'user' : 'photographer';
 
@@ -44,7 +45,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
                   <p>Find our most common question</p>
                 </Box>
               </Stack>
-              <CaretRight size={18} color={'#FFC90D'} />
+              <CaretRight size={18} color={theme.palette.primary.main} />
             </Stack>
           </ButtonBase>
           <ButtonBase className="btnHelp" onClick={() => router.push(`/${masterPath}/privacy`)}>
@@ -62,7 +63,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
                   <p>Learn how your data used on our platform</p>
                 </Box>
               </Stack>
-              <CaretRight size={18} color={'#FFC90D'} />
+              <CaretRight size={18} color={theme.palette.primary.main} />
             </Stack>
           </ButtonBase>
           <ButtonBase className="btnHelp" onClick={() => router.push(`/${masterPath}/tnc`)}>
@@ -80,7 +81,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
                   <p>Explore our Terms of Service details</p>
                 </Box>
               </Stack>
-              <CaretRight size={18} color={'#FFC90D'} />
+              <CaretRight size={18} color={theme.palette.primary.main} />
             </Stack>
           </ButtonBase>
           <ButtonBase
@@ -103,7 +104,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
                   <p>Chat with our customer service now</p>
                 </Box>
               </Stack>
-              <CaretRight size={18} color={'#FFC90D'} />
+              <CaretRight size={18} color={theme.palette.primary.main} />
             </Stack>
           </ButtonBase>
           <ButtonBase className="btnHelp" onClick={() => router.push(`/${masterPath}/report`)}>
@@ -125,7 +126,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
                   <p>Found a bug or want to share ideas?</p>
                 </Box>
               </Stack>
-              <CaretRight size={18} color={'#FFC90D'} />
+              <CaretRight size={18} color={theme.palette.primary.main} />
             </Stack>
           </ButtonBase>
         </Box>
@@ -144,7 +145,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
                 <p>https://hwgroup.id</p>
               </Box>
             </Stack>
-            <CaretRight size={18} color={'#FFC90D'} />
+            <CaretRight size={18} color={theme.palette.primary.main} />
           </Stack>
         </ButtonBase>
       </Stack>

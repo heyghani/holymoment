@@ -12,7 +12,7 @@ import ResponsiveCardSwiper from '@/components/pages/user/information/card';
 const InformationPage = () => {
   return (
     <>
-      <Stack className="helpMainContent" justifyContent="center" alignItems="center" flexDirection="column" gap={2}>
+      <Stack className="helpMainContent">
         <h1>How It Works</h1>
         <p style={{ color: 'white', fontSize: 20 }}>
           Get a Sneak Peek behind the magic of our technologies<br></br>to find your unforgettable Moments

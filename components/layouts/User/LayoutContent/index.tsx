@@ -119,6 +119,7 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
   const container = window !== undefined ? () => window().document.body : undefined;
 
   const [facescan, setFacescan] = React.useState(() => path === '/user/facescan');
+  const isHomePage = path == '/user';
 
   React.useEffect(() => {
     if (mobileOpen) {
@@ -148,7 +149,7 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
           <ModalRetakeSelfie open={showModalRetake} handleClose={handleCloseModalRetake} onSubmit={onSubmitRetake} />
           <ModalCooldown open={showModalCooldown} onSubmit={() => setShowModalCooldown(false)} />
           <Box sx={{ display: 'flex' }}>
-            <AppBar position="fixed" sx={{ backgroundColor: isStaging ? 'rgb(255 0 0)' : '#000000' }}>
+            <AppBar position="fixed" sx={{ backgroundColor: isStaging ? 'rgb(255 0 0)' : 'transparent' }}>
               <Toolbar sx={{ position: 'relative' }}>
                 <ListItemIcon sx={{ zIndex: 1 }}>
                   <Link
@@ -224,22 +225,32 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
                 flexGrow: 1,
                 width: { sm: `calc(100% - ${drawerWidth}px)` },
                 backgroundImage: {
-                  xs: `url(${theme.assets.backgroundImageMobile})`,
-                  sm: `url(${theme.assets.backgroundImage})`
+                  xs: isHomePage ? `url(${theme.assets.backgroundImageMobile})` : 'none',
+                  sm: isHomePage ? `url(${theme.assets.backgroundImage})` : 'none'
                 },
                 backgroundRepeat: 'no-repeat',
                 backgroundSize: 'contain'
               }}
             >
               {props.children}
-              <Image alt="btnOverlay" width={100} height={28} src={theme.assets.btnOverlay!} className="btnOverlay" />
-              <Image
-                alt="btnOverlay"
-                width={100}
-                height={28}
-                src={theme.assets.btnOverlayMobile!}
-                className="btnOverlayMobile"
-              />
+              {isHomePage && (
+                <>
+                  <Image
+                    alt="btnOverlay"
+                    width={100}
+                    height={28}
+                    src={theme.assets.btnOverlay!}
+                    className="btnOverlay"
+                  />
+                  <Image
+                    alt="btnOverlay"
+                    width={100}
+                    height={28}
+                    src={theme.assets.btnOverlayMobile!}
+                    className="btnOverlayMobile"
+                  />
+                </>
+              )}
             </Box>
           </Box>
         </Container>
