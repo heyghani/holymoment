@@ -40,10 +40,10 @@ const SwiperComponent: React.FC<SwiperComponentProps> = () => {
         </SwiperSlide>
       ))} */}
       <SwiperSlide>
-        <video loop autoPlay muted className="desktop">
+        <video loop autoPlay muted playsInline className="desktop">
           <source src={halloween} type="video/mp4"></source>
         </video>
-        <video loop autoPlay muted className="mobile">
+        <video loop autoPlay muted playsInline className="mobile">
           <source src={halloweenMobile} type="video/mp4"></source>
         </video>
       </SwiperSlide>
