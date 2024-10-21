@@ -43,7 +43,7 @@ const ModalSuccessRetakeSelfie = (props: ModalSuccessRetakeSelfieProps) => {
               <Box sx={{ mb: 2, mt: 2 }}>
                 <h3>NEW SELFIE UPLOADED</h3>
               </Box>
-              <Typography component={'h6'} fontSize={12} textAlign={'center'}>
+              <Typography component={'h6'} fontSize={14} textAlign={'center'}>
                 We&apos;re learning your latest photo upload. Please check back after <strong>5 hours</strong> to retake
                 your selfie.
               </Typography>

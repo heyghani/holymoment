@@ -282,7 +282,11 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                   ) : (
                     <Chip
                       className={`btnAddCart ${getLabel(item) ? '' : 'hide'}`}
-                      sx={{ marginRight: value === 0 ? 0 : 1, padding: '10px' }}
+                      sx={{
+                        marginRight: value === 0 ? 0 : 1,
+                        padding: '10px',
+                        backgroundColor: theme.palette.primary.main
+                      }}
                       label={getLabel(item)}
                       icon={item.is_paid_premium && item.is_purchased ? undefined : <ShoppingCart size={18} />}
                       disabled={isLoadingCart ? true : false}
