@@ -24,9 +24,9 @@ const ModalRetakeSelfie = (props: ModalRetakeSelfieProps) => {
         PaperProps={{
           sx: {
             position: 'relative',
-            background: '#0A0A0A',
+            background: '#111111',
             borderRadius: '12px',
-            border: '1px solid #FFFFFF12',
+            border: '1px solid #303030',
             padding: '18px',
             overflow: 'visible'
           }
@@ -34,9 +34,9 @@ const ModalRetakeSelfie = (props: ModalRetakeSelfieProps) => {
       >
         <DialogContent sx={{ p: 1, mb: 2 }}>
           <Box sx={{ mb: 2 }}>
-            <h3>READY FOR A RETAKE?</h3>
+            <h3 style={{ fontSize: '16px' }}>READY FOR A RETAKE?</h3>
           </Box>
-          <Typography component={'h6'} fontSize={12}>
+          <Typography component={'h6'} fontSize={14}>
             You&apos;re about to retake your selfie. Your new photo will be processed in the background, which may take
             some time for us to analyze.
             <br /> <br />

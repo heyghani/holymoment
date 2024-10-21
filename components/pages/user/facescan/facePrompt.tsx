@@ -21,7 +21,7 @@ const FacePromptComponent = () => {
             We need your permission to access your camera. Your photos remain private and only used for scanning
             purposes within our secure platform. <Link color="primary">Learn more</Link>
           </p>
-          <p>
+          <p style={{ fontSize: '12px' }}>
             By Allowing, you agree to our <Link color="primary">Term of Service</Link>
           </p>
         </Box>

@@ -6,12 +6,13 @@
   }
 
   p {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .btn.MuiButton-contained {
-    height: 40px;
+    height: 44px;
     font-size: 16px;
+    justify-content: center;
   }
 
   .mobileHidden {
@@ -132,7 +133,7 @@
   }
 
   .bgFull .cardComponent h2 {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .bgFull .cardComponent .linkBack {
@@ -155,9 +156,9 @@
 
   .bgFull .backdrop .content {
     border-radius: 24px;
-    border: 1px solid #ffffff1a;
+    border: 1px solid #303030;
     padding: 24px;
-    background-color: #101010cc;
+    background-color: #111111;
     max-width: 85%;
     width: 100%;
     gap: 20px;
@@ -169,6 +170,13 @@
   .bgFull .backdrop .content img {
     width: 64px;
     height: 64px;
+  }
+  .bgFull .backdrop .content h2 {
+    font-size: 16px;
+  }
+  .bgFull .backdrop .content p {
+    font-size: 14px;
+    color: #B9B9B9;
   }
 
   .bgFull .cardComponent svg {
@@ -191,6 +199,7 @@
 
   .bgFace .stack .top.overlay h2 {
     font-size: 24px;
+    text-align: center;
   }
 
   .bgFace .center img {
@@ -230,7 +239,7 @@
   }
 
   .bgDashboard .contentDashboard p {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .btn.MuiButton-contained.btnCart {
@@ -397,6 +406,7 @@
     /* font-size: 32px;
     text-transform: uppercase; */
     margin-top: 40px;
+    font-size: 16px;
   }
 
   .bgDashboard .conditinalContent .btn.MuiButton-contained{

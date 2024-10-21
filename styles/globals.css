@@ -168,7 +168,7 @@ h4 {
 }
 
 h3.MuiTypography-root {
-  font-size: 20px;
+  font-size: 16px;
 }
 
 hr.MuiDivider-root {
@@ -331,7 +331,7 @@ hr.MuiDivider-root {
 }
 
 .textfield .MuiInput-underline::before {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid #B9B9B9;
 }
 
 .textfield .MuiInput-underline input {
@@ -356,7 +356,7 @@ hr.MuiDivider-root {
 .otpWrapper > div input {
   height: 100px;
   width: 100% !important;
-  font-size: 60px;
+  font-size: 36px;
   font-weight: 600;
   color: white;
   background-color: transparent;
@@ -472,7 +472,7 @@ hr.MuiDivider-root {
 .bgFace .bottom p {
   line-height: 24px;
   margin-bottom: 30px;
-  font-size: 16px;
+  font-size: 14px;
   color: white;
 }
 
@@ -601,13 +601,16 @@ hr.MuiDivider-root {
 }
 
 .imgGrid .MuiImageListItemBar-root {
-  padding: 10px 0;
+  padding: 20px 0;
   align-items: flex-start;
   background-color: transparent;
 }
+.imgGrid .MuiImageListItemBar-titleWrap  {
+  padding: 0;
+}
 
 .downloadPage .imgGrid .MuiImageListItemBar-title h3 {
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .imgGrid .MuiImageListItem-root img {
@@ -622,7 +625,7 @@ h4.photoTitle,
 .imgGrid .MuiImageListItemBar-title,
 .imgGrid .MuiImageListItemBar-subtitle {
   color: white;
-  font-size: 18px;
+  font-size: 16px;
   font-family: var(--font-work-sans) !important;
   font-weight: 600;
 }
@@ -630,12 +633,12 @@ h4.photoTitle,
 h4.photoSubtitle,
 .imgGrid .MuiImageListItemBar-subtitle {
   font-weight: 400;
-  font-size: 16px;
+  font-size: 12px;
   margin-top: 5px;
 }
 
 .btnAddCart {
-  border: 1px solid #ffffff;
+  border: 1px solid #1E1E1E;
   font-weight: 400;
   padding: 0 6px;
   flex-direction: row-reverse;
@@ -674,10 +677,12 @@ h4.photoSubtitle,
 .btnAddCart svg.MuiChip-icon {
   margin-left: 0;
   margin-right: 0;
+  color: #1E1E1E;
 }
 
 .btnAddCart .MuiChip-label {
   padding: 0;
+  color: #1E1E1E;
 }
 
 .btnAddCart.hide .MuiChip-label {
@@ -1000,6 +1005,7 @@ h4.photoSubtitle,
 
 .MuiInputBase-input.MuiInput-input{
   padding: 15px 0;
+  font-size: 14px;
 }
 
 .overflowSlide{

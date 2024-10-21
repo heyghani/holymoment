@@ -117,22 +117,22 @@ const FormSignUp = () => {
             type="text"
           />
         </Stack>
-        <p className="label">
-          By registering, I agree to HW Group{' '}
-          <Link color="primary" onClick={() => router.push('/tnc')}>
-            Terms & Conditions
-          </Link>
-        </p>
         <Button
           type="submit"
           color="primary"
-          sx={{ mt: 2, mb: 0.5 }}
+          sx={{ mt: 0.5, mb: '12px' }}
           variant="contained"
           className="btn btnPrimary"
           disabled={formik.isSubmitting || !formik.isValid || !formik.dirty}
         >
           Continue
         </Button>
+        <p className="label">
+          By registering, I agree to HW Group{' '}
+          <Link color="primary" onClick={() => router.push('/tnc')}>
+            Terms & Conditions
+          </Link>
+        </p>
       </Form>
     </FormikProvider>
   );

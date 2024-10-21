@@ -61,8 +61,8 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
   };
 
   return (
-    <Stack pb={4} px={3} height={'100%'} flexDirection={'column'} justifyContent={'space-between'}>
-      <Box sx={{ mb: 1, mt: 4, position: 'relative' }}>
+    <Stack pb={4} px={3} height={'100%'} flexDirection={'column'}>
+      <Box sx={{ mb: '72px', mt: 4, position: 'relative' }}>
         <Stack className="btnProfile" flexDirection={'row'} px={2}>
           <Avatar alt={user.fullname} src={user.imageUrl} />
           <Stack ml={2} flexDirection={'column'} justifyContent={'center'}>

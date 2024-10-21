@@ -40,11 +40,11 @@ const ModalCooldown = (props: ModalCooldownProps) => {
           <DialogContent sx={{ p: 1, mb: 2 }}>
             <Stack flexDirection={'column'} alignItems={'center'} justifyContent={'center'} sx={{ mb: 4 }}>
               <Box sx={{ mb: 2, mt: 2 }}>
-                <Typography component={'h3'} fontSize={18} textAlign={'center'}>
+                <Typography component={'h3'} fontSize={16} textAlign={'center'}>
                   HOLD TIGHT, WE&apos;RE ANALYZING YOUR NEW SELFIE
                 </Typography>
               </Box>
-              <Typography component={'h6'} fontSize={12} textAlign={'center'}>
+              <Typography component={'h6'} fontSize={14} textAlign={'center'}>
                 We&apos;re currently processing your latest photo upload. Please check back after 5 hours to retake your
                 selfie.
               </Typography>
