@@ -12,13 +12,11 @@ import {
   ImageListItemBar,
   Stack,
   Toolbar,
-  Tabs,
-  Tab,
   ButtonBase,
   Typography,
   useTheme
 } from '@mui/material';
-import { Rectangle, ArrowRight, GridFour, ShoppingCart } from '@phosphor-icons/react';
+import { Rectangle, ArrowRight, GridFour, ShoppingCart, CaretDown } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
 import { useRouter } from 'next/navigation';
 
@@ -39,6 +37,8 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/store/rootReducer';
 import { fetchCurrentCart, setTotalCart } from '@/store/slices/cartSlice';
 import { updateNotification } from '@/store/slices/notificationSlice';
+import Switch from '@/components/form/Switch';
+import FilterOutlet from '@/components/pages/user/main/filterOutlet';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -51,9 +51,14 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   const { currentCart, totalCart, isLoading: isLoadingCart } = useSelector((state: RootState) => state.cart);
 
   const [value, setValue] = React.useState(0);
-  const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
+  const handleChange = (newValue: number) => {
     setValue(newValue);
   };
+
+  const [isOpen, setIsOpen] = React.useState(false);
+
+  const openFilter = () => setIsOpen(true);
+  const closeFilter = () => setIsOpen(false);
 
   const [loading, setLoading] = React.useState<boolean>(true);
   const [firstLoad, setFirstLoad] = React.useState<boolean>(false);
@@ -236,10 +241,15 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           Found {pageData?.total} moments that include you
         </Typography>
       </Stack>
-      <Tabs value={value} onChange={handleChange} className="tabView">
-        <Tab icon={<Rectangle size={24} />} iconPosition="start" label="Thumbnail" />
-        <Tab icon={<GridFour size={24} />} iconPosition="start" label="Grid" />
-      </Tabs>
+      <Stack flexDirection={'row'} alignItems={'center'} justifyContent={'space-between'} mt={2} mb={2}>
+        <Switch onChange={handleChange} value={value} />
+        <button className="btn-outlet" onClick={openFilter}>
+          Outlet
+          <CaretDown size={20} />
+        </button>
+      </Stack>
+      {/* Buttom Sheet */}
+      <FilterOutlet isOpen={isOpen} onClose={closeFilter} />
       <Box position={'relative'} mb={4}>
         <ImageList
           variant="masonry"

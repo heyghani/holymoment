@@ -27,7 +27,7 @@ const SwiperComponent: React.FC<SwiperComponentProps> = () => {
       pagination={true}
       modules={[EffectFade, Autoplay, Pagination]}
     >
-      {/* {Images.map(item => (
+      {Images.map(item => (
         <SwiperSlide key={item}>
           <Image
             src={item}
@@ -38,15 +38,15 @@ const SwiperComponent: React.FC<SwiperComponentProps> = () => {
             objectFit="cover"
           />
         </SwiperSlide>
-      ))} */}
-      <SwiperSlide>
+      ))}
+      {/* <SwiperSlide>
         <video loop autoPlay muted playsInline className="desktop">
           <source src={halloween} type="video/mp4"></source>
         </video>
         <video loop autoPlay muted playsInline className="mobile">
           <source src={halloweenMobile} type="video/mp4"></source>
         </video>
-      </SwiperSlide>
+      </SwiperSlide> */}
     </Swiper>
   );
 };

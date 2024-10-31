@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .btn-outlet {
+    @apply flex items-center justify-center gap-2 sm:p-4 py-2 px-3 font-semibold text-white sm:text-sm text-xs border border-[#B9B9B9] rounded-full
+  }
+  .backdrop-filter {
+    @apply fixed inset-0 bg-black/80 z-10 flex items-end sm:items-center justify-center transition-opacity duration-300
+  }
+  .filter-card {
+    @apply transform transition-transform duration-300 bg-[#111111] w-full sm:max-w-md md:max-w-lg p-6 rounded-t-[20px] sm:rounded-[20px] flex flex-col
+  }
+
+  .btn-filter-wrapper {
+    @apply fixed w-full bottom-0 left-0 p-6 flex gap-4 items-center justify-between bg-[#111111] border-t border-t-[#303030]
+  }
+
+  .btn-filter-wrapper .btn.MuiButton-outlined {
+    border-width: 2px;
+  }
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
@@ -109,7 +129,7 @@ h6 {
 
 .btn.MuiButton-outlined {
   border-width: 2px;
-  border-color: inherit;
+  /* border-color: inherit; */
 }
 
 .card,
@@ -131,7 +151,7 @@ h6 {
   width: 280px;
   height: 140px;
   background: rgb(230, 62, 62);
-  background: linear-gradient(300deg,  #FF7900 10%, #FF7900 100%);
+  background: linear-gradient(300deg,  var(--primary-color) 10%, var(--primary-color) 100%);
   border-radius: 100px / 50px;
   content: '';
   right: -200px;
@@ -379,6 +399,7 @@ hr.MuiDivider-root {
 .bgFace .webcam {
   position: absolute;
   transform: none;
+  height: 100%;
   object-fit: cover;
   z-index: -1;
   transform: scaleX(-1);
@@ -546,9 +567,9 @@ hr.MuiDivider-root {
 
 .bgDashboard .sidebar .MuiListItem-root.active .MuiButtonBase-root.MuiListItemButton-root {
   opacity: 1;
-  border-left: 4px solid #FF7900;
-  /* background: #FF7900; */
-  /* background: linear-gradient(90deg, #FF7900 0%, rgba(153, 153, 153, 0.1) 100%); */
+  border-left: 4px solid var(--primary-color);
+  /* background: var(--primary-color); */
+  /* background: linear-gradient(90deg, var(--primary-color) 0%, rgba(153, 153, 153, 0.1) 100%); */
   /* background: rgb(255, 201, 13); */
   /* background: linear-gradient(90deg, rgba(255, 201, 13, 0.1) 0%, rgba(153, 153, 153, 0.1) 100%); */
 }
@@ -597,7 +618,7 @@ hr.MuiDivider-root {
 }
 
 .tabView button.MuiTab-root.Mui-selected {
-  border-color: #FF7900;
+  border-color: var(--primary-color);
 }
 
 .imgGrid .MuiImageListItemBar-root {
@@ -816,7 +837,7 @@ h4.photoSubtitle,
 }
 
 .contentNav .MuiBox-root.active {
-  background-color: #FF7900
+  background-color: var(--primary-color)
 }
 
 .cartList img {

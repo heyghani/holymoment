@@ -233,24 +233,26 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
               }}
             >
               {props.children}
-              {isHomePage && (
-                <>
-                  <Image
-                    alt="btnOverlay"
-                    width={100}
-                    height={28}
-                    src={theme.assets.btnOverlay!}
-                    className="btnOverlay"
-                  />
-                  <Image
-                    alt="btnOverlay"
-                    width={100}
-                    height={28}
-                    src={theme.assets.btnOverlayMobile!}
-                    className="btnOverlayMobile"
-                  />
-                </>
-              )}
+              {isHomePage ||
+                theme.assets.btnOverlay ||
+                (theme.assets.btnOverlayMobile && (
+                  <>
+                    <Image
+                      alt="btnOverlay"
+                      width={100}
+                      height={28}
+                      src={theme.assets.btnOverlay!}
+                      className="btnOverlay"
+                    />
+                    <Image
+                      alt="btnOverlay"
+                      width={100}
+                      height={28}
+                      src={theme.assets.btnOverlayMobile!}
+                      className="btnOverlayMobile"
+                    />
+                  </>
+                ))}
             </Box>
           </Box>
         </Container>
