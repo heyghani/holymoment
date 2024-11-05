@@ -134,15 +134,26 @@ export const getUserMe = async (): Promise<IResponseHttp> => {
   }
 };
 
-export const getResultPhoto = async (page: number): Promise<IResponseHttp> => {
+export const getResultPhoto = async (
+  page: number | null = null,
+  outlet_ids: string | null = null
+): Promise<IResponseHttp> => {
   const session = await getLoginSession();
+  let params = {};
+  if (page) {
+    params.page = page;
+  }
+  if (outlet_ids) {
+    params.outlet_id = outlet_ids;
+  }
   try {
-    const response = await axiosClient.get(`/api/photos${page > 1 ? `?page=${page}` : ''}`, {
+    const response = await axiosClient.get(`/api/photos`, {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
         Authorization: `Bearer ${session?.session}`
-      }
+      },
+      params
     });
 
     const { status, data } = response;
@@ -172,6 +183,66 @@ export const getResultPhoto = async (page: number): Promise<IResponseHttp> => {
           total: data.meta.total
         }
       }
+    } as IResponseHttp;
+  } catch (error: any) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        isSuccess: false,
+        status,
+        message
+      } as IResponseHttp;
+    }
+
+    loggerUtils.error(`user, ${error}`);
+    return {
+      isSuccess: false,
+      status,
+      message,
+      data: {
+        inProgress: false
+      }
+    } as IResponseHttp;
+  }
+};
+
+export const getCountPhoto = async (outlet_ids: string): Promise<IResponseHttp> => {
+  const session = await getLoginSession();
+  try {
+    const response = await axiosClient.get(`/api/photos/count${`?outlet_id=${outlet_ids}`}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    if (status == 202) {
+      return {
+        data: {
+          inProgress: true
+        }
+      } as IResponseHttp;
+    }
+
+    return {
+      isSuccess: true,
+      status: status,
+      data: data
     } as IResponseHttp;
   } catch (error: any) {
     let status = 500;

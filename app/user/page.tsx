@@ -16,7 +16,7 @@ import {
   Typography,
   useTheme
 } from '@mui/material';
-import { Rectangle, ArrowRight, GridFour, ShoppingCart, CaretDown } from '@phosphor-icons/react';
+import { ArrowRight, ShoppingCart, CaretDown } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
 import { useRouter } from 'next/navigation';
 
@@ -39,6 +39,7 @@ import { fetchCurrentCart, setTotalCart } from '@/store/slices/cartSlice';
 import { updateNotification } from '@/store/slices/notificationSlice';
 import Switch from '@/components/form/Switch';
 import FilterOutlet from '@/components/pages/user/main/filterOutlet';
+import { fetchOutletLocation, fetchOutletPhotos, Outlet } from '@/store/slices/filterSlice';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -49,6 +50,8 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   const theme = useTheme();
   const dispatch = useAppDispatch();
   const { currentCart, totalCart, isLoading: isLoadingCart } = useSelector((state: RootState) => state.cart);
+  const { filterOutlet } = useSelector((state: RootState) => state.filter);
+  const [selectedItems, setSelectedItems] = React.useState<Outlet[]>([]);
 
   const [value, setValue] = React.useState(0);
   const handleChange = (newValue: number) => {
@@ -59,6 +62,52 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
 
   const openFilter = () => setIsOpen(true);
   const closeFilter = () => setIsOpen(false);
+
+  const submitFilter = async () => {
+    const outletIds = selectedItems.map(item => item.id).join(',');
+    setLoading(true);
+    setBottomList(false);
+    try {
+      let response;
+      let data;
+      do {
+        response = await resultPhotoService(null, outletIds);
+        data = response.data;
+
+        // Re-fetch if the response status is 202
+        if (data?.inProgress) {
+          // Wait for 15 seconds before re-fetching
+          await new Promise(resolve => setTimeout(resolve, 15000));
+        }
+      } while (data?.inProgress);
+
+      if (response.status == 200) {
+        setPageData({
+          image: data?.image?.image!,
+          page: data?.image?.page!,
+          lastPage: data?.image?.lastPage!,
+          total: data?.image?.total!
+        });
+      }
+    } catch (error: any) {
+      dispatch(
+        updateNotification({
+          show: true,
+          message: error.message || '',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
+    } finally {
+      setLoading(false);
+      if (!firstLoad) {
+        setFirstLoad(true);
+      }
+    }
+  };
 
   const [loading, setLoading] = React.useState<boolean>(true);
   const [firstLoad, setFirstLoad] = React.useState<boolean>(false);
@@ -72,6 +121,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   });
 
   const fetchData = async () => {
+    const outletIds = selectedItems.map(item => item.id).join(',');
     setLoading(true);
     try {
       const { page } = pageData;
@@ -80,7 +130,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       let data;
 
       do {
-        response = await resultPhotoService(nextPage);
+        response = await resultPhotoService(nextPage, outletIds);
         data = response.data;
 
         // Re-fetch if the response status is 202
@@ -143,7 +193,13 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
 
   React.useEffect(() => {
     dispatch(fetchCurrentCart());
+    dispatch(fetchOutletLocation());
   }, []);
+
+  React.useEffect(() => {
+    const outletIds = selectedItems.map(item => item.id).join(',');
+    dispatch(fetchOutletPhotos(outletIds));
+  }, [selectedItems]);
 
   const handleCart = async (param: { is_at_cart: boolean; photoId: number; is_paid_premium: boolean }) => {
     try {
@@ -249,7 +305,16 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         </button>
       </Stack>
       {/* Buttom Sheet */}
-      <FilterOutlet isOpen={isOpen} onClose={closeFilter} />
+      <FilterOutlet
+        data={filterOutlet?.outlets}
+        totalPhotos={filterOutlet?.photos!}
+        isLoading={filterOutlet?.isLoading}
+        selectedItems={selectedItems}
+        setSelectedItems={item => setSelectedItems(item)}
+        isOpen={isOpen}
+        onClose={closeFilter}
+        onSubmit={submitFilter}
+      />
       <Box position={'relative'} mb={4}>
         <ImageList
           variant="masonry"

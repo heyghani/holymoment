@@ -1,16 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { X, MagnifyingGlass } from '@phosphor-icons/react';
-import { Button, Checkbox } from '@mui/material';
+import { Button, Checkbox, CircularProgress } from '@mui/material';
+import { Outlet } from '@/store/slices/filterSlice';
+
 interface FilterOutletProps {
+  data?: Outlet[];
+  totalPhotos?: number | null;
+  selectedItems: Outlet[] | [];
+  setSelectedItems: (item: Outlet) => void;
   isOpen: boolean;
   onClose: () => void;
+  onSubmit: () => void;
+  isLoading?: boolean;
 }
 
-const FilterOutlet: React.FC<FilterOutletProps> = ({ isOpen, onClose }) => {
+const FilterOutlet: React.FC<FilterOutletProps> = ({
+  data,
+  totalPhotos,
+  isLoading,
+  selectedItems,
+  setSelectedItems,
+  isOpen,
+  onClose,
+  onSubmit
+}) => {
   const [isRendered, setIsRendered] = useState(false);
-  const [selectedItems, setSelectedItems] = useState<number[]>([]);
-
-  const items = [...Array(20)];
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     if (isOpen) {
@@ -25,18 +40,20 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({ isOpen, onClose }) => {
     setTimeout(onClose, 300);
   };
 
-  const handleCheckboxChange = (index: number) => {
+  const handleCheckboxChange = (item: Outlet) => {
     setSelectedItems(prevSelected =>
-      prevSelected.includes(index) ? prevSelected.filter(item => item !== index) : [...prevSelected, index]
+      prevSelected.includes(item) ? prevSelected.filter(val => val.id !== item.id) : [...prevSelected, item]
     );
   };
 
   const resetSelection = () => setSelectedItems([]);
 
   const confirmSelection = () => {
-    console.log('Selected items:', selectedItems);
+    onSubmit();
     handleClose();
   };
+
+  const filteredItems = data?.filter(item => item.name.toLowerCase().includes(searchTerm.toLowerCase()));
 
   return (
     <>
@@ -56,37 +73,49 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({ isOpen, onClose }) => {
               </button>
             </div>
 
+            {/* Search Input with Filtering */}
             <div className="relative my-4 bg-[#1E1E1E] rounded-lg">
               <MagnifyingGlass className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#B9B9B9] text-base sm:text-xl" />
               <input
                 type="text"
                 placeholder="Search for outlet"
                 className="pl-10 p-3 w-full placeholder:text-[#B9B9B9] focus:outline-none"
+                value={searchTerm}
+                onChange={e => setSearchTerm(e.target.value)} // Update search term on input change
               />
             </div>
 
+            {/* Scrollable Content with Checkboxes */}
             <div className="flex-1 overflow-y-auto">
               <ul className="space-y-3">
-                {items.map((_, index) => (
-                  <li
-                    key={index}
-                    className={`flex items-center p-3 border-b border-[#303030] ${index == items.length - 1 && 'border-b-0 !mb-[75px]'}`}
-                  >
-                    <label className="flex items-center space-x-3 cursor-pointer">
-                      <Checkbox
-                        sx={{
-                          '& .MuiSvgIcon-root': {
-                            fontSize: '1.2rem'
-                          },
-                          padding: '0'
-                        }}
-                        checked={selectedItems.includes(index)}
-                        onChange={() => handleCheckboxChange(index)}
-                      />
-                      <span className="text-white text-sm font-semibold">Item {index + 1}</span>
-                    </label>
-                  </li>
-                ))}
+                {filteredItems!.length > 0 ? (
+                  filteredItems?.map((item: Outlet, index) => (
+                    <li
+                      key={index}
+                      className={`flex items-center p-3 border-b border-[#303030] ${
+                        index === filteredItems.length - 1 && 'border-b-0'
+                      } ${index === filteredItems.length - 1 && selectedItems.length && '!mb-[75px]'}`}
+                    >
+                      <label className="flex items-center space-x-3 cursor-pointer">
+                        <Checkbox
+                          sx={{
+                            '& .MuiSvgIcon-root': {
+                              fontSize: '1.2rem'
+                            },
+                            padding: '0'
+                          }}
+                          checked={selectedItems.includes(item)}
+                          onChange={() => handleCheckboxChange(item)}
+                        />
+                        <span className="text-white text-sm font-semibold">{item.name}</span>
+                      </label>
+                    </li>
+                  ))
+                ) : (
+                  <p className={`text-white text-center py-4 mt-10 ${selectedItems.length && 'mb-36'}`}>
+                    No outlet found
+                  </p>
+                )}
               </ul>
             </div>
 
@@ -95,8 +124,13 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({ isOpen, onClose }) => {
                 <Button variant="outlined" className="btn" onClick={resetSelection}>
                   Reset
                 </Button>
-                <Button variant="contained" className="btn" onClick={confirmSelection}>
-                  Show 10 photos
+                <Button
+                  variant="contained"
+                  className="btn"
+                  disabled={isLoading || !totalPhotos}
+                  onClick={confirmSelection}
+                >
+                  {isLoading ? <CircularProgress size={20} /> : `Show ${totalPhotos} photos`}
                 </Button>
               </div>
             )}
