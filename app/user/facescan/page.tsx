@@ -53,7 +53,7 @@ const FaceScanPage = () => {
 
   if (!isWebGL2Available) {
     return <NotSupportComponent />;
-  } else if (isWebGL2Available && isRender && accessCamera === 'granted') {
+  } else if (true) {
     return <FaceCameraComponent isRetake={isRetake} />;
   } else if (isWebGL2Available && isRender && accessCamera === 'prompt') {
     return <FacePromptComponent />;

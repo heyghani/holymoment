@@ -16,6 +16,7 @@ import '../styles/responsive.css';
 import 'swiper/swiper-bundle.css';
 import 'react-datepicker/dist/react-datepicker.css';
 import '../styles/datepicker.css';
+import { CssBaseline } from '@mui/material';
 
 export const metadata: Metadata = {
   title: 'Holy Moment',
@@ -47,7 +48,10 @@ export default function RootLayout({
     <html lang="en" className={`${work_sans.variable} ${hanken_grotesk.variable}`}>
       <body>
         <StoreProvider>
-          <ThemeProvider theme={halloweenTheme}>{children}</ThemeProvider>
+          <ThemeProvider theme={defaultTheme}>
+            <CssBaseline />
+            {children}
+          </ThemeProvider>
           <SnackbarNotification />
         </StoreProvider>
       </body>

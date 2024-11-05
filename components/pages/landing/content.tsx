@@ -53,7 +53,7 @@ const ContentLandingComponent = () => {
               Already have Holywings apps account?{' '}
               <Typography
                 component={'span'}
-                sx={{ textDecoration: 'underline', color: theme.palette.secondary.main, fontSize: '14px' }}
+                sx={{ textDecoration: 'underline', color: theme.palette.primary.main, fontSize: '14px' }}
               >
                 Sign In
               </Typography>
