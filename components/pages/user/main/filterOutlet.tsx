@@ -126,7 +126,7 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({
                 </Button>
                 <Button
                   variant="contained"
-                  className="btn"
+                  className="btn text-nowrap"
                   disabled={isLoading || !totalPhotos}
                   onClick={confirmSelection}
                 >
