@@ -98,17 +98,15 @@
   .bgCarousel .swiper-slide .mobile {
     display: block;
     width: 100%;
-    height: 65vh;
+    height: 60vh !important;
     object-fit: fill;
   }
 
   .bgCarousel .swiper-wrapper::after {
     background: linear-gradient(0deg, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
     right: 0;
-    top: auto;
-    bottom: 0;
+    top: 10vh;
     width: 100vw;
-    height: 50vh;
   }
   
   .bgCarousel .contentWrapper h2 {
