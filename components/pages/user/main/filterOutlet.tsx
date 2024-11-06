@@ -26,6 +26,7 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({
 }) => {
   const [isRendered, setIsRendered] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -34,6 +35,22 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({
       setTimeout(() => setIsRendered(false), 300);
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.visualViewport && window.visualViewport.height < window.innerHeight) {
+        setKeyboardOpen(true);
+      } else {
+        setKeyboardOpen(false);
+      }
+    };
+
+    window.visualViewport?.addEventListener('resize', handleResize);
+
+    return () => {
+      window.visualViewport?.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   const handleClose = () => {
     setIsRendered(false);
@@ -63,7 +80,7 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({
             onClick={e => e.stopPropagation()}
             className={`filter-card ${
               isRendered ? 'translate-y-0 sm:scale-100' : 'translate-y-full sm:scale-95 sm:opacity-0'
-            }`}
+            } ease-out duration-200 z-10 ${keyboardOpen ? 'transform -translate-y-2' : 'transform translate-y-0'}`}
             style={{ maxHeight: '50vh' }}
           >
             <div className="flex items-center justify-between">
@@ -74,7 +91,7 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({
             </div>
 
             {/* Search Input with Filtering */}
-            <div className="relative my-4 bg-[#1E1E1E] rounded-lg">
+            <div className={`relative my-4 bg-[#1E1E1E] rounded-lg`}>
               <MagnifyingGlass className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#B9B9B9] text-base sm:text-xl" />
               <input
                 type="text"
@@ -119,7 +136,7 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({
               </ul>
             </div>
 
-            {selectedItems.length > 0 && (
+            {selectedItems.length > 0 && !keyboardOpen && (
               <div className="btn-filter-wrapper">
                 <Button variant="outlined" className="btn" onClick={resetSelection}>
                   Reset
