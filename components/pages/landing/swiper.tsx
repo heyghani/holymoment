@@ -13,7 +13,8 @@ import 'swiper/css/pagination';
 interface SwiperComponentProps {}
 
 const Images = [
-  '/assets/background/landing1.jpeg'
+  '/assets/background/bg-default.png',
+  '/assets/background/bg-default-mobile.png'
   // '/assets/background/landing2.jpeg',
   // '/assets/background/landing3.jpeg'
 ];
@@ -31,11 +32,26 @@ const SwiperComponent: React.FC<SwiperComponentProps> = () => {
       pagination={true}
       modules={[EffectFade, Autoplay, Pagination]}
     >
-      {Images.map(item => (
-        <SwiperSlide key={item}>
-          <Image src={item} alt="" fill style={{ opacity: 0.6 }} objectPosition="-20vw center" objectFit="cover" />
-        </SwiperSlide>
-      ))}
+      <SwiperSlide>
+        <Image
+          src={Images[0]}
+          alt=""
+          fill
+          style={{ opacity: 0.6 }}
+          objectPosition="-20vw center"
+          objectFit="cover"
+          className="desktop"
+        />
+        <Image
+          src={Images[1]}
+          alt=""
+          fill
+          style={{ opacity: 0.6 }}
+          objectPosition="-20vw center"
+          objectFit="cover"
+          className="mobile"
+        />
+      </SwiperSlide>
 
       {/* <SwiperSlide>
         <video loop autoPlay muted playsInline className="desktop">

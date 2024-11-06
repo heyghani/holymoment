@@ -233,7 +233,7 @@ hr.MuiDivider-root {
   position: relative;
 }
 
-/* .bgCarousel .swiper-wrapper::after {
+.bgCarousel .swiper-wrapper::after {
   content: '';
   width: 50vw;
   height: 100vh;
@@ -256,7 +256,7 @@ hr.MuiDivider-root {
   bottom: -20vh;
   z-index: 0;
   filter: blur(60px);
-} */
+}
 
 .bgCarousel .swiper-pagination.swiper-pagination-bullets.swiper-pagination-horizontal {
   width: 50%;
@@ -285,7 +285,6 @@ hr.MuiDivider-root {
   display: block;
   width: 100%;
   height: 100vh;
-  object-fit: fill;
 }
 
 .bgCarousel .swiper-slide .mobile {
