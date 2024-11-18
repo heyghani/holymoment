@@ -31,6 +31,8 @@ interface SidebarMobileComponentProps {
 
 const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, signOut, accSetting, showRetake }) => {
   const { totalCart } = useSelector((state: RootState) => state.cart);
+  const isHolywingsApp = window.navigator.userAgent.includes('Holywings');
+
   const pathname = usePathname();
   const router = useRouter();
   const theme = useTheme();
@@ -98,20 +100,22 @@ const SidebarMobileComponent: React.FC<SidebarMobileComponentProps> = ({ user, s
         <List className="menuList">{menuItems.map(item => renderMenuItem(item.text, item.icon, item.path))}</List>
       </Box>
 
-      <Button
-        color="primary"
-        variant="contained"
-        className="btn btnPrimary"
-        onClick={async () => {
-          localStorageUtils.remove('cartPhotos');
-          localStorageUtils.remove('promo_code');
-          localStorageUtils.clear();
-          await signOut();
-        }}
-        startIcon={<SignOut size={24} />}
-      >
-        Logout
-      </Button>
+      {!isHolywingsApp && (
+        <Button
+          color="primary"
+          variant="contained"
+          className="btn btnPrimary"
+          onClick={async () => {
+            localStorageUtils.remove('cartPhotos');
+            localStorageUtils.remove('promo_code');
+            localStorageUtils.clear();
+            await signOut();
+          }}
+          startIcon={<SignOut size={24} />}
+        >
+          Logout
+        </Button>
+      )}
     </Stack>
   );
 };

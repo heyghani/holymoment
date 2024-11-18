@@ -46,6 +46,8 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accS
   const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const isHolywingsApp = window.navigator.userAgent.includes('Holywings');
+
   const open = Boolean(anchorEl);
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
@@ -153,19 +155,21 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accS
             }
           }}
         >
-          <MenuItem
-            onClick={() => {
-              localStorageUtils.remove('cartPhotos');
-              localStorageUtils.remove('promo_code');
-              localStorageUtils.clear();
-              signOut();
-            }}
-            sx={{ paddingY: '10px' }}
-          >
-            <Button className="btnMenu" startIcon={<SignOut size={24} />}>
-              Logout
-            </Button>
-          </MenuItem>
+          {!isHolywingsApp && (
+            <MenuItem
+              onClick={() => {
+                localStorageUtils.remove('cartPhotos');
+                localStorageUtils.remove('promo_code');
+                localStorageUtils.clear();
+                signOut();
+              }}
+              sx={{ paddingY: '10px' }}
+            >
+              <Button className="btnMenu" startIcon={<SignOut size={24} />}>
+                Logout
+              </Button>
+            </MenuItem>
+          )}
           <MenuItem onClick={showRetake} sx={{ paddingY: '10px' }}>
             <Button className="btnMenu" startIcon={<UserFocus size={24} />}>
               Retake Selfie
