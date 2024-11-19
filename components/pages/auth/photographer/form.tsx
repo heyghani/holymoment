@@ -19,9 +19,11 @@ import { signInPhotgrapherSchema } from '@/libs/validations';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { useAppDispatch } from '@/store';
 import { updateNotification } from '@/store/slices/notificationSlice';
+import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 
 const FormLoginPhotographer = () => {
   const dispatch = useAppDispatch();
+  const { executeRecaptcha } = useGoogleReCaptcha();
   const router = useRouter();
 
   const [showPassword, setShowPassword] = React.useState<boolean>(false);
@@ -34,7 +36,20 @@ const FormLoginPhotographer = () => {
     validationSchema: signInPhotgrapherSchema(),
     onSubmit: async payload => {
       const nextRoute = '/photographer';
-      const res = await signInPhotographerService(payload);
+      if (!executeRecaptcha) {
+        console.log('Not available to execute recaptcha');
+        return;
+      }
+
+      const gRecaptchaToken = await executeRecaptcha('login');
+
+      const data = {
+        username: payload.username,
+        password: payload.password,
+        'g-recaptcha-response': gRecaptchaToken
+      };
+
+      const res = await signInPhotographerService(data);
       if (res.isSuccess) {
         router.push(nextRoute);
       }

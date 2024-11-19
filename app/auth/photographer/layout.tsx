@@ -1,4 +1,5 @@
 // import modules
+import GoogleReCaptchaWrapper from '@/components/layouts/GoogleRecaptchaWrapper';
 import { Container } from '@mui/material';
 
 interface AuthLayoutPageProps {
@@ -8,7 +9,7 @@ interface AuthLayoutPageProps {
 const AuthLayout: React.FC<AuthLayoutPageProps> = props => {
   return (
     <Container className="bgFull" maxWidth={false} sx={{ p: '0 !important' }}>
-      {props.children}
+      <GoogleReCaptchaWrapper>{props.children}</GoogleReCaptchaWrapper>
     </Container>
   );
 };
