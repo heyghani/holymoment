@@ -26,10 +26,12 @@ import { phoneNumberUtils } from '@/utils';
 import { updateNotification } from '@/store/slices/notificationSlice';
 import { useAppDispatch } from '@/store';
 import { updateLoginOTP } from '@/store/slices/loginOtpSlice';
+import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 
 const FormSignIn = () => {
   const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
+  const { executeRecaptcha } = useGoogleReCaptcha();
   const router = useRouter();
 
   let userAgent = '';
@@ -48,7 +50,18 @@ const FormSignIn = () => {
       const nextRoute = '/auth/user/verification';
       const validatePhone = phoneNumberUtils(payload.phone_number);
       const phoneNumber = `+${payload.country_code}${validatePhone}`;
-      const res = await verificationService({ phone_number: phoneNumber }, navigator.userAgent);
+
+      if (!executeRecaptcha) {
+        console.log('Not available to execute recaptcha');
+        return;
+      }
+
+      const gRecaptchaToken = await executeRecaptcha('login');
+
+      const res = await verificationService(
+        { phone_number: phoneNumber, 'g-recaptcha-response': gRecaptchaToken },
+        navigator.userAgent
+      );
       if (res.isSuccess) {
         captureEvent('Phone Number', {
           'Phone Number': phoneNumber,

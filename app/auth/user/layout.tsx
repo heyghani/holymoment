@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import { Box, Container, Typography } from '@mui/material';
 import { ENVIRONTMENT } from '@/libs/common/constant';
-
+import GoogleReCaptchaWrapper from '@/components/layouts/GoogleRecaptchaWrapper';
 interface AuthLayoutPageProps {
   children: React.ReactNode;
 }
@@ -62,7 +62,7 @@ const AuthLayout: React.FC<AuthLayoutPageProps> = props => {
           objectFit="cover"
         />
       </Box>
-      {props.children}
+      <GoogleReCaptchaWrapper>{props.children}</GoogleReCaptchaWrapper>
     </Container>
   );
 };

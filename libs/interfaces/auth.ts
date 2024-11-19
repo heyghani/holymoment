@@ -14,9 +14,11 @@ export interface ISignInToken {
 
 export interface IVerificationOTP {
   phone_number: string;
+  'g-recaptcha-response': string;
 }
 
 export interface ISignInPhotographer {
   username: string;
   password: string;
+  'g-recaptcha-response': string;
 }
