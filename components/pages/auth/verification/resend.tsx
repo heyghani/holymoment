@@ -46,13 +46,13 @@ const ResendCode = ({
       phone_number: phoneNumber
     };
 
-    await verificationService(body, userAgent);
+    const response = await verificationService(body, userAgent);
 
     dispatch(
       updateNotification({
         show: true,
-        message: `We have resent you the OTP for verification.`,
-        type: 'success',
+        message: response.message || '',
+        type: response.isSuccess ? 'success' : 'error',
         position: {
           vertical: 'top',
           horizontal: 'center'
