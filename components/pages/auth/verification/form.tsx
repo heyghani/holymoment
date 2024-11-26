@@ -128,7 +128,7 @@ const FormOTP = () => {
         >
           Continue
         </Button>
-        <ResendCode resendTime={30} phoneNumber={loginOtp.phone_number} userAgent={userAgent} />
+        <ResendCode resendTime={60} phoneNumber={loginOtp.phone_number} userAgent={userAgent} />
       </Form>
     </FormikProvider>
   );
