@@ -4,17 +4,17 @@
 
 @layer components {
   .btn-outlet {
-    @apply flex items-center justify-center gap-2 sm:p-4 py-2 px-3 font-semibold text-white sm:text-sm text-xs border border-[#B9B9B9] rounded-full
+    @apply flex items-center justify-center gap-2 sm:p-4 py-2 px-3 font-semibold text-white sm:text-sm text-xs border border-[#B9B9B9] rounded-full;
   }
   .backdrop-filter {
-    @apply fixed inset-0 bg-black/80 z-10 flex items-end sm:items-center justify-center transition-opacity duration-300
+    @apply fixed inset-0 bg-black/80 z-10 flex items-end sm:items-center justify-center transition-opacity duration-300;
   }
   .filter-card {
-    @apply transform transition-transform duration-300 bg-[#111111] w-full h-1/2 sm:max-w-md md:max-w-lg p-6 rounded-t-[20px] sm:rounded-[20px] flex flex-col
+    @apply transform transition-transform duration-300 bg-[#111111] w-full h-1/2 sm:max-w-md md:max-w-lg p-6 rounded-t-[20px] sm:rounded-[20px] flex flex-col;
   }
 
   .btn-filter-wrapper {
-    @apply fixed w-full bottom-0 left-0 p-6 flex gap-4 items-center justify-between bg-[#111111] border-t border-t-[#303030]
+    @apply fixed w-full bottom-0 left-0 p-6 flex gap-4 items-center justify-between bg-[#111111] border-t border-t-[#303030];
   }
 
   .btn-filter-wrapper .btn.MuiButton-outlined {
@@ -37,7 +37,7 @@
   background: #ff0000;
 }
 
-html{
+html {
   scroll-behavior: smooth;
 }
 
@@ -51,7 +51,7 @@ body {
   color: rgb(var(--foreground-rgb));
   background: #000000;
 }
-::-webkit-scrollbar-thumb{
+::-webkit-scrollbar-thumb {
   background-color: transparent;
 }
 input,
@@ -151,7 +151,7 @@ h6 {
   width: 280px;
   height: 140px;
   background: rgb(230, 62, 62);
-  background: linear-gradient(300deg,  var(--primary-color) 10%, var(--primary-color) 100%);
+  background: linear-gradient(300deg, var(--primary-color) 10%, var(--primary-color) 100%);
   border-radius: 100px / 50px;
   content: '';
   right: -200px;
@@ -159,7 +159,7 @@ h6 {
   position: absolute;
   filter: blur(60px);
   transform: rotate(40deg);
-  opacity: 0.50;
+  opacity: 0.5;
 }
 
 h1,
@@ -291,7 +291,6 @@ hr.MuiDivider-root {
   display: none;
 }
 
-
 .bgCarousel .contentWrapper {
   position: absolute;
   width: 100vw;
@@ -350,7 +349,7 @@ hr.MuiDivider-root {
 }
 
 .textfield .MuiInput-underline::before {
-  border-bottom: 1px solid #B9B9B9;
+  border-bottom: 1px solid #b9b9b9;
 }
 
 .textfield .MuiInput-underline input {
@@ -381,6 +380,10 @@ hr.MuiDivider-root {
   background-color: transparent;
   border: none;
   border-bottom: 2px solid #ffffff40;
+}
+
+.otp-error > div input {
+  border-bottom: 2px solid #d30b0b;
 }
 
 .otpWrapper > div input:focus-visible {
@@ -500,7 +503,6 @@ hr.MuiDivider-root {
   align-items: center;
   flex-direction: row;
 }
-
 
 .bgFace .bottom .btnWrapper button {
   margin-top: 0 !important;
@@ -625,7 +627,7 @@ hr.MuiDivider-root {
   align-items: flex-start;
   background-color: transparent;
 }
-.imgGrid .MuiImageListItemBar-titleWrap  {
+.imgGrid .MuiImageListItemBar-titleWrap {
   padding: 0;
 }
 
@@ -658,7 +660,7 @@ h4.photoSubtitle,
 }
 
 .btnAddCart {
-  border: 1px solid #1E1E1E;
+  border: 1px solid #1e1e1e;
   font-weight: 400;
   padding: 0 6px;
   flex-direction: row-reverse;
@@ -673,8 +675,8 @@ h4.photoSubtitle,
   padding: 0 6px;
   flex-direction: row-reverse;
   gap: 5px;
-  color: #FF470D;
-  background-color: #FF470D66;
+  color: #ff470d;
+  background-color: #ff470d66;
   backdrop-filter: blur(12px);
   position: absolute;
   right: 0;
@@ -682,11 +684,10 @@ h4.photoSubtitle,
 }
 
 .btnDelete:hover {
-  background-color: #FF470D70;
-
+  background-color: #ff470d70;
 }
 
-.btnDelete.hide{
+.btnDelete.hide {
   display: none;
 }
 
@@ -697,20 +698,20 @@ h4.photoSubtitle,
 .btnAddCart svg.MuiChip-icon {
   margin-left: 0;
   margin-right: 0;
-  color: #1E1E1E;
+  color: #1e1e1e;
 }
 
 .btnAddCart .MuiChip-label {
   padding: 0;
-  color: #1E1E1E;
+  color: #1e1e1e;
 }
 
 .btnAddCart.hide .MuiChip-label {
   display: none;
 }
 
-.rowFixed, 
-  .btn.MuiButton-contained.btnCart {
+.rowFixed,
+.btn.MuiButton-contained.btnCart {
   display: flex;
   justify-content: space-between;
   position: fixed;
@@ -731,15 +732,14 @@ h4.photoSubtitle,
 }
 .btnOverlayMobile {
   display: none;
-  
 }
 
-.btnBlur{
+.btnBlur {
   position: relative;
 }
 
-.btnBlur:before{
-  content: "";
+.btnBlur:before {
+  content: '';
   position: absolute;
   left: 0;
   width: 100%;
@@ -749,8 +749,6 @@ h4.photoSubtitle,
   border-radius: 50px;
   z-index: -1;
 }
-
-
 
 .btnText.MuiButtonBase-root.MuiButton-root {
   text-transform: none;
@@ -836,7 +834,7 @@ h4.photoSubtitle,
 }
 
 .contentNav .MuiBox-root.active {
-  background-color: var(--primary-color)
+  background-color: var(--primary-color);
 }
 
 .cartList img {
@@ -1005,8 +1003,7 @@ h4.photoSubtitle,
   margin-top: 400px;
 }
 
-
-.withBorder{
+.withBorder {
   background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='12' ry='12' stroke='%23333' stroke-width='2' stroke-dasharray='16' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
   border-radius: 12px;
   width: 100%;
@@ -1023,55 +1020,53 @@ h4.photoSubtitle,
   text-transform: inherit;
 }
 
-.MuiInputBase-input.MuiInput-input{
+.MuiInputBase-input.MuiInput-input {
   padding: 15px 0;
   font-size: 14px;
 }
 
-.overflowSlide{
+.overflowSlide {
   overflow: auto;
   width: calc(100% + 60px);
 }
 
-.overflowBackground{
+.overflowBackground {
   z-index: 1;
-    position: absolute;
-    right: -5vw;
-    top: 0;
-    width: 100%;
-    height: 400px;
-    background: rgb(0,0,0);
-    background: linear-gradient(270deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 50%);
-
+  position: absolute;
+  right: -5vw;
+  top: 0;
+  width: 100%;
+  height: 400px;
+  background: rgb(0, 0, 0);
+  background: linear-gradient(270deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
 }
 
-.modalDiscount .btnDelete.MuiButtonBase-root.MuiChip-root{
+.modalDiscount .btnDelete.MuiButtonBase-root.MuiChip-root {
   position: relative;
 }
 
-.modalDiscount .MuiDialog-paper .btnRemoveDiscount{
- background-color: #002C14;
- border-radius: 20px;
-
+.modalDiscount .MuiDialog-paper .btnRemoveDiscount {
+  background-color: #002c14;
+  border-radius: 20px;
 }
 
-.modalDiscount .MuiDialog-paper .btnRemoveDiscount .btnDiscount.btnContent.withBg{
-  background: rgb(0,177,79);
-  background: linear-gradient(0deg, rgba(0,177,79,0.2) 0%, rgba(0,177,79,0) 100%);
-  border: 2px solid #002C14;
+.modalDiscount .MuiDialog-paper .btnRemoveDiscount .btnDiscount.btnContent.withBg {
+  background: rgb(0, 177, 79);
+  background: linear-gradient(0deg, rgba(0, 177, 79, 0.2) 0%, rgba(0, 177, 79, 0) 100%);
+  border: 2px solid #002c14;
   box-shadow: none;
   position: relative;
   border-radius: 20px;
 }
 
-.stickyParent{
+.stickyParent {
   height: 100vh;
   overflow: auto;
 }
 
-.stickyParent .card, .cardComponent{
+.stickyParent .card,
+.cardComponent {
   position: sticky;
   top: 60px;
   height: fit-content;
 }
-

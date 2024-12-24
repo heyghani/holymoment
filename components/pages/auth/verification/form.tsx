@@ -26,8 +26,9 @@ import { updateNotification } from '@/store/slices/notificationSlice';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store/rootReducer';
 import { platform } from 'os';
+import ModalWrongOTP from './modalCooldown';
 
-const maxAttempt = 5;
+const maxAttempt = 6;
 const FormOTP = () => {
   const dispatch = useAppDispatch();
   const { loginOtp } = useSelector((state: RootState) => state);
@@ -39,7 +40,10 @@ const FormOTP = () => {
     userAgent = navigator.userAgent;
   }, []);
 
+  const [showModalError, setShowModalError] = React.useState<boolean>(false);
   const [limit, setLimit] = React.useState<number>(0);
+  const [isError, setIsError] = React.useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = React.useState<string>('');
 
   const addLimit = () => {
     setLimit(limit + 1);
@@ -52,16 +56,28 @@ const FormOTP = () => {
     },
     validationSchema: signInSchema,
     onSubmit: async payload => {
+      setIsError(false);
       const res = await signInService(payload, navigator.userAgent);
       let message: string = '';
-
       if (!res.isSuccess) {
+        setIsError(true);
+        if (res.code == 'too_much_attempts') {
+          setShowModalError(true);
+          setErrorMsg(res.message);
+        }
         if (res.code == '2') {
           message = res.message;
           router.push('/auth/user/signin');
         }
         if (limit < maxAttempt - 1 && res.code == '1') {
           message = `OTP is incorrect, you have ${maxAttempt - (limit + 1)} attempt`;
+          setErrorMsg(`Whoops! That doesn’t seem right. You can try ${maxAttempt - (limit + 1)} more times.`);
+        }
+        if (res.code == '40') {
+          message = res.message;
+          setErrorMsg(`Whoops! That doesn’t seem right. You can try ${maxAttempt - (limit + 1)} more times.`);
+        } else {
+          message = res.message;
         }
         addLimit();
       }
@@ -88,15 +104,20 @@ const FormOTP = () => {
     }
   });
 
-  React.useEffect(() => {
-    if (!loginOtp.phone_number || loginOtp.phone_number === '' || maxAttempt === limit) {
-      router.push('/auth/user/signin');
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loginOtp.phone_number, limit]);
+  // React.useEffect(() => {
+  //   if (!loginOtp.phone_number || loginOtp.phone_number === '' || maxAttempt === limit) {
+  //     setShowModalError(true);
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [loginOtp.phone_number, limit]);
 
   return (
     <FormikProvider value={formik}>
+      <ModalWrongOTP
+        open={showModalError}
+        onClose={() => setShowModalError(false)}
+        mobileNumber={loginOtp.phone_number}
+      />
       <Box>
         <Stack flexDirection="column" nextjs-14className="header" spacing={1}>
           <Link mb={0.5} onClick={() => router.back()} className="linkBack">
@@ -108,7 +129,7 @@ const FormOTP = () => {
         <p>Please enter the 6 digit OTP we sent to your Whatsapp {loginOtp.phone_number}</p>
       </Box>
       <Form>
-        <Box className="otpWrapper">
+        <Box className={`otpWrapper ${isError && 'otp-error'}`}>
           <OtpInput
             value={formik.values.confirmation_code}
             onChange={value => formik.setFieldValue('confirmation_code', value)}
@@ -116,6 +137,7 @@ const FormOTP = () => {
             inputType={'tel'}
             renderInput={props => <input {...props} />}
           />
+          {isError && <p className="text-[#d30b0b] font-normal text-xs my-3 text-center">{errorMsg}</p>}
         </Box>
 
         <Button

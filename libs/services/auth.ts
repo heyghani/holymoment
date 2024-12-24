@@ -31,6 +31,8 @@ export const postVerification = async (body: IVerificationOTP, userAgent: string
 
     const { status, data } = response;
 
+    console.log(data);
+
     if (status >= 400 || !response) {
       throw new Error(data?.data?.message || 'Oops! Something went wrong');
     }
@@ -41,6 +43,7 @@ export const postVerification = async (body: IVerificationOTP, userAgent: string
       message: 'Please verify your phone number we just sent a code via WhatsApp.'
     } as IResponseHttp;
   } catch (error: any) {
+    console.log(error.response);
     let status = 500;
     let message = 'Oops! Something went wrong';
 
@@ -131,6 +134,8 @@ export const postSignIn = async (body: ISignIn, userAgent: string): Promise<IRes
       type: type
     });
 
+    console.log('ini data', data);
+
     return {
       isSuccess: true,
       status: status,
@@ -140,6 +145,7 @@ export const postSignIn = async (body: ISignIn, userAgent: string): Promise<IRes
       }
     } as IResponseHttp;
   } catch (error: any) {
+    console.log(error.response);
     let status = 500;
     let message = 'Oops! Something went wrong';
 
