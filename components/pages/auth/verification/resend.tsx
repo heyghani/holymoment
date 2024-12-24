@@ -21,9 +21,9 @@ const ResendCode = ({
   const dispatch = useAppDispatch();
   const router = useRouter();
   const [counter, setCounter] = React.useState(resendTime);
-  const [canResend, setCanResend] = React.useState(false);
-
-  console.log(userAgent, 'User Agent');
+  const [canResend, setCanResend] = React.useState(true);
+  const [resendCount, setResendCount] = React.useState(0);
+  const maxResendCount = 3;
 
   React.useEffect(() => {
     if (counter > 0) {
@@ -36,6 +36,12 @@ const ResendCode = ({
     }
   }, [counter]);
 
+  React.useEffect(() => {
+    if (resendCount == maxResendCount) {
+      setCanResend(false);
+    }
+  }, [resendCount]);
+
   const handleResend = async () => {
     if (!phoneNumber) {
       router.back();
@@ -47,7 +53,7 @@ const ResendCode = ({
     };
 
     const response = await verificationService(body, userAgent);
-
+    setResendCount(prev => prev + 1);
     dispatch(
       updateNotification({
         show: true,
@@ -72,7 +78,7 @@ const ResendCode = ({
 
   return (
     <p className="label" style={{ textAlign: 'center' }}>
-      Didn’t get your code?{' '}
+      Didn’t get your code? ({resendCount}/3){' '}
       {canResend ? (
         <Link onClick={handleResend} color="primary">
           Resend

@@ -87,7 +87,8 @@
     bottom: 115px;
   }
 
-  .bgCarousel .swiper-slide img, video {
+  .bgCarousel .swiper-slide img,
+  video {
     object-position: center center !important;
   }
 
@@ -108,7 +109,7 @@
     top: 10vh;
     width: 100vw;
   }
-  
+
   .bgCarousel .contentWrapper h2 {
     font-size: 32px;
     line-height: 38px;
@@ -174,7 +175,7 @@
   }
   .bgFull .backdrop .content p {
     font-size: 14px;
-    color: #B9B9B9;
+    color: #b9b9b9;
   }
 
   .bgFull .cardComponent svg {
@@ -205,12 +206,11 @@
     height: 320px;
   }
 
-  .bgFace2 h2{
+  .bgFace2 h2 {
     font-size: 32px;
     line-height: normal;
     margin-bottom: 20px !important;
   }
-
 
   .bgDashboard header.MuiAppBar-root .MuiToolbar-root {
     justify-content: space-between;
@@ -244,7 +244,6 @@
     width: 88%;
     right: auto;
     left: auto;
-
   }
 
   .btnOverlay {
@@ -268,12 +267,10 @@
     height: calc(100% - 50px);
   }
 
-
   .btnProfile,
   .btnContent {
     width: 100%;
   }
-
 
   .menuList .MuiListItemButton-root {
     padding: 10px 0px;
@@ -305,68 +302,67 @@
     max-width: 100vw;
   }
 
-
-  .cartList, .cartSelect {
-    gap: 15px;  
+  .cartList,
+  .cartSelect {
+    gap: 15px;
   }
 
-  .cartSelect .MuiCheckbox-root, 
-    .cartList .MuiCheckbox-root{
+  .cartSelect .MuiCheckbox-root,
+  .cartList .MuiCheckbox-root {
     padding: 0px;
   }
 
-  .cartListDetail{
+  .cartListDetail {
     max-width: 50%;
   }
 
   .cartListDetail .MuiTypography-root,
-    .cartListDetail .MuiSelect-select{
+  .cartListDetail .MuiSelect-select {
     font-size: 14px !important;
   }
 
-  .checkoutCard{
+  .checkoutCard {
     position: fixed;
     width: calc(100% + 45px);
     margin-left: -25px;
     bottom: 0;
   }
 
-  .checkoutCard .cardComponent{
+  .checkoutCard .cardComponent {
     flex-direction: row;
     justify-content: space-between;
     border-radius: 0;
   }
 
-  .checkoutCard .cardComponent .MuiStack-root{
+  .checkoutCard .cardComponent .MuiStack-root {
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
     margin-top: 0;
   }
 
-  .checkoutCard .cardComponent button.MuiButton-root{
+  .checkoutCard .cardComponent button.MuiButton-root {
     margin-top: 0;
   }
 
-  .checkoutCard p{
+  .checkoutCard p {
     font-size: 12px;
   }
 
-
-  .checkoutCard .MuiButton-root{
+  .checkoutCard .MuiButton-root {
     width: fit-content;
   }
 
-  .checkoutCard h3{
+  .checkoutCard h3 {
     font-size: 16px;
   }
 
-  .cartComponent .MuiGrid-root>.MuiGrid-item{
+  .cartComponent .MuiGrid-root > .MuiGrid-item {
     /* padding-left: 32px; */
     max-width: 100%;
   }
 
-  .btnCheckoutMobile{
+  .btnCheckoutMobile {
     display: flex !important;
     position: fixed;
     width: 100%;
@@ -379,45 +375,45 @@
     z-index: 3;
   }
 
-  .btnCheckoutMobile button.MuiButton-root{
+  .btnCheckoutMobile button.MuiButton-root {
     width: fit-content;
   }
 
-  .summaryCard.MuiGrid-root.MuiGrid-item{
+  .summaryCard.MuiGrid-root.MuiGrid-item {
     /* padding-left: 0;
     margin-left: 15px; */
     margin-bottom: 90px;
   }
 
-  .summaryCard .cardComponent{
+  .summaryCard .cardComponent {
     border-radius: 0;
     padding: 0;
     border: none;
     background: transparent;
   }
 
-  .paymentGrid .MuiGrid-root{
+  .paymentGrid .MuiGrid-root {
     width: calc(100% + 10px);
   }
 
-  .bgDashboard .conditinalContent h4{
+  .bgDashboard .conditinalContent h4 {
     /* font-size: 32px;
     text-transform: uppercase; */
     margin-top: 40px;
     font-size: 16px;
   }
 
-  .bgDashboard .conditinalContent .btn.MuiButton-contained{
+  .bgDashboard .conditinalContent .btn.MuiButton-contained {
     min-width: 100%;
   }
 
-  .cardMobile{
+  .cardMobile {
     padding: 0;
     background: transparent;
     height: auto;
   }
 
-  .btnMobileWrap{
+  .btnMobileWrap {
     position: fixed;
     width: 100%;
     left: 0;
@@ -427,139 +423,131 @@
     z-index: 10;
   }
 
-  .downloadPage h3{
+  .downloadPage h3 {
     font-size: 14px;
   }
 
-
-  .downloadPage .imgGrid .MuiImageListItemBar-title h3{
+  .downloadPage .imgGrid .MuiImageListItemBar-title h3 {
     font-size: 12px;
-  font-family: var(--font-work-sans) !important;
+    font-family: var(--font-work-sans) !important;
   }
 
-  .downloadPage h4{
+  .downloadPage h4 {
     font-size: 12px;
-  font-family: var(--font-work-sans) !important;
-
+    font-family: var(--font-work-sans) !important;
   }
 
-  .downloadPage .btn.MuiButton-contained, 
+  .downloadPage .btn.MuiButton-contained,
   .downloadPage .btn.MuiButton-outlined {
     font-size: 12px;
     padding: 24px 16px 24px 16px;
     height: 35px;
-  font-family: var(--font-work-sans) !important;
-
+    font-family: var(--font-work-sans) !important;
   }
 
-  .downloadPage .linkBack.MuiLink-root span{
+  .downloadPage .linkBack.MuiLink-root span {
     font-size: 12px;
   }
 
-  .btnHelp h4{
+  .btnHelp h4 {
     font-size: 14px;
   }
 
-  .btnHelp p{
+  .btnHelp p {
     font-size: 12px !important;
     text-align: left;
   }
 
-  .privacyContent h1{
+  .privacyContent h1 {
     font-size: 18px;
     line-height: 32px;
   }
 
-  .privacyContent h6{
+  .privacyContent h6 {
     font-size: 14px;
   }
-  
 
-  .privacyContent p, .privacyContent li{
+  .privacyContent p,
+  .privacyContent li {
     font-size: 14px !important;
     line-height: 24px;
   }
 
-  .reportPage .MuiCheckbox-root{
+  .reportPage .MuiCheckbox-root {
     padding: 0;
   }
 
-
-  .notificationPage h4{
+  .notificationPage h4 {
     font-size: 12px;
   }
 
-  .notificationPage h6{
+  .notificationPage h6 {
     font-size: 10px;
     text-align: right;
   }
 
-  .notificationPage svg{
+  .notificationPage svg {
     width: 18px;
     height: 18px;
   }
 
-  .notifPage.withImg{
+  .notifPage.withImg {
     position: inherit;
   }
 
-  .notifPage.withImg .imgWrap{
+  .notifPage.withImg .imgWrap {
     top: 0;
   }
 
-  .notificationPage .btnNotif .btnContent{
-
+  .notificationPage .btnNotif .btnContent {
   }
 
-
-  .paymentPage .btnContent{
+  .paymentPage .btnContent {
     padding: 15px;
   }
 
-  .paymentPage .btnContent .MuiCheckbox-root{
+  .paymentPage .btnContent .MuiCheckbox-root {
     padding: 0;
   }
 
-  .paymentPage .btnContent svg{
+  .paymentPage .btnContent svg {
     width: 24px;
     height: 24px;
   }
 
-
-  .paymentPage .btnContent p{
+  .paymentPage .btnContent p {
     font-size: 12px;
   }
 
-  .paymentPage .btnContent .iconPayment{
+  .paymentPage .btnContent .iconPayment {
     width: 48px;
   }
 
-  .rowFixed{
+  .rowFixed {
     width: 100%;
     right: 0;
     padding: 0 20px;
   }
 
-  .rowFixed .btnBlur{
-  height: 36px !important;
-
+  .rowFixed .btnBlur {
+    height: 36px !important;
   }
 
-  .overflowSlide{
+  .overflowSlide {
     overflow: auto;
     width: 100%;
   }
 
   .btnDiscount p,
-    .btnDiscount h4{
+  .btnDiscount h4 {
     font-size: 12px !important;
   }
 
-  .modalDiscount .MuiDialog-paper .imgDiscount{
+  .modalDiscount .MuiDialog-paper .imgDiscount {
     display: none;
   }
 
-  .modalDiscount .MuiDialog-paper{
+  .modalDiscount .MuiDialog-paper {
     padding-top: 30px;
     padding-bottom: 15px;
     padding-left: 10px;
@@ -568,7 +556,6 @@
 
   .totalComponent p {
     font-size: 12px !important;
-
   }
 
   .modalRetake .MuiBackdrop-root {
@@ -579,18 +566,16 @@
   .modalRetake .MuiDialog-paper .imgSuccess {
     left: 30%;
   }
-
-
 }
 
 /* Tablet and Smaller Desktop */
 @media (min-width: 701px) and (max-width: 1120px) {
-  .downloadPage .btn.MuiButton-contained, 
+  .downloadPage .btn.MuiButton-contained,
   .downloadPage .btn.MuiButton-outlined {
     padding: 25px 30px;
-
   }
-  .bgCarousel .swiper-slide img, video {
+  .bgCarousel .swiper-slide img,
+  video {
     object-position: center center !important;
   }
 
@@ -604,14 +589,15 @@
   .bgCarousel .swiper-slide .mobile {
     display: none;
   }
-
 }
 
 @media (min-width: 768px) {
   .modalRetake .MuiDialog-paper .imgSuccess {
     left: 40%;
   }
-
+  .modalRetake .MuiDialog-paper .imgSuccess {
+    left: 40%;
+  }
 }
 
 @media (min-width: 1280px) {

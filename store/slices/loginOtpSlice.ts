@@ -9,7 +9,7 @@ const initialState: LoginOTPState = {
 };
 
 const loginOtpSlice = createSlice({
-  name: 'pagination',
+  name: 'otp',
   initialState,
   reducers: {
     updateLoginOTP: (state, { payload }: PayloadAction<LoginOTPState>) => {

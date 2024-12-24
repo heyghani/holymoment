@@ -16,6 +16,8 @@ const AuthLayout: React.FC<AuthLayoutPageProps> = props => {
           sx={{
             position: 'absolute',
             top: 0,
+            width: '100%',
+            height: 'auto',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
