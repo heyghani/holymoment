@@ -240,6 +240,34 @@
     font-size: 14px;
   }
 
+  .contentDashboard .contentOverlayLeft::before {
+    width: 280px;
+    height: 140px;
+    background: linear-gradient(300deg, var(--primary-color) 10%, var(--primary-color) 100%);
+    border-radius: 100px / 50px;
+    content: '';
+    left: -200px;
+    top: 100px;
+    position: absolute;
+    filter: blur(60px);
+    transform: rotate(80deg);
+    opacity: 0.5;
+  }
+
+  .contentDashboard .contentOverlayRight:before {
+    width: 200px;
+    height: 140px;
+    background: linear-gradient(300deg, var(--primary-color) 10%, var(--primary-color) 100%);
+    border-radius: 100px / 50px;
+    content: '';
+    right: -100px;
+    top: 200px;
+    position: absolute;
+    filter: blur(70px);
+    transform: rotate(160deg);
+    opacity: 0.5;
+  }
+
   .btn.MuiButton-contained.btnCart {
     width: 88%;
     right: auto;
@@ -264,11 +292,12 @@
     background-color: black;
     background-image: none;
     width: 100%;
-    height: calc(100% - 50px);
+    height: 100%;
   }
 
   .btnProfile,
   .btnContent {
+    position: relative;
     width: 100%;
   }
 
@@ -295,6 +324,17 @@
     position: absolute;
     bottom: 0;
     left: 0;
+  }
+
+  .mobileDrawer .menuOverlay::before {
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(300deg, var(--primary-color) 10%, var(--primary-color) 100%);
+    content: '';
+    top: 0;
+    position: absolute;
+    filter: blur(60px);
+    opacity: 0.5;
   }
 
   .withPadding {

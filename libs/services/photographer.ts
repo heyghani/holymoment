@@ -35,8 +35,8 @@ export const postSignInPhotographer = async (body: ISignInPhotographer): Promise
     }
 
     const type: IResponseType = {
-      type: 'photographer',
-      roles: data.data.user.roles[0]
+      type: 'photographer'
+      // roles: data.data.user.roles[0]
     };
 
     await setLoginSession({

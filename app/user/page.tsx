@@ -16,7 +16,7 @@ import {
   Typography,
   useTheme
 } from '@mui/material';
-import { ArrowRight, ShoppingCart, CaretDown } from '@phosphor-icons/react';
+import { ArrowRight, ShoppingCart, CaretDown, DownloadSimple } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
 import { useRouter } from 'next/navigation';
 
@@ -25,10 +25,10 @@ import FindContentComponent from '@/components/pages/user/main/findContent';
 import NoContentComponent from '@/components/pages/user/main/noContent';
 
 // import interfaces
-import { IPhoto, IUserPhoto } from '@/libs/interfaces/user';
+import { IPhoto, IPhotoData, IUserPhoto } from '@/libs/interfaces/user';
 
 // import services
-import { resultPhotoService, cartService } from '@/libs/services';
+import { resultPhotoService, cartService, downloadService } from '@/libs/services';
 
 // import utils
 import { dateUtils, encryptUtils } from '@/utils';
@@ -40,6 +40,8 @@ import { updateNotification } from '@/store/slices/notificationSlice';
 import Switch from '@/components/form/Switch';
 import FilterOutlet from '@/components/pages/user/main/filterOutlet';
 import { fetchOutletLocation, fetchOutletPhotos, Outlet } from '@/store/slices/filterSlice';
+import { IPhotoDownload } from '@/libs/interfaces/download';
+import { useCleverTap } from '@/hooks/useClevertap';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -49,6 +51,9 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   const router = useRouter();
   const theme = useTheme();
   const dispatch = useAppDispatch();
+  const { captureEvent } = useCleverTap();
+
+  const [clickDownload, setClickDownload] = React.useState<boolean>(false);
   const { currentCart, totalCart, isLoading: isLoadingCart } = useSelector((state: RootState) => state.cart);
   const { filterOutlet } = useSelector((state: RootState) => state.filter);
   const [selectedItems, setSelectedItems] = React.useState<Outlet[]>([]);
@@ -280,6 +285,52 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     return null;
   };
 
+  const downloadImage = async (photo: IPhotoData) => {
+    try {
+      if (clickDownload) {
+        throw new Error('to much click');
+      }
+      setClickDownload(true);
+      const response = await downloadService.downloadPhoto(photo.download_free_url);
+
+      if (response.status == 200) {
+        window.location.href = response.data;
+        captureEvent('Download Success', {
+          url: photo.download_free_url,
+          Status: true
+        });
+        dispatch(
+          updateNotification({
+            show: true,
+            message: 'Your download has been started, check your download center for details',
+            type: 'success',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          })
+        );
+      }
+    } catch (error: any) {
+      captureEvent('Download Failed', {
+        Status: false
+      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: 'Something Went Wrong',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
+    } finally {
+      setClickDownload(false);
+    }
+  };
+
   if (loading && !firstLoad) {
     return <FindContentComponent bottomList={bottomList} customRef={ref} />;
   }
@@ -289,7 +340,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   }
 
   return (
-    <Box className="withPadding">
+    <Box className="withPadding contentOverlayRight">
       <Toolbar />
       <Stack spacing={1}>
         <h1>Result</h1>
@@ -323,66 +374,81 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           gap={20}
           sx={{ columnWidth: '100px' }}
         >
-          {pageData?.image.map((item: IPhoto) => (
-            <ImageListItem key={item.id}>
-              <ButtonBase
-                focusRipple
-                onClick={() => {
-                  const cart = currentCart?.photos.find(o => o.photo.id === item.photo.id);
-                  const params = JSON.stringify(
-                    encryptUtils.encrypt(
-                      JSON.stringify({ is_at_cart: item.is_at_cart, photo_id: cart?.photo_id || null })
-                    )
-                  );
-                  router.push(`/user/moment/${item.photo.id}?detail=${params}`);
-                }}
-              >
-                <Box position={'relative'} width={'100%'}>
-                  <img
-                    src={`${item.photo.url}?w=248&fit=crop&auto=format`}
-                    alt={item.photo.uploaded_date}
-                    loading="lazy"
-                    onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
-                  />
-                  <div className="imgOverlay" />
-                </Box>
-              </ButtonBase>
-              <ImageListItemBar
-                title={value === 0 ? item.photo.location : ''}
-                subtitle={value === 0 ? `${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}` : ''}
-                position={value === 0 ? 'below' : 'bottom'}
-                actionIcon={
-                  isLoadingCart ? (
-                    <CircularProgress size={25} />
-                  ) : (
-                    <Chip
-                      className={`btnAddCart ${getLabel(item) ? '' : 'hide'}`}
-                      sx={{
-                        marginRight: value === 0 ? 0 : 1,
-                        padding: '10px',
-                        backgroundColor: theme.palette.primary.main
-                      }}
-                      label={getLabel(item)}
-                      icon={item.is_paid_premium && item.is_purchased ? undefined : <ShoppingCart size={18} />}
-                      disabled={isLoadingCart ? true : false}
-                      onClick={() => {
-                        if (item.is_paid_premium && item.is_purchased) {
-                          router.push(`/user/download`);
-                          return;
-                        }
-
-                        handleCart({
-                          is_at_cart: item.is_at_cart,
-                          photoId: item.photo.id,
-                          is_paid_premium: item.is_paid_premium
-                        });
-                      }}
+          {pageData?.image.map((item: IPhoto) => {
+            return (
+              <ImageListItem key={item.id}>
+                <ButtonBase
+                  focusRipple
+                  onClick={() => {
+                    const cart = currentCart?.photos.find(o => o.photo.id === item.photo.id);
+                    const params = JSON.stringify(
+                      encryptUtils.encrypt(
+                        JSON.stringify({ is_at_cart: item.is_at_cart, photo_id: cart?.photo_id || null })
+                      )
+                    );
+                    router.push(`/user/moment/${item.photo.id}?detail=${params}`);
+                  }}
+                >
+                  <Box position={'relative'} width={'100%'}>
+                    <img
+                      src={`${item.photo.url}?w=248&fit=crop&auto=format`}
+                      alt={item.photo.uploaded_date}
+                      loading="lazy"
+                      onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
                     />
-                  )
-                }
-              />
-            </ImageListItem>
-          ))}
+                    <div className="imgOverlay" />
+                  </Box>
+                </ButtonBase>
+                <ImageListItemBar
+                  title={item.photo.location}
+                  subtitle={`${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}`}
+                  position={'below'}
+                  actionIcon={
+                    clickDownload ? (
+                      <CircularProgress size={25} />
+                    ) : (
+                      <Chip
+                        className={`btnAddCart`}
+                        sx={{
+                          borderRadius: '100px',
+                          padding: '12px 8px 12px 8px',
+                          backgroundColor: '#303030'
+                        }}
+                        icon={<DownloadSimple size={18} color={theme.palette.primary.main} className="mx-auto" />}
+                        disabled={clickDownload ? true : false}
+                        onClick={() => {
+                          downloadImage(item.photo);
+                        }}
+                      />
+                      // <Chip
+                      //   className={`btnAddCart ${getLabel(item) ? '' : 'hide'}`}
+                      //   sx={{
+                      //     marginRight: value === 0 ? 0 : 1,
+                      //     padding: '10px',
+                      //     backgroundColor: theme.palette.primary.main
+                      //   }}
+                      //   label={getLabel(item)}
+                      //   icon={item.is_paid_premium && item.is_purchased ? undefined : <ShoppingCart size={18} />}
+                      //   disabled={isLoadingCart ? true : false}
+                      //   onClick={() => {
+                      //     if (item.is_paid_premium && item.is_purchased) {
+                      //       router.push(`/user/download`);
+                      //       return;
+                      //     }
+
+                      //     handleCart({
+                      //       is_at_cart: item.is_at_cart,
+                      //       photoId: item.photo.id,
+                      //       is_paid_premium: item.is_paid_premium
+                      //     });
+                      //   }}
+                      // />
+                    )
+                  }
+                />
+              </ImageListItem>
+            );
+          })}
         </ImageList>
         {loading && pageData && pageData.image.length > 0 ? (
           <Box
@@ -398,7 +464,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           </Box>
         ) : null}
         <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
-        {pageData.image && (
+        {/* {pageData.image && (
           <Button
             color="primary"
             variant="contained"
@@ -417,7 +483,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
               <ArrowRight size={20} />
             </Stack>
           </Button>
-        )}
+        )} */}
       </Box>
     </Box>
   );

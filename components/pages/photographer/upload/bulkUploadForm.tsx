@@ -6,6 +6,7 @@ import {
   Backdrop,
   Box,
   Button,
+  Checkbox,
   Chip,
   CircularProgress,
   Grid,
@@ -51,6 +52,7 @@ interface ImageData {
   date_taken: string;
   time_taken?: string;
   price: string;
+  is_free: number;
   event_tags?: string[];
 }
 
@@ -120,7 +122,10 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
                   resolution,
                   photo: file,
                   url: URL.createObjectURL(file),
-                  data
+                  data: {
+                    ...data,
+                    is_free: 1
+                  }
                 }
               ];
             } else {
@@ -131,7 +136,10 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
                   resolution,
                   photo: file,
                   url: URL.createObjectURL(file),
-                  data
+                  data: {
+                    ...data,
+                    is_free: 1
+                  }
                 }
               ];
             }
@@ -145,7 +153,10 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
                   resolution,
                   photo: file,
                   url: URL.createObjectURL(file),
-                  data
+                  data: {
+                    ...data,
+                    is_free: 1
+                  }
                 }
           );
         };
@@ -246,6 +257,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
       date_taken: data.date_taken,
       time_taken: data.time_taken,
       price: formatPrice(data.price, ','),
+      is_free: 1,
       event_tags: data.event_tags
     },
     validationSchema: bulkFormSchema,
@@ -331,6 +343,35 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
     }
     fetchData();
   }, []);
+
+  const handlePhotoIsFree = () => {
+    let updatedImageList;
+
+    if (formik.values.is_free) {
+      formik.setFieldValue('is_free', 0);
+      updatedImageList = imagesList.map(image => {
+        return {
+          ...image,
+          data: {
+            ...image.data,
+            is_free: 0
+          }
+        };
+      });
+    } else {
+      formik.setFieldValue('is_free', 1);
+      updatedImageList = imagesList.map(image => {
+        return {
+          ...image,
+          data: {
+            ...image.data,
+            is_free: 1
+          }
+        };
+      });
+    }
+    setImagesList(updatedImageList);
+  };
 
   return (
     <>
@@ -537,6 +578,37 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
                           >
                             Your earnings: Rp{handleEarning(formik.values.price)}
                           </Typography>
+                        </Stack>
+                      </Grid>
+                      <Grid
+                        item
+                        xs={6}
+                        sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', marginTop: '15px' }}
+                      >
+                        <Stack gap={1} flexDirection={'column'}>
+                          <Typography
+                            sx={{ fontFamily: 'Work Sans', fontSize: '18px', fontWeight: 600, color: 'white' }}
+                          >
+                            Pricing Option
+                          </Typography>
+                          <Box sx={{ display: 'flex' }}>
+                            <Checkbox
+                              sx={{
+                                '& .MuiSvgIcon-root': {
+                                  fontSize: '1.5rem'
+                                },
+                                padding: '0',
+                                mr: '5px'
+                              }}
+                              checked={formik.values.is_free == 1}
+                              onChange={handlePhotoIsFree}
+                            />
+                            <Typography
+                              sx={{ fontFamily: 'Work Sans', fontSize: '18px', fontWeight: 600, color: 'white' }}
+                            >
+                              Free
+                            </Typography>
+                          </Box>
                         </Stack>
                       </Grid>
                     </Grid>

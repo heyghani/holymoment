@@ -28,7 +28,8 @@ import {
   Control,
   CaretDown,
   Gear,
-  UserFocus
+  UserFocus,
+  GooglePhotosLogo
 } from '@phosphor-icons/react';
 import { IResponseAccountSetting, IResponseUser } from '@/libs/interfaces/common';
 import { localStorageUtils } from '@/utils';
@@ -64,7 +65,7 @@ const SidebarComponent: React.FC<SidebarComponentProps> = ({ user, signOut, accS
   const menuItems = [
     { text: 'Dashboard', icon: <House size={24} />, path: '/user' },
     { text: 'Notification', icon: <Bell size={24} />, path: '/user/notification' },
-    { text: 'Download Center', icon: <Download size={24} />, path: '/user/download' },
+    { text: 'Gallery', icon: <GooglePhotosLogo size={24} />, path: '/user/download' },
     { text: 'How It Works', icon: <Lightbulb size={24} />, path: '/user/information' },
     { text: 'Help', icon: <Question size={24} />, path: '/user/help' }
   ];
