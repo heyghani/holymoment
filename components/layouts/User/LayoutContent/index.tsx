@@ -192,7 +192,7 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
                 }}
                 sx={{
                   display: { xs: 'block', sm: 'none' },
-                  '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth }
+                  '& .MuiDrawer-paper': { boxSizing: 'border-box', width: '100%' }
                 }}
               >
                 <SidebarMobileComponent
@@ -200,6 +200,7 @@ const DashboardLayoutContent: React.FC<DashboardLayoutPageProps> = props => {
                   accSetting={accSetting}
                   signOut={signOutService}
                   showRetake={handleOpenModalRetake}
+                  closeDrawer={handleDrawerClose}
                 />
               </Drawer>
               <Drawer

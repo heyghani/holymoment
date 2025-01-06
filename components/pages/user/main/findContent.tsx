@@ -12,7 +12,7 @@ const FindContentComponent = (props: FindContentProps) => {
   const { bottomList, customRef } = props;
 
   return (
-    <Stack className="conditinalContent" justifyContent="center" alignItems="center">
+    <Stack className="conditinalContent contentOverlayLeft" justifyContent="center" alignItems="center">
       <Image
         src={'/assets/gif/searching-photos.gif'}
         alt="searching photos"

@@ -225,6 +225,8 @@ export const detailPhoto = async (photoId: number): Promise<IResponseHttp> => {
 
     const { status, data } = response;
 
+    console.log(data);
+
     if (status >= 400 || !response) {
       throw new Error(data?.data?.message || 'Oops! Something went wrong');
     }

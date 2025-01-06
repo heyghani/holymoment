@@ -45,8 +45,8 @@ const FormLoginPhotographer = () => {
 
       const data = {
         username: payload.username,
-        password: payload.password,
-        'g-recaptcha-response': gRecaptchaToken
+        password: payload.password
+        // 'g-recaptcha-response': gRecaptchaToken
       };
 
       const res = await signInPhotographerService(data);

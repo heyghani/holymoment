@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Box, Button, Chip, Grid, IconButton, InputAdornment, Stack, Typography } from '@mui/material';
+import { Box, Button, Checkbox, Chip, Grid, IconButton, InputAdornment, Stack, Typography } from '@mui/material';
 import { ArrowsInSimple, ArrowsOutSimple, PlusCircle, TrashSimple } from '@phosphor-icons/react';
 import { FormikProvider, Form, Field } from 'formik';
 
@@ -60,6 +60,7 @@ const SingleUploadForm = () => {
       date_taken: '',
       time_taken: '',
       price: '',
+      is_free: 1,
       event_tags: []
     },
     validationSchema: singleUploadSchema,
@@ -71,6 +72,7 @@ const SingleUploadForm = () => {
         formData.append('date_taken', payload.date_taken);
         formData.append('price', payload.price.replace(/,/g, ''));
         formData.append('time_taken', payload.time_taken ? payload.time_taken : '00:00:00');
+        formData.append('is_free', payload.is_free.toString());
 
         if (payload.event_tags.length > 0) {
           payload.event_tags.forEach(tag => formData.append('event_tags[]', tag));
@@ -186,6 +188,14 @@ const SingleUploadForm = () => {
     }
     fetchData();
   }, []);
+
+  const handlePhotoIsFree = () => {
+    if (formik.values.is_free) {
+      formik.setFieldValue('is_free', 0);
+    } else {
+      formik.setFieldValue('is_free', 1);
+    }
+  };
 
   return (
     <>
@@ -390,6 +400,37 @@ const SingleUploadForm = () => {
                           >
                             Your earnings: Rp{handleEarning(formik.values.price)}
                           </Typography>
+                        </Stack>
+                      </Grid>
+                      <Grid
+                        item
+                        xs={6}
+                        sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', marginTop: '15px' }}
+                      >
+                        <Stack gap={1} flexDirection={'column'}>
+                          <Typography
+                            sx={{ fontFamily: 'Work Sans', fontSize: '18px', fontWeight: 600, color: 'white' }}
+                          >
+                            Pricing Option
+                          </Typography>
+                          <Box sx={{ display: 'flex' }}>
+                            <Checkbox
+                              sx={{
+                                '& .MuiSvgIcon-root': {
+                                  fontSize: '1.5rem'
+                                },
+                                padding: '0',
+                                mr: '5px'
+                              }}
+                              checked={formik.values.is_free == 1}
+                              onChange={handlePhotoIsFree}
+                            />
+                            <Typography
+                              sx={{ fontFamily: 'Work Sans', fontSize: '18px', fontWeight: 600, color: 'white' }}
+                            >
+                              Free
+                            </Typography>
+                          </Box>
                         </Stack>
                       </Grid>
                     </Grid>

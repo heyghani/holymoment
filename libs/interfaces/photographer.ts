@@ -10,6 +10,7 @@ export interface BulkImage {
   date_taken: string;
   time_taken: string;
   price: string;
+  is_free: number;
   event_tags: string[];
 }
 

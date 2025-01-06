@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { array, mixed, object, string } from 'yup';
+import { array, mixed, number, object, string } from 'yup';
 require('dayjs/locale/id');
 
 export const signInPhotgrapherSchema = (): any => {
@@ -27,6 +27,7 @@ export const singleUploadSchema = (): any => {
     date_taken: string().trim().required('Date taken is required'),
     time_taken: string().trim(),
     price: string().trim().required('Price is required'),
+    is_free: string().trim(),
     event_tags: array(string().trim())
   });
 };

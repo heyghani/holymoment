@@ -157,7 +157,6 @@ export const getResultPhoto = async (
     });
 
     const { status, data } = response;
-
     if (status >= 400 || !response) {
       throw new Error(data?.data?.message || 'Oops! Something went wrong');
     }

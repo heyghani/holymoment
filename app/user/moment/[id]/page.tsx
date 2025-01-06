@@ -2,24 +2,25 @@
 'use client';
 // import modules
 import React from 'react';
-import { Avatar, Box, Button, Divider, IconButton, Link, Stack, Radio, ButtonBase } from '@mui/material';
+import { Avatar, Box, Button, IconButton, Link, Stack } from '@mui/material';
 import Grid from '@mui/material/Grid';
 
 // import modules
-import { Circle, CheckCircle, CaretRight, CaretLeft, ShoppingCart } from '@phosphor-icons/react';
+import { CaretLeft, Flag, DownloadSimple } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 // import services
 import { cartService, downloadService } from '@/libs/services';
 
 // import utils
-import { encryptUtils, dateUtils, numberUtils, localStorageUtils } from '@/utils';
+import { encryptUtils, dateUtils, localStorageUtils } from '@/utils';
 
 // import interfaces
 import { ICartPhotos } from '@/libs/interfaces/cart';
 import { IPhotoData } from '@/libs/interfaces/user';
 import { useAppDispatch } from '@/store';
 import { updateNotification } from '@/store/slices/notificationSlice';
+import { useCleverTap } from '@/hooks/useClevertap';
 
 interface MomentPageProps {
   params: {
@@ -39,6 +40,9 @@ const MomentPage: React.FC<MomentPageProps> = props => {
   const { searchParams, params } = props;
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const { captureEvent } = useCleverTap();
+
+  const [clickDownload, setClickDownload] = React.useState<boolean>(false);
   const [planType, setPlanType] = React.useState<string>('');
   const [photo, setPhoto] = React.useState<IPhotoData>();
   const detail: IDetail = JSON.parse(encryptUtils.decrypt(JSON.parse(searchParams.detail)));
@@ -136,6 +140,52 @@ const MomentPage: React.FC<MomentPageProps> = props => {
     }
   };
 
+  const downloadImage = async (url: string) => {
+    try {
+      if (clickDownload) {
+        throw new Error('to much click');
+      }
+      setClickDownload(true);
+      const response = await downloadService.downloadPhoto(url);
+
+      if (response.status == 200) {
+        window.location.href = response.data;
+        captureEvent('Download Success', {
+          url: url,
+          Status: true
+        });
+        dispatch(
+          updateNotification({
+            show: true,
+            message: 'Your download has been started, check your download center for details',
+            type: 'success',
+            position: {
+              vertical: 'top',
+              horizontal: 'center'
+            }
+          })
+        );
+      }
+    } catch (error: any) {
+      captureEvent('Download Failed', {
+        Status: false
+      });
+      dispatch(
+        updateNotification({
+          show: true,
+          message: 'Something Went Wrong',
+          type: 'warning',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
+    } finally {
+      setClickDownload(false);
+    }
+  };
+
   return (
     <Box className="withPadding">
       <Stack
@@ -168,7 +218,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
               </Box>
             </Stack>
           </Grid>
-          <Grid item md={12} lg={5}>
+          {/* <Grid item md={12} lg={5}>
             <Box className="cardComponent cardMobile" sx={{ gap: '0px !important' }}>
               <h2 className="mobileHidden">Checkout</h2>
               <ButtonBase
@@ -257,28 +307,36 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                 </Button>
               </Box>
             </Box>
+          </Grid> */}
+          <Grid item xs={12} md={12} lg={5}>
+            <div className="reportWrapper">
+              <Flag size={24} color="#FFC90D" weight="fill" />
+              <div className="flex flex-col">
+                <h4 className="photoTitle">Something wrong?</h4>
+                <p className="label">
+                  <Link
+                    color="primary"
+                    onClick={() => {
+                      router.push(`/user/moment/report/${params.id}`);
+                    }}
+                  >
+                    Report this photos
+                  </Link>
+                </p>
+              </div>
+            </div>
           </Grid>
         </Grid>
-        <Grid mt={4} mb={{ xs: 12, sm: 4 }} container spacing={3}>
-          <Grid item md={12} lg={7}>
+        <Grid mt={2} mb={{ xs: 12, sm: 4 }} container spacing={3}>
+          <Grid item xs={12} md={12} lg={7}>
             <h4 className="photoTitle">{photo?.location || ''}</h4>
             <h4 className="photoSubtitle">{photo && dateUtils(photo?.date_taken, 'MMMM DD, YYYY')}</h4>
-            <p className="label" style={{ marginTop: 30 }}>
-              Something wrong on this photo?{' '}
-              <Link
-                color="primary"
-                onClick={() => {
-                  router.push(`/user/moment/report/${params.id}`);
-                }}
-              >
-                Report Here
-              </Link>
-            </p>
           </Grid>
           <Grid item md={12} lg={5}>
             <h4>CAPTURED BY</h4>
             <Stack
               mt={2}
+              mb={2}
               className="btnContent"
               flexDirection={'row'}
               justifyContent={'space-between'}
@@ -292,6 +350,17 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                 </Stack>
               </Stack>
             </Stack>
+          </Grid>
+          <Grid item xs={12} md={12}>
+            <Button
+              color="primary"
+              variant="contained"
+              className="btn btnPrimary"
+              onClick={() => downloadImage(photo?.download_free_url)}
+              endIcon={<DownloadSimple size={24} />}
+            >
+              Download Now
+            </Button>
           </Grid>
         </Grid>
       </Box>

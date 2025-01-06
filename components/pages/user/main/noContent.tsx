@@ -11,7 +11,7 @@ const NoContentComponent = (props: NoContentProps) => {
   const { bottomList, customRef } = props;
 
   return (
-    <Stack className="conditinalContent" justifyContent="center" alignItems="center">
+    <Stack className="conditinalContent contentOverlayLeft" justifyContent="center" alignItems="center">
       <Image
         src={'/assets/gif/photos-not-found.gif'}
         alt="searching photos"

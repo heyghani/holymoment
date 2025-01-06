@@ -4,7 +4,7 @@
 
 @layer components {
   .btn-outlet {
-    @apply flex items-center justify-center gap-2 sm:p-4 py-2 px-3 font-semibold text-white sm:text-sm text-xs border border-[#B9B9B9] rounded-full;
+    @apply flex items-center justify-center gap-2 sm:p-4 py-3 px-3 font-semibold text-white sm:text-sm text-xs border border-[#B9B9B9] rounded-full;
   }
   .backdrop-filter {
     @apply fixed inset-0 bg-black/80 z-10 flex items-end sm:items-center justify-center transition-opacity duration-300;
@@ -19,6 +19,9 @@
 
   .btn-filter-wrapper .btn.MuiButton-outlined {
     border-width: 2px;
+  }
+  .reportWrapper {
+    @apply flex flex-row w-full bg-[#FFC90D]/10 border-l-4 border-[#FFC90D] rounded-lg p-2 gap-3 items-center;
   }
 }
 
@@ -318,6 +321,7 @@ hr.MuiDivider-root {
   display: flex;
   flex-direction: column;
   z-index: 1;
+  text-align: center;
 }
 
 .bgFull .bgWrapper::after {
@@ -584,6 +588,33 @@ hr.MuiDivider-root {
   position: relative;
 }
 
+.contentDashboard .contentOverlayLeft::before {
+  width: 280px;
+  height: 140px;
+  background: linear-gradient(300deg, var(--primary-color) 10%, var(--primary-color) 100%);
+  border-radius: 100px / 50px;
+  content: '';
+  right: -200px;
+  top: 100px;
+  position: absolute;
+  filter: blur(60px);
+  transform: rotate(160deg);
+  opacity: 0.5;
+}
+.contentDashboard .contentOverlayRight:before {
+  width: 200px;
+  height: 140px;
+  background: linear-gradient(300deg, var(--primary-color) 10%, var(--primary-color) 100%);
+  border-radius: 100px / 50px;
+  content: '';
+  right: -100px;
+  top: 200px;
+  position: absolute;
+  filter: blur(70px);
+  transform: rotate(160deg);
+  opacity: 0.5;
+}
+
 .withPadding {
   padding: 60px 60px;
   z-index: 4;
@@ -662,9 +693,6 @@ h4.photoSubtitle,
 .btnAddCart {
   border: 1px solid #1e1e1e;
   font-weight: 400;
-  padding: 0 6px;
-  flex-direction: row-reverse;
-  gap: 5px;
   background-color: #00000040;
   backdrop-filter: blur(12px);
 }

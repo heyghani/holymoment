@@ -20,6 +20,7 @@ interface ImageData {
   date_taken: string;
   time_taken?: string;
   price: string;
+  is_free: number;
   event_tags?: string[];
 }
 
@@ -51,6 +52,7 @@ const ModalUploadProgress = (props: ModalUploadProgressProps) => {
         location: item.data.location,
         date_taken: item.data.date_taken,
         price: item.data.price.replace(',', ''),
+        is_free: item.data.is_free,
         time_taken: item.data.time_taken || '00:00:00',
         event_tags: item.data.event_tags || []
       }));

@@ -250,7 +250,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
   return (
     <Box className="withPadding downloadPage">
       <Toolbar />
-      <h1>Download</h1>
+      <h1>Gallery</h1>
       <Box mt={2} p={2} border={1} borderColor={'#8D8D8D'} borderRadius={'6px'}>
         <Stack flexDirection={'row'} gap={2} justifyContent={'flex-start'}>
           <h3>
@@ -295,20 +295,10 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
               <Stack flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'} mb={4}>
                 <Box>
                   <Typography component={'h4'} color={'#8D8D8D'}>
-                    Purchased on
+                    Claimed on
                   </Typography>
                   <h3>{dateUtils(item.purchased_at, 'MMMM DD, YYYY')}</h3>
                 </Box>
-                <Link
-                  className="linkBack"
-                  onClick={() => {
-                    router.push(`/user/download/${item.session_id}`);
-                  }}
-                  mb={0.5}
-                >
-                  <span>VIEW TRANSACTION</span>
-                  <ArrowForwardIos sx={{ fontSize: '12px' }} />
-                </Link>
               </Stack>
               <ImageList variant="masonry" className="imgGrid" cols={2} gap={20} sx={{ columnWidth: '100px' }}>
                 {item.photos.map(child => {
