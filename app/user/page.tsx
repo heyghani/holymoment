@@ -415,7 +415,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                           backgroundColor: '#303030'
                         }}
                         icon={<DownloadSimple size={18} color={theme.palette.primary.main} className="mx-auto" />}
-                        disabled={clickDownload ? true : false}
+                        disabled={clickDownload ? true : false || !item.photo.download_free_url}
                         onClick={() => {
                           downloadImage(item.photo);
                         }}
