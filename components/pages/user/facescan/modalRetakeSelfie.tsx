@@ -40,7 +40,7 @@ const ModalRetakeSelfie = (props: ModalRetakeSelfieProps) => {
             You&apos;re about to retake your selfie. Your new photo will be processed in the background, which may take
             some time for us to analyze.
             <br /> <br />
-            Your photos on the Download Center page will not be affected and will still be available.
+            Your photos on the Gallery page will not be affected and will still be available.
           </Typography>
           <Stack flexDirection={'row'} justifyContent={'space-between'} sx={{ mt: 4 }} gap={'10px'}>
             <Button color="primary" variant="outlined" className="btn " disabled={false} onClick={handleClose}>

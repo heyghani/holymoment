@@ -23,6 +23,7 @@ import { phoneNumberUtils } from '@/utils';
 import { useAppDispatch } from '@/store';
 import { updateNotification } from '@/store/slices/notificationSlice';
 import { updateLoginOTP } from '@/store/slices/loginOtpSlice';
+import { countries } from '@/components/form/CountryFlag/countries';
 
 const FormSignUp = () => {
   const { captureEvent } = useCleverTap();
@@ -31,7 +32,7 @@ const FormSignUp = () => {
 
   const formik = useCustomFormik({
     initialValues: {
-      country_code: '62',
+      country_code: 'ID',
       phone_number: '',
       email: '',
       fullname: ''
@@ -40,7 +41,8 @@ const FormSignUp = () => {
     onSubmit: async payload => {
       const nextRoute = '/auth/user/verification';
       const validatePhone = phoneNumberUtils(payload.phone_number);
-      const phoneNumber = `+${payload.country_code}${validatePhone}`;
+      const phoneCode = countries.find(option => option.code === payload.country_code);
+      const phoneNumber = `+${phoneCode?.phone}${validatePhone}`;
       const data = {
         email: payload.email,
         fullname: payload.fullname,
