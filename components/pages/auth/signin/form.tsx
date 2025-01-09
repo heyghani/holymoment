@@ -27,6 +27,7 @@ import { updateNotification } from '@/store/slices/notificationSlice';
 import { useAppDispatch } from '@/store';
 import { updateLoginOTP } from '@/store/slices/loginOtpSlice';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
+import { countries } from '@/components/form/CountryFlag/countries';
 
 const FormSignIn = () => {
   const dispatch = useAppDispatch();
@@ -42,14 +43,15 @@ const FormSignIn = () => {
 
   const formik = useCustomFormik({
     initialValues: {
-      country_code: '62',
+      country_code: 'ID',
       phone_number: ''
     },
     validationSchema: verificationSchema,
     onSubmit: async payload => {
       const nextRoute = '/auth/user/verification';
       const validatePhone = phoneNumberUtils(payload.phone_number);
-      const phoneNumber = `+${payload.country_code}${validatePhone}`;
+      const phoneCode = countries.find(option => option.code === payload.country_code);
+      const phoneNumber = `+${phoneCode?.phone}${validatePhone}`;
 
       if (!executeRecaptcha) {
         console.log('Not available to execute recaptcha');

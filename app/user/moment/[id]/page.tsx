@@ -157,7 +157,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
         dispatch(
           updateNotification({
             show: true,
-            message: 'Your download has been started, check your download center for details',
+            message: 'Your download has been started, check your gallery for details',
             type: 'success',
             position: {
               vertical: 'top',

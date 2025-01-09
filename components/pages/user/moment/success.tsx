@@ -5,10 +5,14 @@ import React from 'react';
 import Image from 'next/image';
 import { Box, Button, Link, Stack } from '@mui/material';
 import { useRouter } from 'next/navigation';
+import { IResponseDirectChat } from '@/libs/interfaces/common';
 
-interface PaymentSuccessPageProps {}
+interface PaymentSuccessPageProps {
+  directChat?: IResponseDirectChat;
+}
 
 const ReportSuccessComponent: React.FC<PaymentSuccessPageProps> = props => {
+  const { directChat } = props;
   const router = useRouter();
 
   return (
@@ -39,7 +43,15 @@ const ReportSuccessComponent: React.FC<PaymentSuccessPageProps> = props => {
           Back to home
         </Button>
         <p className="label">
-          Need some help? <Link color="primary">Contact Us</Link>
+          Need some help?{' '}
+          <Link
+            color="primary"
+            onClick={() => {
+              if (directChat) window.open(directChat.direct_chat_link, '_blank');
+            }}
+          >
+            Contact Us
+          </Link>
         </p>
       </Box>
     </Stack>

@@ -198,17 +198,6 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
       captureEvent('Share Photo', {
         Status: true
       });
-      dispatch(
-        updateNotification({
-          show: true,
-          message: 'Successfully share your image',
-          type: 'success',
-          position: {
-            vertical: 'top',
-            horizontal: 'center'
-          }
-        })
-      );
     } catch (err) {
       console.error(err);
     }

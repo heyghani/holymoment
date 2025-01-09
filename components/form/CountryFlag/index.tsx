@@ -47,7 +47,7 @@ const AutocompleteInput: FC<FieldProps & TextFieldProps & AutocompletedProps> = 
   const isTouched = getIn(form.touched, field.name);
   const errorMessage = getIn(form.errors, field.name);
 
-  const selectedCountry = countries.find(option => option.phone === field.value) || null;
+  const selectedCountry = countries.find(option => option.code === field.value) || null;
 
   return (
     <Autocomplete
@@ -56,7 +56,7 @@ const AutocompleteInput: FC<FieldProps & TextFieldProps & AutocompletedProps> = 
       //   getOptionLabel={option => option.label}
       noOptionsText="Country not listed"
       isOptionEqualToValue={(option, value) => value?.phone === '' || option.phone === value?.phone}
-      onChange={(event: any, value: any) => form.setFieldValue(field.name, value?.phone || '')}
+      onChange={(event: any, value: any) => form.setFieldValue(field.name, value?.code || '')}
       value={selectedCountry}
       PaperComponent={CustomPaper}
       popupIcon={<KeyboardArrowDown />}
