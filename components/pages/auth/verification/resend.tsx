@@ -36,15 +36,24 @@ const ResendCode = ({
     }
   }, [counter]);
 
-  React.useEffect(() => {
-    if (resendCount == maxResendCount) {
-      setCanResend(false);
-    }
-  }, [resendCount]);
-
   const handleResend = async () => {
     if (!phoneNumber) {
       router.back();
+      return;
+    }
+
+    if (resendCount == maxResendCount) {
+      dispatch(
+        updateNotification({
+          show: true,
+          message: 'You have reached limit to resend OTP',
+          type: 'error',
+          position: {
+            vertical: 'top',
+            horizontal: 'center'
+          }
+        })
+      );
       return;
     }
 

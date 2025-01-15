@@ -14,7 +14,8 @@ import {
   Toolbar,
   ButtonBase,
   Typography,
-  useTheme
+  useTheme,
+  useMediaQuery
 } from '@mui/material';
 import { ArrowRight, ShoppingCart, CaretDown, DownloadSimple } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
@@ -50,6 +51,7 @@ interface DashboardPageProps {
 const DashboardPage: React.FC<DashboardPageProps> = () => {
   const router = useRouter();
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
 
@@ -409,13 +411,25 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                     ) : (
                       <Chip
                         className={`btnAddCart`}
+                        label={isMobile ? undefined : value == 0 ? 'Download' : ''}
                         sx={{
                           borderRadius: '100px',
                           padding: '12px 8px 12px 8px',
-                          backgroundColor: '#303030'
+                          backgroundColor: '#303030',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          width: isMobile ? '32px !important' : value == 0 ? 'fit-content' : '32px !important',
+                          '.MuiChip-label': {
+                            display: isMobile ? 'none' : 'flex',
+                            alignItems: 'center',
+                            marginLeft: isMobile ? undefined : value == 0 ? '4px' : '',
+                            marginRight: isMobile ? undefined : value == 0 ? '4px' : '',
+                            flexGrow: 1
+                          }
                         }}
                         icon={<DownloadSimple size={18} color={theme.palette.primary.main} className="mx-auto" />}
-                        disabled={clickDownload ? true : false || !item.photo.download_free_url}
+                        disabled={clickDownload || !item.photo.download_free_url}
                         onClick={() => {
                           downloadImage(item.photo);
                         }}

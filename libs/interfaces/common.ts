@@ -175,6 +175,7 @@ export interface INotificationList {
 export interface INotification {
   id: number;
   title: string;
+  created_at: string;
   short_content: string;
   content: string;
   icon: string | null;
