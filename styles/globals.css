@@ -731,7 +731,7 @@ h4.photoSubtitle,
 
 .btnAddCart .MuiChip-label {
   padding: 0;
-  color: #1e1e1e;
+  color: var(--primary-color);
 }
 
 .btnAddCart.hide .MuiChip-label {

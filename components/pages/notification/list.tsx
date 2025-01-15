@@ -21,7 +21,8 @@ import {
 import { useRouter, usePathname } from 'next/navigation';
 import { INotification } from '@/libs/interfaces/common';
 import { readNotificationService } from '@/libs/services';
-
+import dayjs from 'dayjs';
+import { date } from 'yup';
 interface NotificationListProps {
   data: INotification;
 }
@@ -68,19 +69,42 @@ const NotificationList: React.FC<NotificationListProps> = props => {
       <Stack className="btnContent" flexDirection={'row'} justifyContent={'space-between'} alignItems={'flex-start'}>
         <Stack flexGrow={2} flexDirection={'row'} alignItems={'flex-start'} justifyContent={'flex-start'}>
           <Box py={0.5}>{notificationIcon(props.data.notification_type)}</Box>
-          <Stack ml={3} alignItems={'flex-start'} flexGrow={2}>
+          <Stack ml={3} alignItems={'flex-start'}>
             <Typography component={'h4'} fontSize={'18px !important'} fontWeight={500}>
               {props.data.title}
             </Typography>
-            <Typography noWrap mb={3} component={'p'} fontSize={'16px !important'}>
+            <Typography
+              mb={3}
+              component={'p'}
+              fontSize={'16px !important'}
+              sx={{
+                display: '-webkit-box',
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'normal',
+                WebkitLineClamp: 2,
+                lineHeight: '1.5em',
+                maxWidth: '100%',
+                wordWrap: 'break-word',
+                textAlign: 'left'
+              }}
+            >
               {props.data.short_content}
             </Typography>
             <Chip label="READ" variant="outlined" deleteIcon={<CaretRight size={16} color="white" />} />
           </Stack>
         </Stack>
-        <Stack flexGrow={1} alignItems={'flex-end'} gap={2}>
-          <Typography component={'h6'} fontSize={12} color={'#8D8D8D'} fontWeight={500}>
-            April 18, 2024
+        <Stack justifyContent={'center'} alignItems={'flex-end'} gap={2}>
+          <Typography
+            noWrap
+            mt={'3px'}
+            component={'h4'}
+            fontSize={'16px !important'}
+            color={'#8D8D8D'}
+            fontWeight={500}
+          >
+            {dayjs(props.data.created_at).format('MMM DD, YYYY')}
           </Typography>
           {props.data.is_read ? <></> : <Circle size={12} color={'#FFC90D'} weight="fill" />}
         </Stack>

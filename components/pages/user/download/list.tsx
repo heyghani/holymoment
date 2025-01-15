@@ -253,7 +253,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
           </Typography>
         </Stack>
       </Box>
-      <Stack>
+      {/* <Stack>
         {pageData?.image
           .filter((item: IPhoto) => item.is_pending)
           .map((item: IPhoto) => {
@@ -275,7 +275,7 @@ const DownloadListContent: React.FC<DownloadListContentProps> = props => {
               </Box>
             );
           })}
-      </Stack>
+      </Stack> */}
       <Stack mt={3} flexDirection={'column'} gap={4} divider={<Divider />}>
         {pageData?.image
           .filter((item: IPhoto) => !item.is_pending)
