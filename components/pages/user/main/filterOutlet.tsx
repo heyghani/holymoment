@@ -11,6 +11,7 @@ interface FilterOutletProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: () => void;
+  onReset: () => void;
   isLoading?: boolean;
 }
 
@@ -22,7 +23,8 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({
   setSelectedItems,
   isOpen,
   onClose,
-  onSubmit
+  onSubmit,
+  onReset
 }) => {
   const [isRendered, setIsRendered] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -63,7 +65,9 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({
     );
   };
 
-  const resetSelection = () => setSelectedItems([]);
+  const resetSelection = () => {
+    onReset();
+  };
 
   const confirmSelection = () => {
     onSubmit();
@@ -136,21 +140,19 @@ const FilterOutlet: React.FC<FilterOutletProps> = ({
               </ul>
             </div>
 
-            {selectedItems.length > 0 && !keyboardOpen && (
-              <div className="btn-filter-wrapper">
-                <Button variant="outlined" className="btn" onClick={resetSelection}>
-                  Reset
-                </Button>
-                <Button
-                  variant="contained"
-                  className="btn text-nowrap"
-                  disabled={isLoading || !totalPhotos}
-                  onClick={confirmSelection}
-                >
-                  {isLoading ? <CircularProgress size={20} /> : `Show ${totalPhotos} photos`}
-                </Button>
-              </div>
-            )}
+            <div className="btn-filter-wrapper">
+              <Button variant="outlined" className="btn" onClick={resetSelection}>
+                Reset
+              </Button>
+              <Button
+                variant="contained"
+                className="btn text-nowrap"
+                disabled={isLoading || !totalPhotos}
+                onClick={confirmSelection}
+              >
+                {isLoading ? <CircularProgress size={20} /> : `Show ${totalPhotos} photos`}
+              </Button>
+            </div>
           </div>
         </div>
       )}

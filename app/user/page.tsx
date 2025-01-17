@@ -70,6 +70,11 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   const openFilter = () => setIsOpen(true);
   const closeFilter = () => setIsOpen(false);
 
+  const resetFilter = async () => {
+    dispatch(fetchOutletPhotos(''));
+    setSelectedItems([]);
+  };
+
   const submitFilter = async () => {
     const outletIds = selectedItems.map(item => item.id).join(',');
     setLoading(true);
@@ -367,6 +372,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         isOpen={isOpen}
         onClose={closeFilter}
         onSubmit={submitFilter}
+        onReset={resetFilter}
       />
       <Box position={'relative'} mb={4}>
         <ImageList
