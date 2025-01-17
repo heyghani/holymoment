@@ -130,7 +130,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
             </Stack>
           </ButtonBase>
         </Box>
-        <ButtonBase className="btnHelp" href="https://hwgroup.id" target="_blank">
+        <ButtonBase className="btnHelp" href="https://holywings.com" target="_blank">
           <Stack
             className="btnContent withBg"
             flexDirection={'row'}
@@ -142,7 +142,7 @@ const HelpContent: React.FC<HelpContentProps> = props => {
 
               <Box ml={2}>
                 <h4>Go to HW Group Website</h4>
-                <p>https://hwgroup.id</p>
+                <p>https://holywings.com</p>
               </Box>
             </Stack>
             <CaretRight size={18} color={theme.palette.primary.main} />
