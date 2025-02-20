@@ -295,37 +295,56 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   const downloadImage = async (photo: IPhotoData) => {
     try {
       if (clickDownload) {
-        throw new Error('to much click');
+        throw new Error('Too many clicks');
       }
       setClickDownload(true);
-      const response = await downloadService.downloadPhoto(photo.download_free_url);
 
-      if (response.status == 200) {
-        window.location.href = response.data;
-        captureEvent('Download Success', {
-          url: photo.download_free_url,
-          Status: true
-        });
-        dispatch(
-          updateNotification({
-            show: true,
-            message: 'Your download has been started, check your gallery for details',
-            type: 'success',
-            position: {
-              vertical: 'top',
-              horizontal: 'center'
-            }
-          })
-        );
-      }
-    } catch (error: any) {
-      captureEvent('Download Failed', {
-        Status: false
-      });
+      setTimeout(async () => {
+        try {
+          const response = await downloadService.downloadPhoto(photo.download_free_url);
+
+          if (response.status === 200) {
+            window.location.href = response.data;
+            captureEvent('Download Success', {
+              url: photo.download_free_url,
+              Status: true
+            });
+            dispatch(
+              updateNotification({
+                show: true,
+                message: 'Your download has been started, check your gallery for details',
+                type: 'success',
+                position: {
+                  vertical: 'top',
+                  horizontal: 'center'
+                },
+                duration: 5000
+              })
+            );
+          }
+        } catch (error) {
+          captureEvent('Download Failed', { Status: false });
+          dispatch(
+            updateNotification({
+              show: true,
+              message: 'Something went wrong',
+              type: 'warning',
+              position: {
+                vertical: 'top',
+                horizontal: 'center'
+              }
+            })
+          );
+        } finally {
+          setClickDownload(false);
+        }
+      }, 1500);
+    } catch (error) {
+      captureEvent('Download Failed', { Status: false });
       dispatch(
         updateNotification({
           show: true,
-          message: 'Something Went Wrong',
+          message: 'Something went wrong',
           type: 'warning',
           position: {
             vertical: 'top',
@@ -333,7 +352,6 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           }
         })
       );
-    } finally {
       setClickDownload(false);
     }
   };
