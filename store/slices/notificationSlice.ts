@@ -11,6 +11,7 @@ interface NotificationState {
   type: AlertColor;
   position: NotificationPosition;
   message: string;
+  duration?: number;
 }
 
 const initialState: NotificationState = {
@@ -20,7 +21,8 @@ const initialState: NotificationState = {
     horizontal: 'center',
     vertical: 'top'
   },
-  message: ''
+  message: '',
+  duration: 2000
 };
 
 const notificationSlice = createSlice({
@@ -32,6 +34,7 @@ const notificationSlice = createSlice({
       state.message = payload.message;
       state.type = payload.type;
       state.position = payload.position;
+      state.duration = payload.duration;
     }
   }
 });

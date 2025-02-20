@@ -26,7 +26,7 @@ const SnackbarNotification = () => {
     <Snackbar
       anchorOrigin={notification.position}
       open={notification.show}
-      autoHideDuration={2000}
+      autoHideDuration={notification.duration}
       onClose={handleClose}
       message={notification.message}
     >
