@@ -55,7 +55,8 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   const dispatch = useAppDispatch();
   const { captureEvent } = useCleverTap();
 
-  const [clickDownload, setClickDownload] = React.useState<boolean>(false);
+  const [downloadingID, setDownloadingId] = React.useState<number | null>(null);
+  const [isDownloading, setIsDownloading] = React.useState<boolean>(false);
   const { currentCart, totalCart, isLoading: isLoadingCart } = useSelector((state: RootState) => state.cart);
   const { filterOutlet } = useSelector((state: RootState) => state.filter);
   const [selectedItems, setSelectedItems] = React.useState<Outlet[]>([]);
@@ -294,10 +295,8 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
 
   const downloadImage = async (photo: IPhotoData) => {
     try {
-      if (clickDownload) {
-        throw new Error('Too many clicks');
-      }
-      setClickDownload(true);
+      setIsDownloading(true);
+      setDownloadingId(photo.id);
 
       setTimeout(async () => {
         try {
@@ -336,7 +335,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
             })
           );
         } finally {
-          setClickDownload(false);
+          setIsDownloading(false);
         }
       }, 1500);
     } catch (error) {
@@ -352,7 +351,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           }
         })
       );
-      setClickDownload(false);
+      setIsDownloading(false);
     }
   };
 
@@ -430,7 +429,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                   subtitle={`${dateUtils(item.photo.date_taken, 'MMMM DD, YYYY')}`}
                   position={'below'}
                   actionIcon={
-                    clickDownload ? (
+                    isDownloading && downloadingID == item.photo.id ? (
                       <CircularProgress size={25} />
                     ) : (
                       <Chip
@@ -453,7 +452,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                           }
                         }}
                         icon={<DownloadSimple size={18} color={theme.palette.primary.main} className="mx-auto" />}
-                        disabled={clickDownload || !item.photo.download_free_url}
+                        disabled={(isDownloading && downloadingID !== item.photo.id) || !item.photo.download_free_url}
                         onClick={() => {
                           downloadImage(item.photo);
                         }}
