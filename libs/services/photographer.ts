@@ -14,13 +14,19 @@ import { IBulkUpload, IWithdrawRequest } from '@/libs/interfaces/photographer';
 import { axiosClient, loggerUtils } from '@/utils';
 import { getSignOut } from './auth';
 import { redirect } from 'next/navigation';
+import DeviceDetector from 'device-detector-js';
 
-export const postSignInPhotographer = async (body: ISignInPhotographer): Promise<IResponseHttp> => {
+export const postSignInPhotographer = async (body: ISignInPhotographer, userAgent: string): Promise<IResponseHttp> => {
   try {
+    const deviceDetector = new DeviceDetector();
+    const device = deviceDetector.parse(userAgent);
+
     const response = await axiosClient.post('/api/auth/photographer/login', body, {
       headers: {
         'Content-Type': 'application/json',
-        Accept: 'application/json'
+        Accept: 'application/json',
+        'user-agent': userAgent,
+        platform: `${device?.client?.name} ${device?.os?.name}, ${device?.client?.version} - ${device?.device?.type}`
       }
     });
 

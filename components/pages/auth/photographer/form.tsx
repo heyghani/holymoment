@@ -49,7 +49,7 @@ const FormLoginPhotographer = () => {
         // 'g-recaptcha-response': gRecaptchaToken
       };
 
-      const res = await signInPhotographerService(data);
+      const res = await signInPhotographerService(data, navigator.userAgent);
       if (res.isSuccess) {
         router.push(nextRoute);
       }
