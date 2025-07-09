@@ -43,6 +43,7 @@ import FilterOutlet from '@/components/pages/user/main/filterOutlet';
 import { fetchOutletLocation, fetchOutletPhotos, Outlet } from '@/store/slices/filterSlice';
 import { IPhotoDownload } from '@/libs/interfaces/download';
 import { useCleverTap } from '@/hooks/useClevertap';
+import { setIn } from 'formik';
 
 interface DashboardPageProps {
   children?: React.ReactNode;
@@ -60,6 +61,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   const { currentCart, totalCart, isLoading: isLoadingCart } = useSelector((state: RootState) => state.cart);
   const { filterOutlet } = useSelector((state: RootState) => state.filter);
   const [selectedItems, setSelectedItems] = React.useState<Outlet[]>([]);
+  const [inProgress, setInProgress] = React.useState<boolean>(false);
 
   const [value, setValue] = React.useState(0);
   const handleChange = (newValue: number) => {
@@ -95,6 +97,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       } while (data?.inProgress);
 
       if (response.status == 200) {
+        setInProgress(data?.inProgress || false);
         setPageData({
           image: data?.image?.image!,
           page: data?.image?.page!,
@@ -154,6 +157,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
       } while (data?.inProgress);
 
       if (response.status == 200 && nextPage === data?.image?.page!) {
+        setInProgress(data?.inProgress || false);
         setPageData({
           ...pageData,
           image: [...pageData.image, ...data?.image?.image!],
@@ -355,11 +359,11 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
     }
   };
 
-  if (loading && !firstLoad) {
+  if ((loading && !firstLoad) || inProgress) {
     return <FindContentComponent bottomList={bottomList} customRef={ref} />;
   }
 
-  if (!loading && pageData.page == 1 && pageData.image.length == 0) {
+  if (!loading && !inProgress && pageData.page == 1 && pageData.image.length == 0) {
     return <NoContentComponent bottomList={bottomList} customRef={ref} />;
   }
 

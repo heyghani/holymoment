@@ -2,18 +2,18 @@
 'use client';
 // import modules
 import React from 'react';
-import { Avatar, Box, Button, IconButton, Link, Stack } from '@mui/material';
+import { Avatar, Box, Button, ButtonBase, Divider, IconButton, Link, Radio, Stack } from '@mui/material';
 import Grid from '@mui/material/Grid';
 
 // import modules
-import { CaretLeft, Flag, DownloadSimple } from '@phosphor-icons/react';
+import { CaretLeft, Flag, DownloadSimple, Circle, CheckCircle, ShoppingCart, CaretRight } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 // import services
 import { cartService, downloadService } from '@/libs/services';
 
 // import utils
-import { encryptUtils, dateUtils, localStorageUtils } from '@/utils';
+import { encryptUtils, dateUtils, localStorageUtils, numberUtils } from '@/utils';
 
 // import interfaces
 import { ICartPhotos } from '@/libs/interfaces/cart';
@@ -218,96 +218,98 @@ const MomentPage: React.FC<MomentPageProps> = props => {
               </Box>
             </Stack>
           </Grid>
-          {/* <Grid item md={12} lg={5}>
-            <Box className="cardComponent cardMobile" sx={{ gap: '0px !important' }}>
-              <h2 className="mobileHidden">Checkout</h2>
-              <ButtonBase
-                onClick={() => {
-                  router.push(`/user/moment/checkout/${params.id}`);
-                }}
-              >
-                <Stack
-                  mt={4}
-                  className="btnContent withBg"
-                  sx={{ width: '100%' }}
-                  flexDirection={'row'}
-                  justifyContent={'space-between'}
-                  alignItems={'center'}
+          {!photo?.is_free && (
+            <Grid item md={12} lg={5}>
+              <Box className="cardComponent cardMobile" sx={{ gap: '0px !important' }}>
+                <h2 className="mobileHidden">Checkout</h2>
+                <ButtonBase
+                  onClick={() => {
+                    router.push(`/user/moment/checkout/${params.id}`);
+                  }}
                 >
-                  <Stack flexDirection={'row'} alignItems={'center'}>
-                    <ShoppingCart size={36} color="#ffffff" weight="fill" />
-                    <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
-                      <h4>IDR{numberUtils(photo?.price || 0, ',')}</h4>
-                      <p>Direct checkout this photo</p>
+                  <Stack
+                    mt={4}
+                    className="btnContent withBg"
+                    sx={{ width: '100%' }}
+                    flexDirection={'row'}
+                    justifyContent={'space-between'}
+                    alignItems={'center'}
+                  >
+                    <Stack flexDirection={'row'} alignItems={'center'}>
+                      <ShoppingCart size={36} color="#ffffff" weight="fill" />
+                      <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
+                        <h4>IDR{numberUtils(photo?.price || 0, ',')}</h4>
+                        <p>Direct checkout this photo</p>
+                      </Stack>
+                    </Stack>
+                    <CaretRight size={20} color="#FFC90D" />
+                  </Stack>
+                </ButtonBase>
+                <Divider sx={{ my: 4 }} />
+                {isPurchasedFree ? null : (
+                  <Stack
+                    className="btnContent withBg"
+                    flexDirection={'row'}
+                    justifyContent={'space-between'}
+                    alignItems={'center'}
+                    sx={{ borderBottomLeftRadius: '0 !important', borderBottomRightRadius: '0 !important' }}
+                  >
+                    <Stack flexDirection={'row'} alignItems={'center'}>
+                      <Radio
+                        icon={<Circle size={24} color="#ffffff" weight="light" />}
+                        checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
+                        checked={planType === 'free'}
+                        onChange={handleChange}
+                        value="free"
+                        name="radio_plan_type"
+                        inputProps={{ 'aria-label': 'Free' }}
+                      />
+                      <Stack ml={2} flexDirection={'column'}>
+                        <h4>Free Photos</h4>
+                        <p>Download low-resolution with watermark</p>
+                      </Stack>
                     </Stack>
                   </Stack>
-                  <CaretRight size={20} color="#FFC90D" />
-                </Stack>
-              </ButtonBase>
-              <Divider sx={{ my: 4 }} />
-              {isPurchasedFree ? null : (
+                )}
                 <Stack
                   className="btnContent withBg"
                   flexDirection={'row'}
                   justifyContent={'space-between'}
                   alignItems={'center'}
-                  sx={{ borderBottomLeftRadius: '0 !important', borderBottomRightRadius: '0 !important' }}
+                  sx={{ borderTopLeftRadius: '0 !important', borderTopRightRadius: '0 !important' }}
                 >
                   <Stack flexDirection={'row'} alignItems={'center'}>
                     <Radio
                       icon={<Circle size={24} color="#ffffff" weight="light" />}
                       checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-                      checked={planType === 'free'}
+                      checked={planType === 'premium'}
                       onChange={handleChange}
-                      value="free"
+                      value="premium"
                       name="radio_plan_type"
-                      inputProps={{ 'aria-label': 'Free' }}
+                      inputProps={{ 'aria-label': 'Premium' }}
                     />
                     <Stack ml={2} flexDirection={'column'}>
-                      <h4>Free Photos</h4>
-                      <p>Download low-resolution with watermark</p>
+                      <h4>Premium Photos</h4>
+                      <p>Buy premium full resolution photos</p>
                     </Stack>
                   </Stack>
                 </Stack>
-              )}
-              <Stack
-                className="btnContent withBg"
-                flexDirection={'row'}
-                justifyContent={'space-between'}
-                alignItems={'center'}
-                sx={{ borderTopLeftRadius: '0 !important', borderTopRightRadius: '0 !important' }}
-              >
-                <Stack flexDirection={'row'} alignItems={'center'}>
-                  <Radio
-                    icon={<Circle size={24} color="#ffffff" weight="light" />}
-                    checkedIcon={<CheckCircle size={24} color="#FFC90D" weight="light" />}
-                    checked={planType === 'premium'}
-                    onChange={handleChange}
-                    value="premium"
-                    name="radio_plan_type"
-                    inputProps={{ 'aria-label': 'Premium' }}
-                  />
-                  <Stack ml={2} flexDirection={'column'}>
-                    <h4>Premium Photos</h4>
-                    <p>Buy premium full resolution photos</p>
-                  </Stack>
-                </Stack>
-              </Stack>
-              <Box className="btnMobileWrap">
-                <Button
-                  color="primary"
-                  sx={{ mt: 5, mb: 0.5 }}
-                  endIcon={<ShoppingCart weight="bold" />}
-                  variant="contained"
-                  className="btn btnPrimary"
-                  disabled={(!isAtCart && !planType) || isLoading ? true : false}
-                  onClick={() => handleCart()}
-                >
-                  {isAtCart ? 'Remove from Cart' : 'Add to Cart'}
-                </Button>
+                <Box className="btnMobileWrap">
+                  <Button
+                    color="primary"
+                    sx={{ mt: 5, mb: 0.5 }}
+                    endIcon={<ShoppingCart weight="bold" />}
+                    variant="contained"
+                    className="btn btnPrimary"
+                    disabled={(!isAtCart && !planType) || isLoading ? true : false}
+                    onClick={() => handleCart()}
+                  >
+                    {isAtCart ? 'Remove from Cart' : 'Add to Cart'}
+                  </Button>
+                </Box>
               </Box>
-            </Box>
-          </Grid> */}
+            </Grid>
+          )}
           <Grid item xs={12} md={12} lg={5}>
             <div className="reportWrapper">
               <Flag size={24} color="#FFC90D" weight="fill" />
@@ -351,17 +353,19 @@ const MomentPage: React.FC<MomentPageProps> = props => {
               </Stack>
             </Stack>
           </Grid>
-          <Grid item xs={12} md={12}>
-            <Button
-              color="primary"
-              variant="contained"
-              className="btn btnPrimary"
-              onClick={() => downloadImage(photo?.download_free_url)}
-              endIcon={<DownloadSimple size={24} />}
-            >
-              Download Now
-            </Button>
-          </Grid>
+          {photo?.is_free && (
+            <Grid item xs={12} md={12}>
+              <Button
+                color="primary"
+                variant="contained"
+                className="btn btnPrimary"
+                onClick={() => downloadImage(photo?.download_free_url)}
+                endIcon={<DownloadSimple size={24} />}
+              >
+                Download Now
+              </Button>
+            </Grid>
+          )}
         </Grid>
       </Box>
     </Box>
