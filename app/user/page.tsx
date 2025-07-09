@@ -431,7 +431,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                   actionIcon={
                     isDownloading && downloadingID == item.photo.id ? (
                       <CircularProgress size={25} />
-                    ) : (
+                    ) : item.photo.is_free ? (
                       <Chip
                         className={`btnAddCart`}
                         label={isMobile ? undefined : value == 0 ? 'Download' : ''}
@@ -457,29 +457,45 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                           downloadImage(item.photo);
                         }}
                       />
-                      // <Chip
-                      //   className={`btnAddCart ${getLabel(item) ? '' : 'hide'}`}
-                      //   sx={{
-                      //     marginRight: value === 0 ? 0 : 1,
-                      //     padding: '10px',
-                      //     backgroundColor: theme.palette.primary.main
-                      //   }}
-                      //   label={getLabel(item)}
-                      //   icon={item.is_paid_premium && item.is_purchased ? undefined : <ShoppingCart size={18} />}
-                      //   disabled={isLoadingCart ? true : false}
-                      //   onClick={() => {
-                      //     if (item.is_paid_premium && item.is_purchased) {
-                      //       router.push(`/user/download`);
-                      //       return;
-                      //     }
+                    ) : (
+                      <Chip
+                        className={`btnAddCart ${getLabel(item) ? '' : 'hide'}`}
+                        sx={{
+                          borderRadius: '100px',
+                          padding: '12px 8px 12px 8px',
+                          backgroundColor: '#303030',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          width: isMobile ? '32px !important' : value == 0 ? 'fit-content' : '32px !important',
+                          '.MuiChip-label': {
+                            display: isMobile ? 'none' : 'flex',
+                            alignItems: 'center',
+                            marginLeft: isMobile ? undefined : value == 0 ? '4px' : '',
+                            marginRight: isMobile ? undefined : value == 0 ? '4px' : '',
+                            flexGrow: 1
+                          }
+                        }}
+                        label={getLabel(item)}
+                        icon={
+                          item.is_paid_premium && item.is_purchased ? undefined : (
+                            <ShoppingCart size={18} color={theme.palette.primary.main} className="mx-auto" />
+                          )
+                        }
+                        disabled={isLoadingCart ? true : false}
+                        onClick={() => {
+                          if (item.is_paid_premium && item.is_purchased) {
+                            router.push(`/user/download`);
+                            return;
+                          }
 
-                      //     handleCart({
-                      //       is_at_cart: item.is_at_cart,
-                      //       photoId: item.photo.id,
-                      //       is_paid_premium: item.is_paid_premium
-                      //     });
-                      //   }}
-                      // />
+                          handleCart({
+                            is_at_cart: item.is_at_cart,
+                            photoId: item.photo.id,
+                            is_paid_premium: item.is_paid_premium
+                          });
+                        }}
+                      />
                     )
                   }
                 />
@@ -501,7 +517,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
           </Box>
         ) : null}
         <div ref={ref} style={{ height: '1px', display: bottomList ? 'none' : 'block' }} />
-        {/* {pageData.image && (
+        {pageData.image && (
           <Button
             color="primary"
             variant="contained"
@@ -520,7 +536,7 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
               <ArrowRight size={20} />
             </Stack>
           </Button>
-        )} */}
+        )}
       </Box>
     </Box>
   );
