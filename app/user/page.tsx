@@ -409,6 +409,11 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                 <ButtonBase
                   focusRipple
                   onClick={() => {
+                    if (item.is_paid_premium && item.is_purchased) {
+                      router.push(`/user/download`);
+                      return;
+                    }
+
                     const cart = currentCart?.photos.find(o => o.photo.id === item.photo.id);
                     const params = JSON.stringify(
                       encryptUtils.encrypt(
