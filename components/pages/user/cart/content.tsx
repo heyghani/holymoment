@@ -277,7 +277,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                 }}
                 color={!edit ? '#8D8D8D' : '#ffffff'}
               >
-                {!edit ? 'Edit' : 'Apply Edit'}
+                {'Edit'}
               </Link>
             </Stack>
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
