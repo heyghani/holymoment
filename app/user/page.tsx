@@ -17,7 +17,7 @@ import {
   useTheme,
   useMediaQuery
 } from '@mui/material';
-import { ArrowRight, ShoppingCart, CaretDown, DownloadSimple } from '@phosphor-icons/react';
+import { ArrowRight, ShoppingCart, CaretDown, DownloadSimple, CurrencyDollar } from '@phosphor-icons/react';
 import { useInView } from 'react-intersection-observer';
 import { useRouter } from 'next/navigation';
 
@@ -430,6 +430,15 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                       loading="lazy"
                       onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
                     />
+                    {!item.is_free && (
+                      <div className="flex items-center justify-center absolute top-3 left-3 py-1 px-2 bg-black/80 gap-1 rounded-md">
+                        {' '}
+                        <CurrencyDollar size={14} color={theme.palette.primary.main} />
+                        {isMobile && value == 0 && (
+                          <p className="text-[#FFC90D] text-sm font-normal">Pay to get your photo</p>
+                        )}
+                      </div>
+                    )}
                     <div className="imgOverlay" />
                   </Box>
                 </ButtonBase>
