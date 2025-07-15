@@ -53,8 +53,8 @@ export const defaultTheme = createTheme({
   },
   assets: {},
   text: {
-    title: 'SET YOUR MEMORIES FREE!',
-    desc: 'Your unforgettable nights are just a scan away. Relive the magic of HW Group its free now!'
+    title: 'Perfect moment at HWG, Captured.',
+    desc: 'Scan, smile, and find! Your photos are just a face recognition away to find your best moment at HW Group.'
   }
 });
 
