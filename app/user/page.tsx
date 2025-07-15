@@ -434,7 +434,9 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                       <div className="flex items-center justify-center absolute top-3 left-3 py-1 px-2 bg-black/80 gap-1 rounded-md">
                         {' '}
                         <CurrencyDollar size={14} color={theme.palette.primary.main} />
-                        {isMobile && value == 0 && (
+                        {isMobile && value == 1 ? (
+                          ''
+                        ) : (
                           <p className="text-[#FFC90D] text-sm font-normal">Pay to get your photo</p>
                         )}
                       </div>
