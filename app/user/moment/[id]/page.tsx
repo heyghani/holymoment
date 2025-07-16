@@ -353,7 +353,7 @@ const MomentPage: React.FC<MomentPageProps> = props => {
               </Stack>
             </Stack>
           </Grid>
-          {photo?.is_free && (
+          {photo?.is_free ? (
             <Grid item xs={12} md={12}>
               <Button
                 color="primary"
@@ -365,6 +365,8 @@ const MomentPage: React.FC<MomentPageProps> = props => {
                 Download Now
               </Button>
             </Grid>
+          ) : (
+            ''
           )}
         </Grid>
       </Box>
