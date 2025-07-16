@@ -81,7 +81,7 @@ const CartContent: React.FC<CartContentProps> = props => {
         localStorageUtils.remove('selected_cart');
       }
     }
-  }, []);
+  }, [cartPhoto]);
 
   const fetchData = async (promo_code?: string) => {
     try {
