@@ -17,10 +17,11 @@ import {
   IconButton,
   SelectChangeEvent,
   Chip,
-  useTheme
+  useTheme,
+  useMediaQuery
 } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import { Circle, CheckCircle, CaretLeft } from '@phosphor-icons/react';
+import { Circle, CheckCircle, CaretLeft, MinusCircleIcon } from '@phosphor-icons/react';
 
 // import interfaces
 import { IResponseCart } from '@/libs/interfaces/common';
@@ -45,6 +46,8 @@ const CartContent: React.FC<CartContentProps> = props => {
   const { captureEvent } = useCleverTap();
   const router = useRouter();
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const [cartPhoto, setCartPhoto] = React.useState<IResponseCart>();
   const [edit, setEdit] = React.useState(false);
   const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
@@ -290,10 +293,9 @@ const CartContent: React.FC<CartContentProps> = props => {
                   <Stack
                     position={'relative'}
                     key={item.photo_id}
-                    className="cartList"
+                    className="cartList lg:gap-8 flex-grow"
                     flexDirection={'row'}
                     alignItems={'center'}
-                    gap={4}
                   >
                     <Checkbox
                       icon={<Circle size={24} color="#ffffff" weight="light" />}
@@ -326,9 +328,12 @@ const CartContent: React.FC<CartContentProps> = props => {
                         </Select>
                       </FormControl>
                     </Box>
-                    {edit ? (
-                      <Chip className={`btnDelete`} label={'Remove'} onClick={() => handleRemoveCart(item)} />
-                    ) : null}
+                    {edit &&
+                      (isMobile ? (
+                        <MinusCircleIcon className="absolute right-0 bottom-[5px]" size={24} color="#ff470d" />
+                      ) : (
+                        <Chip className={`btnDelete`} label={'Remove'} onClick={() => handleRemoveCart(item)} />
+                      ))}
                   </Stack>
                 );
               })}
