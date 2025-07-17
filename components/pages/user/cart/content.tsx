@@ -293,7 +293,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                   <Stack
                     position={'relative'}
                     key={item.photo_id}
-                    className="cartList lg:gap-8 flex-grow"
+                    className="cartList lg:gap-8"
                     flexDirection={'row'}
                     alignItems={'center'}
                   >
@@ -330,7 +330,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                     </Box>
                     {edit &&
                       (isMobile ? (
-                        <MinusCircle weight="light" size={32} color="#ff470d" onClick={() => handleRemoveCart(item)} />
+                        <MinusCircle weight="light" size={24} color="#ff470d" onClick={() => handleRemoveCart(item)} />
                       ) : (
                         <Chip className={`btnDelete`} label={'Remove'} onClick={() => handleRemoveCart(item)} />
                       ))}

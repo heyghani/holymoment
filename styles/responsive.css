@@ -360,6 +360,7 @@
   .cartListDetail .MuiTypography-root,
   .cartListDetail .MuiSelect-select {
     font-size: 14px !important;
+    padding: 4px 8px !important;
   }
 
   .checkoutCard {

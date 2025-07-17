@@ -287,16 +287,15 @@ const ReviewContent: React.FC<ReviewContentProps> = props => {
               </Stack>
               <Stack
                 mt={4}
-                className="btnContent withBg btnDiscount"
+                className="btnContent withBg btnDiscount cursor-pointer"
                 flexDirection={'row'}
                 justifyContent={'space-between'}
                 alignItems={'center'}
+                onClick={() => {
+                  setOpenModal({ open: true, type: 'success' });
+                }}
               >
-                <ButtonBase
-                  onClick={() => {
-                    setOpenModal({ open: true, type: 'success' });
-                  }}
-                >
+                <ButtonBase>
                   <Stack flexDirection={'row'} alignItems={'center'}>
                     <Box component="img" src={'/assets/discount.png'} alt="" width={36} height={36} />
                     <Stack ml={2} flexDirection={'column'} alignItems={'flex-start'}>
