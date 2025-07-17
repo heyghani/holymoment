@@ -39,7 +39,7 @@ import { IResponseSelect } from '@/libs/interfaces/common';
 // import validation
 import { bulkFormSchema } from '@/libs/validations';
 import { formatPrice } from '@/utils/convertNumber';
-import { commissionService } from '@/libs/services';
+import { commissionService, getPaidModeService } from '@/libs/services';
 import { useAppDispatch } from '@/store';
 import { updateNotification } from '@/store/slices/notificationSlice';
 
@@ -80,6 +80,7 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
   const [showUpload, setShowUpload] = React.useState<boolean>(false);
   const [imagePreview, setImagePreview] = React.useState<IPhotosList | null>(null);
   const [percentage, setPercentage] = React.useState<number>(0);
+  const [paidMode, setPaidMode] = React.useState<boolean>(false);
   const [openModal, setOpenModal] = React.useState<{ open: boolean; type: 'success' | 'failed' }>({
     open: false,
     type: 'failed'
@@ -332,13 +333,17 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
   React.useEffect(() => {
     async function fetchData() {
       const dataCommission = await commissionService();
-
+      const dataPaidMode = await getPaidModeService();
       if (dataCommission.data?.commission) {
         setPercentage(
           typeof dataCommission.data?.commission === 'string'
             ? parseInt(dataCommission.data.commission)
             : dataCommission.data.commission
         );
+      }
+
+      if (dataPaidMode.paid_mode) {
+        setPaidMode(dataPaidMode.paid_mode);
       }
     }
     fetchData();
@@ -580,37 +585,39 @@ const BulkUploadForm = (props: BulkUploadFormProps) => {
                           </Typography>
                         </Stack>
                       </Grid>
-                      <Grid
-                        item
-                        xs={6}
-                        sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', marginTop: '15px' }}
-                      >
-                        <Stack gap={1} flexDirection={'column'}>
-                          <Typography
-                            sx={{ fontFamily: 'Work Sans', fontSize: '18px', fontWeight: 600, color: 'white' }}
-                          >
-                            Pricing Option
-                          </Typography>
-                          <Box sx={{ display: 'flex' }}>
-                            <Checkbox
-                              sx={{
-                                '& .MuiSvgIcon-root': {
-                                  fontSize: '1.5rem'
-                                },
-                                padding: '0',
-                                mr: '5px'
-                              }}
-                              checked={formik.values.is_free == 1}
-                              onChange={handlePhotoIsFree}
-                            />
+                      {paidMode && (
+                        <Grid
+                          item
+                          xs={6}
+                          sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', marginTop: '15px' }}
+                        >
+                          <Stack gap={1} flexDirection={'column'}>
                             <Typography
                               sx={{ fontFamily: 'Work Sans', fontSize: '18px', fontWeight: 600, color: 'white' }}
                             >
-                              Free
+                              Pricing Option
                             </Typography>
-                          </Box>
-                        </Stack>
-                      </Grid>
+                            <Box sx={{ display: 'flex' }}>
+                              <Checkbox
+                                sx={{
+                                  '& .MuiSvgIcon-root': {
+                                    fontSize: '1.5rem'
+                                  },
+                                  padding: '0',
+                                  mr: '5px'
+                                }}
+                                checked={formik.values.is_free == 1}
+                                onChange={handlePhotoIsFree}
+                              />
+                              <Typography
+                                sx={{ fontFamily: 'Work Sans', fontSize: '18px', fontWeight: 600, color: 'white' }}
+                              >
+                                Free
+                              </Typography>
+                            </Box>
+                          </Stack>
+                        </Grid>
+                      )}
                     </Grid>
                   </Box>
                 </Stack>

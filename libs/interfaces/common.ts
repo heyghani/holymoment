@@ -236,3 +236,9 @@ export interface IMetricData {
   percentage: number;
   level: 'UP' | 'DOWN' | string;
 }
+
+export interface IResponsePaidMode {
+  status: number;
+  paid_mode?: boolean;
+  message?: string;
+}

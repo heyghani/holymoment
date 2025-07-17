@@ -430,15 +430,9 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
                       loading="lazy"
                       onContextMenu={(event: React.MouseEvent<HTMLImageElement>) => event.preventDefault()}
                     />
-                    {!item.is_free && (
+                    {item.is_free == 1 && (
                       <div className="flex items-center justify-center absolute top-3 left-3 py-1 px-2 bg-black/80 gap-1 rounded-md">
-                        {' '}
-                        <CurrencyDollar size={14} color={theme.palette.primary.main} />
-                        {isMobile && value == 1 ? (
-                          ''
-                        ) : (
-                          <p className="text-[#FFC90D] text-sm font-normal">Pay to get your photo</p>
-                        )}
+                        <p className="text-[#FFC90D] text-sm font-normal">Free HD</p>
                       </div>
                     )}
                     <div className="imgOverlay" />

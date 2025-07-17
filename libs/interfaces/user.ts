@@ -13,7 +13,7 @@ export interface IPhoto {
   is_at_cart: boolean;
   is_purchased: boolean;
   is_paid_premium: boolean;
-  is_free: boolean;
+  is_free: number;
 }
 
 export interface IPhotoSelfie {
