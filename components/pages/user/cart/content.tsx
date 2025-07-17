@@ -21,7 +21,7 @@ import {
   useMediaQuery
 } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import { Circle, CheckCircle, CaretLeft, MinusCircleIcon } from '@phosphor-icons/react';
+import { Circle, CheckCircle, CaretLeft, MinusCircle } from '@phosphor-icons/react';
 
 // import interfaces
 import { IResponseCart } from '@/libs/interfaces/common';
@@ -330,7 +330,7 @@ const CartContent: React.FC<CartContentProps> = props => {
                     </Box>
                     {edit &&
                       (isMobile ? (
-                        <MinusCircleIcon
+                        <MinusCircle
                           className="absolute right-0 bottom-[5px]"
                           size={24}
                           color="#ff470d"
