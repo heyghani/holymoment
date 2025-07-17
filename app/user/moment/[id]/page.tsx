@@ -336,16 +336,13 @@ const MomentPage: React.FC<MomentPageProps> = props => {
           </Grid>
           <Grid item md={12} lg={5}>
             <h4>CAPTURED BY</h4>
-            <Stack
-              mt={2}
-              mb={2}
-              className="btnContent"
-              flexDirection={'row'}
-              justifyContent={'space-between'}
-              alignItems={'center'}
-            >
+            <Stack mt={2} mb={2} flexDirection={'row'} justifyContent={'space-between'} alignItems={'center'}>
               <Stack flexDirection={'row'} alignItems={'center'}>
-                <Avatar sx={{ width: 48, height: 48 }} alt="HolyCam Official" src={photo?.photographer.profile_image} />
+                <Avatar
+                  sx={{ width: 48, height: 48, zIndex: -1 }}
+                  alt="HolyCam Official"
+                  src={photo?.photographer.profile_image}
+                />
                 <Stack ml={2} flexDirection={'column'}>
                   <h3 style={{ fontSize: 18, fontWeight: 500 }}>{photo?.photographer.name}</h3>
                   <p style={{ color: '#8D8D8D', fontSize: 16 }}>@{photo?.photographer.username}</p>
