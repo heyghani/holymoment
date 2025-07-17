@@ -330,7 +330,12 @@ const CartContent: React.FC<CartContentProps> = props => {
                     </Box>
                     {edit &&
                       (isMobile ? (
-                        <MinusCircleIcon className="absolute right-0 bottom-[5px]" size={24} color="#ff470d" />
+                        <MinusCircleIcon
+                          className="absolute right-0 bottom-[5px]"
+                          size={24}
+                          color="#ff470d"
+                          onClick={() => handleRemoveCart(item)}
+                        />
                       ) : (
                         <Chip className={`btnDelete`} label={'Remove'} onClick={() => handleRemoveCart(item)} />
                       ))}
