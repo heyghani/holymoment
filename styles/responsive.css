@@ -234,6 +234,7 @@
   .bgDashboard .contentDashboard {
     padding: 25px;
     width: 100%;
+    overflow-x: hidden;
   }
 
   .bgDashboard .contentDashboard p {

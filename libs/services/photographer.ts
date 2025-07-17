@@ -6,7 +6,7 @@ import { isAxiosError } from 'axios';
 import { deleteLoginSession, getLoginSession, setLoginSession } from '@/libs/auth/session';
 
 // import interfaces
-import { IReqQuery, IResponseHttp, IResponseType } from '@/libs/interfaces/common';
+import { IReqQuery, IResponseHttp, IResponsePaidMode, IResponseType } from '@/libs/interfaces/common';
 import { ISignInPhotographer } from '@/libs/interfaces/auth';
 import { IBulkUpload, IWithdrawRequest } from '@/libs/interfaces/photographer';
 
@@ -1024,5 +1024,50 @@ export const getAllBankData = async (): Promise<IResponseHttp> => {
       status,
       message
     } as IResponseHttp;
+  }
+};
+
+export const getPaidMode = async (): Promise<IResponsePaidMode> => {
+  const session = await getLoginSession();
+  try {
+    const response = await axiosClient.get(`/api/paid_mode`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${session?.session}`
+      }
+    });
+    const { status, data } = response;
+
+    if (status >= 400 || !response) {
+      throw new Error(data?.data?.message || 'Oops! Something went wrong');
+    }
+
+    return {
+      status: status,
+      paid_mode: data.data.paid_mode
+    };
+  } catch (error) {
+    let status = 500;
+    let message = 'Oops! Something went wrong';
+
+    if (isAxiosError(error) && error.response) {
+      message = error.response.data?.data?.message || message;
+      status = error.response.status || status;
+    }
+
+    if (status === 401) {
+      await getSignOut();
+      return {
+        status,
+        message
+      };
+    }
+
+    loggerUtils.error(`get paid mode, ${error}`);
+    return {
+      status,
+      message
+    };
   }
 };

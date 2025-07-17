@@ -74,32 +74,32 @@ const ResponsiveCardCarousel = () => {
       title: 'Let us get to know you',
       content: 'Once your face is scanned, let our algorithms begin analyzing your face'
     },
-    // {
-    //   id: 3,
-    //   icon: (
-    //     <ListChecks
-    //       size={36}
-    //       style={{
-    //         color: theme.palette.primary.main
-    //       }}
-    //     />
-    //   ),
-    //   title: 'Add your photo to download list',
-    //   content: 'Discovered your perfect moments? Let’s add the to your download list for start downloading ;)'
-    // },
-    // {
-    //   id: 4,
-    //   icon: (
-    //     <Sunglasses
-    //       size={36}
-    //       style={{
-    //         color: theme.palette.primary.main
-    //       }}
-    //     />
-    //   ),
-    //   title: 'Purchase or claim moments',
-    //   content: `It's time to decide how you want to see your moments: high-resolution or watermarked`
-    // },
+    {
+      id: 3,
+      icon: (
+        <ListChecks
+          size={36}
+          style={{
+            color: theme.palette.primary.main
+          }}
+        />
+      ),
+      title: 'Add your photo to download list',
+      content: 'Discovered your perfect moments? Let’s add the to your download list for start downloading ;)'
+    },
+    {
+      id: 4,
+      icon: (
+        <Sunglasses
+          size={36}
+          style={{
+            color: theme.palette.primary.main
+          }}
+        />
+      ),
+      title: 'Purchase or claim moments',
+      content: `It's time to decide how you want to see your moments: high-resolution or watermarked`
+    },
     {
       id: 5,
       icon: (
@@ -110,8 +110,8 @@ const ResponsiveCardCarousel = () => {
           }}
         />
       ),
-      title: 'Get your moments',
-      content: `It’s on us—relive, share, and keep your memories forever. Enjoy the magic of your nights at no cost`
+      title: 'Enjoy your moments',
+      content: `You can now download your photo. You can always go to download center to redownload`
     }
   ];
 

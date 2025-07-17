@@ -17,10 +17,11 @@ import {
   IconButton,
   SelectChangeEvent,
   Chip,
-  useTheme
+  useTheme,
+  useMediaQuery
 } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import { Circle, CheckCircle, CaretLeft } from '@phosphor-icons/react';
+import { Circle, CheckCircle, CaretLeft, MinusCircle } from '@phosphor-icons/react';
 
 // import interfaces
 import { IResponseCart } from '@/libs/interfaces/common';
@@ -45,6 +46,8 @@ const CartContent: React.FC<CartContentProps> = props => {
   const { captureEvent } = useCleverTap();
   const router = useRouter();
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const [cartPhoto, setCartPhoto] = React.useState<IResponseCart>();
   const [edit, setEdit] = React.useState(false);
   const [selectedPhoto, setSelectedPhoto] = React.useState<IPhotos[]>([]);
@@ -81,7 +84,7 @@ const CartContent: React.FC<CartContentProps> = props => {
         localStorageUtils.remove('selected_cart');
       }
     }
-  }, []);
+  }, [cartPhoto]);
 
   const fetchData = async (promo_code?: string) => {
     try {
@@ -277,23 +280,22 @@ const CartContent: React.FC<CartContentProps> = props => {
                 }}
                 color={!edit ? '#8D8D8D' : '#ffffff'}
               >
-                {!edit ? 'Edit' : 'Apply Edit'}
+                {'Edit'}
               </Link>
             </Stack>
             <Stack divider={<Divider />} flexDirection={'column'} gap={3}>
               {cartPhoto?.photos.map(item => {
                 const photo = selectedPhoto.find(o => o.photo_id === item.photo_id);
                 const plan_type = item.photo.is_purchased && !item.photo.is_paid_premium ? 'premium' : 'free';
-                if (!item.plan_type) item.plan_type = plan_type;
+                if (!item.plan_type) item.plan_type = 'premium';
 
                 return (
                   <Stack
                     position={'relative'}
                     key={item.photo_id}
-                    className="cartList"
+                    className="cartList lg:gap-8"
                     flexDirection={'row'}
                     alignItems={'center'}
-                    gap={4}
                   >
                     <Checkbox
                       icon={<Circle size={24} color="#ffffff" weight="light" />}
@@ -326,9 +328,12 @@ const CartContent: React.FC<CartContentProps> = props => {
                         </Select>
                       </FormControl>
                     </Box>
-                    {edit ? (
-                      <Chip className={`btnDelete`} label={'Remove'} onClick={() => handleRemoveCart(item)} />
-                    ) : null}
+                    {edit &&
+                      (isMobile ? (
+                        <MinusCircle weight="light" size={24} color="#ff470d" onClick={() => handleRemoveCart(item)} />
+                      ) : (
+                        <Chip className={`btnDelete`} label={'Remove'} onClick={() => handleRemoveCart(item)} />
+                      ))}
                   </Stack>
                 );
               })}
